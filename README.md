@@ -2,13 +2,14 @@
 
 **Detect suspicious test changes before they silently weaken your safety net.**
 
-Test Integrity Guard is a local-first, deterministic analyzer for unified Git diffs. It currently looks for five concrete signals:
+Test Integrity Guard is a local-first, deterministic analyzer for unified Git diffs. It currently looks for six concrete signals:
 
 - **TIG001** — a test function or test class was removed.
 - **TIG002** — an assertion or expected-exception check was removed.
 - **TIG003** — a test skip marker or skip call was introduced.
 - **TIG004** — a recognized assertion was weakened, such as changing a strict comparison to an inclusive one or broadening an expected exception to `Exception`.
 - **TIG005** — a test was marked as an expected failure with a recognized pytest or unittest marker/call.
+- **TIG006** — a focused-test modifier such as `test.only()` or `describe.only()` was introduced, potentially excluding other tests from the run.
 
 TIG004 and TIG005 deliberately cover narrow sets of patterns. They do not try to infer arbitrary language semantics or decide whether a test is correct. An expected-failure marker can be legitimate; TIG005 is a review signal, not proof of tampering.
 
@@ -62,7 +63,7 @@ For another repository, copy `.github/workflows/test-integrity-guard.yml` and ad
 
 ## Scope and limitations
 
-This is a heuristic diff scanner, not a proof that a test suite is strong. It recognizes common Python test definitions, assertions, and skip APIs, plus common JavaScript-style `.skip()` calls. Assertion-weakening and expected-failure detection are intentionally conservative. It can miss indirect changes and may report intentional changes. Review each finding in context.
+This is a heuristic diff scanner, not a proof that a test suite is strong. It recognizes common Python test definitions, assertions, and skip APIs, plus common JavaScript-style `.skip()` and `.only()` calls. Assertion-weakening and expected-failure detection are intentionally conservative. It can miss indirect changes and may report intentional changes. Review each finding in context.
 
 The analyzer does not infer test coverage, evaluate arbitrary assertion quality, or determine whether a changed test still verifies the intended behavior.
 
