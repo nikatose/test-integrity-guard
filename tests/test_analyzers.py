@@ -55,9 +55,14 @@ class AnalyzeDiffTests(unittest.TestCase):
         self.assertEqual(findings, [])
 
     def test_recognizes_conventional_test_filenames(self):
-        for path in ("test_payment.py", "payment_test.py", "payment.test.ts",
-                     "payment.spec.tsx", "spec/payment_spec.rb",
-                     "packages/api/__tests__/payment.js"):
+        paths = (
+            "test_payment.py", "payment_test.py", "payment.test.ts",
+            "payment.spec.tsx", "spec/payment_spec.rb",
+            "packages/api/__tests__/payment.js", "pkg/foo_test.go",
+            "src/PaymentTest.php", "src/worker.test.mjs",
+            "src/worker.spec.cts",
+        )
+        for path in paths:
             with self.subTest(path=path):
                 diff = (
                     f"diff --git a/{path} b/{path}\n"
@@ -66,6 +71,17 @@ class AnalyzeDiffTests(unittest.TestCase):
                     "-    assert amount > 0\n"
                 )
                 self.assertIn("TIG002", [item.rule_id for item in self.analyze(diff)])
+
+    def test_does_not_treat_similarly_named_production_files_as_tests(self):
+        for path in ("src/payment.py", "src/worker.mjs", "src/Payment.php"):
+            with self.subTest(path=path):
+                diff = (
+                    f"diff --git a/{path} b/{path}\n"
+                    f"--- a/{path}\n+++ b/{path}\n"
+                    "@@ -1 +0,0 @@\n"
+                    "-    assert amount > 0\n"
+                )
+                self.assertEqual(self.analyze(diff), [])
 
     def test_clean_change_has_no_findings(self):
         findings = self.analyze(
