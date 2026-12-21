@@ -13,6 +13,7 @@ class DiffLine:
     content: str
     old_line: int | None = None
     new_line: int | None = None
+    hunk_id: int | None = None
 
 
 @dataclass(frozen=True)
