@@ -130,5 +130,25 @@ class AnalyzeDiffTests(unittest.TestCase):
         self.assertEqual(findings, [])
 
 
+    def test_php_test_suffix_does_not_match_contest_module(self):
+        for path in ("src/Contest.php", "src/Latest.php"):
+            with self.subTest(path=path):
+                diff = (
+                    f"diff --git a/{path} b/{path}\\n"
+                    f"--- a/{path}\\n+++ b/{path}\\n"
+                    "@@ -1 +0,0 @@\\n"
+                    "-    assert amount > 0\\n"
+                )
+                self.assertEqual(self.analyze(diff), [])
+
+    def test_php_test_suffix_is_case_sensitive(self):
+        diff = (
+            "diff --git a/src/PaymentTest.php b/src/PaymentTest.php\\n"
+            "--- a/src/PaymentTest.php\\n+++ b/src/PaymentTest.php\\n"
+            "@@ -1 +0,0 @@\\n"
+            "-    assert amount > 0\\n"
+        )
+        self.assertIn("TIG002", [item.rule_id for item in self.analyze(diff)])
+
 if __name__ == "__main__":
     unittest.main()
