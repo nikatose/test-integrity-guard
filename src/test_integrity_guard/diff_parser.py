@@ -2,13 +2,27 @@
 
 from __future__ import annotations
 
+import ast
 import re
 from collections.abc import Iterable, Iterator
 
 from .models import DiffLine
 
 _HUNK_RE = re.compile(r"^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@")
-_DIFF_HEADER_RE = re.compile(r"^diff --git a/(.+) b/(.+)$")
+_DIFF_HEADER_RE = re.compile(r"^diff --git (.+) (.+)$")
+
+
+def _decode_path(raw_path: str, prefix: str) -> str | None:
+    """Decode a Git path token and remove its a/ or b/ prefix."""
+    token = raw_path.strip()
+    if token.startswith('"'):
+        try:
+            token = ast.literal_eval(token)
+        except (SyntaxError, ValueError):
+            return None
+    if not isinstance(token, str) or not token.startswith(prefix):
+        return None
+    return token[len(prefix):]
 
 
 def parse_unified_diff(source: str | Iterable[str]) -> list[DiffLine]:
@@ -31,15 +45,17 @@ def parse_unified_diff(source: str | Iterable[str]) -> list[DiffLine]:
 
         if line.startswith("diff --git "):
             match = _DIFF_HEADER_RE.match(line)
-            current_path = match.group(2) if match else None
+            current_path = _decode_path(match.group(2), "b/") if match else None
             old_line = new_line = hunk_id = None
             next_hunk_id = 0
             continue
 
         if line.startswith("+++ "):
-            candidate = line[4:].strip()
+            candidate = line[4:].split("\\t", 1)[0].strip()
             if candidate != "/dev/null":
-                current_path = candidate.removeprefix("b/")
+                decoded = _decode_path(candidate, "b/")
+                if decoded is not None:
+                    current_path = decoded
             continue
 
         if line.startswith("--- "):
