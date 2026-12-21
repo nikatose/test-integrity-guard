@@ -148,5 +148,32 @@ class AnalyzeDiffTests(unittest.TestCase):
         )
         self.assertEqual(self.analyze(diff), [])
 
+    def test_reports_focused_jest_test(self):
+        findings = self.analyze(
+            "diff --git a/src/payment.test.js b/src/payment.test.js\\n"
+            "--- a/src/payment.test.js\\n+++ b/src/payment.test.js\\n"
+            "@@ -1,0 +2 @@\\n"
+            "+test" + ".only('charges a card', () => {})\\n"
+        )
+        self.assertIn("TIG006", [item.rule_id for item in findings])
+
+    def test_reports_focused_mocha_suite(self):
+        findings = self.analyze(
+            "diff --git a/tests/payment.spec.ts b/tests/payment.spec.ts\\n"
+            "--- a/tests/payment.spec.ts\\n+++ b/tests/payment.spec.ts\\n"
+            "@@ -1,0 +2 @@\\n"
+            "+describe" + ".only('payments', () => {})\\n"
+        )
+        self.assertIn("TIG006", [item.rule_id for item in findings])
+
+    def test_ignores_focused_modifier_in_production_file(self):
+        findings = self.analyze(
+            "diff --git a/src/runner.js b/src/runner.js\\n"
+            "--- a/src/runner.js\\n+++ b/src/runner.js\\n"
+            "@@ -1,0 +2 @@\\n"
+            "+test" + ".only('not a recognized test file')\\n"
+        )
+        self.assertEqual(findings, [])
+
 if __name__ == "__main__":
     unittest.main()
