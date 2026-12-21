@@ -1,43 +1,61 @@
 import io
 import json
+import tempfile
 import unittest
-from contextlib import redirect_stderr, redirect_stdout
+from pathlib import Path
 from unittest.mock import patch
 
 from test_integrity_guard.cli import main
 
 
 class CliTests(unittest.TestCase):
-    def test_clean_diff_returns_zero(self):
-        output = io.StringIO()
-        with patch("sys.stdin", io.StringIO("")), redirect_stdout(output):
-            exit_code = main([])
-        self.assertEqual(exit_code, 0)
-        self.assertIn("No test-integrity issues", output.getvalue())
-
-    def test_findings_return_one_and_json_is_machine_readable(self):
+    def test_reads_diff_from_stdin_by_default(self):
         diff = (
-            "diff --git a/tests/test_demo.py b/tests/test_demo.py\n"
-            "--- a/tests/test_demo.py\n"
-            "+++ b/tests/test_demo.py\n"
+            "diff --git a/tests/test_payment.py b/tests/test_payment.py\n"
+            "--- a/tests/test_payment.py\n+++ b/tests/test_payment.py\n"
             "@@ -1 +0,0 @@\n"
-            "-    assert result == expected\n"
+            "-    assert payment.valid\n"
         )
-        output = io.StringIO()
-        with patch("sys.stdin", io.StringIO(diff)), redirect_stdout(output):
-            exit_code = main(["--format", "json"])
-
-        payload = json.loads(output.getvalue())
+        stdout = io.StringIO()
+        with patch("sys.stdin", io.StringIO(diff)), patch("sys.stdout", stdout):
+            exit_code = main([])
         self.assertEqual(exit_code, 1)
-        self.assertEqual(payload["summary"]["total"], 1)
-        self.assertEqual(payload["findings"][0]["rule_id"], "TIG002")
+        self.assertIn("TIG002", stdout.getvalue())
 
-    def test_missing_file_returns_two(self):
-        errors = io.StringIO()
-        with redirect_stderr(errors):
-            exit_code = main(["definitely-not-a-real-diff-file.patch"])
+    def test_json_output_has_findings_and_summary(self):
+        diff = (
+            "diff --git a/tests/test_payment.py b/tests/test_payment.py\n"
+            "--- a/tests/test_payment.py\n+++ b/tests/test_payment.py\n"
+            "@@ -1 +1 @@\n"
+            "-    assert payment.total > 0\n"
+            "+    assert payment.total >= 0\n"
+        )
+        stdout = io.StringIO()
+        with patch("sys.stdin", io.StringIO(diff)), patch("sys.stdout", stdout):
+            exit_code = main(["--format", "json"])
+        payload = json.loads(stdout.getvalue())
+        self.assertEqual(exit_code, 1)
+        self.assertEqual(payload["summary"], {"total": 1})
+        self.assertEqual(payload["findings"][0]["rule_id"], "TIG004")
+
+    def test_clean_json_output_returns_zero(self):
+        stdout = io.StringIO()
+        with patch("sys.stdin", io.StringIO("")), patch("sys.stdout", stdout):
+            exit_code = main(["--format", "json"])
+        self.assertEqual(exit_code, 0)
+        self.assertEqual(json.loads(stdout.getvalue()), {
+            "findings": [],
+            "summary": {"total": 0},
+        })
+
+    def test_missing_diff_file_returns_input_error(self):
+        with tempfile.TemporaryDirectory() as directory:
+            missing = Path(directory) / "missing.diff"
+            stderr = io.StringIO()
+            with patch("sys.stderr", stderr):
+                exit_code = main([str(missing)])
         self.assertEqual(exit_code, 2)
-        self.assertIn("cannot read diff", errors.getvalue())
+        self.assertIn("error: cannot read diff:", stderr.getvalue())
 
 
 if __name__ == "__main__":
