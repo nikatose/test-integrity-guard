@@ -24,7 +24,7 @@ _XFAIL = re.compile(
     r"@pytest\.mark\.xfail\b|\bpytest\.xfail\s*\(|"
     r"@unittest\.expectedFailure\b"
 )
-_FOCUSED = re.compile(r"\\b(?:test|it|describe|suite)\\.only\\s*\\(")
+_FOCUSED = re.compile(r"\b(?:test|it|describe|suite)\.only\s*\(")
 _TEST_DIRS = {"test", "tests", "__tests__"}
 _TEST_SUFFIXES = {
     ".test.js", ".test.jsx", ".test.ts", ".test.tsx",
