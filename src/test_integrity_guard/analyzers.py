@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 from collections.abc import Iterable
 
+from .assertion_rules import find_weakened_assertions
 from .models import DiffLine, Finding
 
 _TEST_DEFINITION = re.compile(
@@ -22,9 +23,26 @@ _SKIP = re.compile(
 
 def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
     """Return findings for test-related lines removed or introduced by a diff."""
+    changed = list(lines)
+    deleted = [item for item in changed if item.kind == "delete"]
+    added = [item for item in changed if item.kind == "add"]
+    weakened = find_weakened_assertions(deleted, added)
+    weakened_old = {old for old, _, _ in weakened}
     findings: list[Finding] = []
 
-    for item in lines:
+    for old, new, explanation in weakened:
+        findings.append(
+            Finding(
+                rule_id="TIG004",
+                severity="warning",
+                path=new.path,
+                line=new.new_line,
+                message=explanation,
+                evidence=f"{old.content.strip()} -> {new.content.strip()}",
+            )
+        )
+
+    for item in changed:
         if item.kind == "delete" and _TEST_DEFINITION.search(item.content):
             findings.append(
                 Finding(
@@ -36,7 +54,11 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                     evidence=item.content.strip(),
                 )
             )
-        elif item.kind == "delete" and _ASSERTION.search(item.content):
+        elif (
+            item.kind == "delete"
+            and item not in weakened_old
+            and _ASSERTION.search(item.content)
+        ):
             findings.append(
                 Finding(
                     rule_id="TIG002",
