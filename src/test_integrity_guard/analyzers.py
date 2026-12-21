@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Iterable
+from pathlib import PurePosixPath
 
 from .assertion_rules import find_weakened_assertions
 from .models import DiffLine, Finding
@@ -19,11 +20,32 @@ _SKIP = re.compile(
     r"@unittest\.skip(?:If|Unless)?\b|\bself\.skipTest\s*\(|"
     r"\b(?:test|it|describe|context)\.skip\s*\("
 )
+_TEST_DIRS = {"test", "tests", "__tests__"}
+_TEST_SUFFIXES = {".test.js", ".test.jsx", ".test.ts", ".test.tsx",
+                  ".spec.js", ".spec.jsx", ".spec.ts", ".spec.tsx"}
+
+
+def _is_test_path(path: str) -> bool:
+    """Return whether a path follows a common Python or JavaScript test convention."""
+    normalized = path.replace("\\", "/")
+    parts = PurePosixPath(normalized).parts
+    filename = parts[-1].lower() if parts else ""
+    stem = PurePosixPath(filename).stem
+
+    if any(part.lower() in _TEST_DIRS for part in parts[:-1]):
+        return True
+    if filename.startswith("test") and filename.endswith(".py"):
+        return True
+    if filename.endswith("_test.py") or filename.endswith("_spec.rb"):
+        return True
+    return any(filename.endswith(suffix) for suffix in _TEST_SUFFIXES) or (
+        stem.endswith(".test") or stem.endswith(".spec")
+    )
 
 
 def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
-    """Return findings for test-related lines removed or introduced by a diff."""
-    changed = list(lines)
+    """Return findings for changed lines in files recognized as test files."""
+    changed = [item for item in lines if _is_test_path(item.path)]
     deleted = [item for item in changed if item.kind == "delete"]
     added = [item for item in changed if item.kind == "add"]
     weakened = find_weakened_assertions(deleted, added)

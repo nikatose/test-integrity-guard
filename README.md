@@ -11,6 +11,8 @@ Test Integrity Guard is a local-first, deterministic analyzer for unified Git di
 
 TIG004 deliberately covers a narrow set of patterns. It does not try to infer arbitrary Python semantics or decide whether a test is correct.
 
+The scanner applies these rules only to paths that follow recognized test-file conventions: Python `test_*.py`, `*_test.py`, and `*_spec.rb`; common JavaScript/TypeScript `.test.*` and `.spec.*` files; and files inside `test`, `tests`, or `__tests__` directories. Unusual project layouts may need additional conventions.
+
 It does not execute changed code, install project dependencies, contact external services, or upload source code.
 
 ## Requirements
