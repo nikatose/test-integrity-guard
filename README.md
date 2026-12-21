@@ -4,7 +4,7 @@
 
 Test Integrity Guard is a local-first, deterministic analyzer for unified Git diffs. It currently looks for six concrete signals:
 
-- **TIG001** — a test function or test class was removed.
+- **TIG001** — a recognized test definition was removed (Python, JavaScript/TypeScript, Go, or Ruby).
 - **TIG002** — an assertion or expected-exception check was removed.
 - **TIG003** — a test skip marker or skip call was introduced.
 - **TIG004** — a recognized assertion was weakened, such as changing a strict comparison to an inclusive one or broadening an expected exception to `Exception`.
@@ -63,7 +63,7 @@ For another repository, copy `.github/workflows/test-integrity-guard.yml` and ad
 
 ## Scope and limitations
 
-This is a heuristic diff scanner, not a proof that a test suite is strong. It recognizes common Python test definitions, assertions, and skip APIs, plus common JavaScript-style `.skip()` and `.only()` calls. Assertion-weakening and expected-failure detection are intentionally conservative. It can miss indirect changes and may report intentional changes. Review each finding in context.
+This is a heuristic diff scanner, not a proof that a test suite is strong. It recognizes common Python test definitions, JavaScript/TypeScript test and suite declarations, Go `TestXxx` functions, Ruby RSpec examples/groups, assertions, and skip/focused-test APIs. Assertion-weakening and expected-failure detection are intentionally conservative. It can miss indirect changes and may report intentional changes. Review each finding in context.
 
 The analyzer does not infer test coverage, evaluate arbitrary assertion quality, or determine whether a changed test still verifies the intended behavior.
 
