@@ -1,0 +1,82 @@
+"""Command-line interface for scanning unified diffs."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import TextIO
+
+from .analyzers import analyze_diff
+from .diff_parser import parse_unified_diff
+from .models import Finding
+
+
+def _parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="test-integrity-guard",
+        description="Find suspicious test changes in a unified diff.",
+    )
+    parser.add_argument(
+        "diff",
+        nargs="?",
+        default="-",
+        help="Path to a unified diff file, or '-' to read stdin (default).",
+    )
+    parser.add_argument(
+        "--format",
+        choices=("text", "json"),
+        default="text",
+        help="Output format (default: text).",
+    )
+    return parser
+
+
+def _render_text(findings: list[Finding], stream: TextIO) -> None:
+    if not findings:
+        print("No test-integrity issues detected.", file=stream)
+        return
+
+    for finding in findings:
+        location = f"{finding.path}:{finding.line}" if finding.line else finding.path
+        print(
+            f"{finding.severity.upper()} {finding.rule_id} {location}: {finding.message}",
+            file=stream,
+        )
+        print(f"  {finding.evidence}", file=stream)
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Run the CLI. Return 1 when findings exist, 0 when clean, 2 on input errors."""
+    args = _parser().parse_args(argv)
+
+    try:
+        if args.diff == "-":
+            diff_text = sys.stdin.read()
+        else:
+            diff_text = Path(args.diff).read_text(encoding="utf-8")
+    except (OSError, UnicodeError) as exc:
+        print(f"error: cannot read diff: {exc}", file=sys.stderr)
+        return 2
+
+    findings = analyze_diff(parse_unified_diff(diff_text))
+
+    if args.format == "json":
+        print(
+            json.dumps(
+                {
+                    "findings": [finding.to_dict() for finding in findings],
+                    "summary": {"total": len(findings)},
+                },
+                indent=2,
+            )
+        )
+    else:
+        _render_text(findings, sys.stdout)
+
+    return 1 if findings else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
