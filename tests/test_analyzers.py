@@ -29,37 +29,37 @@ class AnalyzeDiffTests(unittest.TestCase):
 
     def test_reports_removed_javascript_expect_assertion(self):
         diff = (
-            "diff --git a/src/payment.test.js b/src/payment.test.js\\n"
-            "--- a/src/payment.test.js\\n+++ b/src/payment.test.js\\n"
-            "@@ -1 +0,0 @@\\n"
-            "-    expect(response.status).toBe(200)\\n"
+            "diff --git a/src/payment.test.js b/src/payment.test.js\n"
+            "--- a/src/payment.test.js\n+++ b/src/payment.test.js\n"
+            "@@ -1 +0,0 @@\n"
+            "-    expect(response.status).toBe(200)\n"
         )
         self.assertIn("TIG002", [item.rule_id for item in self.analyze(diff)])
 
     def test_reports_removed_go_testing_assertion(self):
         diff = (
-            "diff --git a/pkg/payment_test.go b/pkg/payment_test.go\\n"
-            "--- a/pkg/payment_test.go\\n+++ b/pkg/payment_test.go\\n"
-            "@@ -1 +0,0 @@\\n"
-            "-    t.Errorf(\\"unexpected status: %d\\", status)\\n"
+            "diff --git a/pkg/payment_test.go b/pkg/payment_test.go\n"
+            "--- a/pkg/payment_test.go\n+++ b/pkg/payment_test.go\n"
+            "@@ -1 +0,0 @@\n"
+            '-    t.Errorf("unexpected status: %d", status)\n'
         )
         self.assertIn("TIG002", [item.rule_id for item in self.analyze(diff)])
 
     def test_reports_removed_rspec_expectation(self):
         diff = (
-            "diff --git a/spec/payment_spec.rb b/spec/payment_spec.rb\\n"
-            "--- a/spec/payment_spec.rb\\n+++ b/spec/payment_spec.rb\\n"
-            "@@ -1 +0,0 @@\\n"
-            "-    expect(response.status).to eq(200)\\n"
+            "diff --git a/spec/payment_spec.rb b/spec/payment_spec.rb\n"
+            "--- a/spec/payment_spec.rb\n+++ b/spec/payment_spec.rb\n"
+            "@@ -1 +0,0 @@\n"
+            "-    expect(response.status).to eq(200)\n"
         )
         self.assertIn("TIG002", [item.rule_id for item in self.analyze(diff)])
 
     def test_reports_removed_junit_assertion(self):
         diff = (
-            "diff --git a/src/PaymentTest.java b/src/PaymentTest.java\\n"
-            "--- a/src/PaymentTest.java\\n+++ b/src/PaymentTest.java\\n"
-            "@@ -1 +0,0 @@\\n"
-            "-    assertEquals(200, response.status());\\n"
+            "diff --git a/src/PaymentTest.java b/src/PaymentTest.java\n"
+            "--- a/src/PaymentTest.java\n+++ b/src/PaymentTest.java\n"
+            "@@ -1 +0,0 @@\n"
+            "-    assertEquals(200, response.status());\n"
         )
         self.assertIn("TIG002", [item.rule_id for item in self.analyze(diff)])
 
