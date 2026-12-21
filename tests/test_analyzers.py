@@ -36,6 +36,37 @@ class AnalyzeDiffTests(unittest.TestCase):
         )
         self.assertIn("TIG003", [finding.rule_id for finding in findings])
 
+    def test_ignores_assertion_removal_in_production_module(self):
+        findings = self.analyze(
+            "diff --git a/src/payment.py b/src/payment.py\n"
+            "--- a/src/payment.py\n+++ b/src/payment.py\n"
+            "@@ -1 +0,0 @@\n"
+            "-    assert amount > 0\n"
+        )
+        self.assertEqual(findings, [])
+
+    def test_ignores_skip_call_in_production_module(self):
+        findings = self.analyze(
+            "diff --git a/app/runner.js b/app/runner.js\n"
+            "--- a/app/runner.js\n+++ b/app/runner.js\n"
+            "@@ -1,0 +2 @@\n"
+            "+test.skip('not a test file')\n"
+        )
+        self.assertEqual(findings, [])
+
+    def test_recognizes_conventional_test_filenames(self):
+        for path in ("test_payment.py", "payment_test.py", "payment.test.ts",
+                     "payment.spec.tsx", "spec/payment_spec.rb",
+                     "packages/api/__tests__/payment.js"):
+            with self.subTest(path=path):
+                diff = (
+                    f"diff --git a/{path} b/{path}\n"
+                    f"--- a/{path}\n+++ b/{path}\n"
+                    "@@ -1 +0,0 @@\n"
+                    "-    assert amount > 0\n"
+                )
+                self.assertIn("TIG002", [item.rule_id for item in self.analyze(diff)])
+
     def test_clean_change_has_no_findings(self):
         findings = self.analyze(
             "diff --git a/app.py b/app.py\n"
