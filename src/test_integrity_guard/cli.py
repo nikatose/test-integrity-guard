@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 from typing import TextIO
 
+from . import __version__
 from .analyzers import analyze_diff
 from .diff_parser import parse_unified_diff
 from .models import Finding
@@ -17,6 +18,11 @@ def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="test-integrity-guard",
         description="Find suspicious test changes in a unified diff.",
+    )
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"%(prog)s {__version__}",
     )
     parser.add_argument(
         "diff",
