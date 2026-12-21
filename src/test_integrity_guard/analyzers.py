@@ -24,6 +24,7 @@ _XFAIL = re.compile(
     r"@pytest\.mark\.xfail\b|\bpytest\.xfail\s*\(|"
     r"@unittest\.expectedFailure\b"
 )
+_FOCUSED = re.compile(r"\b(?:test|it|describe|suite)\.only\s*\(")
 _TEST_DIRS = {"test", "tests", "__tests__"}
 _TEST_SUFFIXES = {
     ".test.js", ".test.jsx", ".test.ts", ".test.tsx",
@@ -121,6 +122,17 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                     path=item.path,
                     line=item.new_line,
                     message="A test was marked as an expected failure.",
+                    evidence=item.content.strip(),
+                )
+            )
+        elif item.kind == "add" and _FOCUSED.search(item.content):
+            findings.append(
+                Finding(
+                    rule_id="TIG006",
+                    severity="warning",
+                    path=item.path,
+                    line=item.new_line,
+                    message="A focused-test modifier was introduced; other tests may be excluded from the run.",
                     evidence=item.content.strip(),
                 )
             )
