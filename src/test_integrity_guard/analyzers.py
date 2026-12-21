@@ -14,7 +14,7 @@ _TEST_DEFINITION = re.compile(
     r"class\s+Test[A-Za-z0-9_]*\b|" +
     r"func\s+Test[A-Z][A-Za-z0-9_]*\s*\(|" +
     r"(?:it|test|describe|suite)(?:\.(?:only|skip))?\s*\(|" +
-    r"(?:it|specify|describe)\s+['"])"
+    r"""(?:it|specify|describe)\s+['"])"""
 )
 _ASSERTION = re.compile(
     r"\bassert\b|\.assert[A-Z][A-Za-z0-9_]*\s*\(|\bpytest\.raises\s*\("
