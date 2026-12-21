@@ -8,7 +8,8 @@ from .models import DiffLine
 
 _COMPARISON = re.compile(r"^\s*assert\s+(.+?)\s*(>=|<=|>|<)\s*(.+?)\s*$")
 _RAISES = re.compile(
-    r"^(\s*(?:pytest\.)?raises|\s*(?:self\.)?assertRaises(?:Regex)?)"
+    r"^(\s*(?:with\s+)?(?:pytest\.)?raises|"
+    r"\s*(?:with\s+)?(?:self\.)?assertRaises(?:Regex)?)"
     r"\(\s*([A-Za-z_][A-Za-z0-9_.]*)(.*)$"
 )
 _UNORDERED_METHOD = re.compile(
