@@ -5,7 +5,7 @@
 Test Integrity Guard is a local-first, deterministic analyzer for unified Git diffs. It currently looks for six concrete signals:
 
 - **TIG001** — a recognized test definition was removed (Python, JavaScript/TypeScript, Go, or Ruby).
-- **TIG002** — an assertion or expected-exception check was removed.
+- **TIG002** — a recognized assertion or expected-exception check was removed (including common Jest/RSpec expectations, Go testing methods, and JUnit assertions).
 - **TIG003** — a test skip marker or skip call was introduced.
 - **TIG004** — a recognized assertion was weakened, such as changing a strict comparison to an inclusive one or broadening an expected exception to `Exception`.
 - **TIG005** — a test was marked as an expected failure with a recognized pytest or unittest marker/call.
