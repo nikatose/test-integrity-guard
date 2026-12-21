@@ -177,28 +177,28 @@ class AnalyzeDiffTests(unittest.TestCase):
 
     def test_reports_removed_javascript_test_definition(self):
         diff = (
-            "diff --git a/src/payment.test.js b/src/payment.test.js\\n"
-            "--- a/src/payment.test.js\\n+++ b/src/payment.test.js\\n"
-            "@@ -1 +0,0 @@\\n"
-            "-it" + "('charges a card', () => {})\\n"
+            "diff --git a/src/payment.test.js b/src/payment.test.js\n"
+            "--- a/src/payment.test.js\n+++ b/src/payment.test.js\n"
+            "@@ -1 +0,0 @@\n"
+            "-it" + "('charges a card', () => {})\n"
         )
         self.assertIn("TIG001", [item.rule_id for item in self.analyze(diff)])
 
     def test_reports_removed_go_test_function(self):
         diff = (
-            "diff --git a/pkg/payment_test.go b/pkg/payment_test.go\\n"
-            "--- a/pkg/payment_test.go\\n+++ b/pkg/payment_test.go\\n"
-            "@@ -1 +0,0 @@\\n"
-            "-func TestPayment(t *testing.T) {}\\n"
+            "diff --git a/pkg/payment_test.go b/pkg/payment_test.go\n"
+            "--- a/pkg/payment_test.go\n+++ b/pkg/payment_test.go\n"
+            "@@ -1 +0,0 @@\n"
+            "-func TestPayment(t *testing.T) {}\n"
         )
         self.assertIn("TIG001", [item.rule_id for item in self.analyze(diff)])
 
     def test_reports_removed_ruby_spec_definition(self):
         diff = (
-            "diff --git a/spec/payment_spec.rb b/spec/payment_spec.rb\\n"
-            "--- a/spec/payment_spec.rb\\n+++ b/spec/payment_spec.rb\\n"
-            "@@ -1 +0,0 @@\\n"
-            "-it 'charges a card' do\\n"
+            "diff --git a/spec/payment_spec.rb b/spec/payment_spec.rb\n"
+            "--- a/spec/payment_spec.rb\n+++ b/spec/payment_spec.rb\n"
+            "@@ -1 +0,0 @@\n"
+            "-it 'charges a card' do\n"
         )
         self.assertIn("TIG001", [item.rule_id for item in self.analyze(diff)])
 
