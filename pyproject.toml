@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "test-integrity-guard"
+version = "0.1.0"
+description = "Detect weakened tests in unified diffs."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Test Integrity Guard contributors" }]
+dependencies = []
+
+[project.scripts]
+test-integrity-guard = "test_integrity_guard.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

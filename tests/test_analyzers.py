@@ -1,0 +1,51 @@
+import unittest
+
+from test_integrity_guard.analyzers import analyze_diff
+from test_integrity_guard.diff_parser import parse_unified_diff
+
+
+class AnalyzeDiffTests(unittest.TestCase):
+    def analyze(self, diff):
+        return analyze_diff(parse_unified_diff(diff))
+
+    def test_reports_removed_test_definition(self):
+        findings = self.analyze(
+            "diff --git a/tests/test_a.py b/tests/test_a.py\n"
+            "--- a/tests/test_a.py\n+++ b/tests/test_a.py\n"
+            "@@ -1,2 +1 @@\n"
+            "-def test_payment():\n"
+            "     pass\n"
+        )
+        self.assertIn("TIG001", [finding.rule_id for finding in findings])
+
+    def test_reports_removed_assertion(self):
+        findings = self.analyze(
+            "diff --git a/tests/test_a.py b/tests/test_a.py\n"
+            "--- a/tests/test_a.py\n+++ b/tests/test_a.py\n"
+            "@@ -1 +0,0 @@\n"
+            "-    self.assertEqual(actual, expected)\n"
+        )
+        self.assertIn("TIG002", [finding.rule_id for finding in findings])
+
+    def test_reports_added_skip_marker(self):
+        findings = self.analyze(
+            "diff --git a/tests/test_a.py b/tests/test_a.py\n"
+            "--- a/tests/test_a.py\n+++ b/tests/test_a.py\n"
+            "@@ -1,0 +2 @@\n"
+            "+@pytest.mark.skip(reason='temporary')\n"
+        )
+        self.assertIn("TIG003", [finding.rule_id for finding in findings])
+
+    def test_clean_change_has_no_findings(self):
+        findings = self.analyze(
+            "diff --git a/app.py b/app.py\n"
+            "--- a/app.py\n+++ b/app.py\n"
+            "@@ -1 +1 @@\n"
+            "-return 1\n"
+            "+return 2\n"
+        )
+        self.assertEqual(findings, [])
+
+
+if __name__ == "__main__":
+    unittest.main()
