@@ -37,7 +37,8 @@ def _is_test_path(path: str) -> bool:
     """Return whether a path follows a common test-file naming convention."""
     normalized = path.replace("\\", "/")
     parts = PurePosixPath(normalized).parts
-    filename = parts[-1].lower() if parts else ""
+    raw_filename = parts[-1] if parts else ""
+    filename = raw_filename.lower()
     stem = PurePosixPath(filename).stem
 
     if any(part.lower() in _TEST_DIRS for part in parts[:-1]):
@@ -46,7 +47,7 @@ def _is_test_path(path: str) -> bool:
         return True
     if filename.endswith(("_test.py", "_test.go", "_spec.rb")):
         return True
-    if filename.endswith("test.php"):
+    if raw_filename.endswith("Test.php"):
         return True
     return any(filename.endswith(suffix) for suffix in _TEST_SUFFIXES) or (
         stem.endswith(".test") or stem.endswith(".spec")
