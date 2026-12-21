@@ -132,19 +132,19 @@ class AnalyzeDiffTests(unittest.TestCase):
 
     def test_php_test_suffix_is_case_sensitive(self):
         diff = (
-            "diff --git a/src/PaymentTest.php b/src/PaymentTest.php\\n"
-            "--- a/src/PaymentTest.php\\n+++ b/src/PaymentTest.php\\n"
-            "@@ -1 +0,0 @@\\n"
-            "-    assert amount > 0\\n"
+            "diff --git a/src/PaymentTest.php b/src/PaymentTest.php\n"
+            "--- a/src/PaymentTest.php\n+++ b/src/PaymentTest.php\n"
+            "@@ -1 +0,0 @@\n"
+            "-    assert amount > 0\n"
         )
         self.assertIn("TIG002", [item.rule_id for item in self.analyze(diff)])
 
     def test_lowercase_php_test_suffix_is_not_assumed(self):
         diff = (
-            "diff --git a/src/paymenttest.php b/src/paymenttest.php\\n"
-            "--- a/src/paymenttest.php\\n+++ b/src/paymenttest.php\\n"
-            "@@ -1 +0,0 @@\\n"
-            "-    assert amount > 0\\n"
+            "diff --git a/src/paymenttest.php b/src/paymenttest.php\n"
+            "--- a/src/paymenttest.php\n+++ b/src/paymenttest.php\n"
+            "@@ -1 +0,0 @@\n"
+            "-    assert amount > 0\n"
         )
         self.assertEqual(self.analyze(diff), [])
 
