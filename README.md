@@ -54,6 +54,12 @@ The command exits with:
 - `1` when one or more findings are detected;
 - `2` when the input cannot be read.
 
+## GitHub Actions
+
+The repository includes a workflow that scans pull requests targeting `main`. It checks out the full Git history, compares the pull request with `origin/main`, and fails the job when the scanner reports findings. The workflow uses read-only repository permissions and does not upload source code.
+
+For another repository, copy `.github/workflows/test-integrity-guard.yml` and adjust the target branch in both the trigger and diff command.
+
 ## Scope and limitations
 
 This is a heuristic diff scanner, not a proof that a test suite is strong. It recognizes common Python test definitions, assertions, and skip APIs, plus common JavaScript-style `.skip()` calls. Assertion-weakening and expected-failure detection are intentionally conservative. It can miss indirect changes and may report intentional changes. Review each finding in context.

@@ -1,0 +1,25 @@
+name: Test Integrity Guard
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  scan-test-changes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Test Integrity Guard
+        run: python -m pip install .
+      - name: Scan pull request diff
+        run: git diff --no-ext-diff --unified=0 origin/main...HEAD | test-integrity-guard
