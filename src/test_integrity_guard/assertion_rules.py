@@ -64,7 +64,7 @@ def _weakening(old: str, new: str) -> str | None:
 def find_weakened_assertions(
     deleted: list[DiffLine], added: list[DiffLine]
 ) -> list[tuple[DiffLine, DiffLine, str]]:
-    """Pair nearby changed assertion lines and report known weakening patterns."""
+    """Pair changed assertion lines only when they belong to the same diff hunk."""
     findings: list[tuple[DiffLine, DiffLine, str]] = []
     used_deleted: set[int] = set()
 
@@ -72,9 +72,7 @@ def find_weakened_assertions(
         for index, old_line in enumerate(deleted):
             if index in used_deleted or old_line.path != new_line.path:
                 continue
-            if old_line.old_line is None or new_line.new_line is None:
-                continue
-            if abs(old_line.old_line - new_line.new_line) > 5:
+            if old_line.hunk_id != new_line.hunk_id:
                 continue
             explanation = _weakening(old_line.content, new_line.content)
             if explanation:

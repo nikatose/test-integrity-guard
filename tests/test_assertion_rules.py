@@ -48,6 +48,15 @@ class WeakenedAssertionTests(unittest.TestCase):
         self.assertEqual([item.rule_id for item in findings], ["TIG004"])
         self.assertEqual(findings[0].line, 1)
 
-
-if __name__ == "__main__":
-    unittest.main()
+    def test_assertions_in_separate_hunks_are_not_paired(self):
+        diff = (
+            "diff --git a/tests/test_balance.py b/tests/test_balance.py\n"
+            "--- a/tests/test_balance.py\n"
+            "+++ b/tests/test_balance.py\n"
+            "@@ -10 +10,0 @@\n"
+            "-    assert balance > 0\n"
+            "@@ -11,0 +11 @@\n"
+            "+    assert balance >= 0\n"
+        )
+        findings = analyze_diff(parse_unified_diff(diff))
+        self.assertEqual([item.rule_id for item in findings], ["TIG002"])

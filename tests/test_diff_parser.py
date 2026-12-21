@@ -21,6 +21,19 @@ index 1111111..2222222 100644
         self.assertEqual(parsed[1].old_line, 2)
         self.assertEqual(parsed[2].new_line, 2)
         self.assertEqual(parsed[0].path, "tests/test_demo.py")
+        self.assertEqual({item.hunk_id for item in parsed}, {0})
+
+    def test_assigns_distinct_ids_to_separate_hunks(self):
+        diff = """diff --git a/tests/test_demo.py b/tests/test_demo.py
+--- a/tests/test_demo.py
++++ b/tests/test_demo.py
+@@ -10 +10,0 @@
+-    assert value > 0
+@@ -11,0 +11 @@
++    assert value >= 0
+"""
+        parsed = parse_unified_diff(diff)
+        self.assertEqual([item.hunk_id for item in parsed], [0, 1])
 
     def test_ignores_file_headers_outside_hunks(self):
         parsed = parse_unified_diff("--- a/file.py\n+++ b/file.py\n")
