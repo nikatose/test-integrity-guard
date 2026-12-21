@@ -21,12 +21,16 @@ _SKIP = re.compile(
     r"\b(?:test|it|describe|context)\.skip\s*\("
 )
 _TEST_DIRS = {"test", "tests", "__tests__"}
-_TEST_SUFFIXES = {".test.js", ".test.jsx", ".test.ts", ".test.tsx",
-                  ".spec.js", ".spec.jsx", ".spec.ts", ".spec.tsx"}
+_TEST_SUFFIXES = {
+    ".test.js", ".test.jsx", ".test.ts", ".test.tsx",
+    ".spec.js", ".spec.jsx", ".spec.ts", ".spec.tsx",
+    ".test.mjs", ".test.cjs", ".test.mts", ".test.cts",
+    ".spec.mjs", ".spec.cjs", ".spec.mts", ".spec.cts",
+}
 
 
 def _is_test_path(path: str) -> bool:
-    """Return whether a path follows a common Python or JavaScript test convention."""
+    """Return whether a path follows a common test-file naming convention."""
     normalized = path.replace("\\", "/")
     parts = PurePosixPath(normalized).parts
     filename = parts[-1].lower() if parts else ""
@@ -36,7 +40,9 @@ def _is_test_path(path: str) -> bool:
         return True
     if filename.startswith("test") and filename.endswith(".py"):
         return True
-    if filename.endswith("_test.py") or filename.endswith("_spec.rb"):
+    if filename.endswith(("_test.py", "_test.go", "_spec.rb")):
+        return True
+    if filename.endswith("test.php"):
         return True
     return any(filename.endswith(suffix) for suffix in _TEST_SUFFIXES) or (
         stem.endswith(".test") or stem.endswith(".spec")
