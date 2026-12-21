@@ -79,7 +79,7 @@ class CliTests(unittest.TestCase):
         from test_integrity_guard import __version__
 
         output = io.StringIO()
-        with contextlib.redirect_stdout(output):
+        with redirect_stdout(output):
             with self.assertRaises(SystemExit) as raised:
                 main(["--version"])
 
