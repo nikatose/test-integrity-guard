@@ -75,5 +75,16 @@ class CliTests(unittest.TestCase):
         self.assertIn("cannot read diff", errors.getvalue())
 
 
+    def test_version_flag_prints_package_version(self):
+        from test_integrity_guard import __version__
+
+        output = io.StringIO()
+        with redirect_stdout(output):
+            with self.assertRaises(SystemExit) as raised:
+                main(["--version"])
+
+        self.assertEqual(raised.exception.code, 0)
+        self.assertEqual(output.getvalue().strip(), f"test-integrity-guard {__version__}")
+
 if __name__ == "__main__":
     unittest.main()
