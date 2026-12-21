@@ -20,6 +20,10 @@ _SKIP = re.compile(
     r"@unittest\.skip(?:If|Unless)?\b|\bself\.skipTest\s*\(|"
     r"\b(?:test|it|describe|context)\.skip\s*\("
 )
+_XFAIL = re.compile(
+    r"@pytest\.mark\.xfail\b|\bpytest\.xfail\s*\(|"
+    r"@unittest\.expectedFailure\b"
+)
 _TEST_DIRS = {"test", "tests", "__tests__"}
 _TEST_SUFFIXES = {
     ".test.js", ".test.jsx", ".test.ts", ".test.tsx",
@@ -105,6 +109,17 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                     path=item.path,
                     line=item.new_line,
                     message="A test-skip marker or skip call was introduced.",
+                    evidence=item.content.strip(),
+                )
+            )
+        elif item.kind == "add" and _XFAIL.search(item.content):
+            findings.append(
+                Finding(
+                    rule_id="TIG005",
+                    severity="warning",
+                    path=item.path,
+                    line=item.new_line,
+                    message="A test was marked as an expected failure.",
                     evidence=item.content.strip(),
                 )
             )

@@ -36,6 +36,33 @@ class AnalyzeDiffTests(unittest.TestCase):
         )
         self.assertIn("TIG003", [finding.rule_id for finding in findings])
 
+    def test_reports_pytest_xfail_marker(self):
+        findings = self.analyze(
+            "diff --git a/tests/test_a.py b/tests/test_a.py\n"
+            "--- a/tests/test_a.py\n+++ b/tests/test_a.py\n"
+            "@@ -1,0 +2 @@\n"
+            "+@pytest.mark.xfail(reason='known issue')\n"
+        )
+        self.assertIn("TIG005", [finding.rule_id for finding in findings])
+
+    def test_reports_pytest_xfail_call(self):
+        findings = self.analyze(
+            "diff --git a/tests/test_a.py b/tests/test_a.py\n"
+            "--- a/tests/test_a.py\n+++ b/tests/test_a.py\n"
+            "@@ -1,0 +2 @@\n"
+            "+    pytest.xfail('known issue')\n"
+        )
+        self.assertIn("TIG005", [finding.rule_id for finding in findings])
+
+    def test_reports_unittest_expected_failure_decorator(self):
+        findings = self.analyze(
+            "diff --git a/tests/test_a.py b/tests/test_a.py\n"
+            "--- a/tests/test_a.py\n+++ b/tests/test_a.py\n"
+            "@@ -1,0 +2 @@\n"
+            "+@unittest.expectedFailure\n"
+        )
+        self.assertIn("TIG005", [finding.rule_id for finding in findings])
+
     def test_ignores_assertion_removal_in_production_module(self):
         findings = self.analyze(
             "diff --git a/src/payment.py b/src/payment.py\n"
@@ -51,6 +78,15 @@ class AnalyzeDiffTests(unittest.TestCase):
             "--- a/app/runner.js\n+++ b/app/runner.js\n"
             "@@ -1,0 +2 @@\n"
             "+test.skip('not a test file')\n"
+        )
+        self.assertEqual(findings, [])
+
+    def test_ignores_xfail_marker_in_production_module(self):
+        findings = self.analyze(
+            "diff --git a/src/payment.py b/src/payment.py\n"
+            "--- a/src/payment.py\n+++ b/src/payment.py\n"
+            "@@ -1,0 +2 @@\n"
+            "+@pytest.mark.xfail\n"
         )
         self.assertEqual(findings, [])
 
