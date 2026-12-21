@@ -53,5 +53,28 @@ new file mode 100644
         self.assertTrue(all(item.path == "tests/test_new.py" for item in parsed))
 
 
+    def test_handles_paths_with_spaces_in_git_headers(self):
+        diff = """diff --git "a/tests/test payment.py" "b/tests/test payment.py"
+--- "a/tests/test payment.py"
++++ "b/tests/test payment.py"
+@@ -1 +0,0 @@
+-    assert amount > 0
+"""
+        parsed = parse_unified_diff(diff)
+        self.assertEqual(len(parsed), 1)
+        self.assertEqual(parsed[0].path, "tests/test payment.py")
+
+    def test_handles_quoted_path_in_new_file_header(self):
+        diff = """diff --git "a/tests/test payment.py" "b/tests/test payment.py"
+new file mode 100644
+--- /dev/null
++++ "b/tests/test payment.py"
+@@ -0,0 +1 @@
++def test_payment():
+"""
+        parsed = parse_unified_diff(diff)
+        self.assertEqual(len(parsed), 1)
+        self.assertEqual(parsed[0].path, "tests/test payment.py")
+
 if __name__ == "__main__":
     unittest.main()
