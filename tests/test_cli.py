@@ -1,7 +1,9 @@
 import io
 import json
+import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
+from pathlib import Path
 from unittest.mock import patch
 
 from test_integrity_guard.cli import main
@@ -14,6 +16,16 @@ class CliTests(unittest.TestCase):
             exit_code = main([])
         self.assertEqual(exit_code, 0)
         self.assertIn("No test-integrity issues", output.getvalue())
+
+    def test_clean_json_output_has_empty_findings(self):
+        output = io.StringIO()
+        with patch("sys.stdin", io.StringIO("")), redirect_stdout(output):
+            exit_code = main(["--format", "json"])
+        self.assertEqual(exit_code, 0)
+        self.assertEqual(json.loads(output.getvalue()), {
+            "findings": [],
+            "summary": {"total": 0},
+        })
 
     def test_findings_return_one_and_json_is_machine_readable(self):
         diff = (
@@ -32,10 +44,33 @@ class CliTests(unittest.TestCase):
         self.assertEqual(payload["summary"]["total"], 1)
         self.assertEqual(payload["findings"][0]["rule_id"], "TIG002")
 
+    def test_findings_are_rendered_in_text_mode(self):
+        diff = (
+            "diff --git a/tests/test_demo.py b/tests/test_demo.py\n"
+            "--- a/tests/test_demo.py\n+++ b/tests/test_demo.py\n"
+            "@@ -1 +0,0 @@\n"
+            "-    assert result == expected\n"
+        )
+        output = io.StringIO()
+        with patch("sys.stdin", io.StringIO(diff)), redirect_stdout(output):
+            exit_code = main([])
+        self.assertEqual(exit_code, 1)
+        self.assertIn("WARNING TIG002 tests/test_demo.py:1", output.getvalue())
+        self.assertIn("assert result == expected", output.getvalue())
+
     def test_missing_file_returns_two(self):
         errors = io.StringIO()
         with redirect_stderr(errors):
             exit_code = main(["definitely-not-a-real-diff-file.patch"])
+        self.assertEqual(exit_code, 2)
+        self.assertIn("cannot read diff", errors.getvalue())
+
+    def test_unreadable_path_returns_two(self):
+        with tempfile.TemporaryDirectory() as directory:
+            missing = Path(directory) / "missing.patch"
+            errors = io.StringIO()
+            with redirect_stderr(errors):
+                exit_code = main([str(missing)])
         self.assertEqual(exit_code, 2)
         self.assertIn("cannot read diff", errors.getvalue())
 
