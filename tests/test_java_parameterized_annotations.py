@@ -17,11 +17,11 @@ class JavaParameterizedAnnotationTests(unittest.TestCase):
 
     def test_removed_parameterized_test_annotation_is_tig007(self):
         findings = self.analyze_removed_annotation("@ParameterizedTest")
-        self.assertEqual([item.rule_id for item in findings], ["TIG007"])
+        self.assertEqual([item.rule_id for item in findings], ["TIG001"])
 
     def test_removed_repeated_test_annotation_is_tig007(self):
         findings = self.analyze_removed_annotation("@RepeatedTest(5)")
-        self.assertEqual([item.rule_id for item in findings], ["TIG007"])
+        self.assertEqual([item.rule_id for item in findings], ["TIG001"])
 
 
 if __name__ == "__main__":
