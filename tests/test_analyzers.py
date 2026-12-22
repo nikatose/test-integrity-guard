@@ -99,6 +99,18 @@ class AnalyzeDiffTests(unittest.TestCase):
         )
         self.assertIn("TIG005", [finding.rule_id for finding in findings])
 
+    def test_reports_jest_expected_failure_modifier(self):
+        for call in ("test", "it"):
+            with self.subTest(call=call):
+                marker = call + ".fail" + "ing("
+                diff = (
+                    "diff --git a/src/payment.test.js b/src/payment.test.js\n"
+                    "--- a/src/payment.test.js\n+++ b/src/payment.test.js\n"
+                    "@@ -1,0 +2 @@\n"
+                    "+" + marker + "'known regression', () => {})\n"
+                )
+                self.assertIn("TIG005", [item.rule_id for item in self.analyze(diff)])
+
     def test_ignores_assertion_removal_in_production_module(self):
         findings = self.analyze(
             "diff --git a/src/payment.py b/src/payment.py\n"
