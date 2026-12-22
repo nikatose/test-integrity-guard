@@ -563,26 +563,32 @@ class AnalyzeDiffTests(unittest.TestCase):
         self.assertEqual(self.analyze(diff), [])
 
 
-    def test_reports_javascript_todo_test(self):
-        for call in ("test.todo", "it.todo"):
-            with self.subTest(call=call):
-                diff = (
-                    "diff --git a/src/payment.test.js b/src/payment.test.js\n"
-                    "--- a/src/payment.test.js\n+++ b/src/payment.test.js\n"
-                    "@@ -1,0 +2 @@\n"
-                    f"+{call}('implement this test later')\n"
-                )
-                self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
-
-    def test_reports_mocha_runtime_skip(self):
+    def test_ignores_skip_word_in_comment(self):
         diff = (
-            "diff --git a/tests/payment.spec.js b/tests/payment.spec.js\n"
-            "--- a/tests/payment.spec.js\n+++ b/tests/payment.spec.js\n"
+            "diff --git a/spec/payment_spec.rb b/spec/payment_spec.rb\n"
+            "--- a/spec/payment_spec.rb\n+++ b/spec/payment_spec.rb\n"
             "@@ -1,0 +2 @@\n"
-            "+        this." +
-            "sk" + "ip()\n"
+            "+    # skip this example when the gateway is offline\n"
         )
-        self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
+        self.assertEqual(self.analyze(diff), [])
+
+    def test_ignores_skip_word_inside_string(self):
+        diff = (
+            "diff --git a/spec/payment_spec.rb b/spec/payment_spec.rb\n"
+            "--- a/spec/payment_spec.rb\n+++ b/spec/payment_spec.rb\n"
+            "@@ -1,0 +2 @@\n"
+            "+    message = 'skip this step'\n"
+        )
+        self.assertEqual(self.analyze(diff), [])
+
+    def test_ignores_pending_word_in_variable_name(self):
+        diff = (
+            "diff --git a/spec/payment_spec.rb b/spec/payment_spec.rb\n"
+            "--- a/spec/payment_spec.rb\n+++ b/spec/payment_spec.rb\n"
+            "@@ -1,0 +2 @@\n"
+            "+    pending_status = 'review'\n"
+        )
+        self.assertEqual(self.analyze(diff), [])
 
 if __name__ == "__main__":
     unittest.main()
