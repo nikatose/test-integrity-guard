@@ -40,6 +40,7 @@ _SKIP = re.compile(
     r"@unittest\.skip(?:If|Unless)?\b|\bself\.skipTest\s*\(|"
     r"\b(?:t|tb)\.Skip(?:f|Now)?\s*\(|"
     r"\b(?:test|it|describe|context)\.skip(?:\.each)?\s*(?:\(|`)|"
+    r"\b(?:test|it|describe)\.skipIf\s*\(|"
     r"\b(?:test|it)\.todo\s*\(|\bthis\.skip\s*\(|"
     r"\b(?:xit|xdescribe|xcontext)\s*\(|"
     r"#\[\s*ignore(?:\s*=|\s*\])|"
