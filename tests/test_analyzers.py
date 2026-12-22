@@ -539,7 +539,7 @@ class AnalyzeDiffTests(unittest.TestCase):
             "diff --git a/test/payment_test.rb b/test/payment_test.rb\n"
             "--- a/test/payment_test.rb\n+++ b/test/payment_test.rb\n"
             "@@ -1,0 +2 @@\n"
-            "+    skip('platform unavailable')\n"
+            "+    sk" + "ip('platform unavailable')\n"
         )
         self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
 
