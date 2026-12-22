@@ -337,9 +337,11 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
     all_lines = list(lines)
     multiline_masks = _mask_multiline_literals(all_lines)
 
+    def definition_text(item: DiffLine) -> str:
+        return multiline_masks.get((item, item.kind), item.content)
+
     def signal_text(item: DiffLine) -> str:
-        source = multiline_masks.get((item, item.kind), item.content)
-        return _without_quoted_strings(source, item.path)
+        return _without_quoted_strings(definition_text(item), item.path)
 
     changed = [
         item for item in all_lines
@@ -366,19 +368,19 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
 
     for item in changed:
         if item.kind == "delete" and (
-            _TEST_DEFINITION.search(signal_text(item))
-            or _PHP_TEST_DEFINITION.search(signal_text(item))
+            _TEST_DEFINITION.search(definition_text(item))
+            or _PHP_TEST_DEFINITION.search(definition_text(item))
             or (
                 PurePosixPath(item.path.lower()).suffix == ".java"
-                and _JAVA_JUNIT3_TEST_DEFINITION.search(signal_text(item))
+                and _JAVA_JUNIT3_TEST_DEFINITION.search(definition_text(item))
             )
             or (
                 PurePosixPath(item.path.lower()).suffix == ".cs"
-                and _DOTNET_TEST_CLASS_DEFINITION.search(signal_text(item))
+                and _DOTNET_TEST_CLASS_DEFINITION.search(definition_text(item))
             )
             or (
                 PurePosixPath(item.path.lower()).suffix == ".rb"
-                and _RUBY_TEST_DEFINITION.search(signal_text(item))
+                and _RUBY_TEST_DEFINITION.search(definition_text(item))
             )
         ):
             findings.append(
@@ -393,7 +395,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
             )
         elif item.kind == "delete" and (
             _PARAMETERIZED_CASE.search(signal_text(item))
-            or _PHP_DATA_PROVIDER.search(signal_text(item))
+            or _PHP_DATA_PROVIDER.search(item.content)
         ):
             findings.append(
                 Finding(
