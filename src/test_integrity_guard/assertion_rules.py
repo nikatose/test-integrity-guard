@@ -18,10 +18,10 @@ _UNORDERED_METHOD = re.compile(
 # Jest and Vitest share these matcher APIs. Keep the received expression identical
 # before reporting a change, and limit findings to clear matcher weakenings.
 _JS_EXPECT = re.compile(
-    r"^(\s*expect\(.+\)\.)(toStrictEqual|toEqual|toBe|toThrow)\((.*)\)(;?)\s*$"
+    r"^(\s*expect\(.+\)\.)(toStrictEqual|toEqual|toMatchObject|toBe|toThrow)\((.*)\)(;?)\s*$"
 )
 _JS_EXPECT_REPLACEMENT = re.compile(
-    r"^(\s*expect\(.+\)\.)(toEqual|toBeTruthy|toBeDefined|toThrow)\((.*)\)(;?)\s*$"
+    r"^(\s*expect\(.+\)\.)(toEqual|toMatchObject|toBeTruthy|toBeDefined|toThrow)\((.*)\)(;?)\s*$"
 )
 _JUNIT_EQUALS = re.compile(
     r"^(\s*(?:(?:Assertions|Assert)\.)?assertEquals)\((.*)\)\s*;?\s*$"
@@ -139,6 +139,12 @@ def _weakening(old: str, new: str) -> str | None:
                 and old_args == new_args
             ):
                 return "Jest/Vitest toStrictEqual was weakened to toEqual."
+            if (
+                old_matcher in {"toStrictEqual", "toEqual"}
+                and new_matcher == "toMatchObject"
+                and old_args == new_args
+            ):
+                return f"Jest/Vitest {old_matcher} was weakened to toMatchObject."
             if (
                 old_matcher in {"toStrictEqual", "toEqual", "toBe"}
                 and new_matcher in {"toBeTruthy", "toBeDefined"}
