@@ -26,7 +26,15 @@ jobs:
         run: |
           python -m venv .venv
           .venv/bin/python -m pip install --no-deps dist/*.whl
-      - name: Smoke-test installed console command
+      - name: Smoke-test installed wheel command
         run: |
           .venv/bin/test-integrity-guard --version
           printf '' | .venv/bin/test-integrity-guard --format json
+      - name: Install source distribution in a clean virtual environment
+        run: |
+          python -m venv .venv-sdist
+          .venv-sdist/bin/python -m pip install --no-deps dist/*.tar.gz
+      - name: Smoke-test installed source distribution command
+        run: |
+          .venv-sdist/bin/test-integrity-guard --version
+          printf '' | .venv-sdist/bin/test-integrity-guard --format json
