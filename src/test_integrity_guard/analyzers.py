@@ -92,6 +92,61 @@ def _is_test_path(path: str) -> bool:
     )
 
 
+
+_EXCEPTION_HANDLER = re.compile(
+    r"^\s*except\s+([A-Za-z_][A-Za-z0-9_.]*)\s+as\s+([A-Za-z_][A-Za-z0-9_]*)\s*:"
+)
+_PYTEST_RAISES_CONTEXT = re.compile(
+    r"^\s*with\s+pytest\.raises\(\s*([A-Za-z_][A-Za-z0-9_.]*)\s*\)"
+    r"\s+as\s+([A-Za-z_][A-Za-z0-9_]*)\s*:"
+)
+
+
+def _preserved_exception_assertions(
+    deleted: list[DiffLine], added: list[DiffLine]
+) -> set[DiffLine]:
+    """Recognize assertions moved from an except handler into pytest.raises."""
+    deleted_by_hunk: dict[tuple[str, int | None], list[DiffLine]] = {}
+    added_by_hunk: dict[tuple[str, int | None], list[DiffLine]] = {}
+    for item in deleted:
+        deleted_by_hunk.setdefault((item.path, item.hunk_id), []).append(item)
+    for item in added:
+        added_by_hunk.setdefault((item.path, item.hunk_id), []).append(item)
+
+    preserved: set[DiffLine] = set()
+    for key, old_lines in deleted_by_hunk.items():
+        new_lines = added_by_hunk.get(key, ())
+        handlers = [
+            match.groups()
+            for item in old_lines
+            if (match := _EXCEPTION_HANDLER.match(item.content))
+        ]
+        contexts = [
+            match.groups()
+            for item in new_lines
+            if (match := _PYTEST_RAISES_CONTEXT.match(item.content))
+        ]
+        for old_exception, old_name in handlers:
+            for new_exception, new_name in contexts:
+                if old_exception.rsplit(".", 1)[-1] != new_exception.rsplit(".", 1)[-1]:
+                    continue
+                old_assertions = [
+                    item
+                    for item in old_lines
+                    if _ASSERTION.search(item.content)
+                    and re.search(rf"\b{re.escape(old_name)}\b", item.content)
+                ]
+                new_assertions = [
+                    item
+                    for item in new_lines
+                    if _ASSERTION.search(item.content)
+                    and re.search(rf"\b{re.escape(new_name)}\.value\b", item.content)
+                ]
+                if old_assertions and new_assertions:
+                    preserved.update(old_assertions)
+    return preserved
+
+
 def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
     """Return findings for changed lines in files recognized as test files."""
     changed = [item for item in lines if _is_test_path(item.path)]
@@ -99,6 +154,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
     added = [item for item in changed if item.kind == "add"]
     weakened = find_weakened_assertions(deleted, added)
     weakened_old = {old for old, _, _ in weakened}
+    preserved_exception_assertions = _preserved_exception_assertions(deleted, added)
     findings: list[Finding] = []
 
     for old, new, explanation in weakened:
@@ -139,6 +195,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
         elif (
             item.kind == "delete"
             and item not in weakened_old
+            and item not in preserved_exception_assertions
             and _ASSERTION.search(item.content)
         ):
             findings.append(
