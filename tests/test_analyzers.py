@@ -643,6 +643,18 @@ class AnalyzeDiffTests(unittest.TestCase):
                 )
                 self.assertIn("TIG007", [item.rule_id for item in self.analyze(diff)])
 
+    def test_reports_removed_jest_concurrent_parameterized_cases(self):
+        for call in ("test", "it"):
+            with self.subTest(call=call):
+                marker = call + ".concurrent.ea" + "ch("
+                diff = (
+                    "diff --git a/src/payment.test.js b/src/payment.test.js\n"
+                    "--- a/src/payment.test.js\n+++ b/src/payment.test.js\n"
+                    "@@ -1 +0,0 @@\n"
+                    "-" + marker + "[[10, 20]])('amount', amount => {})\n"
+                )
+                self.assertIn("TIG007", [item.rule_id for item in self.analyze(diff)])
+
     def test_ignores_javascript_parameterization_in_production_file(self):
         marker = "test.ea" + "ch("
         diff = (
