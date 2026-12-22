@@ -24,10 +24,10 @@ _JS_EXPECT_REPLACEMENT = re.compile(
     r"^(\s*expect\(.+\)\.)(toEqual|toMatchObject|toBeTruthy|toBeDefined|toThrow)\((.*)\)(;?)\s*$"
 )
 _JS_RELATIONAL = re.compile(
-    r"^(\\s*expect\\(.+\\)\\.)(toBeGreaterThan|toBeLessThan)\\((.*)\\)(;?)\\s*$"
+    r"^(\s*expect\(.+\)\.)(toBeGreaterThan|toBeLessThan)\((.*)\)(;?)\s*$"
 )
 _JS_RELATIONAL_REPLACEMENT = re.compile(
-    r"^(\\s*expect\\(.+\\)\\.)(toBeGreaterThanOrEqual|toBeLessThanOrEqual)\\((.*)\\)(;?)\\s*$"
+    r"^(\s*expect\(.+\)\.)(toBeGreaterThanOrEqual|toBeLessThanOrEqual)\((.*)\)(;?)\s*$"
 )
 _JUNIT_EQUALS = re.compile(
     r"^(\s*(?:(?:Assertions|Assert)\.)?assertEquals)\((.*)\)\s*;?\s*$"
