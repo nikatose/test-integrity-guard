@@ -21,15 +21,15 @@ class RequestsIssue7639RegressionTests(unittest.TestCase):
 
     def test_changed_replacement_assertion_keeps_tig002_warning(self):
         diff = FIXTURE.read_text(encoding="utf-8").replace(
-            '+    assert "timed out" in str(excinfo.value)\\n',
-            "+    assert excinfo.value\\n",
+            '+    assert "timed out" in str(excinfo.value)\n',
+            "+    assert excinfo.value\n",
         )
         findings = analyze_diff(parse_unified_diff(diff))
         self.assertEqual([item.rule_id for item in findings], ["TIG002"])
 
     def test_missing_replacement_assertion_keeps_tig002_warning(self):
         diff = FIXTURE.read_text(encoding="utf-8").replace(
-            '+    assert "timed out" in str(excinfo.value)\\n', ""
+            '+    assert "timed out" in str(excinfo.value)\n', ""
         )
         findings = analyze_diff(parse_unified_diff(diff))
         self.assertEqual([item.rule_id for item in findings], ["TIG002"])
