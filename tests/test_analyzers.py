@@ -440,8 +440,8 @@ class AnalyzeDiffTests(unittest.TestCase):
 
     def test_lowercase_java_test_suffix_is_not_assumed(self):
         diff = (
-            "diff --git a/src/paymenttest.java b/src/paymenttest.java\n"
-            "--- a/src/paymenttest.java\n+++ b/src/paymenttest.java\n"
+            "diff --git a/src/payment_service.java b/src/payment_service.java\n"
+            "--- a/src/payment_service.java\n+++ b/src/payment_service.java\n"
             "@@ -1 +0,0 @@\n"
             "-    assert amount > 0\n"
         )
@@ -449,8 +449,8 @@ class AnalyzeDiffTests(unittest.TestCase):
 
     def test_lowercase_php_test_suffix_is_not_assumed(self):
         diff = (
-            "diff --git a/src/paymenttest.php b/src/paymenttest.php\n"
-            "--- a/src/paymenttest.php\n+++ b/src/paymenttest.php\n"
+            "diff --git a/src/payment_service.php b/src/payment_service.php\n"
+            "--- a/src/payment_service.php\n+++ b/src/payment_service.php\n"
             "@@ -1 +0,0 @@\n"
             "-    assert amount > 0\n"
         )
@@ -589,6 +589,17 @@ class AnalyzeDiffTests(unittest.TestCase):
             "+    pending_status = 'review'\n"
         )
         self.assertEqual(self.analyze(diff), [])
+
+
+    def test_recognizes_lowercase_java_test_suffix(self):
+        from test_integrity_guard.analyzers import _is_test_path
+
+        self.assertTrue(_is_test_path("src/paymenttest.java"))
+
+    def test_recognizes_lowercase_php_test_suffix(self):
+        from test_integrity_guard.analyzers import _is_test_path
+
+        self.assertTrue(_is_test_path("src/paymenttest.php"))
 
 if __name__ == "__main__":
     unittest.main()
