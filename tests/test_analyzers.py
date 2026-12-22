@@ -307,6 +307,42 @@ class AnalyzeDiffTests(unittest.TestCase):
         self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
 
 
+    def test_reports_nunit_ignore_attribute(self):
+        diff = (
+            "diff --git a/tests/PaymentTests.cs b/tests/PaymentTests.cs\\n"
+            "--- a/tests/PaymentTests.cs\\n+++ b/tests/PaymentTests.cs\\n"
+            "@@ -1,0 +2 @@\\n"
+            '+    [Ignore("temporarily unavailable")]' + "\\n"
+        )
+        self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
+
+    def test_reports_mstest_ignore_attribute(self):
+        diff = (
+            "diff --git a/tests/PaymentTests.cs b/tests/PaymentTests.cs\\n"
+            "--- a/tests/PaymentTests.cs\\n+++ b/tests/PaymentTests.cs\\n"
+            "@@ -1,0 +2 @@\\n"
+            "+    [Ignore]" + "\\n"
+        )
+        self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
+
+    def test_reports_junit_disabled_annotation(self):
+        diff = (
+            "diff --git a/src/PaymentTest.java b/src/PaymentTest.java\\n"
+            "--- a/src/PaymentTest.java\\n+++ b/src/PaymentTest.java\\n"
+            "@@ -1,0 +2 @@\\n"
+            '+    @Disabled("temporarily unavailable")' + "\\n"
+        )
+        self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
+
+    def test_reports_testng_ignore_annotation(self):
+        diff = (
+            "diff --git a/src/PaymentTest.java b/src/PaymentTest.java\\n"
+            "--- a/src/PaymentTest.java\\n+++ b/src/PaymentTest.java\\n"
+            "@@ -1,0 +2 @@\\n"
+            "+    @Ignore" + "\\n"
+        )
+        self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
+
     def test_reports_removed_pytest_parameterization(self):
         marker = "@pytest.mark." + "parametrize"
         diff = (
