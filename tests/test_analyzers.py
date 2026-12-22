@@ -113,28 +113,28 @@ class AnalyzeDiffTests(unittest.TestCase):
 
     def test_ignores_test_skip_signal_inside_string_literal(self):
         diff = (
-            "diff --git a/src/payment.test.js b/src/payment.test.js\\n"
-            "--- a/src/payment.test.js\\n+++ b/src/payment.test.js\\n"
-            "@@ -1,0 +2 @@\\n"
-            '+    const documentation = "Use test.skip(\\'reason\\') to disable a test";\\n'
+            "diff --git a/src/payment.test.js b/src/payment.test.js\n"
+            "--- a/src/payment.test.js\n+++ b/src/payment.test.js\n"
+            "@@ -1,0 +2 @@\n"
+            '+    const documentation = "Use test.skip(\'reason\') to disable a test";\n'
         )
         self.assertEqual(self.analyze(diff), [])
 
     def test_ignores_assertion_signal_inside_string_literal(self):
         diff = (
-            "diff --git a/tests/test_payment.py b/tests/test_payment.py\\n"
-            "--- a/tests/test_payment.py\\n+++ b/tests/test_payment.py\\n"
-            "@@ -1 +0,0 @@\\n"
-            '-    message = "assert response.status_code == 200"\\n'
+            "diff --git a/tests/test_payment.py b/tests/test_payment.py\n"
+            "--- a/tests/test_payment.py\n+++ b/tests/test_payment.py\n"
+            "@@ -1 +0,0 @@\n"
+            '-    message = "assert response.status_code == 200"\n'
         )
         self.assertEqual(self.analyze(diff), [])
 
     def test_still_detects_skip_call_with_quoted_reason(self):
         diff = (
-            "diff --git a/src/payment.test.js b/src/payment.test.js\\n"
-            "--- a/src/payment.test.js\\n+++ b/src/payment.test.js\\n"
-            "@@ -1,0 +2 @@\\n"
-            '+    test.skip("temporarily unavailable", () => {});\\n'
+            "diff --git a/src/payment.test.js b/src/payment.test.js\n"
+            "--- a/src/payment.test.js\n+++ b/src/payment.test.js\n"
+            "@@ -1,0 +2 @@\n"
+            '+    test.skip("temporarily unavailable", () => {});\n'
         )
         self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
 
