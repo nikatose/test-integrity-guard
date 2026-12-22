@@ -116,19 +116,19 @@ class CliTests(unittest.TestCase):
 
     def test_reads_multi_file_diff_from_disk_and_returns_json_findings(self):
         removed_assertion = (
-            "diff --git a/tests/test_payment.py b/tests/test_payment.py\\n"
-            "--- a/tests/test_payment.py\\n"
-            "+++ b/tests/test_payment.py\\n"
-            "@@ -1 +0,0 @@\\n"
-            "-    assert payment.status == 'paid'\\n"
+            "diff --git a/tests/test_payment.py b/tests/test_payment.py\n"
+            "--- a/tests/test_payment.py\n"
+            "+++ b/tests/test_payment.py\n"
+            "@@ -1 +0,0 @@\n"
+            "-    assert payment.status == 'paid'\n"
         )
         skip_call = "pytest." + "skip("
         added_skip = (
-            "diff --git a/tests/test_refund.py b/tests/test_refund.py\\n"
-            "--- a/tests/test_refund.py\\n"
-            "+++ b/tests/test_refund.py\\n"
-            "@@ -1,0 +2 @@\\n"
-            f"+    {skip_call}'temporarily disabled')\\n"
+            "diff --git a/tests/test_refund.py b/tests/test_refund.py\n"
+            "--- a/tests/test_refund.py\n"
+            "+++ b/tests/test_refund.py\n"
+            "@@ -1,0 +2 @@\n"
+            f"+    {skip_call}'temporarily disabled')\n"
         )
         with tempfile.TemporaryDirectory() as directory:
             diff_path = Path(directory) / "changes.patch"
