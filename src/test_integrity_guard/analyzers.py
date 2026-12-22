@@ -171,7 +171,7 @@ def _is_comment_line(path: str, content: str) -> bool:
         ".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".mts", ".cts",
         ".go", ".rs", ".java", ".kt", ".cs",
     }:
-        return stripped.startswith(("//", "/*", "*", "<!--"))
+        return stripped.startswith(("//", "/*", "<!--"))
     return False
 
 
