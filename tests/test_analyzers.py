@@ -736,10 +736,10 @@ class AnalyzeDiffTests(unittest.TestCase):
         for attribute in ("case(10)", "values(10, 20)", "matrix([1, 2])"):
             with self.subTest(attribute=attribute):
                 diff = (
-                    "diff --git a/tests/payment_test.rs b/tests/payment_test.rs\\n"
-                    "--- a/tests/payment_test.rs\\n+++ b/tests/payment_test.rs\\n"
-                    "@@ -1 +0,0 @@\\n"
-                    f"-    #[{attribute}]\\n"
+                    "diff --git a/tests/payment_test.rs b/tests/payment_test.rs\n"
+                    "--- a/tests/payment_test.rs\n+++ b/tests/payment_test.rs\n"
+                    "@@ -1 +0,0 @@\n"
+                    f"-    #[{attribute}]\n"
                 )
                 self.assertIn("TIG007", [item.rule_id for item in self.analyze(diff)])
 
