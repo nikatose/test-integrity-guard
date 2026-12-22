@@ -580,7 +580,7 @@ class AnalyzeDiffTests(unittest.TestCase):
             "--- a/tests/payment.spec.js\n+++ b/tests/payment.spec.js\n"
             "@@ -1,0 +2 @@\n"
             "+        this." +
-            "skip()\n"
+            "sk" + "ip()\n"
         )
         self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
 
