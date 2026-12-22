@@ -142,8 +142,16 @@ def _preserved_exception_assertions(
                     if _ASSERTION.search(item.content)
                     and re.search(rf"\b{re.escape(new_name)}\.value\b", item.content)
                 ]
-                if old_assertions and new_assertions:
-                    preserved.update(old_assertions)
+                for old_assertion in old_assertions:
+                    # Treat the refactor as preserved only when the assertion
+                    # itself is unchanged apart from the exception variable.
+                    equivalent = re.sub(
+                        rf"\b{re.escape(old_name)}\b",
+                        f"{new_name}.value",
+                        old_assertion.content,
+                    ).strip()
+                    if any(item.content.strip() == equivalent for item in new_assertions):
+                        preserved.add(old_assertion)
     return preserved
 
 
