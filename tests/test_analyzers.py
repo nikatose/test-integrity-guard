@@ -716,19 +716,19 @@ class AnalyzeDiffTests(unittest.TestCase):
 
     def test_reports_removed_rspec_example_in_spec_directory_without_suffix(self):
         diff = (
-            "diff --git a/spec/payment.rb b/spec/payment.rb\\n"
-            "--- a/spec/payment.rb\\n+++ b/spec/payment.rb\\n"
-            "@@ -1 +0,0 @@\\n"
-            "-it 'charges a card' do\\n"
+            "diff --git a/spec/payment.rb b/spec/payment.rb\n"
+            "--- a/spec/payment.rb\n+++ b/spec/payment.rb\n"
+            "@@ -1 +0,0 @@\n"
+            "-it 'charges a card' do\n"
         )
         self.assertIn("TIG001", [item.rule_id for item in self.analyze(diff)])
 
     def test_ignores_rspec_like_file_outside_spec_directory(self):
         diff = (
-            "diff --git a/src/specification/payment.rb b/src/specification/payment.rb\\n"
-            "--- a/src/specification/payment.rb\\n+++ b/src/specification/payment.rb\\n"
-            "@@ -1 +0,0 @@\\n"
-            "-it 'charges a card' do\\n"
+            "diff --git a/src/specification/payment.rb b/src/specification/payment.rb\n"
+            "--- a/src/specification/payment.rb\n+++ b/src/specification/payment.rb\n"
+            "@@ -1 +0,0 @@\n"
+            "-it 'charges a card' do\n"
         )
         self.assertEqual(self.analyze(diff), [])
 
@@ -736,10 +736,10 @@ class AnalyzeDiffTests(unittest.TestCase):
         for attribute in ("case(10)", "values(10, 20)", "matrix([1, 2])"):
             with self.subTest(attribute=attribute):
                 diff = (
-                    "diff --git a/tests/payment_test.rs b/tests/payment_test.rs\\n"
-                    "--- a/tests/payment_test.rs\\n+++ b/tests/payment_test.rs\\n"
-                    "@@ -1 +0,0 @@\\n"
-                    f"-    #[{attribute}]\\n"
+                    "diff --git a/tests/payment_test.rs b/tests/payment_test.rs\n"
+                    "--- a/tests/payment_test.rs\n+++ b/tests/payment_test.rs\n"
+                    "@@ -1 +0,0 @@\n"
+                    f"-    #[{attribute}]\n"
                 )
                 self.assertIn("TIG007", [item.rule_id for item in self.analyze(diff)])
 
@@ -748,10 +748,10 @@ class AnalyzeDiffTests(unittest.TestCase):
             with self.subTest(call=call):
                 marker = call + ".skip." + "each("
                 diff = (
-                    "diff --git a/src/payment.test.js b/src/payment.test.js\\n"
-                    "--- a/src/payment.test.js\\n+++ b/src/payment.test.js\\n"
-                    "@@ -1,0 +2 @@\\n"
-                    f"+{marker}[[10, 20]])('amount', amount => {{}})\\n"
+                    "diff --git a/src/payment.test.js b/src/payment.test.js\n"
+                    "--- a/src/payment.test.js\n+++ b/src/payment.test.js\n"
+                    "@@ -1,0 +2 @@\n"
+                    f"+{marker}[[10, 20]])('amount', amount => {{}})\n"
                 )
                 self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
 
