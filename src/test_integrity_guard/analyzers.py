@@ -55,6 +55,7 @@ _PARAMETERIZED_CASE = re.compile(
     r"\bself\.subTest\s*\(|"
     r"\[\s*(?:InlineData|MemberData|ClassData|TestCase|TestCaseSource|DataRow|DynamicData)\s*\("
 )
+_PHP_DATA_PROVIDER = re.compile(r"^\s*#\[\s*DataProvider(?:External)?\s*\(")
 _XFAIL = re.compile(
     r"@pytest\.mark\.xfail\b|\bpytest\.xfail\s*\(|"
     r"@unittest\.expectedFailure\b|\b(?:test|it)\.failing\s*\("
@@ -201,7 +202,10 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
         )
 
     for item in changed:
-        if item.kind == "delete" and _PARAMETERIZED_CASE.search(item.content):
+        if item.kind == "delete" and (
+            _PARAMETERIZED_CASE.search(item.content)
+            or _PHP_DATA_PROVIDER.search(item.content)
+        ):
             findings.append(
                 Finding(
                     rule_id="TIG007",
