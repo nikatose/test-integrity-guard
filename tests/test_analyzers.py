@@ -511,10 +511,10 @@ class AnalyzeDiffTests(unittest.TestCase):
         for call in ("context", "specify"):
             with self.subTest(call=call):
                 diff = (
-                    "diff --git a/src/payment.test.js b/src/payment.test.js\\n"
-                    "--- a/src/payment.test.js\\n+++ b/src/payment.test.js\\n"
-                    "@@ -1 +0,0 @@\\n"
-                    "-" + call + "('payment flow', () => {})\\n"
+                    "diff --git a/src/payment.test.js b/src/payment.test.js\n"
+                    "--- a/src/payment.test.js\n+++ b/src/payment.test.js\n"
+                    "@@ -1 +0,0 @@\n"
+                    "-" + call + "('payment flow', () => {})\n"
                 )
                 self.assertIn("TIG001", [item.rule_id for item in self.analyze(diff)])
 
