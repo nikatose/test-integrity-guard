@@ -637,10 +637,10 @@ class AnalyzeDiffTests(unittest.TestCase):
             with self.subTest(call=call):
                 marker = call + ".concurrent.ea" + "ch("
                 diff = (
-                    "diff --git a/src/payment.test.js b/src/payment.test.js\\n"
-                    "--- a/src/payment.test.js\\n+++ b/src/payment.test.js\\n"
-                    "@@ -1 +0,0 @@\\n"
-                    "-" + marker + "[[10, 20]])('amount', amount => {})\\n"
+                    "diff --git a/src/payment.test.js b/src/payment.test.js\n"
+                    "--- a/src/payment.test.js\n+++ b/src/payment.test.js\n"
+                    "@@ -1 +0,0 @@\n"
+                    "-" + marker + "[[10, 20]])('amount', amount => {})\n"
                 )
                 self.assertIn("TIG007", [item.rule_id for item in self.analyze(diff)])
 
