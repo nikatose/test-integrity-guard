@@ -10,6 +10,7 @@ Test Integrity Guard is a local-first, deterministic analyzer for unified Git di
 - **TIG004** — a recognized assertion was weakened, such as changing a strict comparison to an inclusive one or broadening an expected exception to `Exception`.
 - **TIG005** — a test was marked as an expected failure with a recognized pytest or unittest marker/call.
 - **TIG006** — a focused-test modifier such as `test.only()` or `describe.only()` was introduced, potentially excluding other tests from the run.
+- **TIG007** — a parameterized test case or data-source marker was removed (pytest, JUnit, or xUnit patterns).
 
 TIG004 and TIG005 deliberately cover narrow sets of patterns. They do not try to infer arbitrary language semantics or decide whether a test is correct. An expected-failure marker can be legitimate; TIG005 is a review signal, not proof of tampering.
 
