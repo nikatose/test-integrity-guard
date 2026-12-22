@@ -1,4 +1,4 @@
-"""Minimal unified-diff parser; it never opens or executes changed files."""
+""""Minimal unified-diff parser; it never opens or executes changed files."""
 
 from __future__ import annotations
 
@@ -8,8 +8,10 @@ from collections.abc import Iterable, Iterator
 
 from .models import DiffLine
 
-_HUNK_RE = re.compile(r"^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@")
-_DIFF_HEADER_RE = re.compile(r"^diff --git (.+) (.+)$")
+_HUNK_RE = re.compile(r"^@@ -(\\d+)(?:,\\d+)? \\+(\\d+)(?:,\\d+)? @@")
+# Match each Git path token independently. A plain (.+) (.+) split is
+# ambiguous when either quoted path contains spaces.
+_DIFF_HEADER_RE = re.compile(r'^diff --git ("(?:\\\\.|[^"\\\\])*"|\\S+) ("(?:\\\\.|[^"\\\\])*"|\\S+)$')
 
 
 def _decode_path(raw_path: str, prefix: str) -> str | None:
@@ -49,7 +51,7 @@ def parse_unified_diff(source: str | Iterable[str]) -> list[DiffLine]:
     parsed: list[DiffLine] = []
 
     for raw in lines:
-        line = raw.rstrip("\r\n")
+        line = raw.rstrip("\\r\\n")
 
         if line.startswith("diff --git "):
             match = _DIFF_HEADER_RE.match(line)
@@ -59,7 +61,7 @@ def parse_unified_diff(source: str | Iterable[str]) -> list[DiffLine]:
             continue
 
         if line.startswith("+++ "):
-            candidate = line[4:].split("\\t", 1)[0].strip()
+            candidate = line[4:].split("\\\\t", 1)[0].strip()
             if candidate != "/dev/null":
                 decoded = _decode_path(candidate, "b/")
                 if decoded is not None:
@@ -85,7 +87,7 @@ def parse_unified_diff(source: str | Iterable[str]) -> list[DiffLine]:
         if current_path is None or old_line is None or new_line is None:
             continue
 
-        if line.startswith("\\ No newline at end of file"):
+        if line.startswith("\\\\ No newline at end of file"):
             continue
 
         if line.startswith("+"):
