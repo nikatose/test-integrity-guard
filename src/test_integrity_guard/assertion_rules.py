@@ -127,7 +127,7 @@ def _weakening(old: str, new: str) -> str | None:
         and new_raises.group(1).strip() == "with pytest.raises"
         and old_raises.group(2) == new_raises.group(2)
         and old_raises.group(3).lstrip().startswith(",")
-        and re.match(r"^\\s*,\\s*match\\s*=.*\\)$", old_raises.group(3))
+        and re.match(r"^\s*,\s*match\s*=.*\)$", old_raises.group(3))
         and new_raises.group(3).strip() == ")"
     ):
         return "pytest.raises message matching was removed."
