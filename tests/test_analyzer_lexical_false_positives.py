@@ -90,5 +90,41 @@ class AnalyzerLexicalFalsePositiveTests(unittest.TestCase):
         self.assertEqual(analyze_diff(parse_unified_diff(diff)), [])
 
 
+    def test_ignores_removed_test_definition_inside_multiline_python_string(self):
+        diff = (
+            "diff --git a/tests/test_payment.py b/tests/test_payment.py\n"
+            "--- a/tests/test_payment.py\n+++ b/tests/test_payment.py\n"
+            "@@ -1,3 +0,0 @@\n"
+            '-documentation = """\n'
+            "-def test_not_a_real_test():\n"
+            '-"""\n'
+        )
+        self.assertEqual(analyze_diff(parse_unified_diff(diff)), [])
+
+    def test_ignores_skip_signal_inside_multiline_javascript_block_comment(self):
+        signal = "test" + ".skip"
+        diff = (
+            "diff --git a/src/payment.test.js b/src/payment.test.js\n"
+            "--- a/src/payment.test.js\n+++ b/src/payment.test.js\n"
+            "@@ -0,0 +1,3 @@\n"
+            "+/*\n"
+            f"+{signal}('documentation only')\n"
+            "+*/\n"
+        )
+        self.assertEqual(analyze_diff(parse_unified_diff(diff)), [])
+
+    def test_triple_quote_marker_inside_short_python_string_does_not_open_multiline_string(self):
+        signal = "pytest" + ".skip"
+        diff = (
+            "diff --git a/tests/test_payment.py b/tests/test_payment.py\n"
+            "--- a/tests/test_payment.py\n+++ b/tests/test_payment.py\n"
+            "@@ -0,0 +1,2 @@\n"
+            "+message = '\"\"\"'\n"
+            f"+{signal}('real skip')\n"
+        )
+        findings = analyze_diff(parse_unified_diff(diff))
+        self.assertEqual([item.rule_id for item in findings], ["TIG003"])
+
+
 if __name__ == "__main__":
     unittest.main()
