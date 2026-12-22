@@ -237,7 +237,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                     evidence=item.content.strip(),
                 )
             )
-        elif item.kind == "delete" and _TEST_DEFINITION.search(_without_quoted_strings(item.content)):
+        elif item.kind == "delete" and _TEST_DEFINITION.search(item.content):
             findings.append(
                 Finding(
                     rule_id="TIG001",
