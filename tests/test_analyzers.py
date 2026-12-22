@@ -192,6 +192,43 @@ class AnalyzeDiffTests(unittest.TestCase):
         )
         self.assertEqual(self.analyze(diff), [])
 
+
+    def test_reports_removed_junit_kotlin_test_annotation(self):
+        diff = (
+            "diff --git a/src/PaymentTest.kt b/src/PaymentTest.kt\n"
+            "--- a/src/PaymentTest.kt\n+++ b/src/PaymentTest.kt\n"
+            "@@ -1 +0,0 @@\n"
+            "-    @Test\n"
+        )
+        self.assertIn("TIG001", [item.rule_id for item in self.analyze(diff)])
+
+    def test_reports_removed_kotlin_parameterized_test_annotation(self):
+        diff = (
+            "diff --git a/src/PaymentTest.kt b/src/PaymentTest.kt\n"
+            "--- a/src/PaymentTest.kt\n+++ b/src/PaymentTest.kt\n"
+            "@@ -1 +0,0 @@\n"
+            "-    @ParameterizedTest\n"
+        )
+        self.assertIn("TIG001", [item.rule_id for item in self.analyze(diff)])
+
+    def test_reports_removed_kotlin_assertion(self):
+        diff = (
+            "diff --git a/src/PaymentTest.kt b/src/PaymentTest.kt\n"
+            "--- a/src/PaymentTest.kt\n+++ b/src/PaymentTest.kt\n"
+            "@@ -1 +0,0 @@\n"
+            "-        assertEquals(expected, actual)\n"
+        )
+        self.assertIn("TIG002", [item.rule_id for item in self.analyze(diff)])
+
+    def test_ignores_kotlin_assertion_in_non_test_file(self):
+        diff = (
+            "diff --git a/src/Payment.kt b/src/Payment.kt\n"
+            "--- a/src/Payment.kt\n+++ b/src/Payment.kt\n"
+            "@@ -1 +0,0 @@\n"
+            "-        assertEquals(expected, actual)\n"
+        )
+        self.assertEqual(self.analyze(diff), [])
+
     def test_clean_change_has_no_findings(self):
         findings = self.analyze(
             "diff --git a/app.py b/app.py\n"
