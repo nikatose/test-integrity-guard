@@ -824,3 +824,24 @@ class AnalyzeDiffTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+    def test_reports_disabled_testng_annotation(self):
+        for annotation in ("@Test(enabled = false)", "@Test( enabled=false, groups = {'slow'} )"):
+            with self.subTest(annotation=annotation):
+                diff = (
+                    "diff --git a/src/PaymentTest.java b/src/PaymentTest.java\n"
+                    "--- a/src/PaymentTest.java\n+++ b/src/PaymentTest.java\n"
+                    "@@ -1,0 +2 @@\n"
+                    "+    " + annotation + "\n"
+                )
+                self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
+
+    def test_does_not_flag_enabled_testng_annotation(self):
+        diff = (
+            "diff --git a/src/PaymentTest.java b/src/PaymentTest.java\n"
+            "--- a/src/PaymentTest.java\n+++ b/src/PaymentTest.java\n"
+            "@@ -1,0 +2 @@\n"
+            "+    @Test(enabled = true)\n"
+        )
+        self.assertEqual(self.analyze(diff), [])
