@@ -10,14 +10,17 @@ from .assertion_rules import find_weakened_assertions
 from .models import DiffLine, Finding
 
 _TEST_DEFINITION = re.compile(
-    r"^\s*(?:(?:async\s+)?def\s+test_[A-Za-z0-9_]*\b|" +
-    r"class\s+Test[A-Za-z0-9_]*\b|" +
-    r"func\s+Test[A-Z][A-Za-z0-9_]*\s*\(|" +
-    r"(?:it|test|describe|suite)(?:\.(?:only|skip))?\s*\(|" +
-    r"""(?:it|specify|describe)\s+['"])"""
+    r"^\s*(?:(?:async\s+)?def\s+test_[A-Za-z0-9_]*\b|"
+    r"class\s+Test[A-Za-z0-9_]*\b|"
+    r"func\s+Test[A-Z][A-Za-z0-9_]*\s*\(|"
+    r"(?:it|test|describe|suite)(?:\.(?:only|skip))?\s*\(|"
+    r"""(?:it|specify|describe)\s+['"]""" + r"|"
+    r"#\[\s*(?:(?:tokio)::)?test\s*\]|"
+    r"fn\s+test_[A-Za-z0-9_]*\s*\()"
 )
 _ASSERTION = re.compile(
     r"\bassert\b|"
+    r"\bassert(?:_eq|_ne)?\s*!|"
     r"\.assert[A-Z][A-Za-z0-9_]*\s*\(|"
     r"\b(?:assert[A-Z][A-Za-z0-9_]*|expect)\s*\(|"
     r"\b(?:t|tb)\.(?:Errorf?|Fatalf?|Fail(?:Now)?)\s*\(|"
@@ -55,7 +58,7 @@ def _is_test_path(path: str) -> bool:
         return True
     if filename.startswith("test") and filename.endswith(".py"):
         return True
-    if filename.endswith(("_test.py", "_test.go", "_spec.rb")):
+    if filename.endswith(("_test.py", "_test.go", "_spec.rb", "_test.rs")):
         return True
     if raw_filename.endswith(("Test.php", "Test.java")):
         return True

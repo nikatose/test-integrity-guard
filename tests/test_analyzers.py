@@ -155,6 +155,43 @@ class AnalyzeDiffTests(unittest.TestCase):
                 )
                 self.assertEqual(self.analyze(diff), [])
 
+
+    def test_reports_removed_rust_test_attribute(self):
+        diff = (
+            "diff --git a/tests/payment_test.rs b/tests/payment_test.rs\n"
+            "--- a/tests/payment_test.rs\n+++ b/tests/payment_test.rs\n"
+            "@@ -1 +0,0 @@\n"
+            "-#[test]\n"
+        )
+        self.assertIn("TIG001", [item.rule_id for item in self.analyze(diff)])
+
+    def test_reports_removed_rust_assertion_macro(self):
+        diff = (
+            "diff --git a/tests/payment.rs b/tests/payment.rs\n"
+            "--- a/tests/payment.rs\n+++ b/tests/payment.rs\n"
+            "@@ -1 +0,0 @@\n"
+            "-    assert_eq!(actual, expected);\n"
+        )
+        self.assertIn("TIG002", [item.rule_id for item in self.analyze(diff)])
+
+    def test_reports_removed_tokio_test_attribute(self):
+        diff = (
+            "diff --git a/src/payment_test.rs b/src/payment_test.rs\n"
+            "--- a/src/payment_test.rs\n+++ b/src/payment_test.rs\n"
+            "@@ -1 +0,0 @@\n"
+            "-#[tokio::test]\n"
+        )
+        self.assertIn("TIG001", [item.rule_id for item in self.analyze(diff)])
+
+    def test_ignores_rust_assertion_in_production_module(self):
+        diff = (
+            "diff --git a/src/payment.rs b/src/payment.rs\n"
+            "--- a/src/payment.rs\n+++ b/src/payment.rs\n"
+            "@@ -1 +0,0 @@\n"
+            "-    assert_eq!(actual, expected);\n"
+        )
+        self.assertEqual(self.analyze(diff), [])
+
     def test_clean_change_has_no_findings(self):
         findings = self.analyze(
             "diff --git a/app.py b/app.py\n"
