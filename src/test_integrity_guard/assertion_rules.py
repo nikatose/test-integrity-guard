@@ -7,6 +7,8 @@ import re
 from .models import DiffLine
 
 _COMPARISON = re.compile(r"^\s*assert\s+(.+?)\s*(>=|<=|>|<)\s*(.+?)\s*$")
+_PY_ASSERT_BARE = re.compile(r"^\s*assert\s+(.+?)\s*$")
+_PY_ASSERT_NOT_NONE = re.compile(r"^\s*assert\s+(.+?)\s+is\s+not\s+None\s*$")
 _RAISES = re.compile(
     r"^(\s*(?:with\s+)?(?:pytest\.)?raises|"
     r"\s*(?:with\s+)?(?:self\.)?assertRaises(?:Regex)?)"
@@ -94,6 +96,14 @@ def _split_call_arguments(arguments: str) -> list[str]:
 
 def _weakening(old: str, new: str) -> str | None:
     """Return an explanation only for recognized, semantics-preserving weakenings."""
+    old_truthy = _PY_ASSERT_BARE.match(old)
+    new_not_none = _PY_ASSERT_NOT_NONE.match(new)
+    if old_truthy and new_not_none:
+        old_expression = old_truthy.group(1).strip()
+        new_expression = new_not_none.group(1).strip()
+        if old_expression == new_expression:
+            return "Python truthiness assertion was weakened to a non-None check."
+
     old_match = _COMPARISON.match(old)
     new_match = _COMPARISON.match(new)
     if old_match and new_match:

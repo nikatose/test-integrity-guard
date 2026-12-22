@@ -10,6 +10,21 @@ class WeakenedAssertionTests(unittest.TestCase):
         message = _weakening("assert balance > 0", "assert balance >= 0")
         self.assertIn("weakened", message)
 
+    def test_python_truthiness_assertion_weakened_to_non_none_is_detected(self):
+        message = _weakening(
+            "assert response",
+            "assert response is not None",
+        )
+        self.assertIn("truthiness", message)
+
+    def test_python_truthiness_change_with_different_expression_is_not_reported(self):
+        self.assertIsNone(
+            _weakening(
+                "assert response",
+                "assert result is not None",
+            )
+        )
+
     def test_unrelated_comparison_is_not_reported(self):
         self.assertIsNone(_weakening("assert balance > 0", "assert balance >= 1"))
 
