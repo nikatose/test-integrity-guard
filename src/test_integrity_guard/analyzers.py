@@ -16,7 +16,8 @@ _TEST_DEFINITION = re.compile(
     r"(?:it|test|describe|suite)(?:\.(?:only|skip))?\s*\(|"
     r"""(?:it|specify|describe)\s+['"]""" + r"|"
     r"#\[\s*(?:(?:tokio)::)?test\s*\]|"
-    r"fn\s+test_[A-Za-z0-9_]*\s*\()"
+    r"fn\s+test_[A-Za-z0-9_]*\s*\(|"
+    r"\[\s*(?:Fact|Theory|Test|TestCase|TestMethod)\s*\])"
 )
 _ASSERTION = re.compile(
     r"\bassert\b|"
@@ -24,7 +25,9 @@ _ASSERTION = re.compile(
     r"\.assert[A-Z][A-Za-z0-9_]*\s*\(|"
     r"\b(?:assert[A-Z][A-Za-z0-9_]*|expect)\s*\(|"
     r"\b(?:t|tb)\.(?:Errorf?|Fatalf?|Fail(?:Now)?)\s*\(|"
-    r"\bAssert\.(?:AreEqual|AreNotEqual|IsTrue|IsFalse|That|Throws)\s*\(|"
+    r"\bAssert\.(?:AreEqual|AreNotEqual|IsTrue|IsFalse|That|Throws|Equal|NotEqual|"
+    r"True|False|Null|NotNull|Same|NotSame|Contains|DoesNotContain|All)\s*\(|"
+    r"\bCollectionAssert\.(?:AreEqual|Contains|DoesNotContain)\s*\(|"
     r"\bpytest\.raises\s*\("
 )
 _SKIP = re.compile(
@@ -60,7 +63,7 @@ def _is_test_path(path: str) -> bool:
         return True
     if filename.endswith(("_test.py", "_test.go", "_spec.rb", "_test.rs")):
         return True
-    if raw_filename.endswith(("Test.php", "Test.java")):
+    if raw_filename.endswith(("Test.php", "Test.java", "Tests.cs")):
         return True
     return any(filename.endswith(suffix) for suffix in _TEST_SUFFIXES) or (
         stem.endswith(".test") or stem.endswith(".spec")
