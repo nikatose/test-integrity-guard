@@ -13,17 +13,25 @@ _DIFF_HEADER_RE = re.compile(r"^diff --git (.+) (.+)$")
 
 
 def _decode_path(raw_path: str, prefix: str) -> str | None:
-    """Decode a Git path token and remove its a/ or b/ prefix."""
+    """Decode a Git-quoted path token and remove its a/ or b/ prefix."""
     token = raw_path.strip()
     if token.startswith('"'):
         try:
             token = ast.literal_eval(token)
         except (SyntaxError, ValueError):
             return None
+        if not isinstance(token, str):
+            return None
+        # Git quotes non-ASCII UTF-8 bytes as octal escapes. Python's
+        # literal parser maps those bytes to Latin-1 code points, so recover
+        # the original UTF-8 path when that byte sequence is valid.
+        try:
+            token = token.encode("latin-1").decode("utf-8")
+        except UnicodeError:
+            pass
     if not isinstance(token, str) or not token.startswith(prefix):
         return None
     return token[len(prefix):]
-
 
 def parse_unified_diff(source: str | Iterable[str]) -> list[DiffLine]:
     """Parse unified diff text into source lines with old/new line numbers.
