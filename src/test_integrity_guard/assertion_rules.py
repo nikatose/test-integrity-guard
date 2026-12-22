@@ -321,11 +321,13 @@ def _weakening(old: str, new: str) -> str | None:
 
 
 
-def _delimiter_balance(content: str) -> int:
-    """Count open delimiters while ignoring quoted text and line comments."""
+def _delimiter_balance(
+    content: str,
+    quote: str | None = None,
+    escaped: bool = False,
+) -> tuple[int, str | None, bool]:
+    """Count delimiters outside strings and line comments, preserving multiline strings."""
     balance = 0
-    quote: str | None = None
-    escaped = False
     index = 0
     while index < len(content):
         char = content[index]
@@ -334,11 +336,18 @@ def _delimiter_balance(content: str) -> int:
                 escaped = False
             elif char == chr(92):
                 escaped = True
-            elif char == quote:
+            elif len(quote) == 3 and content.startswith(quote, index):
+                quote = None
+                index += 2
+            elif len(quote) == 1 and char == quote:
                 quote = None
             index += 1
             continue
-        if char in {"'", '"', chr(96)}:
+
+        if char in {"'", '"'} and content.startswith(char * 3, index):
+            quote = char * 3
+            index += 2
+        elif char in {"'", '"', chr(96)}:
             quote = char
         elif content.startswith("//", index) or char == "#":
             break
@@ -347,7 +356,10 @@ def _delimiter_balance(content: str) -> int:
         elif char in ")]}":
             balance -= 1
         index += 1
-    return balance
+
+    if quote is not None and len(quote) == 1 and quote != chr(96) and not escaped:
+        quote = None
+    return balance, quote, escaped
 
 
 def _logical_statements(
@@ -364,7 +376,7 @@ def _logical_statements(
         while index < len(group):
             first = group[index]
             parts = [first.content.strip()]
-            balance = _delimiter_balance(first.content)
+            balance, quote, escaped = _delimiter_balance(first.content)
             end = index
             previous_line = first.old_line if first.kind == "delete" else first.new_line
             while balance > 0 and end + 1 < len(group):
@@ -374,10 +386,13 @@ def _logical_statements(
                     break
                 end += 1
                 parts.append(following.content.strip())
-                balance += _delimiter_balance(following.content)
+                delta, quote, escaped = _delimiter_balance(
+                    following.content, quote, escaped
+                )
+                balance += delta
                 previous_line = following_line
 
-            if end > index and balance <= 0:
+            if end > index and balance <= 0 and quote is None:
                 statements.append((first, re.sub(r"\s+", " ", " ".join(parts)).strip()))
                 index = end + 1
             else:
