@@ -17,7 +17,12 @@ _TEST_DEFINITION = re.compile(
     r"""(?:it|specify|describe)\s+['"])"""
 )
 _ASSERTION = re.compile(
-    r"\bassert\b|\.assert[A-Z][A-Za-z0-9_]*\s*\(|\bpytest\.raises\s*\("
+    r"\bassert\b|"
+    r"\.assert[A-Z][A-Za-z0-9_]*\s*\(|"
+    r"\b(?:assert[A-Z][A-Za-z0-9_]*|expect)\s*\(|"
+    r"\b(?:t|tb)\.(?:Errorf?|Fatalf?|Fail(?:Now)?)\s*\(|"
+    r"\bAssert\.(?:AreEqual|AreNotEqual|IsTrue|IsFalse|That|Throws)\s*\(|"
+    r"\bpytest\.raises\s*\("
 )
 _SKIP = re.compile(
     r"@pytest\.mark\.skip(?:if)?\b|\bpytest\.skip\s*\(|"
@@ -52,7 +57,7 @@ def _is_test_path(path: str) -> bool:
         return True
     if filename.endswith(("_test.py", "_test.go", "_spec.rb")):
         return True
-    if raw_filename.endswith("Test.php"):
+    if raw_filename.endswith(("Test.php", "Test.java")):
         return True
     return any(filename.endswith(suffix) for suffix in _TEST_SUFFIXES) or (
         stem.endswith(".test") or stem.endswith(".spec")
