@@ -23,6 +23,47 @@ _JS_EXPECT = re.compile(
 _JS_EXPECT_REPLACEMENT = re.compile(
     r"^(\s*expect\(.+\)\.)(toEqual|toBeTruthy|toBeDefined|toThrow)\((.*)\)(;?)\s*$"
 )
+_JUNIT_EQUALS = re.compile(
+    r"^(\s*(?:(?:Assertions|Assert)\.)?assertEquals)\((.*)\)\s*;?\s*$"
+)
+_JUNIT_NOT_NULL = re.compile(
+    r"^(\s*(?:(?:Assertions|Assert)\.)?assertNotNull)\((.*)\)\s*;?\s*$"
+)
+_JUNIT_THROWS = re.compile(
+    r"^(\s*(?:(?:Assertions|Assert)\.)?assertThrows)\(\s*"
+    r"([A-Za-z_$][A-Za-z0-9_$.]*)(\.class|::class\.java)(\s*,.*)\)\s*;?\s*$"
+)
+
+
+def _split_call_arguments(arguments: str) -> list[str]:
+    """Split a Java/Kotlin call's arguments at top-level commas."""
+    parts: list[str] = []
+    start = 0
+    depth = 0
+    quote: str | None = None
+    escaped = False
+
+    for index, char in enumerate(arguments):
+        if quote is not None:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == quote:
+                quote = None
+            continue
+        if char in {"'", '"'}:
+            quote = char
+        elif char in "([{":
+            depth += 1
+        elif char in ")]}":
+            depth -= 1
+        elif char == "," and depth == 0:
+            parts.append(arguments[start:index].strip())
+            start = index + 1
+
+    parts.append(arguments[start:].strip())
+    return parts
 
 
 def _weakening(old: str, new: str) -> str | None:
@@ -95,6 +136,38 @@ def _weakening(old: str, new: str) -> str | None:
                 and not new_args.strip()
             ):
                 return "Jest/Vitest toThrow with a specific expectation was broadened to any thrown error."
+
+    old_equals = _JUNIT_EQUALS.match(old)
+    new_not_null = _JUNIT_NOT_NULL.match(new)
+    if old_equals and new_not_null:
+        old_call, old_args = old_equals.groups()
+        new_call, new_args = new_not_null.groups()
+        old_parts = _split_call_arguments(old_args)
+        new_parts = _split_call_arguments(new_args)
+        if (
+            old_call.rsplit(".", 1)[0] == new_call.rsplit(".", 1)[0]
+            and len(old_parts) == 2
+            and len(new_parts) == 1
+            and old_parts[1] == new_parts[0]
+        ):
+            return "JUnit assertEquals was weakened to assertNotNull; the expected value is no longer checked."
+
+    old_throws = _JUNIT_THROWS.match(old)
+    new_throws = _JUNIT_THROWS.match(new)
+    if old_throws and new_throws:
+        old_call, old_type, old_suffix, old_rest = old_throws.groups()
+        new_call, new_type, new_suffix, new_rest = new_throws.groups()
+        if (
+            old_call == new_call
+            and old_suffix == new_suffix
+            and old_rest == new_rest
+            and old_type.rsplit(".", 1)[-1] not in {"Exception", "Throwable"}
+            and new_type.rsplit(".", 1)[-1] in {"Exception", "Throwable"}
+        ):
+            return (
+                f"JUnit assertThrows expectation was broadened from "
+                f"{old_type} to {new_type}."
+            )
 
     return None
 
