@@ -49,6 +49,31 @@ class WeakenedAssertionTests(unittest.TestCase):
         )
         self.assertIn("toStrictEqual", message)
 
+    def test_jest_to_equal_weakened_to_match_object(self):
+        message = _weakening(
+            "expect(result).toEqual(expected)",
+            "expect(result).toMatchObject(expected)",
+        )
+        self.assertIn("toMatchObject", message)
+
+    def test_vitest_to_strict_equal_weakened_to_match_object(self):
+        message = _weakening(
+            "expect(result).toStrictEqual(expected)",
+            "expect(result).toMatchObject(expected)",
+        )
+        self.assertIn("toMatchObject", message)
+
+    def test_analyzer_emits_tig004_for_jest_match_object_weakening(self):
+        diff = (
+            "diff --git a/src/payment.test.ts b/src/payment.test.ts\n"
+            "--- a/src/payment.test.ts\n+++ b/src/payment.test.ts\n"
+            "@@ -1 +1 @@\n"
+            "-expect(result).toEqual(expected)\n"
+            "+expect(result).toMatchObject(expected)\n"
+        )
+        findings = analyze_diff(parse_unified_diff(diff))
+        self.assertEqual([item.rule_id for item in findings], ["TIG004"])
+
     def test_jest_specific_throw_expectation_broadened(self):
         message = _weakening(
             "expect(run).toThrow(TypeError)",
