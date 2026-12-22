@@ -79,11 +79,11 @@ new file mode 100644
 
     def test_handles_crlf_input(self):
         diff = (
-            "diff --git a/tests/test_demo.py b/tests/test_demo.py\\r\\n"
-            "--- a/tests/test_demo.py\\r\\n"
-            "+++ b/tests/test_demo.py\\r\\n"
-            "@@ -1 +1,0 @@\\r\\n"
-            "-    assert result\\r\\n"
+            "diff --git a/tests/test_demo.py b/tests/test_demo.py\r\n"
+            "--- a/tests/test_demo.py\r\n"
+            "+++ b/tests/test_demo.py\r\n"
+            "@@ -1 +1,0 @@\r\n"
+            "-    assert result\r\n"
         )
         parsed = parse_unified_diff(diff)
         self.assertEqual(len(parsed), 1)
@@ -142,10 +142,10 @@ Binary files a/tests/test_binary.py and b/tests/test_binary.py differ
 
     def test_ignores_content_after_malformed_hunk_header(self):
         diff = (
-            "diff --git a/tests/test_demo.py b/tests/test_demo.py\\n"
-            "--- a/tests/test_demo.py\\n+++ b/tests/test_demo.py\\n"
-            "@@ malformed @@\\n"
-            "-assert not parsed\\n"
+            "diff --git a/tests/test_demo.py b/tests/test_demo.py\n"
+            "--- a/tests/test_demo.py\n+++ b/tests/test_demo.py\n"
+            "@@ malformed @@\n"
+            "-assert not parsed\n"
         )
         self.assertEqual(parse_unified_diff(diff), [])
 
