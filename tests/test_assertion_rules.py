@@ -352,12 +352,12 @@ class PytestRaisesMessageWeakeningTests(unittest.TestCase):
 
     def test_analyzer_emits_tig004_for_removed_message_match(self):
         diff = (
-            "diff --git a/tests/test_parse.py b/tests/test_parse.py\\n"
-            "--- a/tests/test_parse.py\\n"
-            "+++ b/tests/test_parse.py\\n"
-            "@@ -1 +1 @@\\n"
-            '-with pytest.raises(ValueError, match="invalid")\\n'
-            "+with pytest.raises(ValueError)\\n"
+            "diff --git a/tests/test_parse.py b/tests/test_parse.py\n"
+            "--- a/tests/test_parse.py\n"
+            "+++ b/tests/test_parse.py\n"
+            "@@ -1 +1 @@\n"
+            '-with pytest.raises(ValueError, match="invalid")\n'
+            "+with pytest.raises(ValueError)\n"
         )
         findings = analyze_diff(parse_unified_diff(diff))
         self.assertEqual([item.rule_id for item in findings], ["TIG004"])
