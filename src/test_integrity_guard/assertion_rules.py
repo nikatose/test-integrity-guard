@@ -23,7 +23,7 @@ _JS_EXPECT = re.compile(
     r"^(\s*expect\(.+\)\.)(toStrictEqual|toEqual|toMatchObject|toBe|toThrow)\((.*)\)(;?)\s*$"
 )
 _JS_EXPECT_REPLACEMENT = re.compile(
-    r"^(\s*expect\(.+\)\.)(toEqual|toMatchObject|toBeTruthy|toBeDefined|toThrow)\((.*)\)(;?)\s*$"
+    r"^(\s*expect\(.+\)\.)(toEqual|toMatchObject|toBeTruthy|toBeDefined|toBeFalsy|toThrow)\((.*)\)(;?)\s*$"
 )
 _JS_RELATIONAL = re.compile(
     r"^(\s*expect\(.+\)\.)(toBeGreaterThan|toBeLessThan)\((.*)\)(;?)\s*$"
@@ -191,6 +191,14 @@ def _weakening(old: str, new: str) -> str | None:
                 and not new_args.strip()
             ):
                 return "Jest/Vitest toThrow with a specific expectation was broadened to any thrown error."
+
+            if (
+                old_matcher == "toBe"
+                and new_matcher == "toBeFalsy"
+                and old_args.strip() in {"false", "0", "''", '""', "null", "undefined", "NaN"}
+                and not new_args.strip()
+            ):
+                return "Jest/Vitest toBe with an explicitly falsy expected value was broadened to toBeFalsy."
 
     old_relational = _JS_RELATIONAL.match(old)
     new_relational = _JS_RELATIONAL_REPLACEMENT.match(new)
