@@ -4,7 +4,7 @@
 
 Test Integrity Guard is a local-first, deterministic analyzer for unified Git diffs. It currently looks for six concrete signals:
 
-- **TIG001** — a recognized test definition was removed (Python, JavaScript/TypeScript, Go, Ruby, or Rust).
+- **TIG001** — a recognized test definition was removed (Python, JavaScript/TypeScript, Go, Ruby, Rust, or C#).
 - **TIG002** — a recognized assertion or expected-exception check was removed (including common Jest/RSpec expectations, Go testing methods, and JUnit assertions).
 - **TIG003** — a test skip marker or skip call was introduced.
 - **TIG004** — a recognized assertion was weakened, such as changing a strict comparison to an inclusive one or broadening an expected exception to `Exception`.
@@ -13,7 +13,7 @@ Test Integrity Guard is a local-first, deterministic analyzer for unified Git di
 
 TIG004 and TIG005 deliberately cover narrow sets of patterns. They do not try to infer arbitrary language semantics or decide whether a test is correct. An expected-failure marker can be legitimate; TIG005 is a review signal, not proof of tampering.
 
-The scanner applies these rules only to paths that follow recognized test-file conventions: Python `test_*.py` and `*_test.py`; Go `*_test.go`; Rust `*_test.rs`; Ruby `*_spec.rb`; PHP `*Test.php`; JavaScript/TypeScript `.test.*` and `.spec.*` files (including ESM and CommonJS variants); and files inside `test`, `tests`, or `__tests__` directories. Unusual project layouts may need additional conventions.
+The scanner applies these rules only to paths that follow recognized test-file conventions: Python `test_*.py` and `*_test.py`; Go `*_test.go`; Rust `*_test.rs`; C# `*Tests.cs`; Ruby `*_spec.rb`; PHP `*Test.php`; JavaScript/TypeScript `.test.*` and `.spec.*` files (including ESM and CommonJS variants); and files inside `test`, `tests`, or `__tests__` directories. Unusual project layouts may need additional conventions.
 
 It does not execute changed code, install project dependencies, contact external services, or upload source code.
 
@@ -73,7 +73,7 @@ For another repository, copy `.github/workflows/test-integrity-guard.yml` and ad
 
 ## Scope and limitations
 
-This is a heuristic diff scanner, not a proof that a test suite is strong. It recognizes common Python test definitions, JavaScript/TypeScript test and suite declarations, Go `TestXxx` functions, Rust `#[test]` / `#[tokio::test]` attributes and assertion macros, Ruby RSpec examples/groups, assertions, and skip/focused-test APIs. Assertion-weakening and expected-failure detection are intentionally conservative. It can miss indirect changes and may report intentional changes. Review each finding in context.
+This is a heuristic diff scanner, not a proof that a test suite is strong. It recognizes common Python test definitions, JavaScript/TypeScript test and suite declarations, Go `TestXxx` functions, Rust `#[test]` / `#[tokio::test]` attributes and assertion macros, C# xUnit/NUnit/MSTest attributes and common assertion APIs, Ruby RSpec examples/groups, assertions, and skip/focused-test APIs. Assertion-weakening and expected-failure detection are intentionally conservative. It can miss indirect changes and may report intentional changes. Review each finding in context.
 
 The analyzer does not infer test coverage, evaluate arbitrary assertion quality, or determine whether a changed test still verifies the intended behavior.
 
