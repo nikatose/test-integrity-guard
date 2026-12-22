@@ -144,10 +144,10 @@ class AnalyzeDiffTests(unittest.TestCase):
 
     def test_reports_assertion_on_rust_pointer_assignment_line(self):
         diff = (
-            "diff --git a/tests/payment_test.rs b/tests/payment_test.rs\\n"
-            "--- a/tests/payment_test.rs\\n+++ b/tests/payment_test.rs\\n"
-            "@@ -1 +0,0 @@\\n"
-            "-*ptr = assert!(condition);\\n"
+            "diff --git a/tests/payment_test.rs b/tests/payment_test.rs\n"
+            "--- a/tests/payment_test.rs\n+++ b/tests/payment_test.rs\n"
+            "@@ -1 +0,0 @@\n"
+            "-*ptr = assert!(condition);\n"
         )
         self.assertIn("TIG002", [item.rule_id for item in self.analyze(diff)])
 
