@@ -188,6 +188,32 @@ Binary files a/tests/test_binary.py and b/tests/test_binary.py differ
         self.assertEqual([(item.kind, item.content) for item in parsed], [("delete", "-- removed source text")])
 
 
+    def test_stops_parsing_after_declared_hunk_line_counts(self):
+        diff = """diff --git a/tests/test_demo.py b/tests/test_demo.py
+--- a/tests/test_demo.py
++++ b/tests/test_demo.py
+@@ -1,0 +1,1 @@
++assert included
++assert outside_declared_hunk
+"""
+        parsed = parse_unified_diff(diff)
+        self.assertEqual([(item.kind, item.content) for item in parsed], [("add", "assert included")])
+
+    def test_tracks_context_and_changes_with_declared_hunk_counts(self):
+        diff = """diff --git a/tests/test_demo.py b/tests/test_demo.py
+--- a/tests/test_demo.py
++++ b/tests/test_demo.py
+@@ -1,2 +1,2 @@
+ context
+-assert old
++assert new
+"""
+        parsed = parse_unified_diff(diff)
+        self.assertEqual(
+            [(item.kind, item.old_line, item.new_line) for item in parsed],
+            [("context", 1, 1), ("delete", 2, None), ("add", None, 2)],
+        )
+
     def test_ignores_content_after_malformed_hunk_header(self):
         diff = (
             "diff --git a/tests/test_demo.py b/tests/test_demo.py\n"
