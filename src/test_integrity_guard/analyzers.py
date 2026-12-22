@@ -23,7 +23,7 @@ _TEST_DEFINITION = re.compile(
 _PHP_TEST_DEFINITION = re.compile(
     r"^\s*(?:public\s+)?function\s+test[A-Za-z0-9_]*\s*\("
 )
-_RUBY_ASSERTION = re.compile(r"\\b(?:assert|refute)_[A-Za-z_][A-Za-z0-9_]*\\s*\\(")
+_RUBY_ASSERTION = re.compile(r"\b(?:assert|refute)_[A-Za-z_][A-Za-z0-9_]*(?=\s|\()")
 _ASSERTION = re.compile(
     r"\bassert\b|"
     r"\bassert(?:_eq|_ne)?\s*!|"
