@@ -24,6 +24,9 @@ _JAVA_JUNIT3_TEST_DEFINITION = re.compile(
     r"^\s*public\s+void\s+test[A-Z][A-Za-z0-9_]*\s*\("
 )
 
+_DOTNET_TEST_CLASS_DEFINITION = re.compile(
+    r"^\s*(?:(?:public|internal|sealed|abstract|partial|static)\s+)*class\s+[A-Za-z_][A-Za-z0-9_]*(?:Test|Tests)\b"
+)
 _PHP_TEST_DEFINITION = re.compile(
     r"^\s*(?:public\s+)?function\s+test[A-Za-z0-9_]*\s*\("
 )
@@ -263,6 +266,10 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
             or (
                 PurePosixPath(item.path.lower()).suffix == ".java"
                 and _JAVA_JUNIT3_TEST_DEFINITION.search(item.content)
+            )
+            or (
+                PurePosixPath(item.path.lower()).suffix == ".cs"
+                and _DOTNET_TEST_CLASS_DEFINITION.search(item.content)
             )
             or (
                 PurePosixPath(item.path.lower()).suffix == ".rb"
