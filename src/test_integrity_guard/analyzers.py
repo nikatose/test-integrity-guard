@@ -293,8 +293,15 @@ def _is_comment_line(path: str, content: str) -> bool:
 
 def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
     """Return findings for changed lines in files recognized as test files."""
+    all_lines = list(lines)
+    multiline_masks = _mask_multiline_literals(all_lines)
+
+    def signal_text(item: DiffLine) -> str:
+        source = multiline_masks.get((item, item.kind), item.content)
+        return _without_quoted_strings(source, item.path)
+
     changed = [
-        item for item in lines
+        item for item in all_lines
         if _is_test_path(item.path) and not _is_comment_line(item.path, item.content)
     ]
     deleted = [item for item in changed if item.kind == "delete"]
@@ -344,7 +351,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                 )
             )
         elif item.kind == "delete" and (
-            _PARAMETERIZED_CASE.search(_without_quoted_strings(item.content, item.path))
+            _PARAMETERIZED_CASE.search(signal_text(item))
             or _PHP_DATA_PROVIDER.search(item.content)
         ):
             findings.append(
@@ -362,10 +369,10 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
             and item not in weakened_old
             and item not in preserved_exception_assertions
             and (
-                _ASSERTION.search(_without_quoted_strings(item.content, item.path))
+                _ASSERTION.search(signal_text(item))
                 or (
                     PurePosixPath(item.path.lower()).suffix == ".rb"
-                    and _RUBY_ASSERTION.search(_without_quoted_strings(item.content, item.path))
+                    and _RUBY_ASSERTION.search(signal_text(item))
                 )
             )
         ):
@@ -379,7 +386,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                     evidence=item.content.strip(),
                 )
             )
-        elif item.kind == "add" and _SKIP.search(_without_quoted_strings(item.content, item.path)):
+        elif item.kind == "add" and _SKIP.search(signal_text(item)):
             findings.append(
                 Finding(
                     rule_id="TIG003",
@@ -390,7 +397,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                     evidence=item.content.strip(),
                 )
             )
-        elif item.kind == "add" and _XFAIL.search(_without_quoted_strings(item.content, item.path)):
+        elif item.kind == "add" and _XFAIL.search(signal_text(item)):
             findings.append(
                 Finding(
                     rule_id="TIG005",
@@ -401,7 +408,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                     evidence=item.content.strip(),
                 )
             )
-        elif item.kind == "add" and _FOCUSED.search(_without_quoted_strings(item.content, item.path)):
+        elif item.kind == "add" and _FOCUSED.search(signal_text(item)):
             findings.append(
                 Finding(
                     rule_id="TIG006",
