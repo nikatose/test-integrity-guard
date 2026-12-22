@@ -61,7 +61,7 @@ def parse_unified_diff(source: str | Iterable[str]) -> list[DiffLine]:
             continue
 
         if line.startswith("+++ ") and old_line is None:
-            candidate = line[4:].split("\\\\t", 1)[0].strip()
+            candidate = line[4:].split("\t", 1)[0].strip()
             if candidate != "/dev/null":
                 decoded = _decode_path(candidate, "b/")
                 if decoded is not None:

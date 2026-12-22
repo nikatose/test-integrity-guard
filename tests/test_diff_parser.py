@@ -103,6 +103,17 @@ new file mode 100644
         self.assertEqual(parsed[0].path, "tests/test café payment.py")
         self.assertEqual(parsed[0].kind, "delete")
 
+    def test_ignores_timestamps_in_unified_file_headers(self):
+        diff = (
+            "--- a/tests/test_demo.py\t2026-12-22 10:00:00 +0000\n"
+            "+++ b/tests/test_demo.py\t2026-12-22 10:00:00 +0000\n"
+            "@@ -1 +0,0 @@\n"
+            "-    assert result\n"
+        )
+        parsed = parse_unified_diff(diff)
+        self.assertEqual(len(parsed), 1)
+        self.assertEqual(parsed[0].path, "tests/test_demo.py")
+
     def test_handles_crlf_input(self):
         diff = (
             "diff --git a/tests/test_demo.py b/tests/test_demo.py\r\n"
