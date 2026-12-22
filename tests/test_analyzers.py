@@ -104,10 +104,10 @@ class AnalyzeDiffTests(unittest.TestCase):
             with self.subTest(call=call):
                 marker = call + ".fail" + "ing("
                 diff = (
-                    "diff --git a/src/payment.test.js b/src/payment.test.js\\n"
-                    "--- a/src/payment.test.js\\n+++ b/src/payment.test.js\\n"
-                    "@@ -1,0 +2 @@\\n"
-                    "+" + marker + "'known regression', () => {})\\n"
+                    "diff --git a/src/payment.test.js b/src/payment.test.js\n"
+                    "--- a/src/payment.test.js\n+++ b/src/payment.test.js\n"
+                    "@@ -1,0 +2 @@\n"
+                    "+" + marker + "'known regression', () => {})\n"
                 )
                 self.assertIn("TIG005", [item.rule_id for item in self.analyze(diff)])
 
