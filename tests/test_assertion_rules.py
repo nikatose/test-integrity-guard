@@ -35,6 +35,79 @@ class WeakenedAssertionTests(unittest.TestCase):
         )
         self.assertIn("weakened", message)
 
+    def test_jest_exact_match_weakened_to_truthy(self):
+        message = _weakening(
+            "expect(response.status).toBe(200)",
+            "expect(response.status).toBeTruthy()",
+        )
+        self.assertIn("toBeTruthy", message)
+
+    def test_vitest_strict_equality_weakened_to_equality(self):
+        message = _weakening(
+            "expect(result).toStrictEqual(expected)",
+            "expect(result).toEqual(expected)",
+        )
+        self.assertIn("toStrictEqual", message)
+
+    def test_jest_specific_throw_expectation_broadened(self):
+        message = _weakening(
+            "expect(run).toThrow(TypeError)",
+            "expect(run).toThrow()",
+        )
+        self.assertIn("specific expectation", message)
+
+    def test_jest_changed_received_expression_is_not_reported(self):
+        self.assertIsNone(
+            _weakening(
+                "expect(response.status).toBe(200)",
+                "expect(response.code).toBeTruthy()",
+            )
+        )
+
+    def test_jest_changed_expected_value_is_not_reported_as_same_matcher(self):
+        self.assertIsNone(
+            _weakening(
+                "expect(response.status).toBe(200)",
+                "expect(response.status).toBe(201)",
+            )
+        )
+
+    def test_analyzer_emits_tig004_instead_of_tig002_for_jest(self):
+        diff = (
+            "diff --git a/src/payment.test.ts b/src/payment.test.ts\n"
+            "--- a/src/payment.test.ts\n"
+            "+++ b/src/payment.test.ts\n"
+            "@@ -1 +1 @@\n"
+            "-expect(response.status).toBe(200)\n"
+            "+expect(response.status).toBeTruthy()\n"
+        )
+        findings = analyze_diff(parse_unified_diff(diff))
+        self.assertEqual([item.rule_id for item in findings], ["TIG004"])
+
+    def test_analyzer_emits_tig004_instead_of_tig002_for_vitest(self):
+        diff = (
+            "diff --git a/tests/payment.spec.js b/tests/payment.spec.js\n"
+            "--- a/tests/payment.spec.js\n"
+            "+++ b/tests/payment.spec.js\n"
+            "@@ -1 +1 @@\n"
+            "-expect(result).toStrictEqual(expected)\n"
+            "+expect(result).toEqual(expected)\n"
+        )
+        findings = analyze_diff(parse_unified_diff(diff))
+        self.assertEqual([item.rule_id for item in findings], ["TIG004"])
+
+    def test_analyzer_emits_tig004_instead_of_tig002_for_typed_throw(self):
+        diff = (
+            "diff --git a/tests/payment.test.ts b/tests/payment.test.ts\n"
+            "--- a/tests/payment.test.ts\n"
+            "+++ b/tests/payment.test.ts\n"
+            "@@ -1 +1 @@\n"
+            "-expect(run).toThrow(TypeError)\n"
+            "+expect(run).toThrow()\n"
+        )
+        findings = analyze_diff(parse_unified_diff(diff))
+        self.assertEqual([item.rule_id for item in findings], ["TIG004"])
+
     def test_analyzer_emits_tig004_instead_of_tig002(self):
         diff = (
             "diff --git a/tests/test_balance.py b/tests/test_balance.py\n"
