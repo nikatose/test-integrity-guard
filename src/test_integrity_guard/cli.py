@@ -31,6 +31,12 @@ def _parser() -> argparse.ArgumentParser:
         help="Path to a unified diff file, or '-' to read stdin (default).",
     )
     parser.add_argument(
+        "--fail-on",
+        choices=("none", "warning", "error"),
+        default="warning",
+        help="Exit with status 1 only when a finding meets this severity (default: warning).",
+    )
+    parser.add_argument(
         "--format",
         choices=("text", "json"),
         default="text",
@@ -81,7 +87,12 @@ def main(argv: list[str] | None = None) -> int:
     else:
         _render_text(findings, sys.stdout)
 
-    return 1 if findings else 0
+    severity_order = {"warning": 1, "error": 2}
+    threshold = severity_order.get(args.fail_on)
+    should_fail = threshold is not None and any(
+        severity_order.get(finding.severity, 0) >= threshold for finding in findings
+    )
+    return 1 if should_fail else 0
 
 
 if __name__ == "__main__":

@@ -49,6 +49,14 @@ Produce machine-readable output:
 git diff origin/main...HEAD | test-integrity-guard --format json
 ```
 
+Choose which finding severity should make the command fail:
+
+```bash
+git diff origin/main...HEAD | test-integrity-guard --fail-on error
+```
+
+`--fail-on` accepts `none`, `warning` (the default), or `error`. This is useful when a CI job should report lower-severity findings without failing the build.
+
 The command exits with:
 
 - `0` when no findings are detected;
