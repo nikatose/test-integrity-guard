@@ -732,5 +732,16 @@ class AnalyzeDiffTests(unittest.TestCase):
         )
         self.assertEqual(self.analyze(diff), [])
 
+    def test_reports_removed_rust_rstest_parameter_cases(self):
+        for attribute in ("case(10)", "values(10, 20)", "matrix([1, 2])"):
+            with self.subTest(attribute=attribute):
+                diff = (
+                    "diff --git a/tests/payment_test.rs b/tests/payment_test.rs\n"
+                    "--- a/tests/payment_test.rs\n+++ b/tests/payment_test.rs\n"
+                    "@@ -1 +0,0 @@\n"
+                    f"-    #[{attribute}]\n"
+                )
+                self.assertIn("TIG007", [item.rule_id for item in self.analyze(diff)])
+
 if __name__ == "__main__":
     unittest.main()
