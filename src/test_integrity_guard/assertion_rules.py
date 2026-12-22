@@ -148,7 +148,8 @@ def _weakening(old: str, new: str) -> str | None:
         old_parts = _split_call_arguments(old_args)
         new_parts = _split_call_arguments(new_args)
         if (
-            old_call.rsplit(".", 1)[0] == new_call.rsplit(".", 1)[0]
+            (old_call.rpartition(".")[0] if "." in old_call else "")
+            == (new_call.rpartition(".")[0] if "." in new_call else "")
             and len(old_parts) == 2
             and len(new_parts) == 1
             and old_parts[1] == new_parts[0]
