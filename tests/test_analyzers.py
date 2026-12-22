@@ -544,5 +544,24 @@ class AnalyzeDiffTests(unittest.TestCase):
         self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
 
 
+    def test_reports_phpunit_mark_test_skipped(self):
+        diff = (
+            "diff --git a/tests/PaymentTest.php b/tests/PaymentTest.php\n"
+            "--- a/tests/PaymentTest.php\n+++ b/tests/PaymentTest.php\n"
+            "@@ -1,0 +2 @@\n"
+            "+        $this->markTest" + "Skipped('database unavailable');\n"
+        )
+        self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
+
+    def test_ignores_phpunit_skip_call_in_production_file(self):
+        diff = (
+            "diff --git a/src/Payment.php b/src/Payment.php\n"
+            "--- a/src/Payment.php\n+++ b/src/Payment.php\n"
+            "@@ -1,0 +2 @@\n"
+            "+        $this->markTest" + "Skipped('not a test file');\n"
+        )
+        self.assertEqual(self.analyze(diff), [])
+
+
 if __name__ == "__main__":
     unittest.main()
