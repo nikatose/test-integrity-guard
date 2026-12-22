@@ -44,6 +44,7 @@ _ASSERTION = re.compile(
     r"\bAssert\.(?:AreEqual|AreNotEqual|IsTrue|IsFalse|That|Throws|Equal|NotEqual|"
     r"True|False|Null|NotNull|Same|NotSame|Contains|DoesNotContain|All)\s*\(|"
     r"\bCollectionAssert\.(?:AreEqual|Contains|DoesNotContain)\s*\(|"
+    r"\$this->expectException[A-Za-z]*\s*\(|"
     r"\bpytest\.(?:raises|warns|deprecated_call)\s*\("
 )
 _SKIP = re.compile(
