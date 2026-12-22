@@ -33,6 +33,23 @@ _JUNIT_THROWS = re.compile(
     r"^(\s*(?:(?:Assertions|Assert)\.)?assertThrows)\(\s*"
     r"([A-Za-z_$][A-Za-z0-9_$.]*)(\.class|::class\.java)(\s*,.*)\)\s*;?\s*$"
 )
+_CSHARP_EQUAL = re.compile(
+    r"^(\s*Assert\.)(?:Equal|AreEqual)\((.*)\)\s*;?\s*$"
+)
+_CSHARP_NOT_NULL = re.compile(
+    r"^(\s*Assert\.)(?:NotNull|IsNotNull)\((.*)\)\s*;?\s*$"
+)
+_CSHARP_THROWS = re.compile(
+    r"^(\s*Assert\.)(Throws|ThrowsAsync|ThrowsException|ThrowsExceptionAsync)"
+    r"<([A-Za-z_][A-Za-z0-9_.]*)>\((.*)\)\s*;?\s*$"
+)
+_NUNIT_EQUAL = re.compile(
+    r"^(\s*Assert\.That)\((.*),\s*Is\.EqualTo\((.*)\)\)\s*;?\s*$"
+)
+_NUNIT_NOT_NULL = re.compile(
+    r"^(\s*Assert\.That)\((.*),\s*Is\.Not\.Null\)\s*;?\s*$"
+)
+
 _KOTLIN_THROWS = re.compile(
     r"^(\s*(?:(?:Assertions|Assert)\.)?assertThrows)<([A-Za-z_$][A-Za-z0-9_$.]*)>\s*\{(.*)\}\s*$"
 )
@@ -187,6 +204,46 @@ def _weakening(old: str, new: str) -> str | None:
             return (
                 f"Kotlin JUnit assertThrows expectation was broadened from "
                 f"{old_type} to {new_type}."
+            )
+
+    old_cs = _CSHARP_EQUAL.match(old)
+    new_cs = _CSHARP_NOT_NULL.match(new)
+    if old_cs and new_cs:
+        old_prefix, old_args = old_cs.groups()
+        new_prefix, new_args = new_cs.groups()
+        old_parts = _split_call_arguments(old_args)
+        new_parts = _split_call_arguments(new_args)
+        if (
+            old_prefix == new_prefix
+            and len(old_parts) == 2
+            and len(new_parts) == 1
+            and old_parts[1] == new_parts[0]
+        ):
+            return "C# equality assertion was weakened to a non-null check."
+
+    old_nunit = _NUNIT_EQUAL.match(old)
+    new_nunit = _NUNIT_NOT_NULL.match(new)
+    if old_nunit and new_nunit:
+        old_call, old_actual, _old_expected = old_nunit.groups()
+        new_call, new_actual = new_nunit.groups()
+        if old_call == new_call and old_actual.strip() == new_actual.strip():
+            return "NUnit equality constraint was weakened to a non-null constraint."
+
+    old_cs_throws = _CSHARP_THROWS.match(old)
+    new_cs_throws = _CSHARP_THROWS.match(new)
+    if old_cs_throws and new_cs_throws:
+        old_prefix, old_method, old_type, old_args = old_cs_throws.groups()
+        new_prefix, new_method, new_type, new_args = new_cs_throws.groups()
+        if (
+            old_prefix == new_prefix
+            and old_method == new_method
+            and old_args == new_args
+            and old_type.rsplit(".", 1)[-1] not in {"Exception", "System.Exception"}
+            and new_type.rsplit(".", 1)[-1] in {"Exception", "System.Exception"}
+        ):
+            return (
+                f"C# {old_method} expectation was broadened "
+                f"from {old_type} to {new_type}."
             )
 
     return None
