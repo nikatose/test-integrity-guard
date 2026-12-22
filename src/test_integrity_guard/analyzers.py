@@ -58,7 +58,7 @@ _XFAIL = re.compile(
     r"@unittest\.expectedFailure\b|\b(?:test|it)\.failing\s*\("
 )
 _FOCUSED = re.compile(r"\b(?:f(?:it|describe)|(?:it|specify|describe|context|suite)\.only|test\.(?:concurrent\.)?only)\s*\(")
-_TEST_DIRS = {"test", "tests", "__tests__"}
+_TEST_DIRS = {"test", "tests", "__tests__", "spec"}
 _TEST_SUFFIXES = {
     ".test.js", ".test.jsx", ".test.ts", ".test.tsx",
     ".spec.js", ".spec.jsx", ".spec.ts", ".spec.tsx",
