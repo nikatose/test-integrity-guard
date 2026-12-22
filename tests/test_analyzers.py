@@ -337,6 +337,42 @@ class AnalyzeDiffTests(unittest.TestCase):
         )
         self.assertIn("TIG007", [item.rule_id for item in self.analyze(diff)])
 
+    def test_reports_removed_nunit_test_case(self):
+        diff = (
+            "diff --git a/tests/PaymentTests.cs b/tests/PaymentTests.cs\n"
+            "--- a/tests/PaymentTests.cs\n+++ b/tests/PaymentTests.cs\n"
+            "@@ -1 +0,0 @@\n"
+            '-    [TestCase(10)]' + "\n"
+        )
+        self.assertIn("TIG007", [item.rule_id for item in self.analyze(diff)])
+
+    def test_reports_removed_nunit_test_case_source(self):
+        diff = (
+            "diff --git a/tests/PaymentTests.cs b/tests/PaymentTests.cs\n"
+            "--- a/tests/PaymentTests.cs\n+++ b/tests/PaymentTests.cs\n"
+            "@@ -1 +0,0 @@\n"
+            '-    [TestCaseSource(nameof(Cases))]' + "\n"
+        )
+        self.assertIn("TIG007", [item.rule_id for item in self.analyze(diff)])
+
+    def test_reports_removed_mstest_data_row(self):
+        diff = (
+            "diff --git a/tests/PaymentTests.cs b/tests/PaymentTests.cs\n"
+            "--- a/tests/PaymentTests.cs\n+++ b/tests/PaymentTests.cs\n"
+            "@@ -1 +0,0 @@\n"
+            '-    [DataRow(10)]' + "\n"
+        )
+        self.assertIn("TIG007", [item.rule_id for item in self.analyze(diff)])
+
+    def test_reports_removed_mstest_dynamic_data(self):
+        diff = (
+            "diff --git a/tests/PaymentTests.cs b/tests/PaymentTests.cs\n"
+            "--- a/tests/PaymentTests.cs\n+++ b/tests/PaymentTests.cs\n"
+            "@@ -1 +0,0 @@\n"
+            '-    [DynamicData(nameof(Cases))]' + "\n"
+        )
+        self.assertIn("TIG007", [item.rule_id for item in self.analyze(diff)])
+
     def test_ignores_parameterization_in_non_test_file(self):
         diff = (
             "diff --git a/src/payment.py b/src/payment.py\n"
