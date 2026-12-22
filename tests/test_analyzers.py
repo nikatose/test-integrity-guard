@@ -131,7 +131,7 @@ class AnalyzeDiffTests(unittest.TestCase):
             "test_payment.py", "payment_test.py", "payment.test.ts",
             "payment.spec.tsx", "spec/payment_spec.rb",
             "packages/api/__tests__/payment.js", "pkg/foo_test.go",
-            "src/PaymentTest.php", "src/worker.test.mjs",
+            "src/PaymentTest.php", "src/PaymentTest.java", "src/worker.test.mjs",
             "src/worker.spec.cts",
         )
         for path in paths:
@@ -174,6 +174,15 @@ class AnalyzeDiffTests(unittest.TestCase):
             "-    assert amount > 0\n"
         )
         self.assertIn("TIG002", [item.rule_id for item in self.analyze(diff)])
+
+    def test_lowercase_java_test_suffix_is_not_assumed(self):
+        diff = (
+            "diff --git a/src/paymenttest.java b/src/paymenttest.java\\n"
+            "--- a/src/paymenttest.java\\n+++ b/src/paymenttest.java\\n"
+            "@@ -1 +0,0 @@\\n"
+            "-    assert amount > 0\\n"
+        )
+        self.assertEqual(self.analyze(diff), [])
 
     def test_lowercase_php_test_suffix_is_not_assumed(self):
         diff = (
