@@ -258,15 +258,19 @@ def _weakening(old: str, new: str) -> str | None:
 def find_weakened_assertions(
     deleted: list[DiffLine], added: list[DiffLine]
 ) -> list[tuple[DiffLine, DiffLine, str]]:
-    """Pair changed assertion lines only when they belong to the same diff hunk."""
+    """Pair changed assertion lines only within the same file and diff hunk."""
+    deleted_by_hunk: dict[tuple[str, int | None], list[tuple[int, DiffLine]]] = {}
+    for index, old_line in enumerate(deleted):
+        key = (old_line.path, old_line.hunk_id)
+        deleted_by_hunk.setdefault(key, []).append((index, old_line))
+
     findings: list[tuple[DiffLine, DiffLine, str]] = []
     used_deleted: set[int] = set()
 
     for new_line in added:
-        for index, old_line in enumerate(deleted):
-            if index in used_deleted or old_line.path != new_line.path:
-                continue
-            if old_line.hunk_id != new_line.hunk_id:
+        candidates = deleted_by_hunk.get((new_line.path, new_line.hunk_id), ())
+        for index, old_line in candidates:
+            if index in used_deleted:
                 continue
             explanation = _weakening(old_line.content, new_line.content)
             if explanation:
