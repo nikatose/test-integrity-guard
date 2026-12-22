@@ -15,11 +15,11 @@ class UnittestRaisesRegexWeakeningTests(unittest.TestCase):
 
     def test_analyzer_emits_tig004(self):
         diff = (
-            "diff --git a/tests/test_payment.py b/tests/test_payment.py\\n"
-            "--- a/tests/test_payment.py\\n+++ b/tests/test_payment.py\\n"
-            "@@ -1 +1 @@\\n"
-            '-with self.assertRaisesRegex(ValueError, "invalid"):\\n'
-            "+with self.assertRaises(ValueError):\\n"
+            "diff --git a/tests/test_payment.py b/tests/test_payment.py\n"
+            "--- a/tests/test_payment.py\n+++ b/tests/test_payment.py\n"
+            "@@ -1 +1 @@\n"
+            '-with self.assertRaisesRegex(ValueError, "invalid"):\n'
+            "+with self.assertRaises(ValueError):\n"
         )
         findings = analyze_diff(parse_unified_diff(diff))
         self.assertEqual([item.rule_id for item in findings], ["TIG004"])
