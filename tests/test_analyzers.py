@@ -567,19 +567,19 @@ class AnalyzeDiffTests(unittest.TestCase):
         for call in ("test.todo", "it.todo"):
             with self.subTest(call=call):
                 diff = (
-                    "diff --git a/src/payment.test.js b/src/payment.test.js\\n"
-                    "--- a/src/payment.test.js\\n+++ b/src/payment.test.js\\n"
-                    "@@ -1,0 +2 @@\\n"
-                    f"+{call}('implement this test later')\\n"
+                    "diff --git a/src/payment.test.js b/src/payment.test.js\n"
+                    "--- a/src/payment.test.js\n+++ b/src/payment.test.js\n"
+                    "@@ -1,0 +2 @@\n"
+                    f"+{call}('implement this test later')\n"
                 )
                 self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
 
     def test_reports_mocha_runtime_skip(self):
         diff = (
-            "diff --git a/tests/payment.spec.js b/tests/payment.spec.js\\n"
-            "--- a/tests/payment.spec.js\\n+++ b/tests/payment.spec.js\\n"
-            "@@ -1,0 +2 @@\\n"
-            "+        this.skip()\\n"
+            "diff --git a/tests/payment.spec.js b/tests/payment.spec.js\n"
+            "--- a/tests/payment.spec.js\n+++ b/tests/payment.spec.js\n"
+            "@@ -1,0 +2 @@\n"
+            "+        this.skip()\n"
         )
         self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
 
