@@ -91,9 +91,9 @@ new file mode 100644
 
     def test_handles_deleted_file_with_quoted_utf8_path(self):
         diff = (
-            'diff --git "a/tests/test caf\303\251 payment.py" "b/tests/test caf\303\251 payment.py"\n'
+            'diff --git "a/tests/test caf\\303\\251 payment.py" "b/tests/test caf\\303\\251 payment.py"\n'
             'deleted file mode 100644\n'
-            '--- "a/tests/test caf\303\251 payment.py"\n'
+            '--- "a/tests/test caf\\303\\251 payment.py"\n'
             '+++ /dev/null\n'
             '@@ -1 +0,0 @@\n'
             '-def test_payment():\n'
