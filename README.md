@@ -49,6 +49,8 @@ Produce machine-readable output:
 git diff origin/main...HEAD | test-integrity-guard --format json
 ```
 
+The JSON response includes the full `findings` array and a `summary` with total counts grouped by rule ID and severity (`by_rule` and `by_severity`). Empty groups are returned as empty objects.
+
 Choose which finding severity should make the command fail:
 
 ```bash

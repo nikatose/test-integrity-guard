@@ -75,11 +75,21 @@ def main(argv: list[str] | None = None) -> int:
     findings = analyze_diff(parse_unified_diff(diff_text))
 
     if args.format == "json":
+        by_rule: dict[str, int] = {}
+        by_severity: dict[str, int] = {}
+        for finding in findings:
+            by_rule[finding.rule_id] = by_rule.get(finding.rule_id, 0) + 1
+            by_severity[finding.severity] = by_severity.get(finding.severity, 0) + 1
+
         print(
             json.dumps(
                 {
                     "findings": [finding.to_dict() for finding in findings],
-                    "summary": {"total": len(findings)},
+                    "summary": {
+                        "total": len(findings),
+                        "by_rule": dict(sorted(by_rule.items())),
+                        "by_severity": dict(sorted(by_severity.items())),
+                    },
                 },
                 indent=2,
             )
