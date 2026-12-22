@@ -8,10 +8,10 @@ from collections.abc import Iterable, Iterator
 
 from .models import DiffLine
 
-_HUNK_RE = re.compile(r"^@@ -(\\d+)(?:,\\d+)? \\+(\\d+)(?:,\\d+)? @@")
+_HUNK_RE = re.compile(r"^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@")
 # Match each Git path token independently. A plain (.+) (.+) split is
 # ambiguous when either quoted path contains spaces.
-_DIFF_HEADER_RE = re.compile(r'^diff --git ("(?:\\\\.|[^"\\\\])*"|\\S+) ("(?:\\\\.|[^"\\\\])*"|\\S+)$')
+_DIFF_HEADER_RE = re.compile(r'^diff --git ("(?:\\.|[^"\\])*"|\S+) ("(?:\\.|[^"\\])*"|\S+)$')
 
 
 def _decode_path(raw_path: str, prefix: str) -> str | None:
