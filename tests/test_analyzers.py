@@ -689,28 +689,28 @@ class AnalyzeDiffTests(unittest.TestCase):
     def test_reports_removed_unittest_subtest_case(self):
         marker = "self." + "subTest("
         diff = (
-            "diff --git a/tests/test_payment.py b/tests/test_payment.py\\n"
-            "--- a/tests/test_payment.py\\n+++ b/tests/test_payment.py\\n"
-            "@@ -1 +0,0 @@\\n"
-            "-        with " + marker + "amount=10):\\n"
+            "diff --git a/tests/test_payment.py b/tests/test_payment.py\n"
+            "--- a/tests/test_payment.py\n+++ b/tests/test_payment.py\n"
+            "@@ -1 +0,0 @@\n"
+            "-        with " + marker + "amount=10):\n"
         )
         self.assertIn("TIG007", [item.rule_id for item in self.analyze(diff)])
 
     def test_reports_removed_junit_nested_container(self):
         diff = (
-            "diff --git a/src/PaymentTest.java b/src/PaymentTest.java\\n"
-            "--- a/src/PaymentTest.java\\n+++ b/src/PaymentTest.java\\n"
-            "@@ -1 +0,0 @@\\n"
-            "-    @Nested\\n"
+            "diff --git a/src/PaymentTest.java b/src/PaymentTest.java\n"
+            "--- a/src/PaymentTest.java\n+++ b/src/PaymentTest.java\n"
+            "@@ -1 +0,0 @@\n"
+            "-    @Nested\n"
         )
         self.assertIn("TIG001", [item.rule_id for item in self.analyze(diff)])
 
     def test_reports_removed_kotlin_nested_container(self):
         diff = (
-            "diff --git a/src/PaymentTest.kt b/src/PaymentTest.kt\\n"
-            "--- a/src/PaymentTest.kt\\n+++ b/src/PaymentTest.kt\\n"
-            "@@ -1 +0,0 @@\\n"
-            "-    @Nested\\n"
+            "diff --git a/src/PaymentTest.kt b/src/PaymentTest.kt\n"
+            "--- a/src/PaymentTest.kt\n+++ b/src/PaymentTest.kt\n"
+            "@@ -1 +0,0 @@\n"
+            "-    @Nested\n"
         )
         self.assertIn("TIG001", [item.rule_id for item in self.analyze(diff)])
 
