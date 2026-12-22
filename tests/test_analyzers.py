@@ -438,16 +438,16 @@ class AnalyzeDiffTests(unittest.TestCase):
         )
         self.assertIn("TIG002", [item.rule_id for item in self.analyze(diff)])
 
-    def test_lowercase_java_test_suffix_is_recognized(self):
+    def test_lowercase_java_test_suffix_is_not_assumed(self):
         diff = (
             "diff --git a/src/payment.java b/src/payment.java\n"
             "--- a/src/payment.java\n+++ b/src/payment.java\n"
             "@@ -1 +0,0 @@\n"
             "-    assert amount > 0\n"
         )
-        self.assertIn("TIG002", [item.rule_id for item in self.analyze(diff)])
+        self.assertEqual(self.analyze(diff), [])
 
-    def test_lowercase_php_test_suffix_is_recognized(self):
+    def test_lowercase_php_test_suffix_is_not_assumed(self):
         diff = (
             "diff --git a/src/payment.php b/src/payment.php\n"
             "--- a/src/payment.php\n+++ b/src/payment.php\n"
