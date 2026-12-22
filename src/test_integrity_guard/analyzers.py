@@ -21,8 +21,7 @@ _TEST_DEFINITION = re.compile(
     r"@\s*(?:Test|ParameterizedTest|RepeatedTest|TestFactory|TestTemplate|Nested)\b)"
 )
 _PHP_TEST_DEFINITION = re.compile(
-    r"^\s*(?:public\s+)?function\s+test[A-Za-z0-9_]*\s*\(|"
-    r"^\s*#\[\s*Test\s*\]"
+    r"^\s*(?:public\s+)?function\s+test[A-Za-z0-9_]*\s*\("
 )
 _ASSERTION = re.compile(
     r"\bassert\b|"
