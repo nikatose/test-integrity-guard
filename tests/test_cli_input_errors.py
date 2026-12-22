@@ -11,7 +11,7 @@ class CliInputErrorTests(unittest.TestCase):
     def test_invalid_utf8_diff_file_returns_two_without_stdout(self):
         with tempfile.TemporaryDirectory() as directory:
             diff_path = Path(directory) / "invalid.patch"
-            diff_path.write_bytes(b"\\xff\\xfe")
+            diff_path.write_bytes(b"\xff\xfe")
             output = io.StringIO()
             errors = io.StringIO()
             with redirect_stdout(output), redirect_stderr(errors):
