@@ -306,6 +306,46 @@ class AnalyzeDiffTests(unittest.TestCase):
         )
         self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
 
+
+    def test_reports_removed_pytest_parameterization(self):
+        marker = "@pytest.mark." + "parametrize"
+        diff = (
+            "diff --git a/tests/test_payment.py b/tests/test_payment.py\n"
+            "--- a/tests/test_payment.py\n+++ b/tests/test_payment.py\n"
+            "@@ -1 +0,0 @@\n"
+            f"-{marker}('amount', [10, 20, 30])\n"
+        )
+        self.assertIn("TIG007", [item.rule_id for item in self.analyze(diff)])
+
+    def test_reports_removed_junit_data_source(self):
+        marker = "@Csv" + "Source"
+        diff = (
+            "diff --git a/src/PaymentTest.java b/src/PaymentTest.java\n"
+            "--- a/src/PaymentTest.java\n+++ b/src/PaymentTest.java\n"
+            "@@ -1 +0,0 @@\n"
+            "-    " + marker + "({\"10\", \"20\"})\n"
+        )
+        self.assertIn("TIG007", [item.rule_id for item in self.analyze(diff)])
+
+    def test_reports_removed_xunit_inline_data(self):
+        marker = "[Inline" + "Data("
+        diff = (
+            "diff --git a/tests/PaymentTests.cs b/tests/PaymentTests.cs\n"
+            "--- a/tests/PaymentTests.cs\n+++ b/tests/PaymentTests.cs\n"
+            "@@ -1 +0,0 @@\n"
+            "-    " + marker + "10)]\n"
+        )
+        self.assertIn("TIG007", [item.rule_id for item in self.analyze(diff)])
+
+    def test_ignores_parameterization_in_non_test_file(self):
+        diff = (
+            "diff --git a/src/payment.py b/src/payment.py\n"
+            "--- a/src/payment.py\n+++ b/src/payment.py\n"
+            "@@ -1 +0,0 @@\n"
+            "-@pytest.mark." + "parametrize('amount', [10, 20])\n"
+        )
+        self.assertEqual(self.analyze(diff), [])
+
     def test_clean_change_has_no_findings(self):
         findings = self.analyze(
             "diff --git a/app.py b/app.py\n"
