@@ -7,12 +7,12 @@ Test Integrity Guard is a local-first, deterministic analyzer for unified Git di
 - **TIG001** — a recognized test definition was removed (Python, JavaScript, Go, Ruby, Rust, C#, or Kotlin).
 - **TIG002** — a recognized assertion or expected-exception check was removed (including common Jest/RSpec expectations, Go testing methods, and JUnit assertions).
 - **TIG003** — a test skip/ignore marker or skip call was introduced (including Rust `#[ignore]`, JavaScript `xit`/`xdescribe`, and xUnit `Skip` attributes).
-- **TIG004** — a recognized assertion was weakened, including strict-to-inclusive comparisons, broader expected exceptions, and selected Jest/Vitest and JUnit matcher weakenings.
+- **TIG004** — a recognized assertion was weakened, including strict-to-inclusive comparisons, broader expected exceptions, and selected Jest/Vitest, JUnit, xUnit, NUnit, and MSTest matcher weakenings.
 - **TIG005** — a test was marked as an expected failure with a recognized pytest or unittest marker/call.
 - **TIG006** — a focused-test modifier such as `test.only()` or `describe.only()` was introduced, potentially excluding other tests from the run.
 - **TIG007** — a parameterized test case or data-source marker was removed (pytest, JUnit, or xUnit patterns).
 
-TIG004 and TIG005 deliberately cover narrow sets of patterns. They do not try to infer arbitrary language semantics or decide whether a test is correct. Jest and Vitest share matcher syntax, and JUnit provides similar assertion APIs for Java and Kotlin, so TIG004 recognizes a limited set of patterns in these frameworks. Findings are review signals, not proof of tampering.
+TIG004 and TIG005 deliberately cover narrow sets of patterns. They do not try to infer arbitrary language semantics or decide whether a test is correct. Jest and Vitest share matcher syntax, JUnit provides similar assertion APIs for Java and Kotlin, and common .NET test frameworks expose comparable assertion methods, so TIG004 recognizes a limited set of patterns in these frameworks. Findings are review signals, not proof of tampering.
 
 The scanner applies these rules only to paths that follow recognized test-file conventions: Python `test_*.py` and `*_test.py`; Go `*_test.go`; Rust `*_test.rs`; C# `*Tests.cs`; Kotlin `*Test.kt`; Java `*Test.java`; Ruby `*_spec.rb`; PHP `*Test.php`; JavaScript/TypeScript `.test.*` and `.spec.*` files (including ESM and CommonJS variants); and files inside `test`, `tests`, or `__tests__` directories. Unusual project layouts may need additional conventions.
 
