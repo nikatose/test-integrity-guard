@@ -58,6 +58,7 @@ _PARAMETERIZED_CASE = re.compile(
     r"\bself\.subTest\s*\(|"
     r"\[\s*(?:InlineData|MemberData|ClassData|TestCase|TestCaseSource|DataRow|DynamicData)\s*\("
 )
+_PHP_DATA_PROVIDER = re.compile(r"^\s*#\[\s*DataProvider(?:External)?\s*\(")
 _XFAIL = re.compile(
     r"@pytest\.mark\.xfail\b|\bpytest\.xfail\s*\(|"
     r"@unittest\.expectedFailure\b|\b(?:test|it)\.failing\s*\("
@@ -194,7 +195,9 @@ def _is_comment_line(path: str, content: str) -> bool:
     if suffix in {".py", ".rb", ".sh", ".yml", ".yaml"}:
         return stripped.startswith("#")
     if suffix == ".php":
-        return stripped.startswith(("#", "//", "/*", "*"))
+        return stripped.startswith(("//", "/*", "*")) or (
+            stripped.startswith("#") and not stripped.startswith("#[")
+        )
     if suffix in {
         ".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".mts", ".cts",
         ".go", ".rs", ".java", ".kt", ".cs",
@@ -229,7 +232,10 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
         )
 
     for item in changed:
-        if item.kind == "delete" and _PARAMETERIZED_CASE.search(_without_quoted_strings(item.content)):
+        if item.kind == "delete" and (
+            _PARAMETERIZED_CASE.search(_without_quoted_strings(item.content))
+            or _PHP_DATA_PROVIDER.search(item.content)
+        ):
             findings.append(
                 Finding(
                     rule_id="TIG007",
