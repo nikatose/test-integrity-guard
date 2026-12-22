@@ -124,5 +124,23 @@ class WeakenedAssertionMatchingTests(unittest.TestCase):
         self.assertEqual(len(findings), 1)
         self.assertIn("Strict comparison >", findings[0][2])
 
+    def test_multiline_javascript_template_does_not_close_expect_call(self):
+        tick = chr(96)
+        deleted = [
+            DiffLine("src/payment.test.js", "delete", "expect(", old_line=1, hunk_id=0),
+            DiffLine("src/payment.test.js", "delete", "  [payment.status, " + tick + "text ) ] }", old_line=2, hunk_id=0),
+            DiffLine("src/payment.test.js", "delete", "still inside template" + tick + "],", old_line=3, hunk_id=0),
+            DiffLine("src/payment.test.js", "delete", ").toBe(200);", old_line=4, hunk_id=0),
+        ]
+        added = [
+            DiffLine("src/payment.test.js", "add", "expect(", new_line=1, hunk_id=0),
+            DiffLine("src/payment.test.js", "add", "  [payment.status, " + tick + "text ) ] }", new_line=2, hunk_id=0),
+            DiffLine("src/payment.test.js", "add", "still inside template" + tick + "],", new_line=3, hunk_id=0),
+            DiffLine("src/payment.test.js", "add", ").toBeTruthy();", new_line=4, hunk_id=0),
+        ]
+        findings = find_weakened_assertions(deleted, added)
+        self.assertEqual(len(findings), 1)
+        self.assertIn("toBe with an expected value", findings[0][2])
+
 if __name__ == "__main__":
     unittest.main()
