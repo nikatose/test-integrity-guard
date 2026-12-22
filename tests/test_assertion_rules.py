@@ -72,6 +72,74 @@ class WeakenedAssertionTests(unittest.TestCase):
             )
         )
 
+    def test_junit_assert_equals_weakened_to_not_null(self):
+        message = _weakening(
+            "assertEquals(200, response.status())",
+            "assertNotNull(response.status())",
+        )
+        self.assertIn("assertNotNull", message)
+
+    def test_junit_qualified_assertion_is_detected(self):
+        message = _weakening(
+            "Assertions.assertEquals(expected, actual)",
+            "Assertions.assertNotNull(actual)",
+        )
+        self.assertIn("assertNotNull", message)
+
+    def test_junit_typed_exception_broadened(self):
+        message = _weakening(
+            "assertThrows(IllegalArgumentException.class, () -> service.run())",
+            "assertThrows(Exception.class, () -> service.run())",
+        )
+        self.assertIn("broadened", message)
+
+    def test_kotlin_junit_typed_exception_broadened(self):
+        message = _weakening(
+            "Assertions.assertThrows(IllegalArgumentException::class.java, executable)",
+            "Assertions.assertThrows(Exception::class.java, executable)",
+        )
+        self.assertIn("broadened", message)
+
+    def test_junit_changed_actual_expression_is_not_reported(self):
+        self.assertIsNone(
+            _weakening(
+                "assertEquals(200, response.status())",
+                "assertNotNull(response.code())",
+            )
+        )
+
+    def test_junit_changed_executable_is_not_reported(self):
+        self.assertIsNone(
+            _weakening(
+                "assertThrows(IllegalArgumentException.class, () -> service.run())",
+                "assertThrows(Exception.class, () -> service.stop())",
+            )
+        )
+
+    def test_analyzer_emits_tig004_for_junit_java(self):
+        diff = (
+            "diff --git a/src/test/java/PaymentTest.java b/src/test/java/PaymentTest.java\n"
+            "--- a/src/test/java/PaymentTest.java\n"
+            "+++ b/src/test/java/PaymentTest.java\n"
+            "@@ -1 +1 @@\n"
+            "-assertEquals(200, response.status())\n"
+            "+assertNotNull(response.status())\n"
+        )
+        findings = analyze_diff(parse_unified_diff(diff))
+        self.assertEqual([item.rule_id for item in findings], ["TIG004"])
+
+    def test_analyzer_emits_tig004_for_junit_kotlin(self):
+        diff = (
+            "diff --git a/src/test/kotlin/PaymentTest.kt b/src/test/kotlin/PaymentTest.kt\n"
+            "--- a/src/test/kotlin/PaymentTest.kt\n"
+            "+++ b/src/test/kotlin/PaymentTest.kt\n"
+            "@@ -1 +1 @@\n"
+            "-assertThrows<IllegalArgumentException> { service.run() }\n"
+            "+assertThrows<Exception> { service.run() }\n"
+        )
+        findings = analyze_diff(parse_unified_diff(diff))
+        self.assertEqual([item.rule_id for item in findings], ["TIG004"])
+
     def test_analyzer_emits_tig004_instead_of_tig002_for_jest(self):
         diff = (
             "diff --git a/src/payment.test.ts b/src/payment.test.ts\n"
@@ -108,7 +176,7 @@ class WeakenedAssertionTests(unittest.TestCase):
         findings = analyze_diff(parse_unified_diff(diff))
         self.assertEqual([item.rule_id for item in findings], ["TIG004"])
 
-    def test_analyzer_emits_tig004_instead_of_tig002(self):
+    def test_analyzer_emits_tig004_instead_of_tig002_for_python(self):
         diff = (
             "diff --git a/tests/test_balance.py b/tests/test_balance.py\n"
             "--- a/tests/test_balance.py\n"
