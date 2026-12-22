@@ -16,7 +16,9 @@ _TEST_DEFINITION = re.compile(
     r"(?:it|test|describe|suite)(?:\.(?:only|skip))?\s*\(|"
     r"""(?:it|specify|describe)\s+['"]""" + r"|"
     r"#\[\s*(?:(?:tokio)::)?test\s*\]|"
-    r"fn\s+test_[A-Za-z0-9_]*\s*\()"
+    r"fn\s+test_[A-Za-z0-9_]*\s*\(|"
+    r"\[\s*(?:Fact|Theory|Test|TestCase|TestMethod)\s*\]|"
+    r"@\s*(?:Test|ParameterizedTest|RepeatedTest|TestFactory|TestTemplate)\b)"
 )
 _ASSERTION = re.compile(
     r"\bassert\b|"
@@ -60,7 +62,7 @@ def _is_test_path(path: str) -> bool:
         return True
     if filename.endswith(("_test.py", "_test.go", "_spec.rb", "_test.rs")):
         return True
-    if raw_filename.endswith(("Test.php", "Test.java")):
+    if raw_filename.endswith(("Test.php", "Test.java", "Test.kt")):
         return True
     return any(filename.endswith(suffix) for suffix in _TEST_SUFFIXES) or (
         stem.endswith(".test") or stem.endswith(".spec")
