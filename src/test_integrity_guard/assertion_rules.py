@@ -137,8 +137,8 @@ def _weakening(old: str, new: str) -> str | None:
             old_call.strip().endswith("assertRaisesRegex")
             and new_call.strip().endswith("assertRaises")
             and old_exception == new_exception
-            and re.fullmatch(r"\\s*,\\s*(?:r|u|f|fr|rf)?(['\"]).*?\\1\\s*\\)", old_rest, re.DOTALL)
-            and new_rest.strip() == ")"
+            and re.fullmatch(r"""\s*,\s*(?:r|u|f|fr|rf)?(['"]).*?\1\):\s*$""", old_rest, re.DOTALL)
+            and new_rest.strip() == "):"
         ):
             return "unittest assertRaisesRegex message matching was removed."
 
