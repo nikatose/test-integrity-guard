@@ -213,6 +213,63 @@ def _without_quoted_strings(content: str, path: str = "") -> str:
     return code[:min(positions)] if positions else code
 
 
+
+def _mask_multiline_literals(
+    lines: list[DiffLine],
+) -> dict[tuple[DiffLine, str], str]:
+    """Mask multiline Python strings and JavaScript template literals per diff side."""
+    groups: dict[tuple[str, int | None], list[DiffLine]] = {}
+    for item in lines:
+        groups.setdefault((item.path, item.hunk_id), []).append(item)
+
+    masked: dict[tuple[DiffLine, str], str] = {}
+    for (path, _), group in groups.items():
+        suffix = PurePosixPath(path.lower()).suffix
+        if suffix == ".py":
+            delimiters = ("'''", '"""')
+        elif suffix in {".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".mts", ".cts"}:
+            delimiters = (chr(96),)
+        else:
+            continue
+
+        for side in ("delete", "add"):
+            active: str | None = None
+            for item in group:
+                if item.kind not in {"context", side}:
+                    continue
+                content = item.content
+                output: list[str] = []
+                index = 0
+                while index < len(content):
+                    if active is not None:
+                        if content.startswith(active, index):
+                            output.extend(" " for _ in active)
+                            index += len(active)
+                            active = None
+                        else:
+                            output.append(" ")
+                            index += 1
+                        continue
+
+                    delimiter = next(
+                        (
+                            candidate for candidate in delimiters
+                            if content.startswith(candidate, index)
+                            and (index == 0 or content[index - 1] != chr(92))
+                        ),
+                        None,
+                    )
+                    if delimiter is not None:
+                        active = delimiter
+                        output.extend(" " for _ in delimiter)
+                        index += len(delimiter)
+                    else:
+                        output.append(content[index])
+                        index += 1
+                masked[(item, side)] = "".join(output)
+    return masked
+
+
 def _is_comment_line(path: str, content: str) -> bool:
     """Return whether a changed source line is a full-line comment."""
     suffix = PurePosixPath(path.lower()).suffix

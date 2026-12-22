@@ -47,5 +47,36 @@ class AnalyzerLexicalFalsePositiveTests(unittest.TestCase):
         self.assertEqual([item.rule_id for item in findings], ["TIG003"])
 
 
+    def test_ignores_skip_signal_inside_multiline_python_string(self):
+        signal = "pytest" + ".skip"
+        diff = (
+            "diff --git a/tests/test_payment.py b/tests/test_payment.py\n"
+            "--- a/tests/test_payment.py\n+++ b/tests/test_payment.py\n"
+            "@@ -0,0 +1,4 @@\n"
+            '+message = """\n'
+            f"+{signal}('documentation only')\n"
+            '+"""\n'
+            f"+{signal}('real skip')\n"
+        )
+        findings = analyze_diff(parse_unified_diff(diff))
+        self.assertEqual([item.rule_id for item in findings], ["TIG003"])
+        self.assertEqual(findings[0].line, 4)
+
+    def test_ignores_skip_signal_inside_multiline_javascript_template(self):
+        signal = "test" + ".skip"
+        diff = (
+            "diff --git a/src/payment.test.js b/src/payment.test.js\n"
+            "--- a/src/payment.test.js\n+++ b/src/payment.test.js\n"
+            "@@ -0,0 +1,4 @@\n"
+            "+const docs = " + chr(96) + "\n"
+            f"+{signal}('documentation only')\n"
+            "+" + chr(96) + ";\n"
+            f"+{signal}('real skip', () => {{}});\n"
+        )
+        findings = analyze_diff(parse_unified_diff(diff))
+        self.assertEqual([item.rule_id for item in findings], ["TIG003"])
+        self.assertEqual(findings[0].line, 4)
+
+
 if __name__ == "__main__":
     unittest.main()
