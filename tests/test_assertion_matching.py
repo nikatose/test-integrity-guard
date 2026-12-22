@@ -105,5 +105,24 @@ class WeakenedAssertionMatchingTests(unittest.TestCase):
         self.assertEqual(find_weakened_assertions(deleted, added), [])
 
 
+    def test_multiline_python_triple_quoted_string_does_not_close_assertion(self):
+        deleted = [
+            DiffLine("tests/test_balance.py", "delete", "assert (", old_line=1, hunk_id=0),
+            DiffLine("tests/test_balance.py", "delete", "    balance > 0 and", old_line=2, hunk_id=0),
+            DiffLine("tests/test_balance.py", "delete", '    """text with ) and ]', old_line=3, hunk_id=0),
+            DiffLine("tests/test_balance.py", "delete", '    still inside the string"""', old_line=4, hunk_id=0),
+            DiffLine("tests/test_balance.py", "delete", ")", old_line=5, hunk_id=0),
+        ]
+        added = [
+            DiffLine("tests/test_balance.py", "add", "assert (", new_line=1, hunk_id=0),
+            DiffLine("tests/test_balance.py", "add", "    balance >= 0 and", new_line=2, hunk_id=0),
+            DiffLine("tests/test_balance.py", "add", '    """text with ) and ]', new_line=3, hunk_id=0),
+            DiffLine("tests/test_balance.py", "add", '    still inside the string"""', new_line=4, hunk_id=0),
+            DiffLine("tests/test_balance.py", "add", ")", new_line=5, hunk_id=0),
+        ]
+        findings = find_weakened_assertions(deleted, added)
+        self.assertEqual(len(findings), 1)
+        self.assertIn("Strict comparison >", findings[0][2])
+
 if __name__ == "__main__":
     unittest.main()
