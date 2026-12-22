@@ -866,5 +866,27 @@ class AnalyzeDiffTests(unittest.TestCase):
         )
         self.assertEqual(self.analyze(diff), [])
 
+
+    def test_reports_vitest_skip_if_declarations(self):
+        for call in ("test", "it", "describe"):
+            with self.subTest(call=call):
+                modifier = call + ".skip" + "If(shouldSkip)("
+                diff = (
+                    "diff --git a/src/payment.test.ts b/src/payment.test.ts\n"
+                    "--- a/src/payment.test.ts\n+++ b/src/payment.test.ts\n"
+                    "@@ -1,0 +2 @@\n"
+                    "+" + modifier + "'payment', () => {})\n"
+                )
+                self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
+
+    def test_ignores_skip_if_like_identifier(self):
+        diff = (
+            "diff --git a/src/payment.test.ts b/src/payment.test.ts\n"
+            "--- a/src/payment.test.ts\n+++ b/src/payment.test.ts\n"
+            "@@ -1,0 +2 @@\n"
+            "+const skipIfEnabled = true;\n"
+        )
+        self.assertEqual(self.analyze(diff), [])
+
 if __name__ == "__main__":
     unittest.main()
