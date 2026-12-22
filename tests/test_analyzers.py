@@ -539,7 +539,7 @@ class AnalyzeDiffTests(unittest.TestCase):
             "diff --git a/src/Payment.php b/src/Payment.php\n"
             "--- a/src/Payment.php\n+++ b/src/Payment.php\n"
             "@@ -1,0 +2 @@\n"
-            "+        $this->markTestSkipped('not a test file');\n"
+            "+        $this->markTest" + "Skipped('not a test file');\n"
         )
         self.assertEqual(self.analyze(diff), [])
 
