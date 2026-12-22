@@ -7,10 +7,11 @@ handler. If the expected exception is not raised, the test can pass without
 checking the behavior. The proposed correction uses an explicit
 `pytest.raises` context and retains the message assertion.
 
-The reduced fixture models that correction. The current analyzer reports
-TIG002 because it sees the old assertion line disappear, even though the new
-assertion preserves the message check and the exception context makes the test
-stronger. This is recorded as a known false positive, not as desired behavior.
+The reduced fixture models that correction. Test Integrity Guard suppresses
+TIG002 only when the exception type matches and the replacement assertion is
+otherwise textually equivalent after substituting the captured exception
+variable with `excinfo.value`. A changed or missing replacement assertion
+continues to produce TIG002.
 
 The fixture is a compact behavioral reproduction based on the public issue
 discussion, not a verbatim copy of the upstream source.
