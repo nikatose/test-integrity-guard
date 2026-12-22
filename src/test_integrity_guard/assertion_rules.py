@@ -129,6 +129,19 @@ def _weakening(old: str, new: str) -> str | None:
                 f"to {new_exception}."
             )
 
+    # Removing unittest's regex constraint broadens the expected exception check.
+    if old_raises and new_raises:
+        old_call, old_exception, old_rest = old_raises.groups()
+        new_call, new_exception, new_rest = new_raises.groups()
+        if (
+            old_call.strip().endswith("assertRaisesRegex")
+            and new_call.strip().endswith("assertRaises")
+            and old_exception == new_exception
+            and re.fullmatch(r"\\s*,\\s*(?:r|u|f|fr|rf)?(['\"]).*?\\1\\s*\\)", old_rest, re.DOTALL)
+            and new_rest.strip() == ")"
+        ):
+            return "unittest assertRaisesRegex message matching was removed."
+
     # Dropping pytest.raises(match=...) removes a constraint on the exception message.
     if (
         old_raises
