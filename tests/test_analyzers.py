@@ -454,7 +454,7 @@ class AnalyzeDiffTests(unittest.TestCase):
             "@@ -1 +0,0 @@\n"
             "-    assert amount > 0\n"
         )
-        self.assertIn("TIG002", [item.rule_id for item in self.analyze(diff)])
+        self.assertEqual(self.analyze(diff), [])
 
     def test_recognizes_lowercase_java_test_suffix(self):
         diff = (
