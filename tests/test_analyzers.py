@@ -824,3 +824,25 @@ class AnalyzeDiffTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+    def test_reports_go_testing_skip_calls(self):
+        for method in ("Skip", "Skipf", "SkipNow"):
+            with self.subTest(method=method):
+                call = "t." + method + "("
+                diff = (
+                    "diff --git a/pkg/payment_test.go b/pkg/payment_test.go\n"
+                    "--- a/pkg/payment_test.go\n+++ b/pkg/payment_test.go\n"
+                    "@@ -1,0 +2 @@\n"
+                    "+    " + call + '"temporarily unavailable")\n'
+                )
+                self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
+
+    def test_does_not_match_similarly_named_go_methods(self):
+        diff = (
+            "diff --git a/pkg/payment_test.go b/pkg/payment_test.go\n"
+            "--- a/pkg/payment_test.go\n+++ b/pkg/payment_test.go\n"
+            "@@ -1,0 +2 @@\n"
+            "+    tracker.Skipped()\n"
+        )
+        self.assertEqual(self.analyze(diff), [])
