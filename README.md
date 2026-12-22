@@ -59,8 +59,8 @@ git diff origin/main...HEAD | test-integrity-guard --fail-on error
 
 The command exits with:
 
-- `0` when no findings are detected;
-- `1` when one or more findings are detected;
+- `0` when no finding meets the selected `--fail-on` threshold (including when `--fail-on none` is used);
+- `1` when at least one finding meets the selected threshold;
 - `2` when the input cannot be read.
 
 ## GitHub Actions
