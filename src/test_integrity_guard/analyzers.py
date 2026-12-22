@@ -254,6 +254,10 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
         if item.kind == "delete" and (
             _TEST_DEFINITION.search(item.content)
             or _PHP_TEST_DEFINITION.search(item.content)
+            or (
+                PurePosixPath(item.path.lower()).suffix == ".rb"
+                and _RUBY_TEST_DEFINITION.search(item.content)
+            )
         ):
             findings.append(
                 Finding(
