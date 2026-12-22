@@ -149,6 +149,23 @@ Binary files a/tests/test_binary.py and b/tests/test_binary.py differ
         )
         self.assertEqual(parse_unified_diff(diff), [])
 
+    def test_malformed_hunk_header_clears_previous_hunk_state(self):
+        diff = """diff --git a/tests/test_demo.py b/tests/test_demo.py
+--- a/tests/test_demo.py
++++ b/tests/test_demo.py
+@@ -1 +1 @@
+-assert before
+@@ malformed @@
+-assert must_not_be_parsed
+@@ -3 +3 @@
++assert after
+"""
+        parsed = parse_unified_diff(diff)
+        self.assertEqual(
+            [(item.kind, item.content, item.hunk_id) for item in parsed],
+            [("delete", "assert before", 0), ("add", "assert after", 1)],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -68,6 +68,11 @@ def parse_unified_diff(source: str | Iterable[str]) -> list[DiffLine]:
             hunk_id = next_hunk_id
             next_hunk_id += 1
             continue
+        if line.startswith("@@"):
+            # A malformed hunk header ends the previous hunk; never interpret
+            # following additions/deletions using stale line-number state.
+            old_line = new_line = hunk_id = None
+            continue
 
         if current_path is None or old_line is None or new_line is None:
             continue
