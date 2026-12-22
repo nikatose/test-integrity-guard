@@ -689,10 +689,10 @@ class AnalyzeDiffTests(unittest.TestCase):
     def test_reports_removed_unittest_subtest_case(self):
         marker = "self." + "subTest("
         diff = (
-            "diff --git a/tests/test_payment.py b/tests/test_payment.py\\n"
-            "--- a/tests/test_payment.py\\n+++ b/tests/test_payment.py\\n"
-            "@@ -1 +0,0 @@\\n"
-            "-        with " + marker + "amount=10):\\n"
+            "diff --git a/tests/test_payment.py b/tests/test_payment.py\n"
+            "--- a/tests/test_payment.py\n+++ b/tests/test_payment.py\n"
+            "@@ -1 +0,0 @@\n"
+            "-        with " + marker + "amount=10):\n"
         )
         self.assertIn("TIG007", [item.rule_id for item in self.analyze(diff)])
 
