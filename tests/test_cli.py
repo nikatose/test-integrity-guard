@@ -113,5 +113,39 @@ class CliTests(unittest.TestCase):
         self.assertEqual(raised.exception.code, 0)
         self.assertEqual(output.getvalue().strip(), f"test-integrity-guard {__version__}")
 
+
+    def test_reads_multi_file_diff_from_disk_and_returns_json_findings(self):
+        removed_assertion = (
+            "diff --git a/tests/test_payment.py b/tests/test_payment.py\\n"
+            "--- a/tests/test_payment.py\\n"
+            "+++ b/tests/test_payment.py\\n"
+            "@@ -1 +0,0 @@\\n"
+            "-    assert payment.status == 'paid'\\n"
+        )
+        skip_call = "pytest." + "skip("
+        added_skip = (
+            "diff --git a/tests/test_refund.py b/tests/test_refund.py\\n"
+            "--- a/tests/test_refund.py\\n"
+            "+++ b/tests/test_refund.py\\n"
+            "@@ -1,0 +2 @@\\n"
+            f"+    {skip_call}'temporarily disabled')\\n"
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            diff_path = Path(directory) / "changes.patch"
+            diff_path.write_text(removed_assertion + added_skip, encoding="utf-8")
+            output = io.StringIO()
+            with redirect_stdout(output):
+                exit_code = main([str(diff_path), "--format", "json"])
+
+        payload = json.loads(output.getvalue())
+        self.assertEqual(exit_code, 1)
+        self.assertEqual(payload["summary"]["total"], 2)
+        self.assertEqual(payload["summary"]["by_rule"], {"TIG002": 1, "TIG003": 1})
+        self.assertEqual(
+            {finding["path"] for finding in payload["findings"]},
+            {"tests/test_payment.py", "tests/test_refund.py"},
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
