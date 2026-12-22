@@ -128,7 +128,7 @@ def _preserved_exception_assertions(
         ]
         for old_exception, old_name in handlers:
             for new_exception, new_name in contexts:
-                if old_exception.rsplit(".", 1)[-1] != new_exception.rsplit(".", 1)[-1]:
+                if old_exception != new_exception:
                     continue
                 old_assertions = [
                     item
