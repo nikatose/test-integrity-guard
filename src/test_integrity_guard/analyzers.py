@@ -162,7 +162,7 @@ def _preserved_exception_assertions(
     return preserved
 
 
-def _without_quoted_strings(content: str) -> str:
+def _without_quoted_strings(content: str, path: str = "") -> str:
     """Mask single-line quoted strings before applying signal regexes.
 
     This is deliberately line-local and lightweight; it is not a language lexer.
@@ -179,12 +179,26 @@ def _without_quoted_strings(content: str) -> str:
                 escaped = True
             elif char == quote:
                 quote = None
-        elif char in {"'", '"'}:
+        elif char in {"'", '"', "`"}:
             quote = char
             masked.append(" ")
         else:
             masked.append(char)
-    return "".join(masked)
+    code = "".join(masked)
+    suffix = PurePosixPath(path.lower()).suffix
+    if suffix in {".py", ".rb", ".sh", ".yml", ".yaml"}:
+        markers = ("#",)
+    elif suffix == ".php":
+        markers = ("//", "/*", "#")
+    elif suffix in {
+        ".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".mts", ".cts",
+        ".go", ".rs", ".java", ".kt", ".cs",
+    }:
+        markers = ("//", "/*")
+    else:
+        markers = ()
+    positions = [position for marker in markers if (position := code.find(marker)) >= 0]
+    return code[:min(positions)] if positions else code
 
 
 def _is_comment_line(path: str, content: str) -> bool:
@@ -235,7 +249,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
 
     for item in changed:
         if item.kind == "delete" and (
-            _PARAMETERIZED_CASE.search(_without_quoted_strings(item.content))
+            _PARAMETERIZED_CASE.search(_without_quoted_strings(item.content, item.path))
             or _PHP_DATA_PROVIDER.search(item.content)
         ):
             findings.append(
@@ -266,7 +280,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
             item.kind == "delete"
             and item not in weakened_old
             and item not in preserved_exception_assertions
-            and _ASSERTION.search(_without_quoted_strings(item.content))
+            and _ASSERTION.search(_without_quoted_strings(item.content, item.path))
         ):
             findings.append(
                 Finding(
@@ -278,7 +292,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                     evidence=item.content.strip(),
                 )
             )
-        elif item.kind == "add" and _SKIP.search(_without_quoted_strings(item.content)):
+        elif item.kind == "add" and _SKIP.search(_without_quoted_strings(item.content, item.path)):
             findings.append(
                 Finding(
                     rule_id="TIG003",
@@ -289,7 +303,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                     evidence=item.content.strip(),
                 )
             )
-        elif item.kind == "add" and _XFAIL.search(_without_quoted_strings(item.content)):
+        elif item.kind == "add" and _XFAIL.search(_without_quoted_strings(item.content, item.path)):
             findings.append(
                 Finding(
                     rule_id="TIG005",
@@ -300,7 +314,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                     evidence=item.content.strip(),
                 )
             )
-        elif item.kind == "add" and _FOCUSED.search(_without_quoted_strings(item.content)):
+        elif item.kind == "add" and _FOCUSED.search(_without_quoted_strings(item.content, item.path)):
             findings.append(
                 Finding(
                     rule_id="TIG006",
