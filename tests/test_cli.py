@@ -44,6 +44,31 @@ class CliTests(unittest.TestCase):
         self.assertEqual(payload["summary"]["total"], 1)
         self.assertEqual(payload["findings"][0]["rule_id"], "TIG002")
 
+    def test_fail_on_none_keeps_findings_non_fatal(self):
+        diff = (
+            "diff --git a/tests/test_demo.py b/tests/test_demo.py\n"
+            "--- a/tests/test_demo.py\n+++ b/tests/test_demo.py\n"
+            "@@ -1 +0,0 @@\n"
+            "-    assert result == expected\n"
+        )
+        output = io.StringIO()
+        with patch("sys.stdin", io.StringIO(diff)), redirect_stdout(output):
+            exit_code = main(["--fail-on", "none"])
+        self.assertEqual(exit_code, 0)
+        self.assertIn("TIG002", output.getvalue())
+
+    def test_fail_on_error_ignores_warning_findings(self):
+        diff = (
+            "diff --git a/tests/test_demo.py b/tests/test_demo.py\n"
+            "--- a/tests/test_demo.py\n+++ b/tests/test_demo.py\n"
+            "@@ -1 +0,0 @@\n"
+            "-    assert result == expected\n"
+        )
+        output = io.StringIO()
+        with patch("sys.stdin", io.StringIO(diff)), redirect_stdout(output):
+            exit_code = main(["--fail-on", "error"])
+        self.assertEqual(exit_code, 0)
+
     def test_findings_are_rendered_in_text_mode(self):
         diff = (
             "diff --git a/tests/test_demo.py b/tests/test_demo.py\n"
