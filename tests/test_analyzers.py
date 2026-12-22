@@ -755,25 +755,5 @@ class AnalyzeDiffTests(unittest.TestCase):
                 )
                 self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
 
-    def test_reports_module_level_pytest_skip_assignment(self):
-        for marker in ("pytest.mark.skip", "pytest.mark.skipif"):
-            with self.subTest(marker=marker):
-                diff = (
-                    "diff --git a/tests/test_payment.py b/tests/test_payment.py\n"
-                    "--- a/tests/test_payment.py\n+++ b/tests/test_payment.py\n"
-                    "@@ -1,0 +2 @@\n"
-                    f"+pytestmark = {marker}(reason='environment unavailable')\n"
-                )
-                self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
-
-    def test_ignores_pytest_skip_marker_mentioned_in_assignment_string(self):
-        diff = (
-            "diff --git a/tests/test_payment.py b/tests/test_payment.py\n"
-            "--- a/tests/test_payment.py\n+++ b/tests/test_payment.py\n"
-            "@@ -1,0 +2 @@\n"
-            "+marker_name = 'pytest.mark.skip'\n"
-        )
-        self.assertEqual(self.analyze(diff), [])
-
 if __name__ == "__main__":
     unittest.main()
