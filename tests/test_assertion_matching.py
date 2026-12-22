@@ -59,5 +59,51 @@ class WeakenedAssertionMatchingTests(unittest.TestCase):
         self.assertEqual(findings[0][0].content, "assert amount > 0")
 
 
+    def test_pairs_multiline_python_assertion_weakening(self):
+        deleted = [
+            DiffLine("tests/test_balance.py", "delete", "assert (", old_line=1, hunk_id=0),
+            DiffLine("tests/test_balance.py", "delete", "    balance > 0", old_line=2, hunk_id=0),
+            DiffLine("tests/test_balance.py", "delete", ")", old_line=3, hunk_id=0),
+        ]
+        added = [
+            DiffLine("tests/test_balance.py", "add", "assert (", new_line=1, hunk_id=0),
+            DiffLine("tests/test_balance.py", "add", "    balance >= 0", new_line=2, hunk_id=0),
+            DiffLine("tests/test_balance.py", "add", ")", new_line=3, hunk_id=0),
+        ]
+        findings = find_weakened_assertions(deleted, added)
+        self.assertEqual(len(findings), 1)
+        self.assertEqual(findings[0][0], deleted[0])
+        self.assertEqual(findings[0][1], added[0])
+        self.assertIn("Strict comparison >", findings[0][2])
+
+    def test_pairs_multiline_javascript_matcher_weakening(self):
+        deleted = [
+            DiffLine("src/payment.test.js", "delete", "expect(", old_line=1, hunk_id=0),
+            DiffLine("src/payment.test.js", "delete", "  payment.status", old_line=2, hunk_id=0),
+            DiffLine("src/payment.test.js", "delete", ").toBe(200);", old_line=3, hunk_id=0),
+        ]
+        added = [
+            DiffLine("src/payment.test.js", "add", "expect(", new_line=1, hunk_id=0),
+            DiffLine("src/payment.test.js", "add", "  payment.status", new_line=2, hunk_id=0),
+            DiffLine("src/payment.test.js", "add", ").toBeTruthy();", new_line=3, hunk_id=0),
+        ]
+        findings = find_weakened_assertions(deleted, added)
+        self.assertEqual(len(findings), 1)
+        self.assertEqual(findings[0][0], deleted[0])
+        self.assertEqual(findings[0][1], added[0])
+        self.assertIn("toBe with an expected value", findings[0][2])
+
+    def test_does_not_join_multiline_statements_across_line_gaps(self):
+        deleted = [
+            DiffLine("tests/test_balance.py", "delete", "assert (", old_line=1, hunk_id=0),
+            DiffLine("tests/test_balance.py", "delete", "balance > 0", old_line=3, hunk_id=0),
+        ]
+        added = [
+            DiffLine("tests/test_balance.py", "add", "assert (", new_line=1, hunk_id=0),
+            DiffLine("tests/test_balance.py", "add", "balance >= 0", new_line=3, hunk_id=0),
+        ]
+        self.assertEqual(find_weakened_assertions(deleted, added), [])
+
+
 if __name__ == "__main__":
     unittest.main()
