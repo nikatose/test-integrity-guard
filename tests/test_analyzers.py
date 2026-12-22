@@ -266,6 +266,45 @@ class AnalyzeDiffTests(unittest.TestCase):
         )
         self.assertEqual(self.analyze(diff), [])
 
+
+    def test_reports_rust_ignore_attribute(self):
+        diff = (
+            "diff --git a/tests/payment_test.rs b/tests/payment_test.rs\n"
+            "--- a/tests/payment_test.rs\n+++ b/tests/payment_test.rs\n"
+            "@@ -1,0 +2 @@\n"
+            "+#[ignore]\n"
+        )
+        self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
+
+    def test_reports_rust_ignore_attribute_with_reason(self):
+        diff = (
+            "diff --git a/tests/payment_test.rs b/tests/payment_test.rs\n"
+            "--- a/tests/payment_test.rs\n+++ b/tests/payment_test.rs\n"
+            "@@ -1,0 +2 @@\n"
+            '+#[ignore = "requires external service"]\n'
+        )
+        self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
+
+    def test_reports_javascript_excluded_test_aliases(self):
+        for call in ("xit", "xdescribe", "xcontext"):
+            with self.subTest(call=call):
+                diff = (
+                    "diff --git a/src/payment.test.js b/src/payment.test.js\n"
+                    "--- a/src/payment.test.js\n+++ b/src/payment.test.js\n"
+                    "@@ -1,0 +2 @@\n"
+                    f"+{call}('temporarily excluded', () => {{}})\n"
+                )
+                self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
+
+    def test_reports_xunit_skip_attribute(self):
+        diff = (
+            "diff --git a/tests/PaymentTests.cs b/tests/PaymentTests.cs\n"
+            "--- a/tests/PaymentTests.cs\n+++ b/tests/PaymentTests.cs\n"
+            "@@ -1,0 +2 @@\n"
+            '+    [Fact(Skip = "temporarily unavailable")]\n'
+        )
+        self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
+
     def test_clean_change_has_no_findings(self):
         findings = self.analyze(
             "diff --git a/app.py b/app.py\n"
