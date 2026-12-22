@@ -440,8 +440,8 @@ class AnalyzeDiffTests(unittest.TestCase):
 
     def test_lowercase_java_test_suffix_is_not_assumed(self):
         diff = (
-            "diff --git a/src/payment.java b/src/payment.java\n"
-            "--- a/src/payment.java\n+++ b/src/payment.java\n"
+            "diff --git a/src/payment_service.java b/src/payment_service.java\n"
+            "--- a/src/payment_service.java\n+++ b/src/payment_service.java\n"
             "@@ -1 +0,0 @@\n"
             "-    assert amount > 0\n"
         )
@@ -449,8 +449,8 @@ class AnalyzeDiffTests(unittest.TestCase):
 
     def test_lowercase_php_test_suffix_is_not_assumed(self):
         diff = (
-            "diff --git a/src/payment.php b/src/payment.php\n"
-            "--- a/src/payment.php\n+++ b/src/payment.php\n"
+            "diff --git a/src/payment_service.php b/src/payment_service.php\n"
+            "--- a/src/payment_service.php\n+++ b/src/payment_service.php\n"
             "@@ -1 +0,0 @@\n"
             "-    assert amount > 0\n"
         )
