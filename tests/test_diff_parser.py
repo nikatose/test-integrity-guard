@@ -79,9 +79,9 @@ new file mode 100644
 
     def test_decodes_git_octal_utf8_path_escapes(self):
         diff = (
-            'diff --git "a/tests/test caf\303\251.py" "b/tests/test caf\303\251.py"\n'
-            '--- "a/tests/test caf\303\251.py"\n'
-            '+++ "b/tests/test caf\303\251.py"\n'
+            'diff --git "a/tests/test caf\\303\\251.py" "b/tests/test caf\\303\\251.py"\n'
+            '--- "a/tests/test caf\\303\\251.py"\n'
+            '+++ "b/tests/test caf\\303\\251.py"\n'
             '@@ -1 +0,0 @@\n'
             '-    assert result\n'
         )
