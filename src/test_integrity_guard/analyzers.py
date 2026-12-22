@@ -26,6 +26,7 @@ _ASSERTION = re.compile(
     r"\.assert[A-Z][A-Za-z0-9_]*\s*\(|"
     r"\b(?:assert[A-Z][A-Za-z0-9_]*|expect)\s*\(|"
     r"\b(?:t|tb)\.(?:Errorf?|Fatalf?|Fail(?:Now)?)\s*\(|"
+    r"\b(?:assert|require)\.(?:Equal|NotEqual|Same|NotSame|Nil|NotNil|NoError|Error|ErrorIs|ErrorAs|Contains|NotContains|Len|Empty|NotEmpty|True|False|Fail|FailNow|Panics|NotPanics)\s*\(|"
     r"\bAssert\.(?:AreEqual|AreNotEqual|IsTrue|IsFalse|That|Throws|Equal|NotEqual|"
     r"True|False|Null|NotNull|Same|NotSame|Contains|DoesNotContain|All)\s*\(|"
     r"\bCollectionAssert\.(?:AreEqual|Contains|DoesNotContain)\s*\(|"
