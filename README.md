@@ -21,6 +21,7 @@ It does not execute changed code, install project dependencies, contact external
 ## Project documentation
 
 - [Changelog](CHANGELOG.md) — notable changes, including unreleased work.
+- [Rule reference](docs/rule-reference.md) — recognized signals and known limitations for TIG001–TIG007.
 - [Contributing](CONTRIBUTING.md) — development setup, tests, and pull request expectations.
 - [Security policy](SECURITY.md) — supported versions and private vulnerability reporting.
 - [MIT License](LICENSE) — permissions and conditions for using the project.
