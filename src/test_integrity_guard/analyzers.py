@@ -156,9 +156,31 @@ def _preserved_exception_assertions(
     return preserved
 
 
+def _is_comment_line(path: str, content: str) -> bool:
+    """Return whether a changed source line is a full-line comment."""
+    suffix = PurePosixPath(path.lower()).suffix
+    stripped = content.lstrip()
+    if not stripped:
+        return False
+
+    if suffix in {".py", ".rb", ".sh", ".yml", ".yaml"}:
+        return stripped.startswith("#")
+    if suffix == ".php":
+        return stripped.startswith(("#", "//", "/*", "*"))
+    if suffix in {
+        ".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".mts", ".cts",
+        ".go", ".rs", ".java", ".kt", ".cs",
+    }:
+        return stripped.startswith(("//", "/*", "*", "<!--"))
+    return False
+
+
 def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
     """Return findings for changed lines in files recognized as test files."""
-    changed = [item for item in lines if _is_test_path(item.path)]
+    changed = [
+        item for item in lines
+        if _is_test_path(item.path) and not _is_comment_line(item.path, item.content)
+    ]
     deleted = [item for item in changed if item.kind == "delete"]
     added = [item for item in changed if item.kind == "add"]
     weakened = find_weakened_assertions(deleted, added)
