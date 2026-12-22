@@ -18,7 +18,7 @@ _TEST_DEFINITION = re.compile(
     r"#\[\s*(?:(?:tokio)::)?test\s*\]|"
     r"fn\s+test_[A-Za-z0-9_]*\s*\(|"
     r"\[\s*(?:Fact|Theory|Test|TestCase|TestMethod)\s*\]|"
-    r"@\s*(?:Test|ParameterizedTest|RepeatedTest|TestFactory|TestTemplate)\b)"
+    r"@\s*(?:Test|ParameterizedTest|RepeatedTest|TestFactory|TestTemplate|Nested)\b)"
 )
 _ASSERTION = re.compile(
     r"\bassert\b|"
