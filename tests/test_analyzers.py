@@ -822,8 +822,6 @@ class AnalyzeDiffTests(unittest.TestCase):
                 )
                 self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
 
-if __name__ == "__main__":
-    unittest.main()
 
 
     def test_reports_go_testing_skip_calls(self):
@@ -846,3 +844,27 @@ if __name__ == "__main__":
             "+    tracker.Skipped()\n"
         )
         self.assertEqual(self.analyze(diff), [])
+
+
+    def test_reports_disabled_testng_annotation(self):
+        for annotation in ("@Test(enabled = false)", "@Test( enabled=false, groups = {'slow'} )"):
+            with self.subTest(annotation=annotation):
+                diff = (
+                    "diff --git a/src/PaymentTest.java b/src/PaymentTest.java\n"
+                    "--- a/src/PaymentTest.java\n+++ b/src/PaymentTest.java\n"
+                    "@@ -1,0 +2 @@\n"
+                    "+    " + annotation + "\n"
+                )
+                self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
+
+    def test_does_not_flag_enabled_testng_annotation(self):
+        diff = (
+            "diff --git a/src/PaymentTest.java b/src/PaymentTest.java\n"
+            "--- a/src/PaymentTest.java\n+++ b/src/PaymentTest.java\n"
+            "@@ -1,0 +2 @@\n"
+            "+    @Test(enabled = true)\n"
+        )
+        self.assertEqual(self.analyze(diff), [])
+
+if __name__ == "__main__":
+    unittest.main()
