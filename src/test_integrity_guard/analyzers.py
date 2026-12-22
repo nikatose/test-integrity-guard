@@ -47,7 +47,8 @@ _SKIP = re.compile(
 _PARAMETERIZED_CASE = re.compile(
     r"@pytest\.mark\.parametrize\b|"
     r"@parameterized\.expand\b|"
-    r"\b(?:test|it)(?:\.concurrent)?\.each\s*(?:\(|`)|"\n    r"\bdescribe\.each\s*(?:\(|`)|"
+    r"\b(?:test|it)(?:\.concurrent)?\.each\s*(?:\(|`)|"
+    r"\bdescribe\.each\s*(?:\(|`)|"
     r"@(?:Csv|Value|Enum|Method|Arguments|Null|Empty)Source\b|"
     r"\[\s*(?:InlineData|MemberData|ClassData|TestCase|TestCaseSource|DataRow|DynamicData)\s*\("
 )
