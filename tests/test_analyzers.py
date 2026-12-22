@@ -192,6 +192,43 @@ class AnalyzeDiffTests(unittest.TestCase):
         )
         self.assertEqual(self.analyze(diff), [])
 
+
+    def test_reports_removed_xunit_fact_attribute(self):
+        diff = (
+            "diff --git a/tests/PaymentTests.cs b/tests/PaymentTests.cs\n"
+            "--- a/tests/PaymentTests.cs\n+++ b/tests/PaymentTests.cs\n"
+            "@@ -1 +0,0 @@\n"
+            "-    [Fact]\n"
+        )
+        self.assertIn("TIG001", [item.rule_id for item in self.analyze(diff)])
+
+    def test_reports_removed_nunit_test_attribute(self):
+        diff = (
+            "diff --git a/tests/PaymentTests.cs b/tests/PaymentTests.cs\n"
+            "--- a/tests/PaymentTests.cs\n+++ b/tests/PaymentTests.cs\n"
+            "@@ -1 +0,0 @@\n"
+            "-    [Test]\n"
+        )
+        self.assertIn("TIG001", [item.rule_id for item in self.analyze(diff)])
+
+    def test_reports_removed_csharp_assertion(self):
+        diff = (
+            "diff --git a/tests/PaymentTests.cs b/tests/PaymentTests.cs\n"
+            "--- a/tests/PaymentTests.cs\n+++ b/tests/PaymentTests.cs\n"
+            "@@ -1 +0,0 @@\n"
+            "-        Assert.Equal(expected, actual);\n"
+        )
+        self.assertIn("TIG002", [item.rule_id for item in self.analyze(diff)])
+
+    def test_ignores_csharp_assertion_in_non_test_file(self):
+        diff = (
+            "diff --git a/src/Payment.cs b/src/Payment.cs\n"
+            "--- a/src/Payment.cs\n+++ b/src/Payment.cs\n"
+            "@@ -1 +0,0 @@\n"
+            "-        Assert.Equal(expected, actual);\n"
+        )
+        self.assertEqual(self.analyze(diff), [])
+
     def test_clean_change_has_no_findings(self):
         findings = self.analyze(
             "diff --git a/app.py b/app.py\n"
