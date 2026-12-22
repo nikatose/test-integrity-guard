@@ -76,5 +76,79 @@ new file mode 100644
         self.assertEqual(len(parsed), 1)
         self.assertEqual(parsed[0].path, "tests/test payment.py")
 
+
+    def test_handles_crlf_input(self):
+        diff = (
+            "diff --git a/tests/test_demo.py b/tests/test_demo.py\\r\\n"
+            "--- a/tests/test_demo.py\\r\\n"
+            "+++ b/tests/test_demo.py\\r\\n"
+            "@@ -1 +1,0 @@\\r\\n"
+            "-    assert result\\r\\n"
+        )
+        parsed = parse_unified_diff(diff)
+        self.assertEqual(len(parsed), 1)
+        self.assertEqual(parsed[0].content, "    assert result")
+        self.assertEqual(parsed[0].old_line, 1)
+
+    def test_handles_deleted_file(self):
+        diff = """diff --git a/tests/test_old.py b/tests/test_old.py
+deleted file mode 100644
+--- a/tests/test_old.py
++++ /dev/null
+@@ -1 +0,0 @@
+-def test_old():
+"""
+        parsed = parse_unified_diff(diff)
+        self.assertEqual(len(parsed), 1)
+        self.assertEqual(parsed[0].path, "tests/test_old.py")
+        self.assertEqual(parsed[0].kind, "delete")
+
+    def test_uses_new_path_for_renamed_file(self):
+        diff = """diff --git a/tests/test_old.py b/tests/test_new.py
+similarity index 90%
+rename from tests/test_old.py
+rename to tests/test_new.py
+--- a/tests/test_old.py
++++ b/tests/test_new.py
+@@ -1 +1,0 @@
+-def test_old():
+"""
+        parsed = parse_unified_diff(diff)
+        self.assertEqual(len(parsed), 1)
+        self.assertEqual(parsed[0].path, "tests/test_new.py")
+
+    def test_resets_hunk_ids_for_each_file(self):
+        diff = """diff --git a/tests/test_a.py b/tests/test_a.py
+--- a/tests/test_a.py
++++ b/tests/test_a.py
+@@ -1 +1,0 @@
+-assert first
+diff --git a/tests/test_b.py b/tests/test_b.py
+--- a/tests/test_b.py
++++ b/tests/test_b.py
+@@ -1 +1,0 @@
+-assert second
+"""
+        parsed = parse_unified_diff(diff)
+        self.assertEqual([item.hunk_id for item in parsed], [0, 0])
+        self.assertEqual([item.path for item in parsed], ["tests/test_a.py", "tests/test_b.py"])
+
+    def test_ignores_binary_diff_without_text_hunks(self):
+        diff = """diff --git a/tests/test_binary.py b/tests/test_binary.py
+index 1111111..2222222 100644
+Binary files a/tests/test_binary.py and b/tests/test_binary.py differ
+"""
+        self.assertEqual(parse_unified_diff(diff), [])
+
+    def test_ignores_content_after_malformed_hunk_header(self):
+        diff = (
+            "diff --git a/tests/test_demo.py b/tests/test_demo.py\\n"
+            "--- a/tests/test_demo.py\\n+++ b/tests/test_demo.py\\n"
+            "@@ malformed @@\\n"
+            "-assert not parsed\\n"
+        )
+        self.assertEqual(parse_unified_diff(diff), [])
+
+
 if __name__ == "__main__":
     unittest.main()
