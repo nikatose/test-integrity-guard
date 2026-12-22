@@ -39,6 +39,12 @@ _SKIP = re.compile(
     r"#\[\s*ignore(?:\s*=|\s*\])|"
     r"\[\s*(?:Fact|Theory)\s*\([^]]*\bSkip\s*="
 )
+_PARAMETERIZED_CASE = re.compile(
+    r"@pytest\.mark\.parametrize\b|"
+    r"@parameterized\.expand\b|"
+    r"@(?:Csv|Value|Enum|Method|Arguments|Null|Empty)Source\b|"
+    r"\[\s*(?:InlineData|MemberData|ClassData)\s*\("
+)
 _XFAIL = re.compile(
     r"@pytest\.mark\.xfail\b|\bpytest\.xfail\s*\(|"
     r"@unittest\.expectedFailure\b"
@@ -96,7 +102,18 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
         )
 
     for item in changed:
-        if item.kind == "delete" and _TEST_DEFINITION.search(item.content):
+        if item.kind == "delete" and _PARAMETERIZED_CASE.search(item.content):
+            findings.append(
+                Finding(
+                    rule_id="TIG007",
+                    severity="warning",
+                    path=item.path,
+                    line=item.old_line,
+                    message="A parameterized test case or data-source marker was removed.",
+                    evidence=item.content.strip(),
+                )
+            )
+        elif item.kind == "delete" and _TEST_DEFINITION.search(item.content):
             findings.append(
                 Finding(
                     rule_id="TIG001",
