@@ -316,11 +316,11 @@ class JestRelationalWeakeningTests(unittest.TestCase):
 
     def test_analyzer_emits_tig004_for_relational_matcher(self):
         diff = (
-            "diff --git a/tests/score.test.ts b/tests/score.test.ts\\n"
-            "--- a/tests/score.test.ts\\n+++ b/tests/score.test.ts\\n"
-            "@@ -1 +1 @@\\n"
-            "-expect(score).toBeGreaterThan(10)\\n"
-            "+expect(score).toBeGreaterThanOrEqual(10)\\n"
+            "diff --git a/tests/score.test.ts b/tests/score.test.ts\n"
+            "--- a/tests/score.test.ts\n+++ b/tests/score.test.ts\n"
+            "@@ -1 +1 @@\n"
+            "-expect(score).toBeGreaterThan(10)\n"
+            "+expect(score).toBeGreaterThanOrEqual(10)\n"
         )
         findings = analyze_diff(parse_unified_diff(diff))
         self.assertEqual([item.rule_id for item in findings], ["TIG004"])
