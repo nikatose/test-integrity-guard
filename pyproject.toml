@@ -8,8 +8,26 @@ version = "0.1.0"
 description = "Detect weakened tests in unified diffs."
 readme = "README.md"
 requires-python = ">=3.10"
-authors = [{ name = "Test Integrity Guard contributors" }]
+authors = [{ name = "nikatose" }]
 dependencies = []
+keywords = ["testing", "test-integrity", "diff", "static-analysis"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Testing",
+]
+
+[project.urls]
+Homepage = "https://github.com/nikatose/test-integrity-guard"
+Repository = "https://github.com/nikatose/test-integrity-guard"
+Issues = "https://github.com/nikatose/test-integrity-guard/issues"
 
 [project.scripts]
 test-integrity-guard = "test_integrity_guard.cli:main"
