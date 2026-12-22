@@ -39,7 +39,8 @@ _SKIP = re.compile(
     r"#\[\s*ignore(?:\s*=|\s*\])|"
     r"\[\s*(?:Fact|Theory)\s*\([^]]*\bSkip\s*=|"
     r"\[\s*Ignore(?:Attribute)?\b(?:\s*\([^]]*\))?\s*\]|"
-    r"@(?:Disabled|Ignore)\b"
+    r"@(?:Disabled|Ignore)\b|"
+    r"\b(?:pending|skip)\b"
 )
 _PARAMETERIZED_CASE = re.compile(
     r"@pytest\.mark\.parametrize\b|"
