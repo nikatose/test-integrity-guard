@@ -6,7 +6,7 @@ Test Integrity Guard is a local-first, deterministic analyzer for unified Git di
 
 - **TIG001** — a recognized test definition or JUnit nested test container was removed (Python, JavaScript, Go, Ruby, Rust, Java, Kotlin, or C#).
 - **TIG002** — a recognized assertion or expected-exception check was removed (including common Jest/RSpec expectations, Go testing methods, and JUnit assertions).
-- **TIG003** — a test skip/ignore marker or skip call was introduced (including Rust `#[ignore]`, JavaScript `xit`/`xdescribe`/`test.todo`, parameterized `.skip.each()` declarations, and Mocha `this.skip()`, xUnit `Skip`, NUnit/MSTest `Ignore`, and JUnit/TestNG `@Disabled`/`@Ignore` annotations).
+- **TIG003** — a test skip/ignore marker or skip call was introduced (including Rust `#[ignore]`, JavaScript `xit`/`xdescribe`/`test.todo`, parameterized `.skip.each()` declarations and module-level pytest `pytestmark` skip assignments, and Mocha `this.skip()`, xUnit `Skip`, NUnit/MSTest `Ignore`, and JUnit/TestNG `@Disabled`/`@Ignore` annotations).
 - **TIG004** — a recognized assertion was weakened, including strict-to-inclusive comparisons, broader expected exceptions, and selected Jest/Vitest, JUnit, xUnit, NUnit, and MSTest matcher weakenings.
 - **TIG005** — a test was marked as an expected failure with a recognized pytest or unittest marker/call, or a Jest `test.failing()` / `it.failing()` declaration.
 - **TIG006** — a focused-test modifier such as `test.only()` or `describe.only()` was introduced, potentially excluding other tests from the run.
@@ -74,7 +74,7 @@ For another repository, copy `.github/workflows/test-integrity-guard.yml` and ad
 
 ## Scope and limitations
 
-This is a heuristic diff scanner, not a proof that a test suite is strong. It recognizes common Python test definitions, JavaScript/TypeScript test and suite declarations, Go `TestXxx` functions, Rust `#[test]` / `#[tokio::test]` attributes and assertion macros, C# xUnit/NUnit/MSTest attributes and common assertion APIs, Kotlin JUnit test annotations and common assertion functions, Java JUnit test annotations and assertions, Ruby RSpec examples/groups, assertions, and skip/ignore/focused-test APIs. Assertion-weakening and expected-failure detection are intentionally conservative. It can miss indirect changes and may report intentional changes. Review each finding in context.
+This is a heuristic diff scanner, not a proof that a test suite is strong. It recognizes common Python test definitions, JavaScript/TypeScript test and suite declarations, Go `TestXxx` functions and common `testify/assert` and `testify/require` calls, Rust `#[test]` / `#[tokio::test]` attributes and assertion macros, C# xUnit/NUnit/MSTest attributes and common assertion APIs, Kotlin JUnit test annotations and common assertion functions, Java JUnit test annotations and assertions, Ruby RSpec examples/groups, assertions, and skip/ignore/focused-test APIs. Assertion-weakening and expected-failure detection are intentionally conservative. It can miss indirect changes and may report intentional changes. Review each finding in context.
 
 The analyzer does not infer test coverage, evaluate arbitrary assertion quality, or determine whether a changed test still verifies the intended behavior.
 
