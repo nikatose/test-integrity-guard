@@ -34,7 +34,7 @@ _JUNIT_THROWS = re.compile(
     r"([A-Za-z_$][A-Za-z0-9_$.]*)(\.class|::class\.java)(\s*,.*)\)\s*;?\s*$"
 )
 _KOTLIN_THROWS = re.compile(
-    r"^(\\s*(?:(?:Assertions|Assert)\\.)?assertThrows)<([A-Za-z_$][A-Za-z0-9_$.]*)>\\s*\\{(.*)\\}\\s*$"
+    r"^(\s*(?:(?:Assertions|Assert)\.)?assertThrows)<([A-Za-z_$][A-Za-z0-9_$.]*)>\s*\{(.*)\}\s*$"
 )
 
 
