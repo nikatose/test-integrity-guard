@@ -7,14 +7,14 @@ Test Integrity Guard is a local-first, deterministic analyzer for unified Git di
 - **TIG001** — a recognized test definition was removed (Python, JavaScript, Go, Ruby, Rust, C#, or Kotlin).
 - **TIG002** — a recognized assertion or expected-exception check was removed (including common Jest/RSpec expectations, Go testing methods, and JUnit assertions).
 - **TIG003** — a test skip/ignore marker or skip call was introduced (including Rust `#[ignore]`, JavaScript `xit`/`xdescribe`, and xUnit `Skip` attributes).
-- **TIG004** — a recognized assertion was weakened, including strict-to-inclusive comparisons, broader expected exceptions, and selected Jest/Vitest matcher weakenings.
+- **TIG004** — a recognized assertion was weakened, including strict-to-inclusive comparisons, broader expected exceptions, and selected Jest/Vitest and JUnit matcher weakenings.
 - **TIG005** — a test was marked as an expected failure with a recognized pytest or unittest marker/call.
 - **TIG006** — a focused-test modifier such as `test.only()` or `describe.only()` was introduced, potentially excluding other tests from the run.
 - **TIG007** — a parameterized test case or data-source marker was removed (pytest, JUnit, or xUnit patterns).
 
-TIG004 and TIG005 deliberately cover narrow sets of patterns. They do not try to infer arbitrary language semantics or decide whether a test is correct. Jest and Vitest share matcher syntax, so TIG004 recognizes a limited set of equivalent patterns in both. Findings are review signals, not proof of tampering.
+TIG004 and TIG005 deliberately cover narrow sets of patterns. They do not try to infer arbitrary language semantics or decide whether a test is correct. Jest and Vitest share matcher syntax, and JUnit provides similar assertion APIs for Java and Kotlin, so TIG004 recognizes a limited set of patterns in these frameworks. Findings are review signals, not proof of tampering.
 
-The scanner applies these rules only to paths that follow recognized test-file conventions: Python `test_*.py` and `*_test.py`; Go `*_test.go`; Rust `*_test.rs`; C# `*Tests.cs`; Kotlin `*Test.kt`; Ruby `*_spec.rb`; PHP `*Test.php`; JavaScript/TypeScript `.test.*` and `.spec.*` files (including ESM and CommonJS variants); and files inside `test`, `tests`, or `__tests__` directories. Unusual project layouts may need additional conventions.
+The scanner applies these rules only to paths that follow recognized test-file conventions: Python `test_*.py` and `*_test.py`; Go `*_test.go`; Rust `*_test.rs`; C# `*Tests.cs`; Kotlin `*Test.kt`; Java `*Test.java`; Ruby `*_spec.rb`; PHP `*Test.php`; JavaScript/TypeScript `.test.*` and `.spec.*` files (including ESM and CommonJS variants); and files inside `test`, `tests`, or `__tests__` directories. Unusual project layouts may need additional conventions.
 
 It does not execute changed code, install project dependencies, contact external services, or upload source code.
 
@@ -74,7 +74,7 @@ For another repository, copy `.github/workflows/test-integrity-guard.yml` and ad
 
 ## Scope and limitations
 
-This is a heuristic diff scanner, not a proof that a test suite is strong. It recognizes common Python test definitions, JavaScript/TypeScript test and suite declarations, Go `TestXxx` functions, Rust `#[test]` / `#[tokio::test]` attributes and assertion macros, C# xUnit/NUnit/MSTest attributes and common assertion APIs, Kotlin JUnit test annotations and common assertion functions, Ruby RSpec examples/groups, assertions, and skip/ignore/focused-test APIs. Assertion-weakening and expected-failure detection are intentionally conservative. It can miss indirect changes and may report intentional changes. Review each finding in context.
+This is a heuristic diff scanner, not a proof that a test suite is strong. It recognizes common Python test definitions, JavaScript/TypeScript test and suite declarations, Go `TestXxx` functions, Rust `#[test]` / `#[tokio::test]` attributes and assertion macros, C# xUnit/NUnit/MSTest attributes and common assertion APIs, Kotlin JUnit test annotations and common assertion functions, Java JUnit test annotations and assertions, Ruby RSpec examples/groups, assertions, and skip/ignore/focused-test APIs. Assertion-weakening and expected-failure detection are intentionally conservative. It can miss indirect changes and may report intentional changes. Review each finding in context.
 
 The analyzer does not infer test coverage, evaluate arbitrary assertion quality, or determine whether a changed test still verifies the intended behavior.
 
