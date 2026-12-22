@@ -114,30 +114,30 @@ class AnalyzeDiffTests(unittest.TestCase):
     def test_ignores_removed_assertion_in_python_comment(self):
         commented = "# " + "ass" + "ert amount > 0"
         diff = (
-            "diff --git a/tests/test_payment.py b/tests/test_payment.py\\n"
-            "--- a/tests/test_payment.py\\n+++ b/tests/test_payment.py\\n"
-            "@@ -1 +0,0 @@\\n"
-            f"-{commented}\\n"
+            "diff --git a/tests/test_payment.py b/tests/test_payment.py\n"
+            "--- a/tests/test_payment.py\n+++ b/tests/test_payment.py\n"
+            "@@ -1 +0,0 @@\n"
+            f"-{commented}\n"
         )
         self.assertEqual(self.analyze(diff), [])
 
     def test_ignores_added_skip_call_in_javascript_comment(self):
         commented = "// " + "test" + ".skip('temporarily disabled')"
         diff = (
-            "diff --git a/src/payment.test.js b/src/payment.test.js\\n"
-            "--- a/src/payment.test.js\\n+++ b/src/payment.test.js\\n"
-            "@@ -1,0 +2 @@\\n"
-            f"+{commented}\\n"
+            "diff --git a/src/payment.test.js b/src/payment.test.js\n"
+            "--- a/src/payment.test.js\n+++ b/src/payment.test.js\n"
+            "@@ -1,0 +2 @@\n"
+            f"+{commented}\n"
         )
         self.assertEqual(self.analyze(diff), [])
 
     def test_ignores_added_rust_ignore_attribute_in_comment(self):
         commented = "// #[" + "ignore]"
         diff = (
-            "diff --git a/tests/payment_test.rs b/tests/payment_test.rs\\n"
-            "--- a/tests/payment_test.rs\\n+++ b/tests/payment_test.rs\\n"
-            "@@ -1,0 +2 @@\\n"
-            f"+{commented}\\n"
+            "diff --git a/tests/payment_test.rs b/tests/payment_test.rs\n"
+            "--- a/tests/payment_test.rs\n+++ b/tests/payment_test.rs\n"
+            "@@ -1,0 +2 @@\n"
+            f"+{commented}\n"
         )
         self.assertEqual(self.analyze(diff), [])
 
