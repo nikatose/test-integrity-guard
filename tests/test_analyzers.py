@@ -211,6 +211,21 @@ class AnalyzeDiffTests(unittest.TestCase):
         )
         self.assertIn("TIG006", [item.rule_id for item in findings])
 
+    def test_reports_common_focused_test_aliases(self):
+        focused_calls = (
+            "fit", "fdescribe", "specify.only", "context.only",
+            "test.concurrent.only",
+        )
+        for call in focused_calls:
+            with self.subTest(call=call):
+                diff = (
+                    "diff --git a/src/payment.test.js b/src/payment.test.js\n"
+                    "--- a/src/payment.test.js\n+++ b/src/payment.test.js\n"
+                    "@@ -1,0 +2 @@\n"
+                    f"+{call}('focused case', () => {{}})\n"
+                )
+                self.assertIn("TIG006", [item.rule_id for item in self.analyze(diff)])
+
     def test_ignores_focused_modifier_in_production_file(self):
         findings = self.analyze(
             "diff --git a/src/runner.js b/src/runner.js\n"
