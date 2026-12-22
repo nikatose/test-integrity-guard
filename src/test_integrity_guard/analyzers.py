@@ -46,6 +46,7 @@ _ASSERTION = re.compile(
     r"\bCollectionAssert\.(?:AreEqual|Contains|DoesNotContain)\s*\(|"
     r"\bpytest\.(?:raises|warns|deprecated_call)\s*\("
 )
+_JS_ASSERTION_COUNT_GUARD = re.compile(r"\bexpect\.(?:assertions|hasAssertions)\s*\(")
 _SKIP = re.compile(
     r"@pytest\.mark\.skip(?:if)?\b|^\s*pytestmark\s*=\s*pytest\.mark\.skip(?:if)?\b|\bpytest\.skip\s*\(|"
     r"@unittest\.skip(?:If|Unless)?\b|\bself\.skipTest\s*\(|"
@@ -412,7 +413,8 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
             and item not in weakened_old
             and item not in preserved_exception_assertions
             and (
-                _ASSERTION.search(signal_text(item))
+                _ASSERTION.search(signal_text(item)) or
+                _JS_ASSERTION_COUNT_GUARD.search(signal_text(item))
                 or (
                     PurePosixPath(item.path.lower()).suffix == ".rb"
                     and _RUBY_ASSERTION.search(signal_text(item))
