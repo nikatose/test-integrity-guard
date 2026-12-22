@@ -252,7 +252,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
             item.kind == "delete"
             and item not in weakened_old
             and item not in preserved_exception_assertions
-            and _ASSERTION.search(item.content)
+            and _ASSERTION.search(_without_quoted_strings(item.content))
         ):
             findings.append(
                 Finding(
