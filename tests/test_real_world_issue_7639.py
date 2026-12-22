@@ -40,3 +40,10 @@ class RequestsIssue7639RegressionTests(unittest.TestCase):
         )
         findings = analyze_diff(parse_unified_diff(diff))
         self.assertEqual([item.rule_id for item in findings], ["TIG002"])
+
+    def test_same_short_name_from_different_modules_does_not_suppress_tig002(self):
+        diff = FIXTURE.read_text(encoding="utf-8")
+        diff = diff.replace("except Timeout as exc:", "except network.Timeout as exc:")
+        diff = diff.replace("pytest.raises(Timeout)", "pytest.raises(storage.Timeout)")
+        findings = analyze_diff(parse_unified_diff(diff))
+        self.assertEqual([item.rule_id for item in findings], ["TIG002"])
