@@ -342,7 +342,7 @@ class AnalyzeDiffTests(unittest.TestCase):
             "diff --git a/src/payment.py b/src/payment.py\n"
             "--- a/src/payment.py\n+++ b/src/payment.py\n"
             "@@ -1 +0,0 @@\n"
-            "-@pytest.mark.parametrize('amount', [10, 20])\n"
+            "-@pytest.mark." + "parametrize('amount', [10, 20])\n"
         )
         self.assertEqual(self.analyze(diff), [])
 
