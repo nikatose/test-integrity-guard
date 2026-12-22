@@ -563,5 +563,32 @@ class AnalyzeDiffTests(unittest.TestCase):
         self.assertEqual(self.analyze(diff), [])
 
 
+    def test_ignores_skip_word_in_comment(self):
+        diff = (
+            "diff --git a/spec/payment_spec.rb b/spec/payment_spec.rb\n"
+            "--- a/spec/payment_spec.rb\n+++ b/spec/payment_spec.rb\n"
+            "@@ -1,0 +2 @@\n"
+            "+    # skip this example when the gateway is offline\n"
+        )
+        self.assertEqual(self.analyze(diff), [])
+
+    def test_ignores_skip_word_inside_string(self):
+        diff = (
+            "diff --git a/spec/payment_spec.rb b/spec/payment_spec.rb\n"
+            "--- a/spec/payment_spec.rb\n+++ b/spec/payment_spec.rb\n"
+            "@@ -1,0 +2 @@\n"
+            "+    message = 'skip this step'\n"
+        )
+        self.assertEqual(self.analyze(diff), [])
+
+    def test_ignores_pending_word_in_variable_name(self):
+        diff = (
+            "diff --git a/spec/payment_spec.rb b/spec/payment_spec.rb\n"
+            "--- a/spec/payment_spec.rb\n+++ b/spec/payment_spec.rb\n"
+            "@@ -1,0 +2 @@\n"
+            "+    pending_status = 'review'\n"
+        )
+        self.assertEqual(self.analyze(diff), [])
+
 if __name__ == "__main__":
     unittest.main()
