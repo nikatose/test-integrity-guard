@@ -324,3 +324,40 @@ class JestRelationalWeakeningTests(unittest.TestCase):
         )
         findings = analyze_diff(parse_unified_diff(diff))
         self.assertEqual([item.rule_id for item in findings], ["TIG004"])
+
+
+class PytestRaisesMessageWeakeningTests(unittest.TestCase):
+    def test_removing_message_match_is_detected(self):
+        message = _weakening(
+            'with pytest.raises(ValueError, match="invalid")',
+            "with pytest.raises(ValueError)",
+        )
+        self.assertIn("message matching was removed", message)
+
+    def test_changed_exception_type_is_not_reported_as_match_removal(self):
+        self.assertIsNone(
+            _weakening(
+                'with pytest.raises(ValueError, match="invalid")',
+                "with pytest.raises(TypeError)",
+            )
+        )
+
+    def test_different_match_argument_is_not_treated_as_removal(self):
+        self.assertIsNone(
+            _weakening(
+                'with pytest.raises(ValueError, match="invalid")',
+                'with pytest.raises(ValueError, match="bad")',
+            )
+        )
+
+    def test_analyzer_emits_tig004_for_removed_message_match(self):
+        diff = (
+            "diff --git a/tests/test_parse.py b/tests/test_parse.py\n"
+            "--- a/tests/test_parse.py\n"
+            "+++ b/tests/test_parse.py\n"
+            "@@ -1 +1 @@\n"
+            '-with pytest.raises(ValueError, match="invalid")\n'
+            "+with pytest.raises(ValueError)\n"
+        )
+        findings = analyze_diff(parse_unified_diff(diff))
+        self.assertEqual([item.rule_id for item in findings], ["TIG004"])

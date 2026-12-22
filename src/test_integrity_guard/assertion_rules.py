@@ -119,6 +119,19 @@ def _weakening(old: str, new: str) -> str | None:
                 f"to {new_exception}."
             )
 
+    # Dropping pytest.raises(match=...) removes a constraint on the exception message.
+    if (
+        old_raises
+        and new_raises
+        and old_raises.group(1).strip() == "with pytest.raises"
+        and new_raises.group(1).strip() == "with pytest.raises"
+        and old_raises.group(2) == new_raises.group(2)
+        and old_raises.group(3).lstrip().startswith(",")
+        and re.match(r"^\s*,\s*match\s*=.*\)$", old_raises.group(3))
+        and new_raises.group(3).strip() == ")"
+    ):
+        return "pytest.raises message matching was removed."
+
     old_method = _UNORDERED_METHOD.match(old)
     new_method = _UNORDERED_METHOD.match(new)
     if old_method and new_method:
