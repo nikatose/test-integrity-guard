@@ -5,7 +5,12 @@ from test_integrity_guard.analyzers import _is_test_path
 
 class PythonTestPathDetectionTests(unittest.TestCase):
     def test_recognizes_common_python_test_filename_patterns(self):
-        for path in ("test_payment.py", "tests/test_payment.py", "payment_test.py"):
+        for path in (
+            "test_payment.py",
+            "testPayment.py",
+            "tests/test_payment.py",
+            "payment_test.py",
+        ):
             with self.subTest(path=path):
                 self.assertTrue(_is_test_path(path))
 
