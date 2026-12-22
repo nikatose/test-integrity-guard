@@ -6,14 +6,22 @@ import re
 
 from .models import DiffLine
 
-_COMPARISON = re.compile(r"^\s*assert\s+(.+?)\s*(>=|<=|>|<)\s*(.+?)\s*$")
+_COMPARISON = re.compile(r"^\\s*assert\\s+(.+?)\\s*(>=|<=|>|<)\\s*(.+?)\\s*$")
 _RAISES = re.compile(
-    r"^(\s*(?:with\s+)?(?:pytest\.)?raises|"
-    r"\s*(?:with\s+)?(?:self\.)?assertRaises(?:Regex)?)"
-    r"\(\s*([A-Za-z_][A-Za-z0-9_.]*)(.*)$"
+    r"^(\\s*(?:with\\s+)?(?:pytest\\.)?raises|"
+    r"\\s*(?:with\\s+)?(?:self\\.)?assertRaises(?:Regex)?)"
+    r"\\(\\s*([A-Za-z_][A-Za-z0-9_.]*)(.*)$"
 )
 _UNORDERED_METHOD = re.compile(
-    r"^(\s*(?:self\.)?assert)(Greater|Less)(Equal)?\((.*)\)\s*$"
+    r"^(\\s*(?:self\\.)?assert)(Greater|Less)(Equal)?\\((.*)\\)\\s*$"
+)
+# Jest and Vitest share these matcher APIs. Keep the received expression identical
+# before reporting a change, and limit findings to clear matcher weakenings.
+_JS_EXPECT = re.compile(
+    r"^(\\s*expect\\(.+\\)\\.)(toStrictEqual|toEqual|toBe|toThrow)\\((.*)\\)(;?)\\s*$"
+)
+_JS_EXPECT_REPLACEMENT = re.compile(
+    r"^(\\s*expect\\(.+\\)\\.)(toEqual|toBeTruthy|toBeDefined|toThrow)\\((.*)\\)(;?)\\s*$"
 )
 
 
@@ -57,6 +65,36 @@ def _weakening(old: str, new: str) -> str | None:
             and old_args == new_args
         ):
             return f"assert{old_kind} was weakened to assert{new_kind}Equal."
+
+    old_js = _JS_EXPECT.match(old)
+    new_js = _JS_EXPECT_REPLACEMENT.match(new)
+    if old_js and new_js:
+        old_prefix, old_matcher, old_args, _ = old_js.groups()
+        new_prefix, new_matcher, new_args, _ = new_js.groups()
+        if old_prefix == new_prefix:
+            if (
+                old_matcher == "toStrictEqual"
+                and new_matcher == "toEqual"
+                and old_args == new_args
+            ):
+                return "Jest/Vitest toStrictEqual was weakened to toEqual."
+            if (
+                old_matcher in {"toStrictEqual", "toEqual", "toBe"}
+                and new_matcher in {"toBeTruthy", "toBeDefined"}
+                and old_args.strip()
+                and not new_args.strip()
+            ):
+                return (
+                    f"Jest/Vitest {old_matcher} with an expected value "
+                    f"was weakened to {new_matcher}."
+                )
+            if (
+                old_matcher == "toThrow"
+                and new_matcher == "toThrow"
+                and old_args.strip()
+                and not new_args.strip()
+            ):
+                return "Jest/Vitest toThrow with a specific expectation was broadened to any thrown error."
 
     return None
 
