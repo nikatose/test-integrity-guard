@@ -213,6 +213,104 @@ def _without_quoted_strings(content: str, path: str = "") -> str:
     return code[:min(positions)] if positions else code
 
 
+
+
+def _mask_multiline_literals(
+    lines: list[DiffLine],
+) -> dict[tuple[DiffLine, str], str]:
+    """Mask multiline Python strings and JavaScript template literals per diff side."""
+    groups: dict[tuple[str, int | None], list[DiffLine]] = {}
+    for item in lines:
+        groups.setdefault((item.path, item.hunk_id), []).append(item)
+
+    masked: dict[tuple[DiffLine, str], str] = {}
+    for (path, _), group in groups.items():
+        suffix = PurePosixPath(path.lower()).suffix
+        is_python = suffix == ".py"
+        is_javascript = suffix in {".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".mts", ".cts"}
+        if not (is_python or is_javascript):
+            continue
+        delimiters = ("'''", '"""') if is_python else (chr(96),)
+
+        for side in ("delete", "add"):
+            active: str | None = None
+            block_comment = False
+            for item in group:
+                if item.kind not in {"context", side}:
+                    continue
+                content = item.content
+                output: list[str] = []
+                index = 0
+                short_quote: str | None = None
+                escaped = False
+                while index < len(content):
+                    if active is not None:
+                        if content.startswith(active, index):
+                            output.extend(" " for _ in active)
+                            index += len(active)
+                            active = None
+                        else:
+                            output.append(" ")
+                            index += 1
+                        continue
+
+                    if block_comment:
+                        if content.startswith("*/", index):
+                            output.extend("  ")
+                            index += 2
+                            block_comment = False
+                        else:
+                            output.append(" ")
+                            index += 1
+                        continue
+
+                    if short_quote is not None:
+                        output.append(" ")
+                        if escaped:
+                            escaped = False
+                        elif content[index] == chr(92):
+                            escaped = True
+                        elif content[index] == short_quote:
+                            short_quote = None
+                        index += 1
+                        continue
+
+                    if is_python and content[index] == "#":
+                        output.extend(content[index:])
+                        break
+                    if is_javascript and content.startswith("//", index):
+                        output.extend(content[index:])
+                        break
+                    if is_javascript and content.startswith("/*", index):
+                        output.extend("  ")
+                        index += 2
+                        block_comment = True
+                        continue
+
+                    delimiter = next(
+                        (
+                            candidate for candidate in delimiters
+                            if content.startswith(candidate, index)
+                            and (index == 0 or content[index - 1] != chr(92))
+                        ),
+                        None,
+                    )
+                    if delimiter is not None:
+                        active = delimiter
+                        output.extend(" " for _ in delimiter)
+                        index += len(delimiter)
+                    elif content[index] in {"'", '"'}:
+                        short_quote = content[index]
+                        output.append(" ")
+                        index += 1
+                    else:
+                        output.append(content[index])
+                        index += 1
+
+                masked[(item, side)] = "".join(output)
+    return masked
+
+
 def _is_comment_line(path: str, content: str) -> bool:
     """Return whether a changed source line is a full-line comment."""
     suffix = PurePosixPath(path.lower()).suffix
@@ -236,8 +334,17 @@ def _is_comment_line(path: str, content: str) -> bool:
 
 def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
     """Return findings for changed lines in files recognized as test files."""
+    all_lines = list(lines)
+    multiline_masks = _mask_multiline_literals(all_lines)
+
+    def definition_text(item: DiffLine) -> str:
+        return multiline_masks.get((item, item.kind), item.content)
+
+    def signal_text(item: DiffLine) -> str:
+        return _without_quoted_strings(definition_text(item), item.path)
+
     changed = [
-        item for item in lines
+        item for item in all_lines
         if _is_test_path(item.path) and not _is_comment_line(item.path, item.content)
     ]
     deleted = [item for item in changed if item.kind == "delete"]
@@ -261,19 +368,19 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
 
     for item in changed:
         if item.kind == "delete" and (
-            _TEST_DEFINITION.search(item.content)
-            or _PHP_TEST_DEFINITION.search(item.content)
+            _TEST_DEFINITION.search(definition_text(item))
+            or _PHP_TEST_DEFINITION.search(definition_text(item))
             or (
                 PurePosixPath(item.path.lower()).suffix == ".java"
-                and _JAVA_JUNIT3_TEST_DEFINITION.search(item.content)
+                and _JAVA_JUNIT3_TEST_DEFINITION.search(definition_text(item))
             )
             or (
                 PurePosixPath(item.path.lower()).suffix == ".cs"
-                and _DOTNET_TEST_CLASS_DEFINITION.search(item.content)
+                and _DOTNET_TEST_CLASS_DEFINITION.search(definition_text(item))
             )
             or (
                 PurePosixPath(item.path.lower()).suffix == ".rb"
-                and _RUBY_TEST_DEFINITION.search(item.content)
+                and _RUBY_TEST_DEFINITION.search(definition_text(item))
             )
         ):
             findings.append(
@@ -287,7 +394,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                 )
             )
         elif item.kind == "delete" and (
-            _PARAMETERIZED_CASE.search(_without_quoted_strings(item.content, item.path))
+            _PARAMETERIZED_CASE.search(signal_text(item))
             or _PHP_DATA_PROVIDER.search(item.content)
         ):
             findings.append(
@@ -305,10 +412,10 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
             and item not in weakened_old
             and item not in preserved_exception_assertions
             and (
-                _ASSERTION.search(_without_quoted_strings(item.content, item.path))
+                _ASSERTION.search(signal_text(item))
                 or (
                     PurePosixPath(item.path.lower()).suffix == ".rb"
-                    and _RUBY_ASSERTION.search(_without_quoted_strings(item.content, item.path))
+                    and _RUBY_ASSERTION.search(signal_text(item))
                 )
             )
         ):
@@ -322,7 +429,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                     evidence=item.content.strip(),
                 )
             )
-        elif item.kind == "add" and _SKIP.search(_without_quoted_strings(item.content, item.path)):
+        elif item.kind == "add" and _SKIP.search(signal_text(item)):
             findings.append(
                 Finding(
                     rule_id="TIG003",
@@ -333,7 +440,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                     evidence=item.content.strip(),
                 )
             )
-        elif item.kind == "add" and _XFAIL.search(_without_quoted_strings(item.content, item.path)):
+        elif item.kind == "add" and _XFAIL.search(signal_text(item)):
             findings.append(
                 Finding(
                     rule_id="TIG005",
@@ -344,7 +451,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                     evidence=item.content.strip(),
                 )
             )
-        elif item.kind == "add" and _FOCUSED.search(_without_quoted_strings(item.content, item.path)):
+        elif item.kind == "add" and _FOCUSED.search(signal_text(item)):
             findings.append(
                 Finding(
                     rule_id="TIG006",
