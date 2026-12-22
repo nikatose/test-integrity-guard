@@ -77,7 +77,7 @@ def _is_test_path(path: str) -> bool:
         return True
     if filename.endswith(("_test.py", "_test.go", "_spec.rb", "_test.rs")):
         return True
-    if raw_filename.endswith(("Test.php", "Test.java", "Tests.cs", "Test.kt")):
+    if filename.endswith(("test.php", "test.java", "tests.cs", "test.kt")):
         return True
     return any(filename.endswith(suffix) for suffix in _TEST_SUFFIXES) or (
         stem.endswith(".test") or stem.endswith(".spec")
