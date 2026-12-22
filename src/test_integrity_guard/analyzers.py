@@ -167,7 +167,9 @@ def _is_comment_line(path: str, content: str) -> bool:
     if suffix in {".py", ".rb", ".sh", ".yml", ".yaml"}:
         return stripped.startswith("#")
     if suffix == ".php":
-        return stripped.startswith(("#", "//", "/*", "*"))
+        return stripped.startswith(("//", "/*", "*")) or (
+            stripped.startswith("#") and not stripped.startswith("#[")
+        )
     if suffix in {
         ".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".mts", ".cts",
         ".go", ".rs", ".java", ".kt", ".cs",
