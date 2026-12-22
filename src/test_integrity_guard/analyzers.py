@@ -325,19 +325,19 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
 
     for item in changed:
         if item.kind == "delete" and (
-            _TEST_DEFINITION.search(item.content)
-            or _PHP_TEST_DEFINITION.search(item.content)
+            _TEST_DEFINITION.search(signal_text(item))
+            or _PHP_TEST_DEFINITION.search(signal_text(item))
             or (
                 PurePosixPath(item.path.lower()).suffix == ".java"
-                and _JAVA_JUNIT3_TEST_DEFINITION.search(item.content)
+                and _JAVA_JUNIT3_TEST_DEFINITION.search(signal_text(item))
             )
             or (
                 PurePosixPath(item.path.lower()).suffix == ".cs"
-                and _DOTNET_TEST_CLASS_DEFINITION.search(item.content)
+                and _DOTNET_TEST_CLASS_DEFINITION.search(signal_text(item))
             )
             or (
                 PurePosixPath(item.path.lower()).suffix == ".rb"
-                and _RUBY_TEST_DEFINITION.search(item.content)
+                and _RUBY_TEST_DEFINITION.search(signal_text(item))
             )
         ):
             findings.append(
@@ -352,7 +352,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
             )
         elif item.kind == "delete" and (
             _PARAMETERIZED_CASE.search(signal_text(item))
-            or _PHP_DATA_PROVIDER.search(item.content)
+            or _PHP_DATA_PROVIDER.search(signal_text(item))
         ):
             findings.append(
                 Finding(
