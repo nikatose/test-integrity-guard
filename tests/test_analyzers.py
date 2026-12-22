@@ -626,7 +626,7 @@ class AnalyzeDiffTests(unittest.TestCase):
                 marker = call + ".ea" + "ch("
                 diff = (
                     "diff --git a/src/payment.test.js b/src/payment.test.js\n"
-                    "--- a/src/payment.test.js\\n+++ b/src/payment.test.js\n"
+                    "--- a/src/payment.test.js\n+++ b/src/payment.test.js\n"
                     "@@ -1 +0,0 @@\n"
                     "-" + marker + "[[10, 20]])('amount', amount => {})\n"
                 )
@@ -636,7 +636,7 @@ class AnalyzeDiffTests(unittest.TestCase):
         marker = "test.ea" + "ch("
         diff = (
             "diff --git a/src/payment.js b/src/payment.js\n"
-            "--- a/src/payment.js\\n+++ b/src/payment.js\n"
+            "--- a/src/payment.js\n+++ b/src/payment.js\n"
             "@@ -1 +0,0 @@\n"
             "-" + marker + "[[10, 20]])('amount', amount => {})\n"
         )
