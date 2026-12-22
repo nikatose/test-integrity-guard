@@ -6,22 +6,22 @@ import re
 
 from .models import DiffLine
 
-_COMPARISON = re.compile(r"^\\s*assert\\s+(.+?)\\s*(>=|<=|>|<)\\s*(.+?)\\s*$")
+_COMPARISON = re.compile(r"^\s*assert\s+(.+?)\s*(>=|<=|>|<)\s*(.+?)\s*$")
 _RAISES = re.compile(
-    r"^(\\s*(?:with\\s+)?(?:pytest\\.)?raises|"
-    r"\\s*(?:with\\s+)?(?:self\\.)?assertRaises(?:Regex)?)"
-    r"\\(\\s*([A-Za-z_][A-Za-z0-9_.]*)(.*)$"
+    r"^(\s*(?:with\s+)?(?:pytest\.)?raises|"
+    r"\s*(?:with\s+)?(?:self\.)?assertRaises(?:Regex)?)"
+    r"\(\s*([A-Za-z_][A-Za-z0-9_.]*)(.*)$"
 )
 _UNORDERED_METHOD = re.compile(
-    r"^(\\s*(?:self\\.)?assert)(Greater|Less)(Equal)?\\((.*)\\)\\s*$"
+    r"^(\s*(?:self\.)?assert)(Greater|Less)(Equal)?\((.*)\)\s*$"
 )
 # Jest and Vitest share these matcher APIs. Keep the received expression identical
 # before reporting a change, and limit findings to clear matcher weakenings.
 _JS_EXPECT = re.compile(
-    r"^(\\s*expect\\(.+\\)\\.)(toStrictEqual|toEqual|toBe|toThrow)\\((.*)\\)(;?)\\s*$"
+    r"^(\s*expect\(.+\)\.)(toStrictEqual|toEqual|toBe|toThrow)\((.*)\)(;?)\s*$"
 )
 _JS_EXPECT_REPLACEMENT = re.compile(
-    r"^(\\s*expect\\(.+\\)\\.)(toEqual|toBeTruthy|toBeDefined|toThrow)\\((.*)\\)(;?)\\s*$"
+    r"^(\s*expect\(.+\)\.)(toEqual|toBeTruthy|toBeDefined|toThrow)\((.*)\)(;?)\s*$"
 )
 
 
