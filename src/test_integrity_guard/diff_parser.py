@@ -8,7 +8,7 @@ from collections.abc import Iterable, Iterator
 
 from .models import DiffLine
 
-_HUNK_RE = re.compile(r"^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@")
+_HUNK_RE = re.compile(r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
 # Match each Git path token independently. A plain (.+) (.+) split is
 # ambiguous when either quoted path contains spaces.
 _DIFF_HEADER_RE = re.compile(r'^diff --git ("(?:\\.|[^"\\])*"|\S+) ("(?:\\.|[^"\\])*"|\S+)$')
@@ -47,6 +47,7 @@ def parse_unified_diff(source: str | Iterable[str]) -> list[DiffLine]:
     old_line: int | None = None
     new_line: int | None = None
     hunk_id: int | None = None
+    old_remaining = new_remaining = 0
     next_hunk_id = 0
     parsed: list[DiffLine] = []
 
@@ -57,6 +58,7 @@ def parse_unified_diff(source: str | Iterable[str]) -> list[DiffLine]:
             match = _DIFF_HEADER_RE.match(line)
             current_path = _decode_path(match.group(2), "b/") if match else None
             old_line = new_line = hunk_id = None
+            old_remaining = new_remaining = 0
             next_hunk_id = 0
             continue
 
@@ -74,14 +76,19 @@ def parse_unified_diff(source: str | Iterable[str]) -> list[DiffLine]:
         hunk = _HUNK_RE.match(line)
         if hunk:
             old_line = int(hunk.group(1))
-            new_line = int(hunk.group(2))
+            old_remaining = int(hunk.group(2)) if hunk.group(2) is not None else 1
+            new_line = int(hunk.group(3))
+            new_remaining = int(hunk.group(4)) if hunk.group(4) is not None else 1
             hunk_id = next_hunk_id
             next_hunk_id += 1
+            if old_remaining == 0 and new_remaining == 0:
+                old_line = new_line = hunk_id = None
             continue
         if line.startswith("@@"):
             # A malformed hunk header ends the previous hunk; never interpret
             # following additions/deletions using stale line-number state.
             old_line = new_line = hunk_id = None
+            old_remaining = new_remaining = 0
             continue
 
         if current_path is None or old_line is None or new_line is None:
@@ -90,17 +97,19 @@ def parse_unified_diff(source: str | Iterable[str]) -> list[DiffLine]:
         if line.startswith("\\\\ No newline at end of file"):
             continue
 
-        if line.startswith("+"):
+        if line.startswith("+") and new_remaining > 0:
             parsed.append(
                 DiffLine(current_path, "add", line[1:], new_line=new_line, hunk_id=hunk_id)
             )
             new_line += 1
-        elif line.startswith("-"):
+            new_remaining -= 1
+        elif line.startswith("-") and old_remaining > 0:
             parsed.append(
                 DiffLine(current_path, "delete", line[1:], old_line=old_line, hunk_id=hunk_id)
             )
             old_line += 1
-        elif line.startswith(" "):
+            old_remaining -= 1
+        elif line.startswith(" ") and old_remaining > 0 and new_remaining > 0:
             parsed.append(
                 DiffLine(
                     current_path, "context", line[1:],
@@ -109,5 +118,10 @@ def parse_unified_diff(source: str | Iterable[str]) -> list[DiffLine]:
             )
             old_line += 1
             new_line += 1
+            old_remaining -= 1
+            new_remaining -= 1
+
+        if old_remaining == 0 and new_remaining == 0:
+            old_line = new_line = hunk_id = None
 
     return parsed
