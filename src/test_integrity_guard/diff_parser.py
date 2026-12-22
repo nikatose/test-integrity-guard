@@ -94,7 +94,7 @@ def parse_unified_diff(source: str | Iterable[str]) -> list[DiffLine]:
         if current_path is None or old_line is None or new_line is None:
             continue
 
-        if line.startswith("\\\\ No newline at end of file"):
+        if line.startswith("\\ No newline at end of file"):
             continue
 
         if line.startswith("+") and new_remaining > 0:
