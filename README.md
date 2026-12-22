@@ -14,7 +14,7 @@ Test Integrity Guard is a local-first, deterministic analyzer for unified Git di
 
 TIG004 and TIG005 deliberately cover narrow sets of patterns. They do not try to infer arbitrary language semantics or decide whether a test is correct. Jest and Vitest share matcher syntax, JUnit provides similar assertion APIs for Java and Kotlin, and common .NET test frameworks expose comparable assertion methods, so TIG004 recognizes a limited set of patterns in these frameworks. Findings are review signals, not proof of tampering.
 
-The scanner applies these rules only to paths that follow recognized test-file conventions: Python `test_*.py` and `*_test.py`; Go `*_test.go`; Rust `*_test.rs`; C# `*Tests.cs`; Kotlin `*Test.kt`; Java `*Test.java`; Ruby `*_spec.rb`; PHP `*Test.php`; JavaScript/TypeScript `.test.*` and `.spec.*` files (including ESM and CommonJS variants); and files inside `test`, `tests`, or `__tests__` directories. Unusual project layouts may need additional conventions.
+The scanner applies these rules only to paths that follow recognized test-file conventions: Python `test_*.py` and `*_test.py`; Go `*_test.go`; Rust `*_test.rs`; C# `*Tests.cs`; Kotlin `*Test.kt`; Java `*Test.java`; Ruby `*_spec.rb`; PHP `*Test.php`; JavaScript/TypeScript `.test.*` and `.spec.*` files (including ESM and CommonJS variants); and files inside `test`, `tests`, `spec`, or `__tests__` directories. Unusual project layouts may need additional conventions.
 
 It does not execute changed code, install project dependencies, contact external services, or upload source code.
 
