@@ -34,7 +34,10 @@ _ASSERTION = re.compile(
 _SKIP = re.compile(
     r"@pytest\.mark\.skip(?:if)?\b|\bpytest\.skip\s*\(|"
     r"@unittest\.skip(?:If|Unless)?\b|\bself\.skipTest\s*\(|"
-    r"\b(?:test|it|describe|context)\.skip\s*\("
+    r"\b(?:test|it|describe|context)\.skip\s*\(|"
+    r"\b(?:xit|xdescribe|xcontext)\s*\(|"
+    r"#\[\s*ignore(?:\s*=|\s*\])|"
+    r"\[\s*(?:Fact|Theory)\s*\([^]]*\bSkip\s*="
 )
 _XFAIL = re.compile(
     r"@pytest\.mark\.xfail\b|\bpytest\.xfail\s*\(|"
