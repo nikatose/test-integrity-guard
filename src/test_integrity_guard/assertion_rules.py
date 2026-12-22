@@ -320,24 +320,94 @@ def _weakening(old: str, new: str) -> str | None:
     return None
 
 
+
+def _delimiter_balance(content: str) -> int:
+    """Count open delimiters while ignoring quoted text and line comments."""
+    balance = 0
+    quote: str | None = None
+    escaped = False
+    index = 0
+    while index < len(content):
+        char = content[index]
+        if quote is not None:
+            if escaped:
+                escaped = False
+            elif char == chr(92):
+                escaped = True
+            elif char == quote:
+                quote = None
+            index += 1
+            continue
+        if char in {"'", '"', chr(96)}:
+            quote = char
+        elif content.startswith("//", index) or char == "#":
+            break
+        elif char in "([{":
+            balance += 1
+        elif char in ")]}":
+            balance -= 1
+        index += 1
+    return balance
+
+
+def _logical_statements(
+    lines: list[DiffLine],
+) -> list[tuple[DiffLine, str]]:
+    """Join contiguous changed lines when a delimiter-balanced statement spans lines."""
+    groups: dict[tuple[str, int | None], list[DiffLine]] = {}
+    for item in lines:
+        groups.setdefault((item.path, item.hunk_id), []).append(item)
+
+    statements: list[tuple[DiffLine, str]] = []
+    for group in groups.values():
+        index = 0
+        while index < len(group):
+            first = group[index]
+            parts = [first.content.strip()]
+            balance = _delimiter_balance(first.content)
+            end = index
+            previous_line = first.old_line if first.kind == "delete" else first.new_line
+            while balance > 0 and end + 1 < len(group):
+                following = group[end + 1]
+                following_line = following.old_line if following.kind == "delete" else following.new_line
+                if previous_line is None or following_line != previous_line + 1:
+                    break
+                end += 1
+                parts.append(following.content.strip())
+                balance += _delimiter_balance(following.content)
+                previous_line = following_line
+
+            if end > index and balance <= 0:
+                statements.append((first, re.sub(r"\s+", " ", " ".join(parts)).strip()))
+                index = end + 1
+            else:
+                statements.append((first, first.content))
+                index += 1
+    return statements
+
+
 def find_weakened_assertions(
     deleted: list[DiffLine], added: list[DiffLine]
 ) -> list[tuple[DiffLine, DiffLine, str]]:
     """Pair changed assertion lines only within the same file and diff hunk."""
-    deleted_by_hunk: dict[tuple[str, int | None], list[tuple[int, DiffLine]]] = {}
-    for index, old_line in enumerate(deleted):
+    deleted_statements = _logical_statements(deleted)
+    added_statements = _logical_statements(added)
+    deleted_by_hunk: dict[
+        tuple[str, int | None], list[tuple[int, DiffLine, str]]
+    ] = {}
+    for index, (old_line, statement) in enumerate(deleted_statements):
         key = (old_line.path, old_line.hunk_id)
-        deleted_by_hunk.setdefault(key, []).append((index, old_line))
+        deleted_by_hunk.setdefault(key, []).append((index, old_line, statement))
 
     findings: list[tuple[DiffLine, DiffLine, str]] = []
     used_deleted: set[int] = set()
 
-    for new_line in added:
+    for new_line, new_statement in added_statements:
         candidates = deleted_by_hunk.get((new_line.path, new_line.hunk_id), ())
-        for index, old_line in candidates:
+        for index, old_line, old_statement in candidates:
             if index in used_deleted:
                 continue
-            explanation = _weakening(old_line.content, new_line.content)
+            explanation = _weakening(old_statement, new_statement)
             if explanation:
                 findings.append((old_line, new_line, explanation))
                 used_deleted.add(index)
