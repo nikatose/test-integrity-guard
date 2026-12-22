@@ -176,7 +176,7 @@ class WeakenedAssertionTests(unittest.TestCase):
         findings = analyze_diff(parse_unified_diff(diff))
         self.assertEqual([item.rule_id for item in findings], ["TIG004"])
 
-    def test_analyzer_emits_tig004_instead_of_tig002_for_python(self):
+    def test_analyzer_emits_tig004_instead_of_tig002(self):
         diff = (
             "diff --git a/tests/test_balance.py b/tests/test_balance.py\n"
             "--- a/tests/test_balance.py\n"
