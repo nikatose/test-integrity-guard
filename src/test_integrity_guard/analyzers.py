@@ -13,7 +13,7 @@ _TEST_DEFINITION = re.compile(
     r"^\s*(?:(?:async\s+)?def\s+test_[A-Za-z0-9_]*\b|"
     r"class\s+Test[A-Za-z0-9_]*\b|"
     r"func\s+Test[A-Z][A-Za-z0-9_]*\s*\(|"
-    r"(?:it|test|describe|suite)(?:\.(?:only|skip))?\s*\(|"
+    r"(?:it|specify|test|describe|context|suite)(?:\.(?:only|skip))?\s*\(|"
     r"""(?:it|specify|describe)\s+['"]""" + r"|"
     r"#\[\s*(?:(?:tokio)::)?test\s*\]|"
     r"fn\s+test_[A-Za-z0-9_]*\s*\(|"
