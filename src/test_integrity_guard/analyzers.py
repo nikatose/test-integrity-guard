@@ -43,7 +43,7 @@ _PARAMETERIZED_CASE = re.compile(
     r"@pytest\.mark\.parametrize\b|"
     r"@parameterized\.expand\b|"
     r"@(?:Csv|Value|Enum|Method|Arguments|Null|Empty)Source\b|"
-    r"\[\s*(?:InlineData|MemberData|ClassData)\s*\("
+    r"\[\s*(?:InlineData|MemberData|ClassData|TestCase|TestCaseSource|DataRow|DynamicData)\s*\("
 )
 _XFAIL = re.compile(
     r"@pytest\.mark\.xfail\b|\bpytest\.xfail\s*\(|"
