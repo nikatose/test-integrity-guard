@@ -169,6 +169,22 @@ def _weakening(old: str, new: str) -> str | None:
                 f"{old_type} to {new_type}."
             )
 
+    old_kotlin = _KOTLIN_THROWS.match(old)
+    new_kotlin = _KOTLIN_THROWS.match(new)
+    if old_kotlin and new_kotlin:
+        old_call, old_type, old_body = old_kotlin.groups()
+        new_call, new_type, new_body = new_kotlin.groups()
+        if (
+            old_call == new_call
+            and old_body == new_body
+            and old_type.rsplit(".", 1)[-1] not in {"Exception", "Throwable"}
+            and new_type.rsplit(".", 1)[-1] in {"Exception", "Throwable"}
+        ):
+            return (
+                f"Kotlin JUnit assertThrows expectation was broadened from "
+                f"{old_type} to {new_type}."
+            )
+
     return None
 
 
