@@ -51,7 +51,7 @@ def parse_unified_diff(source: str | Iterable[str]) -> list[DiffLine]:
     parsed: list[DiffLine] = []
 
     for raw in lines:
-        line = raw.rstrip("\\r\\n")
+        line = raw.rstrip("\r\n")
 
         if line.startswith("diff --git "):
             match = _DIFF_HEADER_RE.match(line)
