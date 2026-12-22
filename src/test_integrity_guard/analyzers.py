@@ -20,6 +20,9 @@ _TEST_DEFINITION = re.compile(
     r"\[\s*(?:Fact|Theory|Test|TestCase|TestMethod)\s*\]|"
     r"@\s*(?:Test|ParameterizedTest|RepeatedTest|TestFactory|TestTemplate|Nested)\b)"
 )
+_PHP_TEST_DEFINITION = re.compile(
+    r"^\s*(?:public\s+)?function\s+test[A-Za-z0-9_]*\s*\("
+)
 _ASSERTION = re.compile(
     r"\bassert\b|"
     r"\bassert(?:_eq|_ne)?\s*!|"
@@ -237,7 +240,10 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                     evidence=item.content.strip(),
                 )
             )
-        elif item.kind == "delete" and _TEST_DEFINITION.search(item.content):
+        elif item.kind == "delete" and (
+            _TEST_DEFINITION.search(item.content)
+            or _PHP_TEST_DEFINITION.search(item.content)
+        ):
             findings.append(
                 Finding(
                     rule_id="TIG001",
