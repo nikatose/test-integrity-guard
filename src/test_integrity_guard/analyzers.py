@@ -46,6 +46,7 @@ _SKIP = re.compile(
     r"\[\s*(?:Fact|Theory)\s*\([^]]*\bSkip\s*=|"
     r"\[\s*Ignore(?:Attribute)?\b(?:\s*\([^]]*\))?\s*\]|"
     r"@(?:Disabled|Ignore)\b|"
+    r"@Test\s*\([^)]*\benabled\s*=\s*false\b|"
     r"(?:^|[;{])\s*(?:pending|skip)\b|"
     r"\$this->markTestSkipped\s*\("
 )
