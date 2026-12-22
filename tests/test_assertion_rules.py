@@ -289,3 +289,38 @@ class WeakenedAssertionTests(unittest.TestCase):
         )
         findings = analyze_diff(parse_unified_diff(diff))
         self.assertEqual([item.rule_id for item in findings], ["TIG002"])
+
+
+class JestRelationalWeakeningTests(unittest.TestCase):
+    def test_greater_than_weakened_to_greater_than_or_equal(self):
+        message = _weakening(
+            "expect(score).toBeGreaterThan(10)",
+            "expect(score).toBeGreaterThanOrEqual(10)",
+        )
+        self.assertIn("toBeGreaterThanOrEqual", message)
+
+    def test_less_than_weakened_to_less_than_or_equal(self):
+        message = _weakening(
+            "expect(score).toBeLessThan(10)",
+            "expect(score).toBeLessThanOrEqual(10)",
+        )
+        self.assertIn("toBeLessThanOrEqual", message)
+
+    def test_changed_operand_is_not_reported(self):
+        self.assertIsNone(
+            _weakening(
+                "expect(score).toBeGreaterThan(10)",
+                "expect(score).toBeGreaterThanOrEqual(20)",
+            )
+        )
+
+    def test_analyzer_emits_tig004_for_relational_matcher(self):
+        diff = (
+            "diff --git a/tests/score.test.ts b/tests/score.test.ts\n"
+            "--- a/tests/score.test.ts\n+++ b/tests/score.test.ts\n"
+            "@@ -1 +1 @@\n"
+            "-expect(score).toBeGreaterThan(10)\n"
+            "+expect(score).toBeGreaterThanOrEqual(10)\n"
+        )
+        findings = analyze_diff(parse_unified_diff(diff))
+        self.assertEqual([item.rule_id for item in findings], ["TIG004"])

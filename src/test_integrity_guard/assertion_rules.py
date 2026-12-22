@@ -23,6 +23,12 @@ _JS_EXPECT = re.compile(
 _JS_EXPECT_REPLACEMENT = re.compile(
     r"^(\s*expect\(.+\)\.)(toEqual|toMatchObject|toBeTruthy|toBeDefined|toThrow)\((.*)\)(;?)\s*$"
 )
+_JS_RELATIONAL = re.compile(
+    r"^(\s*expect\(.+\)\.)(toBeGreaterThan|toBeLessThan)\((.*)\)(;?)\s*$"
+)
+_JS_RELATIONAL_REPLACEMENT = re.compile(
+    r"^(\s*expect\(.+\)\.)(toBeGreaterThanOrEqual|toBeLessThanOrEqual)\((.*)\)(;?)\s*$"
+)
 _JUNIT_EQUALS = re.compile(
     r"^(\s*(?:(?:Assertions|Assert)\.)?assertEquals)\((.*)\)\s*;?\s*$"
 )
@@ -162,6 +168,21 @@ def _weakening(old: str, new: str) -> str | None:
                 and not new_args.strip()
             ):
                 return "Jest/Vitest toThrow with a specific expectation was broadened to any thrown error."
+
+    old_relational = _JS_RELATIONAL.match(old)
+    new_relational = _JS_RELATIONAL_REPLACEMENT.match(new)
+    if old_relational and new_relational:
+        old_prefix, old_matcher, old_args, _ = old_relational.groups()
+        new_prefix, new_matcher, new_args, _ = new_relational.groups()
+        if (
+            old_prefix == new_prefix
+            and old_args == new_args
+            and new_matcher == old_matcher + "OrEqual"
+        ):
+            return (
+                f"Jest/Vitest {old_matcher} was weakened "
+                f"to {new_matcher}."
+            )
 
     old_equals = _JUNIT_EQUALS.match(old)
     new_not_null = _JUNIT_NOT_NULL.match(new)
