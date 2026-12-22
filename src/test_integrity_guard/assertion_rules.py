@@ -7,6 +7,8 @@ import re
 from .models import DiffLine
 
 _COMPARISON = re.compile(r"^\s*assert\s+(.+?)\s*(>=|<=|>|<)\s*(.+?)\s*$")
+_PY_ASSERT_BARE = re.compile(r"^\\s*assert\\s+(.+?)\\s*$")
+_PY_ASSERT_NOT_NONE = re.compile(r"^\\s*assert\\s+(.+?)\\s+is\\s+not\\s+None\\s*$")
 _RAISES = re.compile(
     r"^(\s*(?:with\s+)?(?:pytest\.)?raises|"
     r"\s*(?:with\s+)?(?:self\.)?assertRaises(?:Regex)?)"
