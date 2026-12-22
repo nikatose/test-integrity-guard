@@ -716,19 +716,19 @@ class AnalyzeDiffTests(unittest.TestCase):
 
     def test_reports_removed_rspec_example_in_spec_directory_without_suffix(self):
         diff = (
-            "diff --git a/spec/payment.rb b/spec/payment.rb\\n"
-            "--- a/spec/payment.rb\\n+++ b/spec/payment.rb\\n"
-            "@@ -1 +0,0 @@\\n"
-            "-it 'charges a card' do\\n"
+            "diff --git a/spec/payment.rb b/spec/payment.rb\n"
+            "--- a/spec/payment.rb\n+++ b/spec/payment.rb\n"
+            "@@ -1 +0,0 @@\n"
+            "-it 'charges a card' do\n"
         )
         self.assertIn("TIG001", [item.rule_id for item in self.analyze(diff)])
 
     def test_ignores_rspec_like_file_outside_spec_directory(self):
         diff = (
-            "diff --git a/src/specification/payment.rb b/src/specification/payment.rb\\n"
-            "--- a/src/specification/payment.rb\\n+++ b/src/specification/payment.rb\\n"
-            "@@ -1 +0,0 @@\\n"
-            "-it 'charges a card' do\\n"
+            "diff --git a/src/specification/payment.rb b/src/specification/payment.rb\n"
+            "--- a/src/specification/payment.rb\n+++ b/src/specification/payment.rb\n"
+            "@@ -1 +0,0 @@\n"
+            "-it 'charges a card' do\n"
         )
         self.assertEqual(self.analyze(diff), [])
 
