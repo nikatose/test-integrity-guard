@@ -56,6 +56,7 @@ _PARAMETERIZED_CASE = re.compile(
     r"@parameterized\.expand\b|"
     r"\b(?:test|it)(?:\.concurrent)?\.each\s*(?:\(|`)|"
     r"\bdescribe\.each\s*(?:\(|`)|"
+    r"@(?:ParameterizedTest|RepeatedTest)\b|"
     r"@(?:Csv|Value|Enum|Method|Arguments|Null|Empty)Source\b|"
     r"#\[\s*(?:case|values|matrix)\b|"
     r"\bself\.subTest\s*\(|"
