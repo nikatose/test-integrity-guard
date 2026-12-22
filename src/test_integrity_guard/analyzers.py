@@ -78,7 +78,10 @@ def _is_test_path(path: str) -> bool:
 
     if any(part.lower() in _TEST_DIRS for part in parts[:-1]):
         return True
-    if filename.startswith("test_") and filename.endswith(".py"):
+    if filename.endswith(".py") and (
+        filename.startswith("test_")
+        or (raw_filename.startswith("test") and len(raw_filename) > 4 and raw_filename[4].isupper())
+    ):
         return True
     if filename.endswith(("_test.py", "_test.go", "_spec.rb", "_test.rs")):
         return True
