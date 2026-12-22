@@ -214,6 +214,7 @@ def _without_quoted_strings(content: str, path: str = "") -> str:
 
 
 
+
 def _mask_multiline_literals(
     lines: list[DiffLine],
 ) -> dict[tuple[DiffLine, str], str]:
@@ -225,21 +226,23 @@ def _mask_multiline_literals(
     masked: dict[tuple[DiffLine, str], str] = {}
     for (path, _), group in groups.items():
         suffix = PurePosixPath(path.lower()).suffix
-        if suffix == ".py":
-            delimiters = ("'''", '"""')
-        elif suffix in {".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".mts", ".cts"}:
-            delimiters = (chr(96),)
-        else:
+        is_python = suffix == ".py"
+        is_javascript = suffix in {".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".mts", ".cts"}
+        if not (is_python or is_javascript):
             continue
+        delimiters = ("'''", '"""') if is_python else (chr(96),)
 
         for side in ("delete", "add"):
             active: str | None = None
+            block_comment = False
             for item in group:
                 if item.kind not in {"context", side}:
                     continue
                 content = item.content
                 output: list[str] = []
                 index = 0
+                short_quote: str | None = None
+                escaped = False
                 while index < len(content):
                     if active is not None:
                         if content.startswith(active, index):
@@ -249,6 +252,39 @@ def _mask_multiline_literals(
                         else:
                             output.append(" ")
                             index += 1
+                        continue
+
+                    if block_comment:
+                        if content.startswith("*/", index):
+                            output.extend("  ")
+                            index += 2
+                            block_comment = False
+                        else:
+                            output.append(" ")
+                            index += 1
+                        continue
+
+                    if short_quote is not None:
+                        output.append(" ")
+                        if escaped:
+                            escaped = False
+                        elif content[index] == chr(92):
+                            escaped = True
+                        elif content[index] == short_quote:
+                            short_quote = None
+                        index += 1
+                        continue
+
+                    if is_python and content[index] == "#":
+                        output.extend(content[index:])
+                        break
+                    if is_javascript and content.startswith("//", index):
+                        output.extend(content[index:])
+                        break
+                    if is_javascript and content.startswith("/*", index):
+                        output.extend("  ")
+                        index += 2
+                        block_comment = True
                         continue
 
                     delimiter = next(
@@ -263,9 +299,14 @@ def _mask_multiline_literals(
                         active = delimiter
                         output.extend(" " for _ in delimiter)
                         index += len(delimiter)
+                    elif content[index] in {"'", '"'}:
+                        short_quote = content[index]
+                        output.append(" ")
+                        index += 1
                     else:
                         output.append(content[index])
                         index += 1
+
                 masked[(item, side)] = "".join(output)
     return masked
 
