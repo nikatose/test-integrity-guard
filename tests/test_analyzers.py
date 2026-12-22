@@ -525,5 +525,24 @@ class AnalyzeDiffTests(unittest.TestCase):
         )
         self.assertIn("TIG001", [item.rule_id for item in self.analyze(diff)])
 
+    def test_reports_rspec_pending_example(self):
+        diff = (
+            "diff --git a/spec/payment_spec.rb b/spec/payment_spec.rb\\n"
+            "--- a/spec/payment_spec.rb\\n+++ b/spec/payment_spec.rb\\n"
+            "@@ -1,0 +2 @@\\n"
+            "+    pending('waiting for gateway fix')\\n"
+        )
+        self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
+
+    def test_reports_ruby_skip_call(self):
+        diff = (
+            "diff --git a/test/payment_test.rb b/test/payment_test.rb\\n"
+            "--- a/test/payment_test.rb\\n+++ b/test/payment_test.rb\\n"
+            "@@ -1,0 +2 @@\\n"
+            "+    skip('platform unavailable')\\n"
+        )
+        self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
+
+
 if __name__ == "__main__":
     unittest.main()
