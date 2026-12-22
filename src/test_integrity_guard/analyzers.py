@@ -134,7 +134,7 @@ def _preserved_exception_assertions(
                 old_assertions = [
                     item
                     for item in old_lines
-                    if _ASSERTION.search(item.content)
+                    if _ASSERTION.search(code_by_line[item])
                     and re.search(rf"\b{re.escape(old_name)}\b", item.content)
                 ]
                 new_assertions = [
@@ -154,6 +154,31 @@ def _preserved_exception_assertions(
                     if any(item.content.strip() == equivalent for item in new_assertions):
                         preserved.add(old_assertion)
     return preserved
+
+
+def _without_quoted_strings(content: str) -> str:
+    """Mask single-line quoted strings before applying signal regexes.
+
+    This is deliberately line-local and lightweight; it is not a language lexer.
+    """
+    masked: list[str] = []
+    quote: str | None = None
+    escaped = False
+    for char in content:
+        if quote is not None:
+            masked.append(" ")
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == quote:
+                quote = None
+        elif char in {"'", '"'}:
+            quote = char
+            masked.append(" ")
+        else:
+            masked.append(char)
+    return "".join(masked)
 
 
 def _is_comment_line(path: str, content: str) -> bool:
@@ -181,6 +206,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
         item for item in lines
         if _is_test_path(item.path) and not _is_comment_line(item.path, item.content)
     ]
+    code_by_line = {item: _without_quoted_strings(item.content) for item in changed}
     deleted = [item for item in changed if item.kind == "delete"]
     added = [item for item in changed if item.kind == "add"]
     weakened = find_weakened_assertions(deleted, added)
@@ -201,7 +227,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
         )
 
     for item in changed:
-        if item.kind == "delete" and _PARAMETERIZED_CASE.search(item.content):
+        if item.kind == "delete" and _PARAMETERIZED_CASE.search(code_by_line[item]):
             findings.append(
                 Finding(
                     rule_id="TIG007",
@@ -212,7 +238,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                     evidence=item.content.strip(),
                 )
             )
-        elif item.kind == "delete" and _TEST_DEFINITION.search(item.content):
+        elif item.kind == "delete" and _TEST_DEFINITION.search(code_by_line[item]):
             findings.append(
                 Finding(
                     rule_id="TIG001",
@@ -239,7 +265,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                     evidence=item.content.strip(),
                 )
             )
-        elif item.kind == "add" and _SKIP.search(item.content):
+        elif item.kind == "add" and _SKIP.search(code_by_line[item]):
             findings.append(
                 Finding(
                     rule_id="TIG003",
@@ -250,7 +276,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                     evidence=item.content.strip(),
                 )
             )
-        elif item.kind == "add" and _XFAIL.search(item.content):
+        elif item.kind == "add" and _XFAIL.search(code_by_line[item]):
             findings.append(
                 Finding(
                     rule_id="TIG005",
@@ -261,7 +287,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                     evidence=item.content.strip(),
                 )
             )
-        elif item.kind == "add" and _FOCUSED.search(item.content):
+        elif item.kind == "add" and _FOCUSED.search(code_by_line[item]):
             findings.append(
                 Finding(
                     rule_id="TIG006",
