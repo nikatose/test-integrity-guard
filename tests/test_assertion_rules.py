@@ -176,6 +176,69 @@ class WeakenedAssertionTests(unittest.TestCase):
         findings = analyze_diff(parse_unified_diff(diff))
         self.assertEqual([item.rule_id for item in findings], ["TIG004"])
 
+    def test_xunit_equal_weakened_to_not_null(self):
+        message = _weakening(
+            "Assert.Equal(200, response.StatusCode)",
+            "Assert.NotNull(response.StatusCode)",
+        )
+        self.assertIn("non-null", message)
+
+    def test_mstest_are_equal_weakened_to_is_not_null(self):
+        message = _weakening(
+            "Assert.AreEqual(expected, actual)",
+            "Assert.IsNotNull(actual)",
+        )
+        self.assertIn("non-null", message)
+
+    def test_nunit_equal_constraint_weakened_to_not_null(self):
+        message = _weakening(
+            "Assert.That(actual, Is.EqualTo(expected))",
+            "Assert.That(actual, Is.Not.Null)",
+        )
+        self.assertIn("non-null", message)
+
+    def test_csharp_typed_exception_broadened(self):
+        message = _weakening(
+            "Assert.Throws<ArgumentException>(() => service.Run())",
+            "Assert.Throws<Exception>(() => service.Run())",
+        )
+        self.assertIn("broadened", message)
+
+    def test_mstest_typed_exception_broadened(self):
+        message = _weakening(
+            "Assert.ThrowsException<ArgumentException>(() => service.Run())",
+            "Assert.ThrowsException<Exception>(() => service.Run())",
+        )
+        self.assertIn("broadened", message)
+
+    def test_csharp_changed_actual_is_not_reported(self):
+        self.assertIsNone(
+            _weakening(
+                "Assert.Equal(200, response.StatusCode)",
+                "Assert.NotNull(response.Status)",
+            )
+        )
+
+    def test_csharp_changed_executable_is_not_reported(self):
+        self.assertIsNone(
+            _weakening(
+                "Assert.Throws<ArgumentException>(() => service.Run())",
+                "Assert.Throws<Exception>(() => service.Stop())",
+            )
+        )
+
+    def test_analyzer_emits_tig004_for_xunit(self):
+        diff = (
+            "diff --git a/tests/PaymentTests.cs b/tests/PaymentTests.cs\n"
+            "--- a/tests/PaymentTests.cs\n"
+            "+++ b/tests/PaymentTests.cs\n"
+            "@@ -1 +1 @@\n"
+            "-Assert.Equal(200, response.StatusCode)\n"
+            "+Assert.NotNull(response.StatusCode)\n"
+        )
+        findings = analyze_diff(parse_unified_diff(diff))
+        self.assertEqual([item.rule_id for item in findings], ["TIG004"])
+
     def test_analyzer_emits_tig004_instead_of_tig002(self):
         diff = (
             "diff --git a/tests/test_balance.py b/tests/test_balance.py\n"
