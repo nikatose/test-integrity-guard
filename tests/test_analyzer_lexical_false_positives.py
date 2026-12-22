@@ -78,5 +78,17 @@ class AnalyzerLexicalFalsePositiveTests(unittest.TestCase):
         self.assertEqual(findings[0].line, 4)
 
 
+    def test_ignores_test_definition_inside_multiline_python_string(self):
+        diff = (
+            "diff --git a/tests/test_payment.py b/tests/test_payment.py\n"
+            "--- a/tests/test_payment.py\n+++ b/tests/test_payment.py\n"
+            "@@ -0,0 +1,3 @@\n"
+            '+documentation = """\n'
+            "+def test_not_a_real_test():\n"
+            '+"""\n'
+        )
+        self.assertEqual(analyze_diff(parse_unified_diff(diff)), [])
+
+
 if __name__ == "__main__":
     unittest.main()
