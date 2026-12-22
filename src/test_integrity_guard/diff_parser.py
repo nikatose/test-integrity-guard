@@ -97,19 +97,31 @@ def parse_unified_diff(source: str | Iterable[str]) -> list[DiffLine]:
         if line.startswith("\\\\ No newline at end of file"):
             continue
 
-        if line.startswith("+") and new_remaining > 0:
+        if line.startswith("+"):
+            if new_remaining <= 0:
+                old_line = new_line = hunk_id = None
+                old_remaining = new_remaining = 0
+                continue
             parsed.append(
                 DiffLine(current_path, "add", line[1:], new_line=new_line, hunk_id=hunk_id)
             )
             new_line += 1
             new_remaining -= 1
-        elif line.startswith("-") and old_remaining > 0:
+        elif line.startswith("-"):
+            if old_remaining <= 0:
+                old_line = new_line = hunk_id = None
+                old_remaining = new_remaining = 0
+                continue
             parsed.append(
                 DiffLine(current_path, "delete", line[1:], old_line=old_line, hunk_id=hunk_id)
             )
             old_line += 1
             old_remaining -= 1
-        elif line.startswith(" ") and old_remaining > 0 and new_remaining > 0:
+        elif line.startswith(" "):
+            if old_remaining <= 0 or new_remaining <= 0:
+                old_line = new_line = hunk_id = None
+                old_remaining = new_remaining = 0
+                continue
             parsed.append(
                 DiffLine(
                     current_path, "context", line[1:],
@@ -120,6 +132,11 @@ def parse_unified_diff(source: str | Iterable[str]) -> list[DiffLine]:
             new_line += 1
             old_remaining -= 1
             new_remaining -= 1
+        else:
+            # An unexpected line inside a hunk invalidates the remainder.
+            old_line = new_line = hunk_id = None
+            old_remaining = new_remaining = 0
+            continue
 
         if old_remaining == 0 and new_remaining == 0:
             old_line = new_line = hunk_id = None
