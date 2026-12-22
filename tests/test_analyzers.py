@@ -141,6 +141,16 @@ class AnalyzeDiffTests(unittest.TestCase):
         )
         self.assertEqual(self.analyze(diff), [])
 
+
+    def test_reports_assertion_on_rust_pointer_assignment_line(self):
+        diff = (
+            "diff --git a/tests/payment_test.rs b/tests/payment_test.rs\\n"
+            "--- a/tests/payment_test.rs\\n+++ b/tests/payment_test.rs\\n"
+            "@@ -1 +0,0 @@\\n"
+            "-*ptr = assert!(condition);\\n"
+        )
+        self.assertIn("TIG002", [item.rule_id for item in self.analyze(diff)])
+
     def test_ignores_assertion_removal_in_production_module(self):
         findings = self.analyze(
             "diff --git a/src/payment.py b/src/payment.py\n"
