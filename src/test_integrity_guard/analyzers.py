@@ -20,6 +20,10 @@ _TEST_DEFINITION = re.compile(
     r"\[\s*(?:Fact|Theory|Test|TestCase|TestMethod)\s*\]|"
     r"@\s*(?:Test|ParameterizedTest|RepeatedTest|TestFactory|TestTemplate|Nested)\b)"
 )
+_JAVA_JUNIT3_TEST_DEFINITION = re.compile(
+    r"^\s*public\s+void\s+test[A-Z][A-Za-z0-9_]*\s*\("
+)
+
 _PHP_TEST_DEFINITION = re.compile(
     r"^\s*(?:public\s+)?function\s+test[A-Za-z0-9_]*\s*\("
 )
@@ -256,6 +260,10 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
         if item.kind == "delete" and (
             _TEST_DEFINITION.search(item.content)
             or _PHP_TEST_DEFINITION.search(item.content)
+            or (
+                PurePosixPath(item.path.lower()).suffix == ".java"
+                and _JAVA_JUNIT3_TEST_DEFINITION.search(item.content)
+            )
             or (
                 PurePosixPath(item.path.lower()).suffix == ".rb"
                 and _RUBY_TEST_DEFINITION.search(item.content)
