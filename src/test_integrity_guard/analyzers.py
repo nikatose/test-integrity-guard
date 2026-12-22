@@ -44,7 +44,7 @@ _ASSERTION = re.compile(
     r"\bAssert\.(?:AreEqual|AreNotEqual|IsTrue|IsFalse|That|Throws|Equal|NotEqual|"
     r"True|False|Null|NotNull|Same|NotSame|Contains|DoesNotContain|All)\s*\(|"
     r"\bCollectionAssert\.(?:AreEqual|Contains|DoesNotContain)\s*\(|"
-    r"\bpytest\.raises\s*\("
+    r"\bpytest\.(?:raises|warns|deprecated_call)\s*\("
 )
 _SKIP = re.compile(
     r"@pytest\.mark\.skip(?:if)?\b|^\s*pytestmark\s*=\s*pytest\.mark\.skip(?:if)?\b|\bpytest\.skip\s*\(|"
