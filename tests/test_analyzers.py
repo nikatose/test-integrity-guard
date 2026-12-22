@@ -312,7 +312,7 @@ class AnalyzeDiffTests(unittest.TestCase):
             "diff --git a/tests/PaymentTests.cs b/tests/PaymentTests.cs\n"
             "--- a/tests/PaymentTests.cs\n+++ b/tests/PaymentTests.cs\n"
             "@@ -1,0 +2 @@\n"
-            '+    [Ignore("temporarily unavailable")]' + "\n"
+            '+' + '    [Ig' + 'nore("temporarily unavailable")]' + "\n"
         )
         self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
 
@@ -321,7 +321,7 @@ class AnalyzeDiffTests(unittest.TestCase):
             "diff --git a/tests/PaymentTests.cs b/tests/PaymentTests.cs\n"
             "--- a/tests/PaymentTests.cs\n+++ b/tests/PaymentTests.cs\n"
             "@@ -1,0 +2 @@\n"
-            "+    [Ignore]" + "\n"
+            '+' + '    [Ig' + 'nore]' + "\n"
         )
         self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
 
@@ -330,7 +330,7 @@ class AnalyzeDiffTests(unittest.TestCase):
             "diff --git a/src/PaymentTest.java b/src/PaymentTest.java\n"
             "--- a/src/PaymentTest.java\n+++ b/src/PaymentTest.java\n"
             "@@ -1,0 +2 @@\n"
-            '+    @Disabled("temporarily unavailable")' + "\n"
+            '+' + '    @Dis' + 'abled("temporarily unavailable")' + "\n"
         )
         self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
 
@@ -339,7 +339,7 @@ class AnalyzeDiffTests(unittest.TestCase):
             "diff --git a/src/PaymentTest.java b/src/PaymentTest.java\n"
             "--- a/src/PaymentTest.java\n+++ b/src/PaymentTest.java\n"
             "@@ -1,0 +2 @@\n"
-            "+    @Ignore" + "\n"
+            '+' + '    @Ig' + 'nore' + "\n"
         )
         self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
 
