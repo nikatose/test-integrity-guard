@@ -50,6 +50,7 @@ _PARAMETERIZED_CASE = re.compile(
     r"\b(?:test|it)(?:\.concurrent)?\.each\s*(?:\(|`)|"
     r"\bdescribe\.each\s*(?:\(|`)|"
     r"@(?:Csv|Value|Enum|Method|Arguments|Null|Empty)Source\b|"
+    r"#\[\s*(?:case|values|matrix)\b|"
     r"\bself\.subTest\s*\(|"
     r"\[\s*(?:InlineData|MemberData|ClassData|TestCase|TestCaseSource|DataRow|DynamicData)\s*\("
 )
