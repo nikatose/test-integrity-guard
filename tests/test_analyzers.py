@@ -696,5 +696,23 @@ class AnalyzeDiffTests(unittest.TestCase):
         )
         self.assertIn("TIG007", [item.rule_id for item in self.analyze(diff)])
 
+    def test_reports_removed_junit_nested_container(self):
+        diff = (
+            "diff --git a/src/PaymentTest.java b/src/PaymentTest.java\n"
+            "--- a/src/PaymentTest.java\n+++ b/src/PaymentTest.java\n"
+            "@@ -1 +0,0 @@\n"
+            "-    @Nested\n"
+        )
+        self.assertIn("TIG001", [item.rule_id for item in self.analyze(diff)])
+
+    def test_reports_removed_kotlin_nested_container(self):
+        diff = (
+            "diff --git a/src/PaymentTest.kt b/src/PaymentTest.kt\n"
+            "--- a/src/PaymentTest.kt\n+++ b/src/PaymentTest.kt\n"
+            "@@ -1 +0,0 @@\n"
+            "-    @Nested\n"
+        )
+        self.assertIn("TIG001", [item.rule_id for item in self.analyze(diff)])
+
 if __name__ == "__main__":
     unittest.main()

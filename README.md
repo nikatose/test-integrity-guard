@@ -4,7 +4,7 @@
 
 Test Integrity Guard is a local-first, deterministic analyzer for unified Git diffs. It currently looks for seven concrete signals:
 
-- **TIG001** — a recognized test definition was removed (Python, JavaScript, Go, Ruby, Rust, C#, or Kotlin).
+- **TIG001** — a recognized test definition or JUnit nested test container was removed (Python, JavaScript, Go, Ruby, Rust, Java, Kotlin, or C#).
 - **TIG002** — a recognized assertion or expected-exception check was removed (including common Jest/RSpec expectations, Go testing methods, and JUnit assertions).
 - **TIG003** — a test skip/ignore marker or skip call was introduced (including Rust `#[ignore]`, JavaScript `xit`/`xdescribe`/`test.todo` and Mocha `this.skip()`, xUnit `Skip`, NUnit/MSTest `Ignore`, and JUnit/TestNG `@Disabled`/`@Ignore` annotations).
 - **TIG004** — a recognized assertion was weakened, including strict-to-inclusive comparisons, broader expected exceptions, and selected Jest/Vitest, JUnit, xUnit, NUnit, and MSTest matcher weakenings.
