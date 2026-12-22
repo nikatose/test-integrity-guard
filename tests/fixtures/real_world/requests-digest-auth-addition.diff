@@ -1,0 +1,8 @@
+diff --git a/tests/test_auth.py b/tests/test_auth.py
+--- a/tests/test_auth.py
++++ b/tests/test_auth.py
+@@ -1,0 +2,4 @@
++def test_auth_path_is_normalized():
++    header = build_auth_header("GET", "//resource")
++    assert header.uri == "/resource"
++    assert header.signature
