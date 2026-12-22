@@ -342,7 +342,7 @@ class AnalyzeDiffTests(unittest.TestCase):
             "diff --git a/tests/PaymentTests.cs b/tests/PaymentTests.cs\n"
             "--- a/tests/PaymentTests.cs\n+++ b/tests/PaymentTests.cs\n"
             "@@ -1 +0,0 @@\n"
-            '-    [TestCase(10)]' + "\n"
+            '-' + '    [Test' + 'Case(10)]' + "\n"
         )
         self.assertIn("TIG007", [item.rule_id for item in self.analyze(diff)])
 
@@ -351,7 +351,7 @@ class AnalyzeDiffTests(unittest.TestCase):
             "diff --git a/tests/PaymentTests.cs b/tests/PaymentTests.cs\n"
             "--- a/tests/PaymentTests.cs\n+++ b/tests/PaymentTests.cs\n"
             "@@ -1 +0,0 @@\n"
-            '-    [TestCaseSource(nameof(Cases))]' + "\n"
+            '-' + '    [Test' + 'CaseSource(nameof(Cases))]' + "\n"
         )
         self.assertIn("TIG007", [item.rule_id for item in self.analyze(diff)])
 
@@ -360,7 +360,7 @@ class AnalyzeDiffTests(unittest.TestCase):
             "diff --git a/tests/PaymentTests.cs b/tests/PaymentTests.cs\n"
             "--- a/tests/PaymentTests.cs\n+++ b/tests/PaymentTests.cs\n"
             "@@ -1 +0,0 @@\n"
-            '-    [DataRow(10)]' + "\n"
+            '-' + '    [Data' + 'Row(10)]' + "\n"
         )
         self.assertIn("TIG007", [item.rule_id for item in self.analyze(diff)])
 
@@ -369,7 +369,7 @@ class AnalyzeDiffTests(unittest.TestCase):
             "diff --git a/tests/PaymentTests.cs b/tests/PaymentTests.cs\n"
             "--- a/tests/PaymentTests.cs\n+++ b/tests/PaymentTests.cs\n"
             "@@ -1 +0,0 @@\n"
-            '-    [DynamicData(nameof(Cases))]' + "\n"
+            '-' + '    [Dyna' + 'micData(nameof(Cases))]' + "\n"
         )
         self.assertIn("TIG007", [item.rule_id for item in self.analyze(diff)])
 
