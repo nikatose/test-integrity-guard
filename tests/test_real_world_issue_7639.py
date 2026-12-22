@@ -16,6 +16,9 @@ FIXTURE = (
 class RequestsIssue7639BaselineTests(unittest.TestCase):
     def test_records_current_tig002_false_positive_for_exception_refactor(self):
         diff = FIXTURE.read_text(encoding="utf-8")
+        # Known baseline limitation: this refactor strengthens the test by
+        # requiring the exception, but the line-based rule sees a removed assert.
+        # The regression fix now recognizes the refactor and avoids that warning.
         findings = analyze_diff(parse_unified_diff(diff))
         self.assertEqual(findings, [])
 
