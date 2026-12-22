@@ -7,11 +7,11 @@ from test_integrity_guard.diff_parser import parse_unified_diff
 class TestNGExpectedExceptionTests(unittest.TestCase):
     def analyze(self, line):
         diff = (
-            "diff --git a/src/test/java/PaymentTest.java b/src/test/java/PaymentTest.java\\n"
-            "--- a/src/test/java/PaymentTest.java\\n"
-            "+++ b/src/test/java/PaymentTest.java\\n"
-            "@@ -1 +0,0 @@\\n"
-            f"-{line}\\n"
+            "diff --git a/src/test/java/PaymentTest.java b/src/test/java/PaymentTest.java\n"
+            "--- a/src/test/java/PaymentTest.java\n"
+            "+++ b/src/test/java/PaymentTest.java\n"
+            "@@ -1 +0,0 @@\n"
+            f"-{line}\n"
         )
         return analyze_diff(parse_unified_diff(diff))
 
