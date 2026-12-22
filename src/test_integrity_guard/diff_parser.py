@@ -60,7 +60,7 @@ def parse_unified_diff(source: str | Iterable[str]) -> list[DiffLine]:
             next_hunk_id = 0
             continue
 
-        if line.startswith("+++ "):
+        if line.startswith("+++ ") and old_line is None:
             candidate = line[4:].split("\\\\t", 1)[0].strip()
             if candidate != "/dev/null":
                 decoded = _decode_path(candidate, "b/")
@@ -68,7 +68,7 @@ def parse_unified_diff(source: str | Iterable[str]) -> list[DiffLine]:
                     current_path = decoded
             continue
 
-        if line.startswith("--- "):
+        if line.startswith("--- ") and old_line is None:
             continue
 
         hunk = _HUNK_RE.match(line)
