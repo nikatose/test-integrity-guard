@@ -530,6 +530,15 @@ class AnalyzeDiffTests(unittest.TestCase):
                 )
                 self.assertIn("TIG001", [item.rule_id for item in self.analyze(diff)])
 
+    def test_reports_removed_rspec_context_group(self):
+        diff = (
+            "diff --git a/spec/payment_spec.rb b/spec/payment_spec.rb\n"
+            "--- a/spec/payment_spec.rb\n+++ b/spec/payment_spec.rb\n"
+            "@@ -1 +0,0 @@\n"
+            "-context 'payment flow' do\n"
+        )
+        self.assertIn("TIG001", [item.rule_id for item in self.analyze(diff)])
+
     def test_reports_removed_go_test_function(self):
         diff = (
             "diff --git a/pkg/payment_test.go b/pkg/payment_test.go\n"
