@@ -56,6 +56,7 @@ _PARAMETERIZED_CASE = re.compile(
     r"@parameterized\.expand\b|"
     r"\b(?:test|it)(?:\.concurrent)?\.each\s*(?:\(|`)|"
     r"\bdescribe\.each\s*(?:\(|`)|"
+    r"@(?:ParameterizedTest|RepeatedTest)\b|"
     r"@(?:Csv|Value|Enum|Method|Arguments|Null|Empty)Source\b|"
     r"#\[\s*(?:case|values|matrix)\b|"
     r"\bself\.subTest\s*\(|"
@@ -250,20 +251,6 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
 
     for item in changed:
         if item.kind == "delete" and (
-            _PARAMETERIZED_CASE.search(_without_quoted_strings(item.content, item.path))
-            or _PHP_DATA_PROVIDER.search(item.content)
-        ):
-            findings.append(
-                Finding(
-                    rule_id="TIG007",
-                    severity="warning",
-                    path=item.path,
-                    line=item.old_line,
-                    message="A parameterized test case or data-source marker was removed.",
-                    evidence=item.content.strip(),
-                )
-            )
-        elif item.kind == "delete" and (
             _TEST_DEFINITION.search(item.content)
             or _PHP_TEST_DEFINITION.search(item.content)
         ):
@@ -274,6 +261,20 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                     path=item.path,
                     line=item.old_line,
                     message="A test function or test class was removed.",
+                    evidence=item.content.strip(),
+                )
+            )
+        elif item.kind == "delete" and (
+            _PARAMETERIZED_CASE.search(_without_quoted_strings(item.content, item.path))
+            or _PHP_DATA_PROVIDER.search(item.content)
+        ):
+            findings.append(
+                Finding(
+                    rule_id="TIG007",
+                    severity="warning",
+                    path=item.path,
+                    line=item.old_line,
+                    message="A parameterized test case or data-source marker was removed.",
                     evidence=item.content.strip(),
                 )
             )
