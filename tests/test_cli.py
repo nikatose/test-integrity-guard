@@ -24,7 +24,7 @@ class CliTests(unittest.TestCase):
         self.assertEqual(exit_code, 0)
         self.assertEqual(json.loads(output.getvalue()), {
             "findings": [],
-            "summary": {"total": 0},
+            "summary": {"total": 0, "by_rule": {}, "by_severity": {}},
         })
 
     def test_findings_return_one_and_json_is_machine_readable(self):
@@ -42,6 +42,8 @@ class CliTests(unittest.TestCase):
         payload = json.loads(output.getvalue())
         self.assertEqual(exit_code, 1)
         self.assertEqual(payload["summary"]["total"], 1)
+        self.assertEqual(payload["summary"]["by_rule"], {"TIG002": 1})
+        self.assertEqual(payload["summary"]["by_severity"], {"warning": 1})
         self.assertEqual(payload["findings"][0]["rule_id"], "TIG002")
 
     def test_fail_on_none_keeps_findings_non_fatal(self):
