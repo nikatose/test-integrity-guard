@@ -7,7 +7,7 @@ Test Integrity Guard is a local-first, deterministic analyzer for unified Git di
 - **TIG001** — a recognized test definition or JUnit nested test container was removed (Python, JavaScript, Go, Ruby, Rust, Java, Kotlin, or C#).
 - **TIG002** — a recognized assertion or expected-exception check was removed (including common Jest/RSpec expectations, Go testing methods, and JUnit assertions).
 - **TIG003** — a test skip/ignore marker or skip call was introduced (including Rust `#[ignore]`, JavaScript `xit`/`xdescribe`/`test.todo`, parameterized `.skip.each()` declarations and module-level pytest `pytestmark` skip assignments, and Mocha `this.skip()`, xUnit `Skip`, NUnit/MSTest `Ignore`, and JUnit/TestNG `@Disabled`/`@Ignore` annotations).
-- **TIG004** — a recognized assertion was weakened, including strict-to-inclusive comparisons, broader expected exceptions, and selected Jest/Vitest, JUnit, xUnit, NUnit, and MSTest matcher weakenings.
+- **TIG004** — a recognized assertion was weakened, including strict-to-inclusive comparisons, broader expected exceptions, removal of pytest `raises(match=...)` message constraints, and selected Jest/Vitest, JUnit, xUnit, NUnit, and MSTest matcher weakenings.
 - **TIG005** — a test was marked as an expected failure with a recognized pytest or unittest marker/call, or a Jest `test.failing()` / `it.failing()` declaration.
 - **TIG006** — a focused-test modifier such as `test.only()` or `describe.only()` was introduced, potentially excluding other tests from the run.
 - **TIG007** — a parameterized test case or data-source marker was removed (Python `unittest.subTest`, pytest, Rust `rstest` cases/values/matrix, Jest/Vitest `test.each`/`it.each`/`describe.each`, JUnit, xUnit, NUnit, or MSTest patterns).
