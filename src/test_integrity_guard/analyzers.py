@@ -14,7 +14,9 @@ _TEST_DEFINITION = re.compile(
     r"class\s+Test[A-Za-z0-9_]*\b|" +
     r"func\s+Test[A-Z][A-Za-z0-9_]*\s*\(|" +
     r"(?:it|test|describe|suite)(?:\.(?:only|skip))?\s*\(|" +
-    r"""(?:it|specify|describe)\s+['"])"""
+    r"""(?:it|specify|describe)\s+['"]|" +
+    r"#\[\s*(?:(?:tokio)::)?test\s*\]|" +
+    r"fn\s+test_[A-Za-z0-9_]*\s*\()"""
 )
 _ASSERTION = re.compile(
     r"\bassert\b|"
@@ -55,7 +57,7 @@ def _is_test_path(path: str) -> bool:
         return True
     if filename.startswith("test") and filename.endswith(".py"):
         return True
-    if filename.endswith(("_test.py", "_test.go", "_spec.rb")):
+    if filename.endswith(("_test.py", "_test.go", "_spec.rb", "_test.rs")):
         return True
     if raw_filename.endswith(("Test.php", "Test.java")):
         return True
