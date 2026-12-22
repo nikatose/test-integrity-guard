@@ -166,6 +166,28 @@ Binary files a/tests/test_binary.py and b/tests/test_binary.py differ
 """
         self.assertEqual(parse_unified_diff(diff), [])
 
+
+    def test_parses_added_source_line_that_looks_like_file_header(self):
+        diff = """diff --git a/tests/test_demo.py b/tests/test_demo.py
+--- a/tests/test_demo.py
++++ b/tests/test_demo.py
+@@ -1,0 +1 @@
++++ added source text
+"""
+        parsed = parse_unified_diff(diff)
+        self.assertEqual([(item.kind, item.content) for item in parsed], [("add", "++ added source text")])
+
+    def test_parses_deleted_source_line_that_looks_like_file_header(self):
+        diff = """diff --git a/tests/test_demo.py b/tests/test_demo.py
+--- a/tests/test_demo.py
++++ b/tests/test_demo.py
+@@ -1 +0,0 @@
+--- removed source text
+"""
+        parsed = parse_unified_diff(diff)
+        self.assertEqual([(item.kind, item.content) for item in parsed], [("delete", "-- removed source text")])
+
+
     def test_ignores_content_after_malformed_hunk_header(self):
         diff = (
             "diff --git a/tests/test_demo.py b/tests/test_demo.py\n"
