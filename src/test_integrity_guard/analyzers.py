@@ -38,7 +38,7 @@ _ASSERTION = re.compile(
 _SKIP = re.compile(
     r"@pytest\.mark\.skip(?:if)?\b|^\s*pytestmark\s*=\s*pytest\.mark\.skip(?:if)?\b|\bpytest\.skip\s*\(|"
     r"@unittest\.skip(?:If|Unless)?\b|\bself\.skipTest\s*\(|"
-    r"\b(?:t|tb)\.Skip(?:f|Now)?\s*(|"
+    r"\b(?:t|tb)\.Skip(?:f|Now)?\s*\(|"
     r"\b(?:test|it|describe|context)\.skip(?:\.each)?\s*(?:\(|`)|"
     r"\b(?:test|it)\.todo\s*\(|\bthis\.skip\s*\(|"
     r"\b(?:xit|xdescribe|xcontext)\s*\(|"
