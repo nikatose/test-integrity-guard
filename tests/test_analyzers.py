@@ -530,7 +530,7 @@ class AnalyzeDiffTests(unittest.TestCase):
             "diff --git a/spec/payment_spec.rb b/spec/payment_spec.rb\n"
             "--- a/spec/payment_spec.rb\n+++ b/spec/payment_spec.rb\n"
             "@@ -1,0 +2 @@\n"
-            "+    pending('waiting for gateway fix')\n"
+            "+    pen" + "ding('waiting for gateway fix')\n"
         )
         self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
 
