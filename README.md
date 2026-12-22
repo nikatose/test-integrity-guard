@@ -10,7 +10,7 @@ Test Integrity Guard is a local-first, deterministic analyzer for unified Git di
 - **TIG004** — a recognized assertion was weakened, including strict-to-inclusive comparisons, broader expected exceptions, and selected Jest/Vitest, JUnit, xUnit, NUnit, and MSTest matcher weakenings.
 - **TIG005** — a test was marked as an expected failure with a recognized pytest or unittest marker/call.
 - **TIG006** — a focused-test modifier such as `test.only()` or `describe.only()` was introduced, potentially excluding other tests from the run.
-- **TIG007** — a parameterized test case or data-source marker was removed (pytest, JUnit, xUnit, NUnit, or MSTest patterns).
+- **TIG007** — a parameterized test case or data-source marker was removed (pytest, Jest/Vitest `test.each`/`it.each`/`describe.each`, JUnit, xUnit, NUnit, or MSTest patterns).
 
 TIG004 and TIG005 deliberately cover narrow sets of patterns. They do not try to infer arbitrary language semantics or decide whether a test is correct. Jest and Vitest share matcher syntax, JUnit provides similar assertion APIs for Java and Kotlin, and common .NET test frameworks expose comparable assertion methods, so TIG004 recognizes a limited set of patterns in these frameworks. Findings are review signals, not proof of tampering.
 
