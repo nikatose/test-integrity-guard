@@ -530,7 +530,7 @@ class AnalyzeDiffTests(unittest.TestCase):
             "diff --git a/tests/PaymentTest.php b/tests/PaymentTest.php\n"
             "--- a/tests/PaymentTest.php\n+++ b/tests/PaymentTest.php\n"
             "@@ -1,0 +2 @@\n"
-            "+        $this->markTestSkipped('database unavailable');\n"
+            "+        $this->markTest" + "Skipped('database unavailable');\n"
         )
         self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
 
