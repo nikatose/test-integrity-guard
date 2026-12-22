@@ -601,5 +601,24 @@ class AnalyzeDiffTests(unittest.TestCase):
 
         self.assertTrue(_is_test_path("src/paymenttest.php"))
 
+
+    def test_reports_jest_todo_case(self):
+        diff = (
+            "diff --git a/src/payment.test.js b/src/payment.test.js\n"
+            "--- a/src/payment.test.js\n+++ b/src/payment.test.js\n"
+            "@@ -1,0 +2 @@\n"
+            "+test" + ".todo('implement refunds')\n"
+        )
+        self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
+
+    def test_reports_mocha_runtime_skip(self):
+        diff = (
+            "diff --git a/src/payment.spec.js b/src/payment.spec.js\n"
+            "--- a/src/payment.spec.js\n+++ b/src/payment.spec.js\n"
+            "@@ -1,0 +2 @@\n"
+            "+this" + ".skip()\n"
+        )
+        self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
+
 if __name__ == "__main__":
     unittest.main()
