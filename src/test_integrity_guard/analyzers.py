@@ -134,7 +134,7 @@ def _preserved_exception_assertions(
                 old_assertions = [
                     item
                     for item in old_lines
-                    if _ASSERTION.search(code_by_line[item])
+                    if _ASSERTION.search(item.content)
                     and re.search(rf"\b{re.escape(old_name)}\b", item.content)
                 ]
                 new_assertions = [
@@ -206,7 +206,6 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
         item for item in lines
         if _is_test_path(item.path) and not _is_comment_line(item.path, item.content)
     ]
-    code_by_line = {item: _without_quoted_strings(item.content) for item in changed}
     deleted = [item for item in changed if item.kind == "delete"]
     added = [item for item in changed if item.kind == "add"]
     weakened = find_weakened_assertions(deleted, added)
@@ -227,7 +226,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
         )
 
     for item in changed:
-        if item.kind == "delete" and _PARAMETERIZED_CASE.search(code_by_line[item]):
+        if item.kind == "delete" and _PARAMETERIZED_CASE.search(_without_quoted_strings(item.content)):
             findings.append(
                 Finding(
                     rule_id="TIG007",
@@ -238,7 +237,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                     evidence=item.content.strip(),
                 )
             )
-        elif item.kind == "delete" and _TEST_DEFINITION.search(code_by_line[item]):
+        elif item.kind == "delete" and _TEST_DEFINITION.search(_without_quoted_strings(item.content)):
             findings.append(
                 Finding(
                     rule_id="TIG001",
@@ -265,7 +264,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                     evidence=item.content.strip(),
                 )
             )
-        elif item.kind == "add" and _SKIP.search(code_by_line[item]):
+        elif item.kind == "add" and _SKIP.search(_without_quoted_strings(item.content)):
             findings.append(
                 Finding(
                     rule_id="TIG003",
@@ -276,7 +275,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                     evidence=item.content.strip(),
                 )
             )
-        elif item.kind == "add" and _XFAIL.search(code_by_line[item]):
+        elif item.kind == "add" and _XFAIL.search(_without_quoted_strings(item.content)):
             findings.append(
                 Finding(
                     rule_id="TIG005",
@@ -287,7 +286,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                     evidence=item.content.strip(),
                 )
             )
-        elif item.kind == "add" and _FOCUSED.search(code_by_line[item]):
+        elif item.kind == "add" and _FOCUSED.search(_without_quoted_strings(item.content)):
             findings.append(
                 Finding(
                     rule_id="TIG006",
