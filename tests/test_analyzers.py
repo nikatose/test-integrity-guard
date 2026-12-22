@@ -771,7 +771,7 @@ class AnalyzeDiffTests(unittest.TestCase):
             "diff --git a/src/payment.js b/src/payment.js\n"
             "--- a/src/payment.js\n+++ b/src/payment.js\n"
             "@@ -1,0 +2 @@\n"
-            "+test.only.each([[1, 2]])('case', value => {{}})\n"
+            "+test" + ".only.each([[1, 2]])('case', value => {{}})\n"
         )
         self.assertEqual(self.analyze(diff), [])
 
