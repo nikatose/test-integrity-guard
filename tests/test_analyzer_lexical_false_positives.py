@@ -124,6 +124,48 @@ class AnalyzerLexicalFalsePositiveTests(unittest.TestCase):
         )
         self.assertEqual(analyze_diff(parse_unified_diff(diff)), [])
 
+    def test_detects_skip_call_inside_multiline_python_fstring_expression(self):
+        diff = (
+            "diff --git a/tests/test_payment.py b/tests/test_payment.py\n"
+            "--- a/tests/test_payment.py\n+++ b/tests/test_payment.py\n"
+            "@@ -0,0 +5 @@\n"
+            '+message = f"""\n'
+            '+    before\n'
+            '+    {pytest.skip("disabled")}\n'
+            '+    after\n'
+            '+"""\n'
+        )
+        findings = analyze_diff(parse_unified_diff(diff))
+        self.assertEqual([item.rule_id for item in findings], ["TIG003"])
+        self.assertEqual(findings[0].line, 3)
+
+    def test_ignores_skip_text_inside_multiline_python_fstring_literal(self):
+        signal = "pytest" + ".skip"
+        diff = (
+            "diff --git a/tests/test_payment.py b/tests/test_payment.py\n"
+            "--- a/tests/test_payment.py\n+++ b/tests/test_payment.py\n"
+            "@@ -0,0 +4 @@\n"
+            '+message = f"""\n'
+            f'+    {signal}("documentation only")\n'
+            '+"""\n'
+        )
+        self.assertEqual(analyze_diff(parse_unified_diff(diff)), [])
+
+    def test_detects_multiline_expression_inside_multiline_python_fstring(self):
+        diff = (
+            "diff --git a/tests/test_payment.py b/tests/test_payment.py\n"
+            "--- a/tests/test_payment.py\n+++ b/tests/test_payment.py\n"
+            "@@ -0,0 +6 @@\n"
+            '+message = f"""\n'
+            '+    {(\n'
+            '+        pytest.skip("disabled")\n'
+            '+    )}\n'
+            '+"""\n'
+        )
+        findings = analyze_diff(parse_unified_diff(diff))
+        self.assertEqual([item.rule_id for item in findings], ["TIG003"])
+        self.assertEqual(findings[0].line, 3)
+
     def test_ignores_skip_signal_inside_multiline_python_string(self):
         signal = "pytest" + ".skip"
         diff = (

@@ -396,10 +396,19 @@ def _mask_multiline_literals(
             csharp_raw_string_terminator: str | None = None
             block_comment_depth = 0
             template_expression_depths: list[int] = []
+            python_fstring_content: dict[DiffLine, str] = {}
+            if is_python:
+                side_items = [
+                    item for item in group if item.kind in {"context", side}
+                ]
+                joined_content = "\n".join(item.content for item in side_items)
+                masked_content = _mask_python_fstring_literals(joined_content).split("\n")
+                python_fstring_content = dict(zip(side_items, masked_content))
+
             for item in group:
                 if item.kind not in {"context", side}:
                     continue
-                content = _mask_python_fstring_literals(item.content) if is_python else item.content
+                content = python_fstring_content.get(item, item.content) if is_python else item.content
                 output: list[str] = []
                 index = 0
                 if suffix == ".cs" and csharp_raw_string_terminator is not None:
