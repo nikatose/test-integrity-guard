@@ -47,6 +47,37 @@ class AnalyzerLexicalFalsePositiveTests(unittest.TestCase):
         self.assertEqual([item.rule_id for item in findings], ["TIG003"])
 
 
+    def test_detects_skip_call_inside_javascript_template_interpolation(self):
+        signal = "test" + ".skip"
+        findings = self.analyze(
+            "src/payment.test.js",
+            "const docs = " + chr(96) + "status: " + "${" + signal + "('disabled')}" + chr(96) + ";",
+        )
+        self.assertEqual([item.rule_id for item in findings], ["TIG003"])
+
+    def test_ignores_escaped_javascript_template_interpolation(self):
+        signal = "test" + ".skip"
+        findings = self.analyze(
+            "src/payment.test.js",
+            "const docs = " + chr(96) + "literal: \\${" + signal + "()" + "}" + chr(96) + ";",
+        )
+        self.assertEqual(findings, [])
+
+    def test_detects_skip_call_inside_multiline_javascript_template_interpolation(self):
+        signal = "test" + ".skip"
+        diff = (
+            "diff --git a/src/payment.test.js b/src/payment.test.js\n"
+            "--- a/src/payment.test.js\n+++ b/src/payment.test.js\n"
+            "@@ -0,0 +1,4 @@\n"
+            "+const docs = " + chr(96) + "status: ${\n"
+            f"+  {signal}('disabled')\n"
+            "+}" + chr(96) + ";\n"
+            "+const active = true;\n"
+        )
+        findings = analyze_diff(parse_unified_diff(diff))
+        self.assertEqual([item.rule_id for item in findings], ["TIG003"])
+        self.assertEqual(findings[0].line, 2)
+
     def test_ignores_skip_signal_inside_multiline_python_string(self):
         signal = "pytest" + ".skip"
         diff = (
