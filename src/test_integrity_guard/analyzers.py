@@ -265,16 +265,18 @@ def _mask_multiline_literals(
                     continue
                 content = item.content
                 output: list[str] = []
+                index = 0
                 if suffix == ".php" and php_heredoc_label is not None:
                     terminator = re.match(
                         rf"^\s*{re.escape(php_heredoc_label)}(?=\s*(?:;|,|\)|\]|\}}|$))",
                         content,
                     )
-                    output.append(" " * len(content))
-                    if terminator:
-                        php_heredoc_label = None
-                    masked[(item, side)] = "".join(output)
-                    continue
+                    if terminator is None:
+                        masked[(item, side)] = " " * len(content)
+                        continue
+                    output.extend(" " for _ in content[:terminator.end()])
+                    php_heredoc_label = None
+                    index = terminator.end()
                 index = 0
                 short_quote: str | None = None
                 escaped = False
