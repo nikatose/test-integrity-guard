@@ -1026,7 +1026,7 @@ class AnalyzeDiffTests(unittest.TestCase):
             "@@ -0,0 +5 @@\n"
             '+var docs = $"""\n'
             '+    documentation\n'
-            '+    {TestContext.skip("disabled")}\n'
+            '+    {test.skip("disabled")}\n'
             '+    end\n'
             '+    """;\n'
         )
@@ -1049,7 +1049,7 @@ class AnalyzeDiffTests(unittest.TestCase):
             "diff --git a/tests/PaymentTests.cs b/tests/PaymentTests.cs\n"
             "--- a/tests/PaymentTests.cs\n+++ b/tests/PaymentTests.cs\n"
             "@@ -0,0 +3 @@\n"
-            '+var docs = $"""{{new { Value = TestContext.skip("disabled") }}}""";\n'
+            '+var docs = $"""{{new { Value = test.skip("disabled") }}}""";\n'
         )
         findings = analyze_diff(parse_unified_diff(diff))
         self.assertEqual([item.rule_id for item in findings], ["TIG003"])
