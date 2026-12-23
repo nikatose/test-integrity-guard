@@ -1,6 +1,6 @@
 import unittest
 
-from test_integrity_guard.assertion_rules import find_weakened_assertions
+from test_integrity_guard.assertion_rules import _delimiter_balance, find_weakened_assertions
 from test_integrity_guard.models import DiffLine
 
 
@@ -159,6 +159,28 @@ class WeakenedAssertionMatchingTests(unittest.TestCase):
         findings = find_weakened_assertions(deleted, added)
         self.assertEqual(len(findings), 1)
         self.assertIn("toBe with an expected value", findings[0][2])
+
+
+    def test_nested_rust_block_comments_preserve_delimiter_balance(self):
+        balance = 0
+        quote = None
+        escaped = False
+        comment_depth = 0
+        for line in [
+            "assert!(",
+            "    balance > 0 /* outer",
+            "        /* nested ) ] } */",
+            "    still comment */",
+            ");",
+        ]:
+            delta, quote, escaped, comment_depth = _delimiter_balance(
+                line, quote, escaped, comment_depth, nested_block_comments=True
+            )
+            balance += delta
+        self.assertEqual(balance, 0)
+        self.assertIsNone(quote)
+        self.assertEqual(comment_depth, 0)
+
 
 if __name__ == "__main__":
     unittest.main()

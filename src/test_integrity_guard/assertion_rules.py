@@ -325,16 +325,20 @@ def _delimiter_balance(
     content: str,
     quote: str | None = None,
     escaped: bool = False,
-    block_comment: bool = False,
-) -> tuple[int, str | None, bool, bool]:
+    block_comment_depth: int = 0,
+    nested_block_comments: bool = False,
+) -> tuple[int, str | None, bool, int]:
     """Count delimiters outside strings and comments, preserving multiline state."""
     balance = 0
     index = 0
     while index < len(content):
         char = content[index]
-        if block_comment:
-            if content.startswith("*/", index):
-                block_comment = False
+        if block_comment_depth:
+            if nested_block_comments and content.startswith("/*", index):
+                block_comment_depth += 1
+                index += 2
+            elif content.startswith("*/", index):
+                block_comment_depth -= 1
                 index += 2
             else:
                 index += 1
@@ -352,7 +356,7 @@ def _delimiter_balance(
             index += 1
             continue
         if content.startswith("/*", index):
-            block_comment = True
+            block_comment_depth = 1
             index += 2
         elif char in {"'", '"'} and content.startswith(char * 3, index):
             quote = char * 3
@@ -368,7 +372,7 @@ def _delimiter_balance(
         index += 1
     if quote is not None and len(quote) == 1 and quote != chr(96) and not escaped:
         quote = None
-    return balance, quote, escaped, block_comment
+    return balance, quote, escaped, block_comment_depth
 
 
 def _logical_statements(
@@ -385,7 +389,10 @@ def _logical_statements(
         while index < len(group):
             first = group[index]
             parts = [first.content.strip()]
-            balance, quote, escaped, block_comment = _delimiter_balance(first.content)
+            nested_block_comments = first.path.lower().endswith(".rs")
+            balance, quote, escaped, block_comment_depth = _delimiter_balance(
+                first.content, nested_block_comments=nested_block_comments
+            )
             end = index
             previous_line = first.old_line if first.kind == "delete" else first.new_line
             while balance > 0 and end + 1 < len(group):
@@ -395,8 +402,9 @@ def _logical_statements(
                     break
                 end += 1
                 parts.append(following.content.strip())
-                delta, quote, escaped, block_comment = _delimiter_balance(
-                    following.content, quote, escaped, block_comment
+                delta, quote, escaped, block_comment_depth = _delimiter_balance(
+                    following.content, quote, escaped, block_comment_depth,
+                    nested_block_comments=nested_block_comments,
                 )
                 balance += delta
                 previous_line = following_line
