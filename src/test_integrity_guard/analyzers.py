@@ -378,6 +378,7 @@ def _mask_multiline_literals(
             active_verbatim = False
             php_heredoc_label: str | None = None
             rust_raw_string_terminator: str | None = None
+            csharp_raw_string_terminator: str | None = None
             block_comment_depth = 0
             template_expression_depths: list[int] = []
             for item in group:
@@ -386,6 +387,15 @@ def _mask_multiline_literals(
                 content = _mask_python_fstring_literals(item.content) if is_python else item.content
                 output: list[str] = []
                 index = 0
+                if suffix == ".cs" and csharp_raw_string_terminator is not None:
+                    terminator_index = content.find(csharp_raw_string_terminator)
+                    if terminator_index < 0:
+                        masked[(item, side)] = " " * len(content)
+                        continue
+                    terminator_end = terminator_index + len(csharp_raw_string_terminator)
+                    output.extend(" " for _ in content[:terminator_end])
+                    csharp_raw_string_terminator = None
+                    index = terminator_end
                 if suffix == ".rs" and rust_raw_string_terminator is not None:
                     terminator_index = content.find(rust_raw_string_terminator)
                     if terminator_index < 0:
@@ -495,6 +505,22 @@ def _mask_multiline_literals(
                             if template_expression_depths[-1] == 0:
                                 template_expression_depths.pop()
                                 active = "`"
+                            continue
+
+                    if suffix == ".cs" and content[index] == '"':
+                        quote_count = len(content[index:]) - len(content[index:].lstrip('"'))
+                        if quote_count >= 3:
+                            terminator = '"' * quote_count
+                            start = index + quote_count
+                            terminator_index = content.find(terminator, start)
+                            if terminator_index < 0:
+                                output.extend(" " for _ in content[index:])
+                                csharp_raw_string_terminator = terminator
+                                index = len(content)
+                            else:
+                                end = terminator_index + quote_count
+                                output.extend(" " for _ in content[index:end])
+                                index = end
                             continue
 
                     if suffix == ".rs" and content.startswith(("r", "br"), index):
