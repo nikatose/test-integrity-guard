@@ -242,13 +242,17 @@ def _mask_multiline_literals(
         suffix = PurePosixPath(path.lower()).suffix
         is_python = suffix == ".py"
         is_javascript = suffix in {".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".mts", ".cts"}
-        if not (is_python or is_javascript):
+        supports_block_comments = suffix in {
+            ".php", ".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".mts", ".cts",
+            ".go", ".rs", ".java", ".kt", ".cs",
+        }
+        if not (is_python or is_javascript or supports_block_comments):
             continue
         delimiters = ("'''", '"""') if is_python else (chr(96),)
 
         for side in ("delete", "add"):
             active: str | None = None
-            block_comment = False
+            block_comment_depth = 0
             for item in group:
                 if item.kind not in {"context", side}:
                     continue
@@ -268,11 +272,15 @@ def _mask_multiline_literals(
                             index += 1
                         continue
 
-                    if block_comment:
-                        if content.startswith("*/", index):
+                    if block_comment_depth:
+                        if suffix == ".rs" and content.startswith("/*", index):
                             output.extend("  ")
                             index += 2
-                            block_comment = False
+                            block_comment_depth += 1
+                        elif content.startswith("*/", index):
+                            output.extend("  ")
+                            index += 2
+                            block_comment_depth -= 1
                         else:
                             output.append(" ")
                             index += 1
@@ -295,10 +303,10 @@ def _mask_multiline_literals(
                     if is_javascript and content.startswith("//", index):
                         output.extend(content[index:])
                         break
-                    if is_javascript and content.startswith("/*", index):
+                    if supports_block_comments and content.startswith("/*", index):
                         output.extend("  ")
                         index += 2
-                        block_comment = True
+                        block_comment_depth = 1
                         continue
 
                     delimiter = next(
