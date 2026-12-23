@@ -112,7 +112,7 @@ def _is_test_path(path: str) -> bool:
         or (raw_filename.startswith("test") and len(raw_filename) > 4 and raw_filename[4].isupper())
     ):
         return True
-    if filename.endswith(("_test.py", "_test.go", "_spec.rb", "_test.rs")):
+    if filename.endswith(("_test.py", "_test.go", "_spec.rb", "_test.rb", "_test.rs")):
         return True
     if filename.endswith(("test.php", "test.java")):
         return True
