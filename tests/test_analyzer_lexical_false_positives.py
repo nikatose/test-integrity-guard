@@ -126,5 +126,52 @@ class AnalyzerLexicalFalsePositiveTests(unittest.TestCase):
         self.assertEqual([item.rule_id for item in findings], ["TIG003"])
 
 
+
+    def test_ignores_skip_signal_inside_java_text_block(self):
+        signal = "pytest" + ".skip"
+        diff = (
+            "diff --git a/src/PaymentTest.java b/src/PaymentTest.java\n"
+            "--- a/src/PaymentTest.java\n+++ b/src/PaymentTest.java\n"
+            "@@ -0,0 +1,4 @@\n"
+            '+String docs = """\n'
+            f"+{signal}('documentation only')\n"
+            '+""";\n'
+            f"+{signal}('real skip')\n"
+        )
+        findings = analyze_diff(parse_unified_diff(diff))
+        self.assertEqual([item.rule_id for item in findings], ["TIG003"])
+        self.assertEqual(findings[0].line, 4)
+
+    def test_ignores_skip_signal_inside_kotlin_raw_string(self):
+        signal = "pytest" + ".skip"
+        diff = (
+            "diff --git a/src/PaymentTest.kt b/src/PaymentTest.kt\n"
+            "--- a/src/PaymentTest.kt\n+++ b/src/PaymentTest.kt\n"
+            "@@ -0,0 +1,4 @@\n"
+            '+val docs = """\n'
+            f"+{signal}('documentation only')\n"
+            '+""";\n'
+            f"+{signal}('real skip')\n"
+        )
+        findings = analyze_diff(parse_unified_diff(diff))
+        self.assertEqual([item.rule_id for item in findings], ["TIG003"])
+        self.assertEqual(findings[0].line, 4)
+
+    def test_ignores_skip_signal_inside_csharp_raw_string(self):
+        signal = "pytest" + ".skip"
+        diff = (
+            "diff --git a/src/PaymentTests.cs b/src/PaymentTests.cs\n"
+            "--- a/src/PaymentTests.cs\n+++ b/src/PaymentTests.cs\n"
+            "@@ -0,0 +1,4 @@\n"
+            '+var docs = """\n'
+            f"+{signal}('documentation only')\n"
+            '+""";\n'
+            f"+{signal}('real skip')\n"
+        )
+        findings = analyze_diff(parse_unified_diff(diff))
+        self.assertEqual([item.rule_id for item in findings], ["TIG003"])
+        self.assertEqual(findings[0].line, 4)
+
+
 if __name__ == "__main__":
     unittest.main()

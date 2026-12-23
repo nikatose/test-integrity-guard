@@ -248,7 +248,12 @@ def _mask_multiline_literals(
         }
         if not (is_python or is_javascript or supports_block_comments):
             continue
-        delimiters = ("'''", '"""') if is_python else (chr(96),)
+        if is_python or suffix in {".java", ".kt", ".cs"}:
+            delimiters = ("'''", '"""')
+        elif is_javascript or suffix == ".go":
+            delimiters = (chr(96),)
+        else:
+            delimiters = ()
 
         for side in ("delete", "add"):
             active: str | None = None
