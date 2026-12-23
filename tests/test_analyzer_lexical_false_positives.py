@@ -55,6 +55,14 @@ class AnalyzerLexicalFalsePositiveTests(unittest.TestCase):
         )
         self.assertEqual([item.rule_id for item in findings], ["TIG003"])
 
+    def test_ignores_escaped_javascript_template_interpolation(self):
+        signal = "test" + ".skip"
+        findings = self.analyze(
+            "src/payment.test.js",
+            "const docs = " + chr(96) + "literal: \\${" + signal + "()" + "}" + chr(96) + ";",
+        )
+        self.assertEqual(findings, [])
+
     def test_detects_skip_call_inside_multiline_javascript_template_interpolation(self):
         signal = "test" + ".skip"
         diff = (

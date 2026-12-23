@@ -282,7 +282,16 @@ def _mask_multiline_literals(
                 escaped = False
                 while index < len(content):
                     if active is not None:
-                        if active == "`" and content.startswith("${", index):
+                        escaped_backslashes = 0
+                        cursor = index - 1
+                        while cursor >= 0 and content[cursor] == chr(92):
+                            escaped_backslashes += 1
+                            cursor -= 1
+                        if (
+                            active == "`"
+                            and content.startswith("${", index)
+                            and escaped_backslashes % 2 == 0
+                        ):
                             output.extend("  ")
                             index += 2
                             active = None
