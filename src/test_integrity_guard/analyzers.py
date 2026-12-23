@@ -374,9 +374,9 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
         in_pytestmark_list = False
         for candidate in group:
             code = signal_text(candidate)
-            if re.search(r"\\bpytestmark\\s*=\\s*\\[", code):
+            if re.search(r"\bpytestmark\s*=\s*\[", code):
                 in_pytestmark_list = True
-            elif in_pytestmark_list and re.search(r"\\bpytest\\.mark\\.skip(?:if)?\\b", code):
+            elif in_pytestmark_list and re.search(r"\bpytest\.mark\.skip(?:if)?\b", code):
                 multiline_pytestmark_skip_lines.add(candidate)
             if in_pytestmark_list and "]" in code:
                 in_pytestmark_list = False
