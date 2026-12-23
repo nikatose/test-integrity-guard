@@ -33,6 +33,7 @@ _PHP_TEST_DEFINITION = re.compile(
 _RUBY_TEST_DEFINITION = re.compile(r"^\s*def\s+test_[A-Za-z0-9_]*\b")
 
 _RUBY_ASSERTION = re.compile(r"\b(?:assert|refute)_[A-Za-z_][A-Za-z0-9_]*(?=\s|\()")
+_KOTLIN_ASSERTION = re.compile(r"\bshould(?:Be|NotBe|BeNull|NotBeNull|BeInstanceOf|BeSameInstanceAs|Contain|StartWith|EndWith|HaveSize|Throw|NotThrowAny)\b")
 _ASSERTION = re.compile(
     r"\bassert\b|"
     r"\bassert(?:_eq|_ne)?\s*!|"
@@ -416,6 +417,10 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
             and (
                 _ASSERTION.search(signal_text(item)) or
                 _JS_ASSERTION_COUNT_GUARD.search(signal_text(item))
+                or (
+                    PurePosixPath(item.path.lower()).suffix == ".kt"
+                    and _KOTLIN_ASSERTION.search(signal_text(item))
+                )
                 or (
                     PurePosixPath(item.path.lower()).suffix == ".rb"
                     and _RUBY_ASSERTION.search(signal_text(item))
