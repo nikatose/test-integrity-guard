@@ -890,3 +890,29 @@ class AnalyzeDiffTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+    def test_does_not_flag_skip_assignment_as_test_skip(self):
+        for path, statement in (
+            ("tests/test_payment.py", "skip = False"),
+            ("src/payment.test.js", "skip = false;"),
+            ("test/payment_test.rb", "skip = false"),
+            ("spec/payment_spec.rb", "pending = false"),
+        ):
+            with self.subTest(path=path, statement=statement):
+                diff = (
+                    f"diff --git a/{path} b/{path}\n"
+                    f"--- a/{path}\n+++ b/{path}\n"
+                    "@@ -1,0 +2 @@\n"
+                    f"+    {statement}\n"
+                )
+                self.assertEqual(self.analyze(diff), [])
+
+    def test_reports_rspec_pending_call(self):
+        diff = (
+            "diff --git a/spec/payment_spec.rb b/spec/payment_spec.rb\n"
+            "--- a/spec/payment_spec.rb\n+++ b/spec/payment_spec.rb\n"
+            "@@ -1,0 +2 @@\n"
+            "+    pending 'waiting for gateway fix'\n"
+        )
+        self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
