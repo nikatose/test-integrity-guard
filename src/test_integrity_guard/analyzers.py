@@ -215,7 +215,7 @@ def _mask_javascript_regex_literals(code: str) -> str:
             if depth == 0:
                 prefix = code[: cursor + 1]
                 control_statement_close = bool(
-                    re.search(r"\\b(?:if|while|for|with|switch|catch)\\s*$", prefix)
+                    re.search(r"\b(?:if|while|for|with|switch|catch)\s*$", prefix)
                 )
         can_start_regex = (
             previous < 0
