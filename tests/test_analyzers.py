@@ -933,6 +933,27 @@ class AnalyzeDiffTests(unittest.TestCase):
         self.assertFalse(_is_test_path("src/Contest.cs"))
 
 
+
+    def test_ignores_skip_marker_inside_rust_raw_string(self):
+        diff = (
+            "diff --git a/tests/payment_test.rs b/tests/payment_test.rs\n"
+            "--- a/tests/payment_test.rs\n+++ b/tests/payment_test.rs\n"
+            "@@ -1,0 +2 @@\n"
+            '+    let docs = r#"#[ignore]"#;\n'
+        )
+        self.assertEqual(self.analyze(diff), [])
+
+    def test_ignores_skip_marker_inside_multiline_rust_raw_string(self):
+        diff = (
+            "diff --git a/tests/payment_test.rs b/tests/payment_test.rs\n"
+            "--- a/tests/payment_test.rs\n+++ b/tests/payment_test.rs\n"
+            "@@ -1,0 +3 @@\n"
+            '+    let docs = r##"\n'
+            '+        #[ignore]\n'
+            '+    "##;\n'
+        )
+        self.assertEqual(self.analyze(diff), [])
+
     def test_reports_removed_additional_kotest_matchers(self):
         for assertion in (
             "result shouldBeGreaterThan 0",

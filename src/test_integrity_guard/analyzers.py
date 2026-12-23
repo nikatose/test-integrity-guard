@@ -259,6 +259,7 @@ def _mask_multiline_literals(
             active: str | None = None
             active_verbatim = False
             php_heredoc_label: str | None = None
+            rust_raw_string_terminator: str | None = None
             block_comment_depth = 0
             template_expression_depths: list[int] = []
             for item in group:
@@ -267,6 +268,15 @@ def _mask_multiline_literals(
                 content = item.content
                 output: list[str] = []
                 index = 0
+                if suffix == ".rs" and rust_raw_string_terminator is not None:
+                    terminator_index = content.find(rust_raw_string_terminator)
+                    if terminator_index < 0:
+                        masked[(item, side)] = " " * len(content)
+                        continue
+                    terminator_end = terminator_index + len(rust_raw_string_terminator)
+                    output.extend(" " for _ in content[:terminator_end])
+                    rust_raw_string_terminator = None
+                    index = terminator_end
                 if suffix == ".php" and php_heredoc_label is not None:
                     terminator = re.match(
                         rf"^\s*{re.escape(php_heredoc_label)}(?=\s*(?:;|,|\)|\]|\}}|$))",
@@ -367,6 +377,24 @@ def _mask_multiline_literals(
                             if template_expression_depths[-1] == 0:
                                 template_expression_depths.pop()
                                 active = "`"
+                            continue
+
+                    if suffix == ".rs" and content.startswith(("r", "br"), index):
+                        raw_string = re.match(r"(?:br|r)(#+)?\"", content[index:])
+                        previous = content[index - 1] if index else ""
+                        if raw_string and (not previous or not (previous.isalnum() or previous == "_")):
+                            hashes = raw_string.group(1) or ""
+                            terminator = '"' + hashes
+                            start = index + raw_string.end()
+                            terminator_index = content.find(terminator, start)
+                            if terminator_index < 0:
+                                output.extend(" " for _ in content[index:])
+                                rust_raw_string_terminator = terminator
+                                index = len(content)
+                            else:
+                                end = terminator_index + len(terminator)
+                                output.extend(" " for _ in content[index:end])
+                                index = end
                             continue
 
                     if suffix == ".php" and content.startswith("<<<", index):
