@@ -78,6 +78,27 @@ class AnalyzerLexicalFalsePositiveTests(unittest.TestCase):
         self.assertEqual([item.rule_id for item in findings], ["TIG003"])
         self.assertEqual(findings[0].line, 2)
 
+    def test_detects_skip_call_inside_single_line_triple_quoted_fstring(self):
+        signal = "pytest" + ".skip"
+        diff = (
+            "diff --git a/tests/test_payment.py b/tests/test_payment.py\n"
+            "--- a/tests/test_payment.py\n+++ b/tests/test_payment.py\n"
+            "@@ -0,0 +1 @@\n"
+            f'+message = f"""prefix {{{signal}("disabled")}} suffix"""\n'
+        )
+        findings = analyze_diff(parse_unified_diff(diff))
+        self.assertEqual([item.rule_id for item in findings], ["TIG003"])
+
+    def test_ignores_skip_text_inside_single_line_triple_quoted_fstring_literal(self):
+        signal = "pytest" + ".skip"
+        diff = (
+            "diff --git a/tests/test_payment.py b/tests/test_payment.py\n"
+            "--- a/tests/test_payment.py\n+++ b/tests/test_payment.py\n"
+            "@@ -0,0 +1 @@\n"
+            f'+message = f"""{signal}("documentation only")"""\n'
+        )
+        self.assertEqual(analyze_diff(parse_unified_diff(diff)), [])
+
     def test_ignores_skip_signal_inside_multiline_python_string(self):
         signal = "pytest" + ".skip"
         diff = (
