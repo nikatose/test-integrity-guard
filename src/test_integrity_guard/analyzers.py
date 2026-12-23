@@ -33,6 +33,7 @@ _PHP_TEST_DEFINITION = re.compile(
 _RUBY_TEST_DEFINITION = re.compile(r"^\s*def\s+test_[A-Za-z0-9_]*\b")
 
 _RUBY_ASSERTION = re.compile(r"\b(?:assert|refute)_[A-Za-z_][A-Za-z0-9_]*(?=\s|\()")
+_RUBY_SKIP = re.compile(r"^\s*skip(?:\s|\(|$)")
 _CSHARP_EXPECTED_EXCEPTION = re.compile(r"^\s*\[ExpectedException(?:Attribute)?\b")
 _KOTLIN_ASSERTION = re.compile(r"\bshould(?:Be|NotBe|BeNull|NotBeNull|BeInstanceOf|BeSameInstanceAs|Contain|StartWith|EndWith|HaveSize|Throw|NotThrowAny)\b")
 _ASSERTION = re.compile(
@@ -450,6 +451,21 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                     path=item.path,
                     line=item.new_line,
                     message="A test-skip marker or skip call was introduced.",
+                    evidence=item.content.strip(),
+                )
+            )
+        elif (
+            item.kind == "add"
+            and PurePosixPath(item.path.lower()).suffix == ".rb"
+            and _RUBY_SKIP.search(signal_text(item))
+        ):
+            findings.append(
+                Finding(
+                    rule_id="TIG003",
+                    severity="warning",
+                    path=item.path,
+                    line=item.new_line,
+                    message="A Ruby Minitest skip call was introduced.",
                     evidence=item.content.strip(),
                 )
             )
