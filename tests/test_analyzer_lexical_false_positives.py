@@ -128,7 +128,7 @@ class AnalyzerLexicalFalsePositiveTests(unittest.TestCase):
         diff = (
             "diff --git a/tests/test_payment.py b/tests/test_payment.py\n"
             "--- a/tests/test_payment.py\n+++ b/tests/test_payment.py\n"
-            "@@ -0,0 +5 @@\n"
+            "@@ -0,0 +1,5 @@\n"
             '+message = f"""\n'
             '+    before\n'
             '+    {pytest.skip("disabled")}\n'
@@ -144,7 +144,7 @@ class AnalyzerLexicalFalsePositiveTests(unittest.TestCase):
         diff = (
             "diff --git a/tests/test_payment.py b/tests/test_payment.py\n"
             "--- a/tests/test_payment.py\n+++ b/tests/test_payment.py\n"
-            "@@ -0,0 +4 @@\n"
+            "@@ -0,0 +1,3 @@\n"
             '+message = f"""\n'
             f'+    {signal}("documentation only")\n'
             '+"""\n'
@@ -155,7 +155,7 @@ class AnalyzerLexicalFalsePositiveTests(unittest.TestCase):
         diff = (
             "diff --git a/tests/test_payment.py b/tests/test_payment.py\n"
             "--- a/tests/test_payment.py\n+++ b/tests/test_payment.py\n"
-            "@@ -0,0 +6 @@\n"
+            "@@ -0,0 +1,5 @@\n"
             '+message = f"""\n'
             '+    {(\n'
             '+        pytest.skip("disabled")\n'
