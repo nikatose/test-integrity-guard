@@ -939,7 +939,7 @@ class AnalyzeDiffTests(unittest.TestCase):
             "diff --git a/src/payment.test.js b/src/payment.test.js\n"
             "--- a/src/payment.test.js\n+++ b/src/payment.test.js\n"
             "@@ -1,0 +2 @@\n"
-            r"+    const pattern = /test\.skip\(/;\n"
+            "+    const pattern = /test\\.skip\\(/;\n"
         )
         self.assertEqual(self.analyze(diff), [])
 
@@ -948,7 +948,7 @@ class AnalyzeDiffTests(unittest.TestCase):
             "diff --git a/src/payment.test.js b/src/payment.test.js\n"
             "--- a/src/payment.test.js\n+++ b/src/payment.test.js\n"
             "@@ -1,0 +2,2 @@\n"
-            r"+    const pattern = /[a-z\/]test\.skip\(/gi;\n"
+            "+    const pattern = /[a-z\\/]test\\.skip\\(/gi;\n"
             "+    test.skip('temporarily disabled');\n"
         )
         self.assertEqual([item.rule_id for item in self.analyze(diff)], ["TIG003"])

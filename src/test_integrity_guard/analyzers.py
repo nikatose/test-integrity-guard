@@ -202,7 +202,7 @@ def _mask_javascript_regex_literals(code: str) -> str:
         while previous >= 0 and code[previous].isspace():
             previous -= 1
         previous_char = code[previous] if previous >= 0 else ""
-        previous_word_match = re.search(r"([A-Za-z_$][A-Za-z0-9_$]*)\\s*$", code[:index])
+        previous_word_match = re.search(r"([A-Za-z_$][A-Za-z0-9_$]*)\s*$", code[:index])
         previous_word = previous_word_match.group(1) if previous_word_match else ""
         can_start_regex = (
             previous < 0
@@ -219,11 +219,11 @@ def _mask_javascript_regex_literals(code: str) -> str:
         cursor = index + 1
         escaped = False
         in_character_class = False
-        while cursor < len(code) and code[cursor] not in "\\r\\n":
+        while cursor < len(code) and code[cursor] not in "\r\n":
             char = code[cursor]
             if escaped:
                 escaped = False
-            elif char == "\\\\":
+            elif char == "\\":
                 escaped = True
             elif char == "[":
                 in_character_class = True
@@ -240,8 +240,6 @@ def _mask_javascript_regex_literals(code: str) -> str:
             cursor += 1
         else:
             index += 1
-            continue
-        if cursor >= len(code) or code[cursor - 1] != "/":
             continue
     return "".join(chars)
 
