@@ -991,6 +991,26 @@ class AnalyzeDiffTests(unittest.TestCase):
         )
         self.assertEqual(self.analyze(diff), [])
 
+    def test_ignores_skip_signal_inside_csharp_raw_string_with_long_delimiter(self):
+        diff = (
+            "diff --git a/tests/PaymentTests.cs b/tests/PaymentTests.cs\n"
+            "--- a/tests/PaymentTests.cs\n+++ b/tests/PaymentTests.cs\n"
+            "@@ -1,0 +2 @@\n"
+            '+    var docs = """"contains """ marker and test.skip()"""";\n'
+        )
+        self.assertEqual(self.analyze(diff), [])
+
+    def test_ignores_skip_signal_inside_multiline_csharp_raw_string(self):
+        diff = (
+            "diff --git a/tests/PaymentTests.cs b/tests/PaymentTests.cs\n"
+            "--- a/tests/PaymentTests.cs\n+++ b/tests/PaymentTests.cs\n"
+            "@@ -1,0 +4 @@\n"
+            '+    var docs = """"\n'
+            '+        test.skip()\n'
+            '+    """";\n'
+        )
+        self.assertEqual(self.analyze(diff), [])
+
     def test_reports_removed_additional_kotest_matchers(self):
         for assertion in (
             "result shouldBeGreaterThan 0",
