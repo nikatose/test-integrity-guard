@@ -1023,7 +1023,7 @@ class AnalyzeDiffTests(unittest.TestCase):
         diff = (
             "diff --git a/tests/PaymentTests.cs b/tests/PaymentTests.cs\n"
             "--- a/tests/PaymentTests.cs\n+++ b/tests/PaymentTests.cs\n"
-            "@@ -0,0 +5 @@\n"
+            "@@ -0,0 +1,5 @@\n"
             '+var docs = $"""\n'
             '+    documentation\n'
             '+    {test.skip("disabled")}\n'
@@ -1037,7 +1037,7 @@ class AnalyzeDiffTests(unittest.TestCase):
         diff = (
             "diff --git a/tests/PaymentTests.cs b/tests/PaymentTests.cs\n"
             "--- a/tests/PaymentTests.cs\n+++ b/tests/PaymentTests.cs\n"
-            "@@ -0,0 +4 @@\n"
+            "@@ -0,0 +1,3 @@\n"
             '+var docs = $"""\n'
             '+    test.skip() is documentation\n'
             '+    """;\n'
@@ -1048,7 +1048,7 @@ class AnalyzeDiffTests(unittest.TestCase):
         diff = (
             "diff --git a/tests/PaymentTests.cs b/tests/PaymentTests.cs\n"
             "--- a/tests/PaymentTests.cs\n+++ b/tests/PaymentTests.cs\n"
-            "@@ -0,0 +3 @@\n"
+            "@@ -0,0 +1 @@\n"
             '+var docs = $"""{{new { Value = test.skip("disabled") }}}""";\n'
         )
         findings = analyze_diff(parse_unified_diff(diff))
