@@ -260,6 +260,7 @@ def _mask_multiline_literals(
             active_verbatim = False
             php_heredoc_label: str | None = None
             block_comment_depth = 0
+            template_expression_depths: list[int] = []
             for item in group:
                 if item.kind not in {"context", side}:
                     continue
@@ -281,7 +282,12 @@ def _mask_multiline_literals(
                 escaped = False
                 while index < len(content):
                     if active is not None:
-                        if active_verbatim:
+                        if active == "`" and content.startswith("${", index):
+                            output.extend("  ")
+                            index += 2
+                            active = None
+                            template_expression_depths.append(1)
+                        elif active_verbatim:
                             if content.startswith('""', index):
                                 output.extend("  ")
                                 index += 2
@@ -338,6 +344,21 @@ def _mask_multiline_literals(
                         index += 2
                         block_comment_depth = 1
                         continue
+
+                    if is_javascript and template_expression_depths:
+                        if content[index] == "{":
+                            template_expression_depths[-1] += 1
+                            output.append("{")
+                            index += 1
+                            continue
+                        if content[index] == "}":
+                            template_expression_depths[-1] -= 1
+                            output.append(" ")
+                            index += 1
+                            if template_expression_depths[-1] == 0:
+                                template_expression_depths.pop()
+                                active = "`"
+                            continue
 
                     if suffix == ".php" and content.startswith("<<<", index):
                         heredoc = re.match(
