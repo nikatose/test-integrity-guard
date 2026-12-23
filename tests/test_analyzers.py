@@ -959,7 +959,7 @@ class AnalyzeDiffTests(unittest.TestCase):
             "diff --git a/tests/test_payment.py b/tests/test_payment.py\n"
             "--- a/tests/test_payment.py\n+++ b/tests/test_payment.py\n"
             "@@ -1,0 +2 @@\n"
-            '+    message = f"{pytest.skip(\\'temporarily unavailable\\')}"\n'
+            '+    message = f"{pytest.skip()}"\n'
         )
         self.assertEqual([item.rule_id for item in self.analyze(diff)], ["TIG003"])
 
@@ -968,7 +968,7 @@ class AnalyzeDiffTests(unittest.TestCase):
             "diff --git a/tests/test_payment.py b/tests/test_payment.py\n"
             "--- a/tests/test_payment.py\n+++ b/tests/test_payment.py\n"
             "@@ -1,0 +2 @@\n"
-            '+    message = f"{{pytest.skip(\\'not executed\\')}}" \n'
+            '+    message = f"{{pytest.skip()}}"\n'
         )
         self.assertEqual(self.analyze(diff), [])
 
