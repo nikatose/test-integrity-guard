@@ -33,7 +33,7 @@ _PHP_TEST_DEFINITION = re.compile(
 _RUBY_TEST_DEFINITION = re.compile(r"^\s*def\s+test_[A-Za-z0-9_]*\b")
 
 _RUBY_ASSERTION = re.compile(r"\b(?:assert|refute)_[A-Za-z_][A-Za-z0-9_]*(?=\s|\()")
-_RUBY_SKIP = re.compile(r"^\s*skip(?:\s|\(|$)")
+_RUBY_SKIP = re.compile(r"^\s*(?:skip|pending)\b(?!\s*=)(?:\s|\(|$)")
 _CSHARP_EXPECTED_EXCEPTION = re.compile(r"^\s*\[ExpectedException(?:Attribute)?\b")
 _KOTLIN_ASSERTION = re.compile(r"\bshould(?:Be|NotBe|BeNull|NotBeNull|BeInstanceOf|BeSameInstanceAs|Contain|StartWith|EndWith|HaveSize|Throw|NotThrowAny)\b")
 _ASSERTION = re.compile(
@@ -63,7 +63,7 @@ _SKIP = re.compile(
     r"\[\s*Ignore(?:Attribute)?\b(?:\s*\([^]]*\))?\s*\]|"
     r"@(?:Disabled|Ignore)\b|"
     r"@Test\s*\([^)]*\benabled\s*=\s*false\b|"
-    r"(?:^|[;{])\s*(?:pending|skip)\b|"
+
     r"\$this->markTestSkipped\s*\("
 )
 _PARAMETERIZED_CASE = re.compile(
