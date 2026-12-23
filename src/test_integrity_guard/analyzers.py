@@ -372,12 +372,13 @@ def _mask_multiline_literals(
     for (path, _), group in groups.items():
         suffix = PurePosixPath(path.lower()).suffix
         is_python = suffix == ".py"
+        is_ruby = suffix == ".rb"
         is_javascript = suffix in {".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".mts", ".cts"}
         supports_block_comments = suffix in {
             ".php", ".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".mts", ".cts",
             ".go", ".rs", ".java", ".kt", ".cs",
         }
-        if not (is_python or is_javascript or supports_block_comments):
+        if not (is_python or is_ruby or is_javascript or supports_block_comments):
             continue
         if is_python or suffix in {".java", ".kt", ".cs"}:
             delimiters = ("'''", '"""')
@@ -390,6 +391,7 @@ def _mask_multiline_literals(
             active: str | None = None
             active_verbatim = False
             php_heredoc_label: str | None = None
+            ruby_heredoc_label: tuple[str, bool] | None = None
             rust_raw_string_terminator: str | None = None
             csharp_raw_string_terminator: str | None = None
             block_comment_depth = 0
@@ -418,6 +420,20 @@ def _mask_multiline_literals(
                     output.extend(" " for _ in content[:terminator_end])
                     rust_raw_string_terminator = None
                     index = terminator_end
+                if suffix == ".rb" and ruby_heredoc_label is not None:
+                    label, allow_indent = ruby_heredoc_label
+                    prefix_pattern = r"^\s*" if allow_indent else r"^"
+                    terminator = re.match(
+                        prefix_pattern
+                        + rf"{re.escape(label)}(?=\s*(?:;|,|\)|\]|\}}|$))",
+                        content,
+                    )
+                    if terminator is None:
+                        masked[(item, side)] = " " * len(content)
+                        continue
+                    output.extend(" " for _ in content[:terminator.end()])
+                    ruby_heredoc_label = None
+                    index = terminator.end()
                 if suffix == ".php" and php_heredoc_label is not None:
                     terminator = re.match(
                         rf"^\s*{re.escape(php_heredoc_label)}(?=\s*(?:;|,|\)|\]|\}}|$))",
@@ -493,7 +509,7 @@ def _mask_multiline_literals(
                         index += 1
                         continue
 
-                    if is_python and content[index] == "#":
+                    if (is_python or is_ruby) and content[index] == "#":
                         output.extend(content[index:])
                         break
                     if is_javascript and content.startswith("//", index):
@@ -554,6 +570,22 @@ def _mask_multiline_literals(
                                 index = end
                             continue
 
+                    if is_ruby and content.startswith("<<", index):
+                        heredoc = re.match(
+                            r"<<(?P<indent>[-~]?)(?P<quote>')(?P<label>[A-Za-z_][A-Za-z0-9_]*)'",
+                            content[index:],
+                        )
+                        if heredoc and re.match(
+                            r"\s*(?:[,;)]|\]|\}|$)", content[index + heredoc.end():]
+                        ):
+                            ruby_heredoc_label = (
+                                heredoc.group("label"),
+                                bool(heredoc.group("indent")),
+                            )
+                            output.extend(" " for _ in content[index:index + heredoc.end()])
+                            index += heredoc.end()
+                            continue
+
                     if suffix == ".php" and content.startswith("<<<", index):
                         heredoc = re.match(
                             r"""<<<\s*(?:(['"])([A-Za-z_][A-Za-z0-9_]*)\1|([A-Za-z_][A-Za-z0-9_]*))""",
@@ -584,7 +616,7 @@ def _mask_multiline_literals(
                         active = delimiter
                         output.extend(" " for _ in delimiter)
                         index += len(delimiter)
-                    elif content[index] in {"'", '"'}:
+                    elif content[index] in {"'", '"'} and not is_ruby:
                         short_quote = content[index]
                         output.append(" ")
                         index += 1
