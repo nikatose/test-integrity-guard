@@ -99,7 +99,7 @@ _TEST_SUFFIXES = {
 
 def _is_test_path(path: str) -> bool:
     """Return whether a path follows a common test-file naming convention."""
-    normalized = path.replace("\", "/")
+    normalized = path.replace("\\", "/")
     parts = PurePosixPath(normalized).parts
     raw_filename = parts[-1] if parts else ""
     filename = raw_filename.lower()
@@ -201,7 +201,7 @@ def _without_quoted_strings(content: str, path: str = "") -> str:
             masked.append(" ")
             if escaped:
                 escaped = False
-            elif char == "\":
+            elif char == "\\":
                 escaped = True
             elif char == quote:
                 quote = None

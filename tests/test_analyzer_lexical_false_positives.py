@@ -178,13 +178,13 @@ class AnalyzerLexicalFalsePositiveTests(unittest.TestCase):
     def test_ignores_skip_signal_inside_php_heredoc_and_keeps_real_skip(self):
         signal = "pytest" + ".skip"
         diff = (
-            "diff --git a/tests/PaymentTest.php b/tests/PaymentTest.php\\n"
-            "--- a/tests/PaymentTest.php\\n+++ b/tests/PaymentTest.php\\n"
-            "@@ -0,0 +1,4 @@\\n"
-            "+$docs = <<<DOC\\n"
-            f"+{signal}('documentation only')\\n"
-            "+DOC;\\n"
-            f"+{signal}('real skip');\\n"
+            "diff --git a/tests/PaymentTest.php b/tests/PaymentTest.php\n"
+            "--- a/tests/PaymentTest.php\n+++ b/tests/PaymentTest.php\n"
+            "@@ -0,0 +1,4 @@\n"
+            "+$docs = <<<DOC\n"
+            f"+{signal}('documentation only')\n"
+            "+DOC;\n"
+            f"+{signal}('real skip');\n"
         )
         findings = analyze_diff(parse_unified_diff(diff))
         self.assertEqual([item.rule_id for item in findings], ["TIG003"])
@@ -193,12 +193,12 @@ class AnalyzerLexicalFalsePositiveTests(unittest.TestCase):
     def test_ignores_skip_signal_inside_php_nowdoc(self):
         signal = "pytest" + ".skip"
         diff = (
-            "diff --git a/tests/PaymentTest.php b/tests/PaymentTest.php\\n"
-            "--- a/tests/PaymentTest.php\\n+++ b/tests/PaymentTest.php\\n"
-            "@@ -0,0 +1,3 @@\\n"
-            "+$docs = <<<'DOC'\\n"
-            f"+{signal}('documentation only')\\n"
-            "+DOC;\\n"
+            "diff --git a/tests/PaymentTest.php b/tests/PaymentTest.php\n"
+            "--- a/tests/PaymentTest.php\n+++ b/tests/PaymentTest.php\n"
+            "@@ -0,0 +1,3 @@\n"
+            "+$docs = <<<'DOC'\n"
+            f"+{signal}('documentation only')\n"
+            "+DOC;\n"
         )
         self.assertEqual(analyze_diff(parse_unified_diff(diff)), [])
 
