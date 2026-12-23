@@ -916,5 +916,21 @@ class AnalyzeDiffTests(unittest.TestCase):
         self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
 
 
+
+    def test_kotlin_test_path_requires_a_test_suffix_boundary(self):
+        from test_integrity_guard.analyzers import _is_test_path
+
+        self.assertTrue(_is_test_path("src/PaymentTest.kt"))
+        self.assertTrue(_is_test_path("src/PaymentTests.kt"))
+        self.assertTrue(_is_test_path("src/test.kt"))
+        self.assertFalse(_is_test_path("src/Contest.kt"))
+
+    def test_csharp_singular_test_file_name_is_recognized(self):
+        from test_integrity_guard.analyzers import _is_test_path
+
+        self.assertTrue(_is_test_path("src/PaymentTest.cs"))
+        self.assertTrue(_is_test_path("src/PaymentTests.cs"))
+        self.assertFalse(_is_test_path("src/Contest.cs"))
+
 if __name__ == "__main__":
     unittest.main()
