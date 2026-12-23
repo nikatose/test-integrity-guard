@@ -954,6 +954,34 @@ class AnalyzeDiffTests(unittest.TestCase):
         )
         self.assertEqual(self.analyze(diff), [])
 
+    def test_ignores_regex_literal_after_if_condition(self):
+        diff = (
+            "diff --git a/src/payment.test.js b/src/payment.test.js\\n"
+            "--- a/src/payment.test.js\\n+++ b/src/payment.test.js\\n"
+            "@@ -1,0 +2 @@\\n"
+            "+    if (enabled) /test\\\\.skip\\\\(/.test(value);\\n"
+        )
+        self.assertEqual(self.analyze(diff), [])
+
+    def test_ignores_regex_literal_after_else_keyword(self):
+        diff = (
+            "diff --git a/src/payment.test.js b/src/payment.test.js\\n"
+            "--- a/src/payment.test.js\\n+++ b/src/payment.test.js\\n"
+            "@@ -1,0 +2 @@\\n"
+            "+    else /test\\\\.skip\\\\(/.test(value);\\n"
+        )
+        self.assertEqual(self.analyze(diff), [])
+
+    def test_detects_real_skip_after_regex_in_control_statement(self):
+        diff = (
+            "diff --git a/src/payment.test.js b/src/payment.test.js\\n"
+            "--- a/src/payment.test.js\\n+++ b/src/payment.test.js\\n"
+            "@@ -1,0 +2,2 @@\\n"
+            "+    if (enabled) /test\\\\.skip\\\\(/.test(value);\\n"
+            "+    test.skip('temporarily disabled');\\n"
+        )
+        self.assertEqual([item.rule_id for item in self.analyze(diff)], ["TIG003"])
+
     def test_ignores_skip_signal_inside_javascript_regex_literal(self):
         diff = (
             "diff --git a/src/payment.test.js b/src/payment.test.js\n"
