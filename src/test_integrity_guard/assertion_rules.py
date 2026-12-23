@@ -325,12 +325,20 @@ def _delimiter_balance(
     content: str,
     quote: str | None = None,
     escaped: bool = False,
-) -> tuple[int, str | None, bool]:
-    """Count delimiters outside strings and line comments, preserving multiline strings."""
+    block_comment: bool = False,
+) -> tuple[int, str | None, bool, bool]:
+    """Count delimiters outside strings and comments, preserving multiline state."""
     balance = 0
     index = 0
     while index < len(content):
         char = content[index]
+        if block_comment:
+            if content.startswith("*/", index):
+                block_comment = False
+                index += 2
+            else:
+                index += 1
+            continue
         if quote is not None:
             if escaped:
                 escaped = False
@@ -343,8 +351,10 @@ def _delimiter_balance(
                 quote = None
             index += 1
             continue
-
-        if char in {"'", '"'} and content.startswith(char * 3, index):
+        if content.startswith("/*", index):
+            block_comment = True
+            index += 2
+        elif char in {"'", '"'} and content.startswith(char * 3, index):
             quote = char * 3
             index += 2
         elif char in {"'", '"', chr(96)}:
@@ -356,10 +366,9 @@ def _delimiter_balance(
         elif char in ")]}":
             balance -= 1
         index += 1
-
     if quote is not None and len(quote) == 1 and quote != chr(96) and not escaped:
         quote = None
-    return balance, quote, escaped
+    return balance, quote, escaped, block_comment
 
 
 def _logical_statements(
@@ -376,7 +385,7 @@ def _logical_statements(
         while index < len(group):
             first = group[index]
             parts = [first.content.strip()]
-            balance, quote, escaped = _delimiter_balance(first.content)
+            balance, quote, escaped, block_comment = _delimiter_balance(first.content)
             end = index
             previous_line = first.old_line if first.kind == "delete" else first.new_line
             while balance > 0 and end + 1 < len(group):
@@ -386,8 +395,8 @@ def _logical_statements(
                     break
                 end += 1
                 parts.append(following.content.strip())
-                delta, quote, escaped = _delimiter_balance(
-                    following.content, quote, escaped
+                delta, quote, escaped, block_comment = _delimiter_balance(
+                    following.content, quote, escaped, block_comment
                 )
                 balance += delta
                 previous_line = following_line

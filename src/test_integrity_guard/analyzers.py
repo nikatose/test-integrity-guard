@@ -57,7 +57,7 @@ _ASSERTION = re.compile(
 )
 _JS_ASSERTION_COUNT_GUARD = re.compile(r"\bexpect\.(?:assertions|hasAssertions)\s*\(")
 _SKIP = re.compile(
-    r"@pytest\.mark\.skip(?:if)?\b|\bpytest\.importorskip\s*\(|^\s*pytestmark\s*=\s*(?:pytest\.mark\.skip(?:if)?\b|\[\s*pytest\.mark\.skip(?:if)?\b)|\bpytest\.skip\s*\(|"
+    r"@pytest\\.mark\\.skip(?:if)?\\b|\\bpytest\\.mark\\.skip(?:if)?\\b|\\bpytest\\.importorskip\\s*\\(|\\bpytest\\.skip\\s*\\(|"
     r"@unittest\.skip(?:If|Unless)?\b|\bself\.skipTest\s*\(|"
     r"\b(?:t|tb)\.Skip(?:f|Now)?\s*\(|"
     r"\b(?:test|it|describe|context)\.(?:skip(?:\.each)?|skipIf)\s*(?:\(|`)|"

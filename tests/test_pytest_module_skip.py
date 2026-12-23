@@ -56,5 +56,18 @@ class PytestModuleSkipTests(unittest.TestCase):
         self.assertEqual(self.analyze(diff), [])
 
 
+
+    def test_reports_multiline_pytestmark_list_skip_marker(self):
+        diff = (
+            "diff --git a/tests/test_payment.py b/tests/test_payment.py\\n"
+            "--- a/tests/test_payment.py\\n+++ b/tests/test_payment.py\\n"
+            "@@ -1,0 +2,4 @@\\n"
+            "+pytestmark = [\\n"
+            "+    pytest.mark.slow,\\n"
+            "+    pytest.mark.skip(reason='environment unavailable'),\\n"
+            "+]\\n"
+        )
+        self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
+
 if __name__ == "__main__":
     unittest.main()
