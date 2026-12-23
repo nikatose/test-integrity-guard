@@ -932,5 +932,24 @@ class AnalyzeDiffTests(unittest.TestCase):
         self.assertTrue(_is_test_path("src/PaymentTests.cs"))
         self.assertFalse(_is_test_path("src/Contest.cs"))
 
+
+    def test_reports_removed_additional_kotest_matchers(self):
+        for assertion in (
+            "result shouldBeGreaterThan 0",
+            "result shouldBeLessThanOrEqualTo 10",
+            "items shouldContainExactly listOf(1, 2)",
+            "value shouldHaveLength 8",
+            "shouldThrowExactly<IllegalStateException> { operation() }",
+            "shouldThrowAny { operation() }",
+        ):
+            with self.subTest(assertion=assertion):
+                diff = (
+                    "diff --git a/tests/PaymentTest.kt b/tests/PaymentTest.kt\n"
+                    "--- a/tests/PaymentTest.kt\n+++ b/tests/PaymentTest.kt\n"
+                    "@@ -1 +0,0 @@\n"
+                    f"-    {assertion}\n"
+                )
+                self.assertIn("TIG002", [item.rule_id for item in self.analyze(diff)])
+
 if __name__ == "__main__":
     unittest.main()

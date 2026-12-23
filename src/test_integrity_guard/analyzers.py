@@ -35,7 +35,12 @@ _RUBY_TEST_DEFINITION = re.compile(r"^\s*def\s+test_[A-Za-z0-9_]*\b")
 _RUBY_ASSERTION = re.compile(r"\b(?:assert|refute)_[A-Za-z_][A-Za-z0-9_]*(?=\s|\()")
 _RUBY_SKIP = re.compile(r"^\s*(?:skip|pending)\b(?!\s*=)(?:\s|\(|$)")
 _CSHARP_EXPECTED_EXCEPTION = re.compile(r"^\s*\[ExpectedException(?:Attribute)?\b")
-_KOTLIN_ASSERTION = re.compile(r"\bshould(?:Be|NotBe|BeNull|NotBeNull|BeInstanceOf|BeSameInstanceAs|Contain|StartWith|EndWith|HaveSize|Throw|NotThrowAny)\b")
+_KOTLIN_ASSERTION = re.compile(
+    r"\bshould(?:Be|NotBe|BeNull|NotBeNull|BeInstanceOf|BeSameInstanceAs|"
+    r"BeGreaterThan|BeLessThan|BeGreaterThanOrEqualTo|BeLessThanOrEqualTo|BeAtMost|BeAtLeast|"
+    r"Contain|ContainAll|ContainExactly|StartWith|EndWith|HaveSize|HaveLength|BeEmpty|"
+    r"Throw|ThrowExactly|ThrowAny|ThrowMessage|NotThrowAny)\b"
+)
 _ASSERTION = re.compile(
     r"\bassert\b|"
     r"\bassert(?:_eq|_ne)?\s*!|"
