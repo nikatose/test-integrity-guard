@@ -693,12 +693,12 @@ class AnalyzeDiffTests(unittest.TestCase):
     def test_recognizes_lowercase_java_test_suffix(self):
         from test_integrity_guard.analyzers import _is_test_path
 
-        self.assertTrue(_is_test_path("src/paymenttest.java"))
+        self.assertTrue(_is_test_path("src/PaymentTest.java"))
 
     def test_recognizes_lowercase_php_test_suffix(self):
         from test_integrity_guard.analyzers import _is_test_path
 
-        self.assertTrue(_is_test_path("src/paymenttest.php"))
+        self.assertTrue(_is_test_path("src/PaymentTest.php"))
 
 
     def test_reports_jest_todo_case(self):

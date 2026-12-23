@@ -114,7 +114,11 @@ def _is_test_path(path: str) -> bool:
         return True
     if filename.endswith(("_test.py", "_test.go", "_spec.rb", "_test.rb", "_test.rs")):
         return True
-    if filename.endswith(("test.php", "test.java")):
+    if (
+        raw_filename.endswith(("Test.php", "Tests.php", "Test.java", "Tests.java"))
+        or filename in {"test.php", "tests.php", "test.java", "tests.java"}
+        or filename.endswith(("_test.php", "_tests.php", "_test.java", "_tests.java"))
+    ):
         return True
     if filename == "test.kt" or raw_filename.endswith(("Test.kt", "Tests.kt")):
         return True
