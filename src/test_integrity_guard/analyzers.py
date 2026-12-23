@@ -270,9 +270,6 @@ def _mask_python_fstring_literals(content: str) -> str:
         quote_index = prefix.end()
         quote = content[quote_index]
         delimiter = quote * (3 if content.startswith(quote * 3, quote_index) else 1)
-        if len(delimiter) == 3:
-            index = quote_index + len(delimiter)
-            continue
         cursor = quote_index + len(delimiter)
         for position in range(index, cursor):
             output[position] = " "
