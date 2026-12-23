@@ -223,7 +223,7 @@ class AnalyzerLexicalFalsePositiveTests(unittest.TestCase):
         diff = (
             "diff --git a/tests/PaymentTest.kt b/tests/PaymentTest.kt\n"
             "--- a/tests/PaymentTest.kt\n+++ b/tests/PaymentTest.kt\n"
-            "@@ -0,0 +5 @@\n"
+            "@@ -0,0 +1,5 @@\n"
             '+val docs = """\n'
             '+    documentation\n'
             '+    ${test.skip("disabled")}\n'
@@ -237,7 +237,7 @@ class AnalyzerLexicalFalsePositiveTests(unittest.TestCase):
         diff = (
             "diff --git a/tests/PaymentTest.kt b/tests/PaymentTest.kt\n"
             "--- a/tests/PaymentTest.kt\n+++ b/tests/PaymentTest.kt\n"
-            "@@ -0,0 +4 @@\n"
+            "@@ -0,0 +1,3 @@\n"
             '+val docs = """\n'
             '+    test.skip() is documentation\n'
             '+"""\n'
