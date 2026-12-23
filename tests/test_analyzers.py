@@ -954,6 +954,25 @@ class AnalyzeDiffTests(unittest.TestCase):
         )
         self.assertEqual(self.analyze(diff), [])
 
+    def test_ignores_skip_signal_inside_javascript_regex_literal(self):
+        diff = (
+            "diff --git a/src/payment.test.js b/src/payment.test.js\n"
+            "--- a/src/payment.test.js\n+++ b/src/payment.test.js\n"
+            "@@ -1,0 +2 @@\n"
+            "+    const pattern = /test\\.skip\\(/;\n"
+        )
+        self.assertEqual(self.analyze(diff), [])
+
+    def test_detects_skip_call_after_javascript_regex_literal(self):
+        diff = (
+            "diff --git a/src/payment.test.js b/src/payment.test.js\n"
+            "--- a/src/payment.test.js\n+++ b/src/payment.test.js\n"
+            "@@ -1,0 +2,2 @@\n"
+            "+    const pattern = /[a-z\\/]test\\.skip\\(/gi;\n"
+            "+    test.skip('temporarily disabled');\n"
+        )
+        self.assertEqual([item.rule_id for item in self.analyze(diff)], ["TIG003"])
+
     def test_reports_removed_additional_kotest_matchers(self):
         for assertion in (
             "result shouldBeGreaterThan 0",
