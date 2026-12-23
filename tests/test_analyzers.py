@@ -954,6 +954,24 @@ class AnalyzeDiffTests(unittest.TestCase):
         )
         self.assertEqual(self.analyze(diff), [])
 
+    def test_detects_skip_call_inside_python_fstring_expression(self):
+        diff = (
+            "diff --git a/tests/test_payment.py b/tests/test_payment.py\n"
+            "--- a/tests/test_payment.py\n+++ b/tests/test_payment.py\n"
+            "@@ -1,0 +2 @@\n"
+            '+    message = f"{pytest.skip(\\'temporarily unavailable\\')}"\n'
+        )
+        self.assertEqual([item.rule_id for item in self.analyze(diff)], ["TIG003"])
+
+    def test_ignores_skip_text_in_escaped_python_fstring_braces(self):
+        diff = (
+            "diff --git a/tests/test_payment.py b/tests/test_payment.py\n"
+            "--- a/tests/test_payment.py\n+++ b/tests/test_payment.py\n"
+            "@@ -1,0 +2 @@\n"
+            '+    message = f"{{pytest.skip(\\'not executed\\')}}" \n'
+        )
+        self.assertEqual(self.analyze(diff), [])
+
     def test_reports_removed_additional_kotest_matchers(self):
         for assertion in (
             "result shouldBeGreaterThan 0",
