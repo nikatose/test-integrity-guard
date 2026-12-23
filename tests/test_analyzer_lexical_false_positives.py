@@ -218,5 +218,19 @@ class AnalyzerLexicalFalsePositiveTests(unittest.TestCase):
         self.assertEqual([item.rule_id for item in findings], ["TIG003"])
         self.assertEqual(findings[0].line, 5)
 
-if __name__ == "__main__":
+
+    def test_detects_skip_call_after_php_heredoc_terminator_on_same_line(self):
+        signal = "pytest" + ".skip"
+        diff = (
+            "diff --git a/tests/PaymentTest.php b/tests/PaymentTest.php\\n"
+            "--- a/tests/PaymentTest.php\\n+++ b/tests/PaymentTest.php\\n"
+            "@@ -0,0 +1,3 @@\\n"
+            "+$docs = <<<DOC\\n"
+            f"+{signal}('documentation only')\\n"
+            f"+DOC; {signal}('real skip');\\n"
+        )
+        findings = analyze_diff(parse_unified_diff(diff))
+        self.assertEqual([item.rule_id for item in findings], ["TIG003"])
+        self.assertEqual(findings[0].line, 3)
+\nif __name__ == "__main__":
     unittest.main()
