@@ -1019,6 +1019,41 @@ class AnalyzeDiffTests(unittest.TestCase):
         )
         self.assertEqual(self.analyze(diff), [])
 
+    def test_detects_skip_call_inside_multiline_csharp_interpolated_raw_string(self):
+        diff = (
+            "diff --git a/tests/PaymentTests.cs b/tests/PaymentTests.cs\n"
+            "--- a/tests/PaymentTests.cs\n+++ b/tests/PaymentTests.cs\n"
+            "@@ -0,0 +5 @@\n"
+            '+var docs = $"""\n'
+            '+    documentation\n'
+            '+    {TestContext.skip("disabled")}\n'
+            '+    end\n'
+            '+    """;\n'
+        )
+        findings = analyze_diff(parse_unified_diff(diff))
+        self.assertEqual([item.rule_id for item in findings], ["TIG003"])
+
+    def test_ignores_skip_text_in_multiline_csharp_interpolated_raw_string_literal(self):
+        diff = (
+            "diff --git a/tests/PaymentTests.cs b/tests/PaymentTests.cs\n"
+            "--- a/tests/PaymentTests.cs\n+++ b/tests/PaymentTests.cs\n"
+            "@@ -0,0 +4 @@\n"
+            '+var docs = $"""\n'
+            '+    test.skip() is documentation\n'
+            '+    """;\n'
+        )
+        self.assertEqual(analyze_diff(parse_unified_diff(diff)), [])
+
+    def test_detects_expression_with_multiple_braces_in_csharp_interpolated_raw_string(self):
+        diff = (
+            "diff --git a/tests/PaymentTests.cs b/tests/PaymentTests.cs\n"
+            "--- a/tests/PaymentTests.cs\n+++ b/tests/PaymentTests.cs\n"
+            "@@ -0,0 +3 @@\n"
+            '+var docs = $"""{{new { Value = TestContext.skip("disabled") }}}""";\n'
+        )
+        findings = analyze_diff(parse_unified_diff(diff))
+        self.assertEqual([item.rule_id for item in findings], ["TIG003"])
+
     def test_ignores_skip_signal_inside_csharp_raw_string_with_long_delimiter(self):
         diff = (
             "diff --git a/tests/PaymentTests.cs b/tests/PaymentTests.cs\n"

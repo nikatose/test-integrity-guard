@@ -257,6 +257,81 @@ def _mask_javascript_regex_literals(code: str) -> str:
     return "".join(chars)
 
 
+
+def _mask_csharp_interpolated_raw_strings(content: str) -> str:
+    """Mask C# interpolated raw-string text while retaining expressions."""
+    output = list(content)
+    index = 0
+    prefix_pattern = re.compile(r"(?<![A-Za-z0-9_$])(?P<dollars>\$+)(?P<quotes>\"{3,})")
+    while index < len(content):
+        prefix = prefix_pattern.match(content, index)
+        if prefix is None:
+            index += 1
+            continue
+        brace_count = len(prefix.group("dollars"))
+        delimiter = prefix.group("quotes")
+        cursor = prefix.end()
+        for position in range(index, cursor):
+            output[position] = " "
+        while cursor < len(content):
+            if content.startswith(delimiter, cursor):
+                for position in range(cursor, cursor + len(delimiter)):
+                    output[position] = " "
+                cursor += len(delimiter)
+                break
+            opening = "{" * brace_count
+            if content.startswith(opening, cursor):
+                cursor += brace_count
+                depth = 1
+                quote: str | None = None
+                escaped = False
+                line_comment = False
+                block_comment = False
+                while cursor < len(content) and depth:
+                    char = content[cursor]
+                    next_pair = content[cursor:cursor + 2]
+                    if line_comment:
+                        if char == "\n":
+                            line_comment = False
+                    elif block_comment:
+                        if next_pair == "*/":
+                            block_comment = False
+                            cursor += 2
+                            continue
+                    elif quote is not None:
+                        if escaped:
+                            escaped = False
+                        elif char == "\\":
+                            escaped = True
+                        elif char == quote:
+                            quote = None
+                    elif next_pair == "//":
+                        line_comment = True
+                        cursor += 2
+                        continue
+                    elif next_pair == "/*":
+                        block_comment = True
+                        cursor += 2
+                        continue
+                    elif char in {"'", '"'}:
+                        quote = char
+                    elif char == "{":
+                        depth += 1
+                    elif char == "}":
+                        if depth == 1 and content.startswith("}" * brace_count, cursor):
+                            cursor += brace_count
+                            depth = 0
+                            break
+                        depth -= 1
+                    cursor += 1
+                if depth:
+                    cursor = len(content)
+                continue
+            output[cursor] = " "
+            cursor += 1
+        index = max(cursor, index + 1)
+    return "".join(output)
+
 def _mask_python_fstring_literals(content: str) -> str:
     """Mask f-string literal text while retaining executable replacement fields."""
     output = list(content)
@@ -396,10 +471,24 @@ def _mask_multiline_literals(
             csharp_raw_string_terminator: str | None = None
             block_comment_depth = 0
             template_expression_depths: list[int] = []
+            csharp_interpolated_content: dict[DiffLine, str] = {}
+            if suffix == ".cs":
+                side_items = [
+                    item for item in group if item.kind in {"context", side}
+                ]
+                joined_content = "\n".join(item.content for item in side_items)
+                masked_content = _mask_csharp_interpolated_raw_strings(joined_content).split("\n")
+                csharp_interpolated_content = dict(zip(side_items, masked_content))
+
             for item in group:
                 if item.kind not in {"context", side}:
                     continue
-                content = _mask_python_fstring_literals(item.content) if is_python else item.content
+                if is_python:
+                    content = _mask_python_fstring_literals(item.content)
+                elif suffix == ".cs":
+                    content = csharp_interpolated_content.get(item, item.content)
+                else:
+                    content = item.content
                 output: list[str] = []
                 index = 0
                 if suffix == ".cs" and csharp_raw_string_terminator is not None:
