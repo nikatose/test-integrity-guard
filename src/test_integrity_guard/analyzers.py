@@ -201,6 +201,9 @@ def _mask_python_fstring_literals(content: str) -> str:
         quote_index = prefix.end()
         quote = content[quote_index]
         delimiter = quote * (3 if content.startswith(quote * 3, quote_index) else 1)
+        if len(delimiter) == 3:
+            index = quote_index + len(delimiter)
+            continue
         cursor = quote_index + len(delimiter)
         for position in range(index, cursor):
             output[position] = " "
@@ -253,8 +256,6 @@ def _without_quoted_strings(content: str, path: str = "") -> str:
 
     This is deliberately line-local and lightweight; it is not a language lexer.
     """
-    if PurePosixPath(path.lower()).suffix == ".py":
-        content = _mask_python_fstring_literals(content)
     masked: list[str] = []
     quote: str | None = None
     escaped = False
@@ -327,7 +328,7 @@ def _mask_multiline_literals(
             for item in group:
                 if item.kind not in {"context", side}:
                     continue
-                content = item.content
+                content = _mask_python_fstring_literals(item.content) if is_python else item.content
                 output: list[str] = []
                 index = 0
                 if suffix == ".rs" and rust_raw_string_terminator is not None:
