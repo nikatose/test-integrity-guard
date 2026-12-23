@@ -26,6 +26,25 @@ class RubyMinitestAssertionTests(unittest.TestCase):
         findings = self.analyze_removed_assertion("refute_empty errors")
         self.assertIn("TIG002", [item.rule_id for item in findings])
 
+    def test_detects_added_minitest_skip(self):
+        diff = (
+            "diff --git a/test/payment_test.rb b/test/payment_test.rb\n"
+            "--- a/test/payment_test.rb\n+++ b/test/payment_test.rb\n"
+            "@@ -1,0 +2 @@\n"
+            "+skip 'requires external service'\n"
+        )
+        findings = analyze_diff(parse_unified_diff(diff))
+        self.assertIn("TIG003", [item.rule_id for item in findings])
+
+    def test_ignores_minitest_skip_mentioned_in_string(self):
+        diff = (
+            "diff --git a/test/payment_test.rb b/test/payment_test.rb\n"
+            "--- a/test/payment_test.rb\n+++ b/test/payment_test.rb\n"
+            "@@ -1,0 +2 @@\n"
+            "+message = 'skip requires external service'\n"
+        )
+        self.assertEqual(analyze_diff(parse_unified_diff(diff)), [])
+
     def test_does_not_apply_ruby_assertion_pattern_to_python(self):
         diff = (
             "diff --git a/tests/test_payment.py b/tests/test_payment.py\n"
