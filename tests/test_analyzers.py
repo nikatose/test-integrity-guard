@@ -888,8 +888,6 @@ class AnalyzeDiffTests(unittest.TestCase):
         )
         self.assertEqual(self.analyze(diff), [])
 
-if __name__ == "__main__":
-    unittest.main()
 
 
     def test_does_not_flag_skip_assignment_as_test_skip(self):
@@ -916,3 +914,7 @@ if __name__ == "__main__":
             "+    pending 'waiting for gateway fix'\n"
         )
         self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
+
+
+if __name__ == "__main__":
+    unittest.main()
