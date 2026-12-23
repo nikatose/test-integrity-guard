@@ -8,6 +8,7 @@ class PythonTestPathDetectionTests(unittest.TestCase):
         for path in (
             "test_payment.py",
             "testPayment.py",
+            "TestPayment.py",
             "tests/test_payment.py",
             "payment_test.py",
             "payment_test.rb",
