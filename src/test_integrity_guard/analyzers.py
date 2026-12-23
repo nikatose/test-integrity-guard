@@ -241,6 +241,69 @@ def _mask_javascript_regex_literals(code: str) -> str:
     return "".join(chars)
 
 
+def _mask_python_fstring_literals(content: str) -> str:
+    """Mask f-string literal text while retaining executable replacement fields."""
+    output = list(content)
+    index = 0
+    prefix_pattern = re.compile(r"(?i)(?<![A-Za-z0-9_])(?:fr|rf|f)(?=['\"])")
+    while index < len(content):
+        prefix = prefix_pattern.match(content, index)
+        if prefix is None:
+            index += 1
+            continue
+        quote_index = prefix.end()
+        quote = content[quote_index]
+        delimiter = quote * (3 if content.startswith(quote * 3, quote_index) else 1)
+        if len(delimiter) == 3:
+            index = quote_index + len(delimiter)
+            continue
+        cursor = quote_index + len(delimiter)
+        for position in range(index, cursor):
+            output[position] = " "
+        while cursor < len(content):
+            if content[cursor] == "\\":
+                output[cursor] = " "
+                if cursor + 1 < len(content):
+                    output[cursor + 1] = " "
+                cursor += 2
+                continue
+            if content.startswith(delimiter, cursor):
+                for position in range(cursor, cursor + len(delimiter)):
+                    output[position] = " "
+                cursor += len(delimiter)
+                break
+            if content.startswith("{{", cursor) or content.startswith("}}", cursor):
+                output[cursor] = output[cursor + 1] = " "
+                cursor += 2
+                continue
+            if content[cursor] != "{":
+                output[cursor] = " "
+                cursor += 1
+                continue
+            depth = 1
+            cursor += 1
+            expression_quote: str | None = None
+            escaped = False
+            while cursor < len(content) and depth:
+                char = content[cursor]
+                if expression_quote is not None:
+                    if escaped:
+                        escaped = False
+                    elif char == "\\":
+                        escaped = True
+                    elif char == expression_quote:
+                        expression_quote = None
+                elif char in {"'", '"'}:
+                    expression_quote = char
+                elif char == "{":
+                    depth += 1
+                elif char == "}":
+                    depth -= 1
+                cursor += 1
+        index = max(cursor, index + 1)
+    return "".join(output)
+
+
 def _without_quoted_strings(content: str, path: str = "") -> str:
     """Mask single-line quoted strings before applying signal regexes.
 
@@ -320,7 +383,7 @@ def _mask_multiline_literals(
             for item in group:
                 if item.kind not in {"context", side}:
                     continue
-                content = item.content
+                content = _mask_python_fstring_literals(item.content) if is_python else item.content
                 output: list[str] = []
                 index = 0
                 if suffix == ".rs" and rust_raw_string_terminator is not None:
