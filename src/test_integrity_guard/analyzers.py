@@ -257,6 +257,7 @@ def _mask_multiline_literals(
 
         for side in ("delete", "add"):
             active: str | None = None
+            active_verbatim = False
             block_comment_depth = 0
             for item in group:
                 if item.kind not in {"context", side}:
@@ -268,7 +269,19 @@ def _mask_multiline_literals(
                 escaped = False
                 while index < len(content):
                     if active is not None:
-                        if content.startswith(active, index):
+                        if active_verbatim:
+                            if content.startswith('""', index):
+                                output.extend("  ")
+                                index += 2
+                            elif content[index] == '"':
+                                output.append(" ")
+                                index += 1
+                                active = None
+                                active_verbatim = False
+                            else:
+                                output.append(" ")
+                                index += 1
+                        elif content.startswith(active, index):
                             output.extend(" " for _ in active)
                             index += len(active)
                             active = None
@@ -312,6 +325,13 @@ def _mask_multiline_literals(
                         output.extend("  ")
                         index += 2
                         block_comment_depth = 1
+                        continue
+
+                    if suffix == ".cs" and content.startswith('@"', index):
+                        output.extend("  ")
+                        index += 2
+                        active = '"'
+                        active_verbatim = True
                         continue
 
                     delimiter = next(

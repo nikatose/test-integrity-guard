@@ -173,5 +173,22 @@ class AnalyzerLexicalFalsePositiveTests(unittest.TestCase):
         self.assertEqual(findings[0].line, 4)
 
 
+
+    def test_ignores_skip_signal_inside_multiline_csharp_verbatim_string(self):
+        signal = "pytest" + ".skip"
+        diff = (
+            "diff --git a/src/PaymentTests.cs b/src/PaymentTests.cs\n"
+            "--- a/src/PaymentTests.cs\n+++ b/src/PaymentTests.cs\n"
+            "@@ -0,0 +1,5 @@\n"
+            '+var docs = @"\n'
+            f"+{signal}('documentation only')\n"
+            '+    ""quoted text""\n'
+            '+";\n'
+            f"+{signal}('real skip')\n"
+        )
+        findings = analyze_diff(parse_unified_diff(diff))
+        self.assertEqual([item.rule_id for item in findings], ["TIG003"])
+        self.assertEqual(findings[0].line, 5)
+
 if __name__ == "__main__":
     unittest.main()
