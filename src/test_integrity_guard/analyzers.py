@@ -188,6 +188,64 @@ def _preserved_exception_assertions(
     return preserved
 
 
+
+def _mask_javascript_regex_literals(code: str) -> str:
+    """Mask JavaScript regex literals without confusing division operators."""
+    chars = list(code)
+    index = 0
+    while index < len(code):
+        if code[index] != "/" or code.startswith(("//", "/*"), index):
+            index += 1
+            continue
+
+        previous = index - 1
+        while previous >= 0 and code[previous].isspace():
+            previous -= 1
+        previous_char = code[previous] if previous >= 0 else ""
+        previous_word_match = re.search(r"([A-Za-z_$][A-Za-z0-9_$]*)\\s*$", code[:index])
+        previous_word = previous_word_match.group(1) if previous_word_match else ""
+        can_start_regex = (
+            previous < 0
+            or previous_char in "([{,:;=!?&|+-*%^~<>"
+            or previous_word in {
+                "return", "throw", "case", "delete", "void", "typeof",
+                "instanceof", "in", "of", "yield", "await",
+            }
+        )
+        if not can_start_regex:
+            index += 1
+            continue
+
+        cursor = index + 1
+        escaped = False
+        in_character_class = False
+        while cursor < len(code) and code[cursor] not in "\\r\\n":
+            char = code[cursor]
+            if escaped:
+                escaped = False
+            elif char == "\\\\":
+                escaped = True
+            elif char == "[":
+                in_character_class = True
+            elif char == "]":
+                in_character_class = False
+            elif char == "/" and not in_character_class:
+                cursor += 1
+                while cursor < len(code) and code[cursor].isalpha():
+                    cursor += 1
+                for position in range(index, cursor):
+                    chars[position] = " "
+                index = cursor
+                break
+            cursor += 1
+        else:
+            index += 1
+            continue
+        if cursor >= len(code) or code[cursor - 1] != "/":
+            continue
+    return "".join(chars)
+
+
 def _without_quoted_strings(content: str, path: str = "") -> str:
     """Mask single-line quoted strings before applying signal regexes.
 
@@ -212,6 +270,8 @@ def _without_quoted_strings(content: str, path: str = "") -> str:
             masked.append(char)
     code = "".join(masked)
     suffix = PurePosixPath(path.lower()).suffix
+    if suffix in {".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".mts", ".cts"}:
+        code = _mask_javascript_regex_literals(code)
     if suffix in {".py", ".rb", ".sh", ".yml", ".yaml"}:
         markers = ("#",)
     elif suffix == ".php":
