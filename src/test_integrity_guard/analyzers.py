@@ -258,12 +258,25 @@ def _mask_multiline_literals(
         for side in ("delete", "add"):
             active: str | None = None
             active_verbatim = False
+            php_heredoc_label: str | None = None
             block_comment_depth = 0
             for item in group:
                 if item.kind not in {"context", side}:
                     continue
                 content = item.content
                 output: list[str] = []
+                index = 0
+                if suffix == ".php" and php_heredoc_label is not None:
+                    terminator = re.match(
+                        rf"^\s*{re.escape(php_heredoc_label)}(?=\s*(?:;|,|\)|\]|\}}|$))",
+                        content,
+                    )
+                    if terminator is None:
+                        masked[(item, side)] = " " * len(content)
+                        continue
+                    output.extend(" " for _ in content[:terminator.end()])
+                    php_heredoc_label = None
+                    index = terminator.end()
                 index = 0
                 short_quote: str | None = None
                 escaped = False
@@ -326,6 +339,17 @@ def _mask_multiline_literals(
                         index += 2
                         block_comment_depth = 1
                         continue
+
+                    if suffix == ".php" and content.startswith("<<<", index):
+                        heredoc = re.match(
+                            r"""<<<\s*(?:(['"])([A-Za-z_][A-Za-z0-9_]*)\1|([A-Za-z_][A-Za-z0-9_]*))""",
+                            content[index:],
+                        )
+                        if heredoc:
+                            php_heredoc_label = heredoc.group(2) or heredoc.group(3)
+                            output.extend(" " for _ in content[index:])
+                            index = len(content)
+                            continue
 
                     if suffix == ".cs" and content.startswith('@"', index):
                         output.extend("  ")
