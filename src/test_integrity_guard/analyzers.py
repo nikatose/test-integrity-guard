@@ -99,7 +99,7 @@ _TEST_SUFFIXES = {
 
 def _is_test_path(path: str) -> bool:
     """Return whether a path follows a common test-file naming convention."""
-    normalized = path.replace("\\", "/")
+    normalized = path.replace("\", "/")
     parts = PurePosixPath(normalized).parts
     raw_filename = parts[-1] if parts else ""
     filename = raw_filename.lower()
@@ -201,7 +201,7 @@ def _without_quoted_strings(content: str, path: str = "") -> str:
             masked.append(" ")
             if escaped:
                 escaped = False
-            elif char == "\\":
+            elif char == "\":
                 escaped = True
             elif char == quote:
                 quote = None
@@ -267,7 +267,7 @@ def _mask_multiline_literals(
                 output: list[str] = []
                 if suffix == ".php" and php_heredoc_label is not None:
                     terminator = re.match(
-                        rf"^\\s*{re.escape(php_heredoc_label)}(?=\\s*(?:;|,|\\)|\\]|\\}}|$))",
+                        rf"^\s*{re.escape(php_heredoc_label)}(?=\s*(?:;|,|\)|\]|\}}|$))",
                         content,
                     )
                     output.append(" " * len(content))
@@ -340,7 +340,7 @@ def _mask_multiline_literals(
 
                     if suffix == ".php" and content.startswith("<<<", index):
                         heredoc = re.match(
-                            r"""<<<\\s*(?:(['"])([A-Za-z_][A-Za-z0-9_]*)\\1|([A-Za-z_][A-Za-z0-9_]*))""",
+                            r"""<<<\s*(?:(['"])([A-Za-z_][A-Za-z0-9_]*)\1|([A-Za-z_][A-Za-z0-9_]*))""",
                             content[index:],
                         )
                         if heredoc:
