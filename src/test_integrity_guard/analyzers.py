@@ -277,7 +277,6 @@ def _mask_multiline_literals(
                     output.extend(" " for _ in content[:terminator.end()])
                     php_heredoc_label = None
                     index = terminator.end()
-                index = 0
                 short_quote: str | None = None
                 escaped = False
                 while index < len(content):
