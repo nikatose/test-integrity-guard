@@ -616,7 +616,7 @@ def _mask_multiline_literals(
                         active = delimiter
                         output.extend(" " for _ in delimiter)
                         index += len(delimiter)
-                    elif content[index] in {"'", '"'}:
+                    elif content[index] in {"'", '"'} and not is_ruby:
                         short_quote = content[index]
                         output.append(" ")
                         index += 1
