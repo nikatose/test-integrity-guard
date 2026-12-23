@@ -57,7 +57,7 @@ _ASSERTION = re.compile(
 )
 _JS_ASSERTION_COUNT_GUARD = re.compile(r"\bexpect\.(?:assertions|hasAssertions)\s*\(")
 _SKIP = re.compile(
-    r"@pytest\.mark\.skip(?:if)?\b|\bpytest\.importorskip\s*\(|^\s*pytestmark\s*=\s*(?:pytest\.mark\.skip(?:if)?\b|\[\s*pytest\.mark\.skip(?:if)?\b)|\bpytest\.skip\s*\(|"
+    r"@pytest\.mark\.skip(?:if)?\b|\bpytest\.mark\.skip(?:if)?\b|\bpytest\.importorskip\s*\(|\bpytest\.skip\s*\(|"
     r"@unittest\.skip(?:If|Unless)?\b|\bself\.skipTest\s*\(|"
     r"\b(?:t|tb)\.Skip(?:f|Now)?\s*\(|"
     r"\b(?:test|it|describe|context)\.(?:skip(?:\.each)?|skipIf)\s*(?:\(|`)|"
@@ -366,6 +366,21 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
     weakened = find_weakened_assertions(deleted, added)
     weakened_old = {old for old, _, _ in weakened}
     preserved_exception_assertions = _preserved_exception_assertions(deleted, added)
+    multiline_pytestmark_skip_lines: set[DiffLine] = set()
+    pytestmark_groups: dict[tuple[str, int | None], list[DiffLine]] = {}
+    for candidate in added:
+        pytestmark_groups.setdefault((candidate.path, candidate.hunk_id), []).append(candidate)
+    for group in pytestmark_groups.values():
+        in_pytestmark_list = False
+        for candidate in group:
+            code = signal_text(candidate)
+            if re.search(r"\bpytestmark\s*=\s*\[", code):
+                in_pytestmark_list = True
+            elif in_pytestmark_list and re.search(r"\bpytest\.mark\.skip(?:if)?\b", code):
+                multiline_pytestmark_skip_lines.add(candidate)
+            if in_pytestmark_list and "]" in code:
+                in_pytestmark_list = False
+
     findings: list[Finding] = []
 
     for old, new, explanation in weakened:
@@ -452,7 +467,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                     evidence=item.content.strip(),
                 )
             )
-        elif item.kind == "add" and _SKIP.search(signal_text(item)):
+        elif item.kind == "add" and (_SKIP.search(signal_text(item)) or item in multiline_pytestmark_skip_lines):
             findings.append(
                 Finding(
                     rule_id="TIG003",
