@@ -21,10 +21,10 @@ class PytestModuleSkipTests(unittest.TestCase):
 
     def test_reports_module_level_skip_inside_pytestmark_list(self):
         diff = (
-            "diff --git a/tests/test_payment.py b/tests/test_payment.py\\n"
-            "--- a/tests/test_payment.py\\n+++ b/tests/test_payment.py\\n"
-            "@@ -1,0 +2 @@\\n"
-            "+pytestmark = [pytest.mark.skip(reason='environment unavailable')]\\n"
+            "diff --git a/tests/test_payment.py b/tests/test_payment.py\n"
+            "--- a/tests/test_payment.py\n+++ b/tests/test_payment.py\n"
+            "@@ -1,0 +2 @@\n"
+            "+pytestmark = [pytest.mark.skip(reason='environment unavailable')]\n"
         )
         self.assertIn("TIG003", [item.rule_id for item in self.analyze(diff)])
 
