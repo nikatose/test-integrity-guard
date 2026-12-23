@@ -202,12 +202,28 @@ def _mask_javascript_regex_literals(code: str) -> str:
         previous_char = code[previous] if previous >= 0 else ""
         previous_word_match = re.search(r"([A-Za-z_$][A-Za-z0-9_$]*)\s*$", code[:index])
         previous_word = previous_word_match.group(1) if previous_word_match else ""
+        control_statement_close = False
+        if previous_char == ")":
+            depth = 1
+            cursor = previous - 1
+            while cursor >= 0 and depth:
+                if code[cursor] == ")":
+                    depth += 1
+                elif code[cursor] == "(":
+                    depth -= 1
+                cursor -= 1
+            if depth == 0:
+                prefix = code[: cursor + 1]
+                control_statement_close = bool(
+                    re.search(r"\b(?:if|while|for|with|switch|catch)\s*$", prefix)
+                )
         can_start_regex = (
             previous < 0
             or previous_char in "([{,:;=!?&|+-*%^~<>"
+            or control_statement_close
             or previous_word in {
                 "return", "throw", "case", "delete", "void", "typeof",
-                "instanceof", "in", "of", "yield", "await",
+                "instanceof", "in", "of", "yield", "await", "else", "do", "finally",
             }
         )
         if not can_start_regex:
