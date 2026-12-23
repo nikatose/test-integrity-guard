@@ -219,6 +219,40 @@ class AnalyzerLexicalFalsePositiveTests(unittest.TestCase):
         self.assertEqual([item.rule_id for item in findings], ["TIG003"])
         self.assertEqual(findings[0].line, 4)
 
+    def test_detects_skip_call_inside_multiline_kotlin_raw_string_interpolation(self):
+        diff = (
+            "diff --git a/tests/PaymentTest.kt b/tests/PaymentTest.kt\n"
+            "--- a/tests/PaymentTest.kt\n+++ b/tests/PaymentTest.kt\n"
+            "@@ -0,0 +5 @@\n"
+            '+val docs = """\n'
+            '+    documentation\n'
+            '+    ${test.skip("disabled")}\n'
+            '+    end\n'
+            '+"""\n'
+        )
+        findings = analyze_diff(parse_unified_diff(diff))
+        self.assertEqual([item.rule_id for item in findings], ["TIG003"])
+
+    def test_ignores_skip_text_inside_multiline_kotlin_raw_string_literal(self):
+        diff = (
+            "diff --git a/tests/PaymentTest.kt b/tests/PaymentTest.kt\n"
+            "--- a/tests/PaymentTest.kt\n+++ b/tests/PaymentTest.kt\n"
+            "@@ -0,0 +4 @@\n"
+            '+val docs = """\n'
+            '+    test.skip() is documentation\n'
+            '+"""\n'
+        )
+        self.assertEqual(analyze_diff(parse_unified_diff(diff)), [])
+
+    def test_ignores_skip_like_suffix_after_kotlin_identifier_interpolation(self):
+        diff = (
+            "diff --git a/tests/PaymentTest.kt b/tests/PaymentTest.kt\n"
+            "--- a/tests/PaymentTest.kt\n+++ b/tests/PaymentTest.kt\n"
+            "@@ -0,0 +1 @@\n"
+            '+val docs = """$test.skip()"""\n'
+        )
+        self.assertEqual(analyze_diff(parse_unified_diff(diff)), [])
+
     def test_ignores_skip_signal_inside_kotlin_raw_string(self):
         signal = "pytest" + ".skip"
         diff = (

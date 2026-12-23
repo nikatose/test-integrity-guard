@@ -257,6 +257,56 @@ def _mask_javascript_regex_literals(code: str) -> str:
     return "".join(chars)
 
 
+
+def _mask_kotlin_raw_string_interpolations(content: str) -> str:
+    """Mask Kotlin raw-string text while retaining braced expressions."""
+    output = list(content)
+    index = 0
+    while index < len(content):
+        if not content.startswith('"""', index):
+            index += 1
+            continue
+        cursor = index + 3
+        output[index:cursor] = [" "] * 3
+        while cursor < len(content):
+            if content.startswith('"""', cursor):
+                output[cursor:cursor + 3] = [" "] * 3
+                cursor += 3
+                break
+            if content.startswith("$" + "{", cursor):
+                cursor += 2
+                depth = 1
+                quote: str | None = None
+                escaped = False
+                while cursor < len(content) and depth:
+                    char = content[cursor]
+                    if quote is not None:
+                        if escaped:
+                            escaped = False
+                        elif char == "\\":
+                            escaped = True
+                        elif char == quote:
+                            quote = None
+                    elif char in {"'", '"'}:
+                        quote = char
+                    elif char == "{":
+                        depth += 1
+                    elif char == "}":
+                        depth -= 1
+                    cursor += 1
+                continue
+            if content[cursor] == "$":
+                identifier = re.match(r"\$[A-Za-z_][A-Za-z0-9_]*", content[cursor:])
+                if identifier:
+                    end = cursor + identifier.end()
+                    output[cursor:end] = [" "] * (end - cursor)
+                    cursor = end
+                    continue
+            output[cursor] = " "
+            cursor += 1
+        index = max(cursor, index + 1)
+    return "".join(output)
+
 def _mask_python_fstring_literals(content: str) -> str:
     """Mask f-string literal text while retaining executable replacement fields."""
     output = list(content)
@@ -396,10 +446,24 @@ def _mask_multiline_literals(
             csharp_raw_string_terminator: str | None = None
             block_comment_depth = 0
             template_expression_depths: list[int] = []
+            kotlin_interpolated_content: dict[DiffLine, str] = {}
+            if suffix == ".kt":
+                side_items = [
+                    item for item in group if item.kind in {"context", side}
+                ]
+                joined_content = "\n".join(item.content for item in side_items)
+                masked_content = _mask_kotlin_raw_string_interpolations(joined_content).split("\n")
+                kotlin_interpolated_content = dict(zip(side_items, masked_content))
+
             for item in group:
                 if item.kind not in {"context", side}:
                     continue
-                content = _mask_python_fstring_literals(item.content) if is_python else item.content
+                if is_python:
+                    content = _mask_python_fstring_literals(item.content)
+                elif suffix == ".kt":
+                    content = kotlin_interpolated_content.get(item, item.content)
+                else:
+                    content = item.content
                 output: list[str] = []
                 index = 0
                 if suffix == ".cs" and csharp_raw_string_terminator is not None:
