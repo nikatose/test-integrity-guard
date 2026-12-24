@@ -82,7 +82,7 @@ def _generic_type_argument_close(arguments: str, start: int) -> int | None:
         if quote is not None:
             if escaped:
                 escaped = False
-            elif char == "\\\\":
+            elif char == "\\":
                 escaped = True
             elif char == quote:
                 quote = None
@@ -119,7 +119,7 @@ def _split_call_arguments(arguments: str) -> list[str]:
         if quote is not None:
             if escaped:
                 escaped = False
-            elif char == "\\\\":
+            elif char == "\\":
                 escaped = True
             elif char == quote:
                 quote = None

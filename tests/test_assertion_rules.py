@@ -25,6 +25,20 @@ class WeakenedAssertionTests(unittest.TestCase):
             )
         )
 
+    def test_argument_splitter_preserves_commas_after_escaped_quotes(self):
+        backslash = chr(92)
+        arguments = '"escaped ' + backslash + '", still string", actual'
+        self.assertEqual(
+            _split_call_arguments(arguments),
+            ['"escaped ' + backslash + '", still string"', "actual"],
+        )
+
+    def test_junit_weakening_with_escaped_quote_and_comma_is_detected(self):
+        backslash = chr(92)
+        old = 'assertEquals("escaped ' + backslash + '", still string", actual)'
+        new = 'assertNotNull(actual)'
+        self.assertIn("no longer checked", _weakening(old, new))
+
     def test_unrelated_comparison_is_not_reported(self):
         self.assertIsNone(_weakening("assert balance > 0", "assert balance >= 1"))
 
