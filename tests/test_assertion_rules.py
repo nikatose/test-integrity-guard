@@ -35,6 +35,29 @@ class WeakenedAssertionTests(unittest.TestCase):
         )
         self.assertIn("broadened", message)
 
+    def test_fully_qualified_builtin_exception_is_recognized_as_broad(self):
+        message = _weakening(
+            "with pytest.raises(builtins.ValueError):",
+            "with pytest.raises(builtins.Exception):",
+        )
+        self.assertIn("broadened", message)
+
+    def test_fully_qualified_base_exception_to_exception_is_not_broadening(self):
+        self.assertIsNone(
+            _weakening(
+                "with pytest.raises(builtins.BaseException):",
+                "with pytest.raises(Exception):",
+            )
+        )
+
+    def test_fully_qualified_builtin_exception_to_short_name_is_not_reported(self):
+        self.assertIsNone(
+            _weakening(
+                "with pytest.raises(builtins.Exception):",
+                "with pytest.raises(Exception):",
+            )
+        )
+
     def test_exception_narrowing_is_not_reported(self):
         self.assertIsNone(
             _weakening(

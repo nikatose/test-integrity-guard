@@ -173,8 +173,14 @@ def _weakening(old: str, new: str) -> str | None:
         if (
             old_call.strip() == new_call.strip()
             and old_rest == new_rest
-            and old_exception not in {"Exception", "BaseException"}
-            and new_exception in {"Exception", "BaseException"}
+            and old_exception not in {
+                "Exception", "BaseException",
+                "builtins.Exception", "builtins.BaseException",
+            }
+            and new_exception in {
+                "Exception", "BaseException",
+                "builtins.Exception", "builtins.BaseException",
+            }
         ):
             return (
                 f"Expected exception {old_exception} was broadened "
