@@ -16,8 +16,8 @@ index 0000000..0000000 100644
 -        for i in path1.visit(fil):
 +        for i in path1.visit("*dir"):
              lst.append(i.relto(path1))
-             assert len(lst), 2  # noqa: PLC1802,RUF040
-             assert "sampledir" in lst
+         assert len(lst), 2  # noqa: PLC1802,RUF040
+         assert "sampledir" in lst
  
 @@ -463,12 +459,11 @@ def test_fspath_func_match_strpath(self, path1):
  
