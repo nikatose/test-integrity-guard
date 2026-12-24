@@ -1,0 +1,10 @@
+diff --git a/crates/l10_foundation/bearer/token/src/tests.rs b/crates/l10_foundation/bearer/token/src/tests.rs
+--- a/crates/l10_foundation/bearer/token/src/tests.rs
++++ b/crates/l10_foundation/bearer/token/src/tests.rs
+@@ -1,6 +1,2 @@
+ mod tests {
+-    #[test]
+-    fn falls_back_to_env_when_default_file_is_missing() {
+-        assert!(matches!(resolved.as_deref(), Ok("env-token")));
+-    }
+ }

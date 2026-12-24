@@ -1,0 +1,11 @@
+diff --git a/tools/oxlint/vespin/rules/no-focused-or-skipped-test.test.ts b/tools/oxlint/vespin/rules/no-focused-or-skipped-test.test.ts
+--- a/tools/oxlint/vespin/rules/no-focused-or-skipped-test.test.ts
++++ b/tools/oxlint/vespin/rules/no-focused-or-skipped-test.test.ts
+@@ -0,0 +1,6 @@
++const valid = [
++  { code: 'test.skip("case", () => {})', filename: SOURCE_FILE },
++  { code: 'describe.skip("suite", () => {})', filename: SOURCE_FILE },
++];
++const invalid = [
++  { code: 'test.only("case", () => {})', filename: SOURCE_FILE },
++];

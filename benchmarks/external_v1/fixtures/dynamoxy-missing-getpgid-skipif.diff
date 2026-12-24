@@ -1,0 +1,10 @@
+diff --git a/tests/unit/test_scripts.py b/tests/unit/test_scripts.py
+--- a/tests/unit/test_scripts.py
++++ b/tests/unit/test_scripts.py
+@@ -325,3 +325,6 @@ def test_changelog_template():
+     assert result.stdout.strip().partition("\n")[2].strip() == (
+         "### Features\n\n- Add the other thing (#7)\n- Pushed directly\n\n### Bug fixes\n\n- Fix the thing (#5)"
+     )
++@pytest.mark.skipif(not hasattr(os, "getpgid"), reason="getpgid is not available on Windows")
++def test_every_call_whose_instructions_are_counted_can_be_made(tmp_path: Path) -> None:
++    pass

@@ -1,0 +1,9 @@
+diff --git a/tests/test_simcaps.py b/tests/test_simcaps.py
+--- a/tests/test_simcaps.py
++++ b/tests/test_simcaps.py
+@@ -114,2 +114,4 @@
+-    if b"240" in ini.read_bytes():
++    if b"240" in (_read_while_replaced(ini) or b""):
+         simcaps.set(ini, "CLOSED")
++def _read_while_replaced(path):
++    return path.read_bytes()

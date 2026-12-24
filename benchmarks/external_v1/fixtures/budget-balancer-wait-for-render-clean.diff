@@ -1,0 +1,8 @@
+diff --git a/tests/e2e/categorize.spec.ts b/tests/e2e/categorize.spec.ts
+--- a/tests/e2e/categorize.spec.ts
++++ b/tests/e2e/categorize.spec.ts
+@@ -120,3 +120,4 @@
+   await page.keyboard.press("Shift+Tab");
++  await nextFrame(page);
+   const state = await page.evaluate(() => document.body.dataset.state);
+   await expect(state).toBe("ready");
