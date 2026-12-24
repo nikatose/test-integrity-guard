@@ -1,0 +1,74 @@
+diff --git a/django/test/utils.py b/django/test/utils.py
+index 0000000..0000000 100644
+--- a/django/test/utils.py
++++ b/django/test/utils.py
+@@ -787,6 +787,17 @@ def disable(self):
+ 
+ 
++requires_gil = skipUnless(
++    getattr(sys, "_is_gil_enabled", lambda: True)(),
++    "This test relies on CPython's reference counting to free objects as soon "
++    "as they become unreachable, which isn't guaranteed on a free-threaded "
++    "build where the cyclic garbage collector may reclaim them instead.",
++)
++
++
+ @contextmanager
+ def extend_sys_path(*paths):
+     """Context manager to temporarily add paths to sys.path."""
+diff --git a/tests/backends/base/test_base.py b/tests/backends/base/test_base.py
+index 0000000..0000000 100644
+--- a/tests/backends/base/test_base.py
++++ b/tests/backends/base/test_base.py
+@@ -10,7 +10,7 @@
+     skipUnlessDBFeature,
+ )
+ from django.test.runner import DebugSQLTextTestResult
+-from django.test.utils import CaptureQueriesContext, override_settings
++from django.test.utils import CaptureQueriesContext, override_settings, requires_gil
+ 
+ from ..models import Person, Square
+ 
+@@ -62,6 +62,7 @@ def test_check_database_version_supported_with_none_as_database_version(self):
+         with patch.object(connection.features, "minimum_database_version", None):
+             connection.check_database_version_supported()
+ 
++    @requires_gil
+     def test_release_memory_without_garbage_collection(self):
+diff --git a/tests/model_regress/test_state.py b/tests/model_regress/test_state.py
+index 0000000..0000000 100644
+--- a/tests/model_regress/test_state.py
++++ b/tests/model_regress/test_state.py
+@@ -2,7 +2,7 @@
+ 
+ from django.db.models.base import ModelState, ModelStateFieldsCacheDescriptor
+ from django.test import SimpleTestCase
+-from django.test.utils import garbage_collect
++from django.test.utils import garbage_collect, requires_gil
+ 
+ from .models import Worker, WorkerProfile
+ 
+@@ -11,6 +11,7 @@ class ModelStateTests(SimpleTestCase):
+     def test_fields_cache_descriptor(self):
+         self.assertIsInstance(ModelState.fields_cache, ModelStateFieldsCacheDescriptor)
+ 
++    @requires_gil
+     def test_one_to_one_field_cycle_collection(self):
+diff --git a/tests/select_related/tests.py b/tests/select_related/tests.py
+index 0000000..0000000 100644
+--- a/tests/select_related/tests.py
++++ b/tests/select_related/tests.py
+@@ -3,7 +3,7 @@
+ from django.core.exceptions import FieldError
+ from django.db.models import FETCH_PEERS
+ from django.test import SimpleTestCase, TestCase
+-from django.test.utils import garbage_collect, ignore_warnings
++from django.test.utils import garbage_collect, ignore_warnings, requires_gil
+ from django.utils.deprecation import RemovedInDjango70Warning
+ 
+ from .models import (
+@@ -157,6 +157,7 @@ def test_select_related_with_extra(self):
+         self.assertEqual(s.id + 10, s.a)
+ 
++    @requires_gil
+     def test_select_related_memory_leak(self):
