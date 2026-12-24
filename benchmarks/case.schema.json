@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nikatose/test-integrity-guard/blob/main/benchmarks/case.schema.json",
+  "title": "Test Integrity Guard benchmark case",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "diff",
+    "source_type",
+    "language",
+    "framework",
+    "expected_rules"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "diff": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+\\.diff$"
+    },
+    "source_type": {
+      "enum": [
+        "synthetic",
+        "real_world"
+      ]
+    },
+    "language": {
+      "type": "string",
+      "minLength": 1
+    },
+    "framework": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expected_rules": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "TIG001",
+          "TIG002",
+          "TIG003",
+          "TIG004",
+          "TIG005",
+          "TIG006",
+          "TIG007"
+        ]
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

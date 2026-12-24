@@ -1,0 +1,57 @@
+# Benchmark protocol
+
+The benchmark measures the analyzer against labeled unified diffs. It is separate from
+the unit-test suite: regression tests protect known behavior, while the benchmark estimates
+how often the current rules match independently labeled examples.
+
+## Case format
+
+The corpus is a JSON Lines manifest at `benchmarks/cases.jsonl`. Each line is one case:
+
+- `id`: stable, unique case identifier.
+- `diff`: path to a unified diff, relative to the repository root.
+- `source_type`: `synthetic` or `real_world`.
+- `language` and `framework`: the language/framework represented by the diff.
+- `expected_rules`: exact set of rule IDs expected from the analyzer; an empty array means
+  the case is expected to be clean.
+- `provenance`: optional explanation and source URL for real-world cases.
+
+A case may exercise more than one rule. Keep cases small enough that each expected finding
+has an unambiguous cause. Synthetic cases must be labeled as synthetic; do not present them
+as evidence from an external repository. Real-world cases must include a public source URL
+and a short description of how the fixture was reduced or rewritten.
+
+See [case.schema.json](case.schema.json) for the machine-readable field contract.
+
+## Evaluation
+
+For every rule, each case contributes one binary decision:
+
+- true positive: the rule was expected and reported;
+- false positive: the rule was not expected but reported;
+- false negative: the rule was expected but not reported;
+- true negative: the rule was neither expected nor reported.
+
+Report precision and recall per rule, plus micro-averaged totals and exact-case accuracy.
+Undefined precision or recall is reported as `null`, not zero. Exact-case accuracy requires
+the complete set of reported rule IDs to equal the expected set.
+
+Do not use aggregate accuracy alone: the many clean cases can hide weak detection. Always
+publish per-rule precision and recall, case counts, and the corpus composition by source type.
+
+## Dataset policy
+
+- Keep the initial smoke corpus clearly labeled as small; it is not a performance claim.
+- Grow toward 100–150 independently reviewed cases before drawing conclusions.
+- Include positive, clean, and mixed cases across supported rules, languages, and frameworks.
+- Include realistic changes from public pull requests/issues where licensing and provenance
+  permit; reduce fixtures to the smallest relevant diff and cite the source.
+- Keep synthetic adversarial cases for edge conditions and known false-positive risks.
+- Label expected findings independently of the analyzer output. Do not generate labels by
+  running the analyzer and copying its results.
+- Record intentional limitations rather than changing labels to make the analyzer look better.
+- Keep benchmark cases stable. When behavior intentionally changes, update labels only with
+  a written rationale and review the before/after metric impact.
+
+The first benchmark run is a baseline, not a release gate. Do not claim a precision target
+until the corpus is large and diverse enough to support it.
