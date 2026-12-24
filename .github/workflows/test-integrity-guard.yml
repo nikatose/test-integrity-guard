@@ -22,6 +22,6 @@ jobs:
       - name: Install Test Integrity Guard
         # Pinned: a pull request must not be able to change the scanner that checks it.
         working-directory: ${{ runner.temp }}
-        run: python -m pip install "git+https://github.com/nikatose/test-integrity-guard@3ce3a73dd8d92ba265cecda153a7a29a6245fdea"
+        run: python -m pip install "git+https://github.com/nikatose/test-integrity-guard@79b1ed70047e270062c0fb29ae1d22ac233ae604"
       - name: Scan pull request diff
-        run: git diff --no-ext-diff -M --unified=10 origin/main...HEAD | test-integrity-guard
+        run: git diff --no-ext-diff -M --unified=10 origin/main...HEAD | test-integrity-guard --format github
