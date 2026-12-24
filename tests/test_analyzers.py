@@ -60,37 +60,37 @@ class AnalyzeDiffTests(unittest.TestCase):
 
     def test_ignores_weakened_assertion_text_inside_python_multiline_string(self):
         diff = (
-            "diff --git a/tests/test_text.py b/tests/test_text.py\\n"
-            "--- a/tests/test_text.py\\n+++ b/tests/test_text.py\\n"
-            "@@ -1,3 +1,3 @@\\n"
-            'message = """\\n'
-            "-assert balance > 0\\n"
-            "+assert balance >= 0\\n"
-            '"""\\n'
+            "diff --git a/tests/test_text.py b/tests/test_text.py\n"
+            "--- a/tests/test_text.py\n+++ b/tests/test_text.py\n"
+            "@@ -1,3 +1,3 @@\n"
+            'message = """\n'
+            "-assert balance > 0\n"
+            "+assert balance >= 0\n"
+            '"""\n'
         )
         self.assertEqual(self.analyze(diff), [])
 
     def test_ignores_weakened_assertion_text_inside_javascript_template(self):
         diff = (
-            "diff --git a/tests/test_text.test.js b/tests/test_text.test.js\\n"
-            "--- a/tests/test_text.test.js\\n+++ b/tests/test_text.test.js\\n"
-            "@@ -1,3 +1,3 @@\\n"
-            "const message = `\\n"
-            "-assert balance > 0\\n"
-            "+assert balance >= 0\\n"
-            "`;\\n"
+            "diff --git a/tests/test_text.test.js b/tests/test_text.test.js\n"
+            "--- a/tests/test_text.test.js\n+++ b/tests/test_text.test.js\n"
+            "@@ -1,3 +1,3 @@\n"
+            "const message = `\n"
+            "-assert balance > 0\n"
+            "+assert balance >= 0\n"
+            "`;\n"
         )
         self.assertEqual(self.analyze(diff), [])
 
     def test_ignores_weakened_assertion_text_inside_block_comment(self):
         diff = (
-            "diff --git a/tests/test_text.test.js b/tests/test_text.test.js\\n"
-            "--- a/tests/test_text.test.js\\n+++ b/tests/test_text.test.js\\n"
-            "@@ -1,3 +1,3 @@\\n"
-            "/*\\n"
-            "-assert balance > 0\\n"
-            "+assert balance >= 0\\n"
-            "*/\\n"
+            "diff --git a/tests/test_text.test.js b/tests/test_text.test.js\n"
+            "--- a/tests/test_text.test.js\n+++ b/tests/test_text.test.js\n"
+            "@@ -1,3 +1,3 @@\n"
+            "/*\n"
+            "-assert balance > 0\n"
+            "+assert balance >= 0\n"
+            "*/\n"
         )
         self.assertEqual(self.analyze(diff), [])
 
