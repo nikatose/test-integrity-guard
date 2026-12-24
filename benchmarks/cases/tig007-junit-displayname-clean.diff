@@ -1,0 +1,5 @@
+diff --git a/src/test/java/PaymentTest.java b/src/test/java/PaymentTest.java
+--- a/src/test/java/PaymentTest.java
++++ b/src/test/java/PaymentTest.java
+@@ -1 +0,0 @@
+-@DisplayName("parameterized case")

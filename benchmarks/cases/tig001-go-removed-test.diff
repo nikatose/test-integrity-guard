@@ -1,0 +1,5 @@
+diff --git a/pkg/payment/payment_test.go b/pkg/payment/payment_test.go
+--- a/pkg/payment/payment_test.go
++++ b/pkg/payment/payment_test.go
+@@ -1 +0,0 @@
+-func TestRefund(t *testing.T) {

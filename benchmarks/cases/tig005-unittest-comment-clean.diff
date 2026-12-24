@@ -1,0 +1,5 @@
+diff --git a/tests/test_payment.py b/tests/test_payment.py
+--- a/tests/test_payment.py
++++ b/tests/test_payment.py
+@@ -0,0 +1 @@
++# unittest.expectedFailure is not enabled here

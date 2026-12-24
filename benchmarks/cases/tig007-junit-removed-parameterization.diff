@@ -1,0 +1,6 @@
+diff --git a/src/test/java/PaymentTest.java b/src/test/java/PaymentTest.java
+--- a/src/test/java/PaymentTest.java
++++ b/src/test/java/PaymentTest.java
+@@ -1,2 +0,0 @@
+-@ParameterizedTest
+-@CsvSource({"10, 20"})

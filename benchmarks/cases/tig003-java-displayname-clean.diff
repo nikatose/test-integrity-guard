@@ -1,0 +1,5 @@
+diff --git a/src/test/java/PaymentTest.java b/src/test/java/PaymentTest.java
+--- a/src/test/java/PaymentTest.java
++++ b/src/test/java/PaymentTest.java
+@@ -0,0 +1 @@
++@DisplayName("Disabled behavior is documented")

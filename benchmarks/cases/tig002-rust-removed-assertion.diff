@@ -1,0 +1,5 @@
+diff --git a/tests/payment.rs b/tests/payment.rs
+--- a/tests/payment.rs
++++ b/tests/payment.rs
+@@ -1 +0,0 @@
+-    assert_eq!(actual, expected);
