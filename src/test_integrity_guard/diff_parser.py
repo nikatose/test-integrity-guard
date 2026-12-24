@@ -158,3 +158,29 @@ def parse_unified_diff(source: str | Iterable[str]) -> list[DiffLine]:
             old_line = new_line = hunk_id = None
 
     return parsed
+
+
+def has_malformed_hunk(source: str) -> bool:
+    """Return whether any hunk has fewer or more lines than its header says."""
+    old = new = 0
+    for line in source.splitlines():
+        match = _HUNK_RE.match(line)
+        if match or line.startswith("diff --git "):
+            if old or new:
+                return True
+            if match:
+                old = int(match.group(2) or 1)
+                new = int(match.group(4) or 1)
+        elif old or new:
+            if line.startswith("-"):
+                old -= 1
+            elif line.startswith("+"):
+                new -= 1
+            elif line.startswith(" "):
+                old -= 1
+                new -= 1
+            elif not line.startswith("\\"):
+                return True
+            if old < 0 or new < 0:
+                return True
+    return bool(old or new)

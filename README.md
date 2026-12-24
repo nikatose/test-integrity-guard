@@ -2,7 +2,7 @@
 
 **Detect suspicious test changes before they silently weaken your safety net.**
 
-Test Integrity Guard is a local-first, deterministic analyzer for unified Git diffs. It currently looks for seven concrete signals:
+Test Integrity Guard is a local-first, deterministic analyzer for unified Git diffs. It currently looks for nine concrete signals:
 
 - **TIG001** — a recognized test definition or JUnit nested test container was removed (Python, JavaScript, Go, Ruby, Rust, Java, Kotlin, C#, or PHP/PHPUnit).
 - **TIG002** — a recognized assertion or expected-exception check was removed (including common Jest/RSpec expectations, Go testing methods, and JUnit assertions).
@@ -77,9 +77,37 @@ The command exits with:
 
 ## GitHub Actions
 
-The repository includes a workflow that scans pull requests targeting `main`. It checks out the full Git history, compares the pull request with `origin/main`, and fails the job when the scanner reports findings. The workflow uses read-only repository permissions and does not upload source code.
+The repository includes a workflow that scans pull requests targeting `main` with a pinned scanner version. It checks out the full Git history, compares the pull request with `origin/main`, and fails the job when the scanner reports findings. The workflow uses read-only repository permissions and does not upload source code.
 
-For another repository, copy `.github/workflows/test-integrity-guard.yml` and adjust the target branch in both the trigger and diff command.
+For another repository, use the action described below.
+
+## Use in another repository
+
+```yaml
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  test-integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: nikatose/test-integrity-guard@<commit SHA>
+```
+
+Replace `<commit SHA>` with a reviewed commit. The action needs Python 3.11 or newer.
+
+Severity is `error` for skips, expected failures, focused tests, early returns,
+test files moved out of the test paths and configuration that excludes tests.
+Other findings are `warning`.
+
+- **TIG008**: test configuration or a CI test command was changed so tests are excluded or failures ignored.
+- **TIG009**: a bare `return` was added as the first statement of a Python test.
 
 ## Scope and limitations
 

@@ -1,7 +1,7 @@
 diff --git a/cmd/prometheus/main_test.go b/cmd/prometheus/main_test.go
 --- a/cmd/prometheus/main_test.go
 +++ b/cmd/prometheus/main_test.go
-@@ -977,7 +977,6 @@ func TestRemoteWrite_ReshardingWithoutDeadlock(t *testing.T) {
+@@ -977,4 +977,3 @@ func TestRemoteWrite_ReshardingWithoutDeadlock(t *testing.T) {
 -	t.Skip("flaky test, see https://github.com/prometheus/prometheus/issues/17489")
  	t.Parallel()
  

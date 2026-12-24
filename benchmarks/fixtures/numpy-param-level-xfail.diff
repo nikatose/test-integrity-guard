@@ -1,7 +1,7 @@
 diff --git a/numpy/lib/tests/test_arraypad.py b/numpy/lib/tests/test_arraypad.py
 --- a/numpy/lib/tests/test_arraypad.py
 +++ b/numpy/lib/tests/test_arraypad.py
-@@ -344,6 +344,20 @@ def test_check_mean_2(self):
+@@ -344,3 +344,17 @@ def test_check_mean_2(self):
              )
          assert_array_equal(a, b)
  

@@ -2,7 +2,7 @@ diff --git a/django/test/utils.py b/django/test/utils.py
 index 0000000..0000000 100644
 --- a/django/test/utils.py
 +++ b/django/test/utils.py
-@@ -787,6 +787,17 @@ def disable(self):
+@@ -787,5 +787,13 @@ def disable(self):
  
  
 +requires_gil = skipUnless(
@@ -29,7 +29,7 @@ index 0000000..0000000 100644
  
  from ..models import Person, Square
  
-@@ -62,6 +62,7 @@ def test_check_database_version_supported_with_none_as_database_version(self):
+@@ -62,4 +62,5 @@ def test_check_database_version_supported_with_none_as_database_version(self):
          with patch.object(connection.features, "minimum_database_version", None):
              connection.check_database_version_supported()
  
@@ -48,7 +48,7 @@ index 0000000..0000000 100644
  
  from .models import Worker, WorkerProfile
  
-@@ -11,6 +11,7 @@ class ModelStateTests(SimpleTestCase):
+@@ -11,4 +11,5 @@ class ModelStateTests(SimpleTestCase):
      def test_fields_cache_descriptor(self):
          self.assertIsInstance(ModelState.fields_cache, ModelStateFieldsCacheDescriptor)
  
@@ -67,7 +67,7 @@ index 0000000..0000000 100644
  from django.utils.deprecation import RemovedInDjango70Warning
  
  from .models import (
-@@ -157,6 +157,7 @@ def test_select_related_with_extra(self):
+@@ -157,3 +157,4 @@ def test_select_related_with_extra(self):
          self.assertEqual(s.id + 10, s.a)
  
 +    @requires_gil

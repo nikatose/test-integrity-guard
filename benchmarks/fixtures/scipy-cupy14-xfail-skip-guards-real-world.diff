@@ -22,7 +22,7 @@ index 0000000..0000000 100644
  
  def uses_output_array(f):
      return skip_xp_backends("dask.array", reason="output=array requires buffer view")(
-@@ -498,6 +504,9 @@ def test_correlate_mode_sequence(self, xp):
+@@ -498,4 +504,7 @@ def test_correlate_mode_sequence(self, xp):
      @make_xp_test_case(ndimage.correlate, ndimage.convolve)
      def test_correlate_mode_sequence(self, xp):
 +        if is_cupy(xp) and CUPY_VERSION and CUPY_VERSION >= "14":
@@ -30,21 +30,21 @@ index 0000000..0000000 100644
 +
          kernel = xp.ones((2, 2))
          array = xp.ones((3, 3), dtype=xp.float64)
-@@ -1707,6 +1716,9 @@ def test_minimum_filter07(self, xp):
+@@ -1707,3 +1716,6 @@ def test_minimum_filter07(self, xp):
      @make_xp_test_case(ndimage.minimum_filter)
      def test_minimum_filter07(self, xp):
 +        if is_cupy(xp) and CUPY_VERSION and CUPY_VERSION >= "14":
 +            pytest.xfail("multiple modes work in CuPy 14")
 +
          array = xp.asarray([[3, 2, 5, 1, 4],
-@@ -1798,6 +1811,9 @@ def test_maximum_filter07(self, xp):
+@@ -1798,3 +1811,6 @@ def test_maximum_filter07(self, xp):
      @make_xp_test_case(ndimage.maximum_filter)
      def test_maximum_filter07(self, xp):
 +        if is_cupy(xp) and CUPY_VERSION and CUPY_VERSION >= "14":
 +            pytest.xfail("multiple modes work in CuPy 14")
 +
          array = xp.asarray([[3, 2, 5, 1, 4],
-@@ -2544,6 +2571,8 @@ def test_multiple_modes(xp, filter_func, args, kwargs):
+@@ -2544,5 +2571,7 @@ def test_multiple_modes(xp, filter_func, args, kwargs):
      arr = xp.asarray([[1., 0., 0.],
                        [1., 1., 0.],
                        [0., 0., 0.]])
@@ -52,7 +52,7 @@ index 0000000..0000000 100644
 +        pytest.xfail("https://github.com/cupy/cupy/issues/9760")
  
      mode1 = 'reflect'
-@@ -2594,6 +2623,9 @@ def test_multiple_modes_prewitt(xp):
+@@ -2594,4 +2623,7 @@ def test_multiple_modes_prewitt(xp):
  @make_xp_test_case(ndimage.prewitt)
  def test_multiple_modes_prewitt(xp):
      # Test prewitt filter for multiple extrapolation modes
@@ -60,7 +60,7 @@ index 0000000..0000000 100644
 +        pytest.xfail("https://github.com/cupy/cupy/issues/9760")
 +
      arr = xp.asarray([[1., 0., 0.],
-@@ -2611,6 +2643,9 @@ def test_multiple_modes_sobel(xp):
+@@ -2611,4 +2643,7 @@ def test_multiple_modes_sobel(xp):
  @make_xp_test_case(ndimage.sobel)
  def test_multiple_modes_sobel(xp):
      # Test sobel filter for multiple extrapolation modes
@@ -72,13 +72,13 @@ diff --git a/scipy/ndimage/tests/test_morphology.py b/scipy/ndimage/tests/test_m
 index 0000000..0000000 100644
 --- a/scipy/ndimage/tests/test_morphology.py
 +++ b/scipy/ndimage/tests/test_morphology.py
-@@ -2714,6 +2714,7 @@ def test_white_tophat04(self, xp):
+@@ -2714,4 +2714,5 @@ def test_white_tophat04(self, xp):
      @skip_xp_backends("jax.numpy", reason="output=array requires buffer view")
      @skip_xp_backends("dask.array", reason="output=array requires buffer view")
 +    @skip_xp_backends("cupy", reason="https://github.com/cupy/cupy/issues/9756")
      @make_xp_test_case(ndimage.white_tophat)
      def test_white_tophat04(self, xp):
-@@ -2785,6 +2786,7 @@ def test_black_tophat04(self, xp):
+@@ -2785,4 +2786,5 @@ def test_black_tophat04(self, xp):
      @skip_xp_backends("jax.numpy", reason="output=array requires buffer view")
      @skip_xp_backends("dask.array", reason="output=array requires buffer view")
 +    @skip_xp_backends("cupy", reason="https://github.com/cupy/cupy/issues/9756")
@@ -96,7 +96,7 @@ diff --git a/scipy/signal/tests/test_bsplines.py b/scipy/signal/tests/test_bspli
 index 0000000..0000000 100644
 --- a/scipy/signal/tests/test_bsplines.py
 +++ b/scipy/signal/tests/test_bsplines.py
-@@ -73,6 +73,7 @@ def test_spline_filter_complex(self, xp):
+@@ -73,5 +73,6 @@ def test_spline_filter_complex(self, xp):
          xp_assert_close(signal.spline_filter(data_array_real, 0),
                          result_array_real)
  

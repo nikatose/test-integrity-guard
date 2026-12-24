@@ -2,7 +2,7 @@ diff --git a/pandas/tests/io/parser/test_c_parser_only.py b/pandas/tests/io/pars
 index 0000000..0000000 100644
 --- a/pandas/tests/io/parser/test_c_parser_only.py
 +++ b/pandas/tests/io/parser/test_c_parser_only.py
-@@ -1979,35 +1979,3 @@ def test_sniff_delimiter_lone_surrogate(c_parser_only):
+@@ -1979,35 +1979,5 @@ def test_sniff_delimiter_lone_surrogate(c_parser_only):
              encoding="ascii",
              encoding_errors="surrogateescape",
          )

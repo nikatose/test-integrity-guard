@@ -2,7 +2,7 @@ diff --git a/scipy/_lib/tests/test__util.py b/scipy/_lib/tests/test__util.py
 index 0000000..0000000 100644
 --- a/scipy/_lib/tests/test__util.py
 +++ b/scipy/_lib/tests/test__util.py
-@@ -356,20 +356,6 @@ def test_contains_nan(self):
+@@ -356,18 +356,4 @@ def test_contains_nan(self):
          assert not _contains_nan(np.array([[1., 2.], [3., 4.]]))
          assert _contains_nan(np.array([[1., 2.], [3., np.nan]]))
  

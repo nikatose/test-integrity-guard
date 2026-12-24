@@ -2,7 +2,7 @@ diff --git a/e2e/__tests__/testFailingSnapshot.test.js b/e2e/__tests__/testFaili
 new file mode 100644
 --- /dev/null
 +++ b/e2e/__tests__/testFailingSnapshot.test.js
-@@ -0,0 +1,12 @@
+@@ -0,0 +1,9 @@
 +describe('test.failing snapshot behavior', () => {
 +  test.failing('snapshot matcher failures are expected', () => {
 +    expect('0').toMatchSnapshot()

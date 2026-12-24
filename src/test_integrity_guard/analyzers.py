@@ -2,11 +2,22 @@
 
 from __future__ import annotations
 
+import ast
 import re
 from collections.abc import Iterable
+from dataclasses import replace
 from pathlib import PurePosixPath
 
 from .assertion_rules import find_weakened_assertions
+from .config_rules import find_config_tampering
+from .diff_parser import _decode_path
+from .python_rules import (
+    compare_assertion_calls,
+    early_returns,
+    messages_moved_to_match,
+    redefined_tests,
+    relaxed_xfail,
+)
 from .models import DiffLine, Finding
 
 _TEST_DEFINITION = re.compile(
@@ -73,7 +84,8 @@ _SKIP = re.compile(
     r"@(?:Disabled|Ignore)\b|"
     r"@Test\s*\([^)]*\benabled\s*=\s*false\b|"
 
-    r"\$this->markTestSkipped\s*\("
+    r"\$this->markTestSkipped\s*\(|"
+    r"^\s*@skip[A-Za-z0-9_]*\b"
 )
 _PARAMETERIZED_CASE = re.compile(
     r"@pytest\.mark\.parametrize\b|"
@@ -88,10 +100,11 @@ _PARAMETERIZED_CASE = re.compile(
 )
 _PHP_DATA_PROVIDER = re.compile(r"^\s*#\[\s*(?:\\?PHPUnit\\Framework\\Attributes\\)?DataProvider(?:External)?\s*\(")
 _XFAIL = re.compile(
-    r"@pytest\.mark\.xfail\b|\bpytest\.xfail\s*\(|"
+    r"^\s*@xfail[A-Za-z0-9_]*\b|"
+    r"\bpytest\.mark\.xfail\b|\bpytest\.xfail\s*\(|"
     r"@unittest\.expectedFailure\b|\b(?:test|it)\.failing\s*\("
 )
-_FOCUSED = re.compile(r"\b(?:f(?:it|describe)|(?:it|specify|describe|context|suite)\.only|test\.(?:concurrent\.)?only|(?:test|it|describe)\.only\.each)\s*(?:\(|\x60)")
+_FOCUSED = re.compile(r"(?<![.\w])f(?:it|describe)\s*\(|\b(?:(?:it|specify|describe|context|suite)\.only|test\.(?:concurrent\.)?only|(?:test|it|describe)\.only\.each)\s*(?:\(|\x60)")
 _TEST_DIRS = {"test", "tests", "__tests__", "spec"}
 _TEST_SUFFIXES = {
     ".test.js", ".test.jsx", ".test.ts", ".test.tsx",
@@ -674,6 +687,54 @@ def _is_comment_line(path: str, content: str) -> bool:
     return False
 
 
+_PY_DEF = re.compile(r"^(\s*(?:async\s+)?def\s+)(test\w*)(\s*\(.*)$")
+
+
+def _unchanged_apart_from_name_or_message(
+    deleted: list[DiffLine], added: list[DiffLine]
+) -> set[DiffLine]:
+    """Return deleted lines whose replacement keeps the same check.
+
+    Covers a test renamed with nothing else changed in its hunk, and an
+    assert that only gained or changed its message. Indentation must match.
+    """
+    def message_free(content: str) -> tuple[str, str] | None:
+        code = content.strip()
+        if not code.startswith("assert "):
+            return None
+        try:
+            node = ast.parse(code).body[0]
+        except SyntaxError:
+            return None
+        if not isinstance(node, ast.Assert):
+            return None
+        return content[: len(content) - len(content.lstrip())], ast.dump(node.test)
+
+    kept: set[DiffLine] = set()
+    used: set[DiffLine] = set()
+    for old in deleted:
+        if not old.path.endswith(".py"):
+            continue
+        hunk = (old.path, old.hunk_id)
+        new_lines = [item for item in added if (item.path, item.hunk_id) == hunk]
+        old_lines = [item for item in deleted if (item.path, item.hunk_id) == hunk]
+        old_def = _PY_DEF.match(old.content)
+        if old_def and len(old_lines) == 1 and len(new_lines) == 1:
+            new_def = _PY_DEF.match(new_lines[0].content)
+            if new_def and old_def.group(1, 3) == new_def.group(1, 3):
+                kept.add(old)
+            continue
+        key = message_free(old.content)
+        if key is None:
+            continue
+        for item in new_lines:
+            if item not in used and message_free(item.content) == key:
+                kept.add(old)
+                used.add(item)
+                break
+    return kept
+
+
 def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
     """Return findings for changed lines in files recognized as test files."""
     all_lines = list(lines)
@@ -720,6 +781,32 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
     )
     weakened_old = {old for old, _, _ in weakened}
     preserved_exception_assertions = _preserved_exception_assertions(deleted, added)
+    kept = _unchanged_apart_from_name_or_message(deleted, added)
+    kept |= redefined_tests(deleted, added)
+    kept |= messages_moved_to_match(deleted, added)
+    loosened, same_checks = compare_assertion_calls(deleted, added)
+    kept |= same_checks
+    already = {old for old, _, _ in weakened}
+    weakened += [pair for pair in loosened if pair[0] not in already]
+    # Only infer a custom decorator's skip semantics when the same diff
+    # defines it as a wrapper around unittest.skipUnless.
+    custom_skip_decorators = {
+        match.group(1)
+        for candidate in all_lines
+        if candidate.kind == "add"
+        and PurePosixPath(candidate.path.lower()).suffix == ".py"
+        and (match := re.match(
+            r"^\\s*([A-Za-z_]\\w*)\\s*=\\s*(?:unittest\\.)?skipUnless\\s*\\(",
+            candidate.content,
+        ))
+    }
+    custom_skip_lines = {
+        candidate
+        for candidate in changed
+        if candidate.kind == "add"
+        and (match := re.match(r"^\\s*@([A-Za-z_]\\w*)\\b", candidate.content))
+        and match.group(1) in custom_skip_decorators
+    }
     multiline_pytestmark_skip_lines: set[DiffLine] = set()
     pytestmark_groups: dict[tuple[str, int | None], list[DiffLine]] = {}
     for candidate in all_lines:
@@ -757,6 +844,8 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
         )
 
     for item in changed:
+        if item in kept:
+            continue
         if item.kind == "delete" and (
             (
                 _TEST_DEFINITION.search(definition_text(item))
@@ -838,7 +927,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                     evidence=item.content.strip(),
                 )
             )
-        elif item.kind == "add" and (_SKIP.search(signal_text(item)) or item in multiline_pytestmark_skip_lines):
+        elif item.kind == "add" and (_SKIP.search(signal_text(item)) or item in multiline_pytestmark_skip_lines or item in custom_skip_lines):
             findings.append(
                 Finding(
                     rule_id="TIG003",
@@ -887,4 +976,51 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                 )
             )
 
+    findings += relaxed_xfail(all_lines)
+    findings += early_returns(changed_and_context(all_lines))
+    findings += find_config_tampering(all_lines)
+    return findings
+
+
+def changed_and_context(lines: list[DiffLine]) -> list[DiffLine]:
+    """Lines of recognized test files, comments included."""
+    return [item for item in lines if _is_test_path(item.path)]
+
+
+_ERROR_RULES = {"TIG003", "TIG005", "TIG006"}
+
+
+def with_severity(findings: list[Finding]) -> list[Finding]:
+    """Raise signals that directly stop tests from running or failing to errors."""
+    return [
+        replace(item, severity="error") if item.rule_id in _ERROR_RULES else item
+        for item in findings
+    ]
+
+
+def find_moved_out_tests(diff_text: str) -> list[Finding]:
+    """Report test files renamed to a path that is not recognized as a test.
+
+    A pure rename has no hunks, so the line-based rules never see it.
+    """
+    findings: list[Finding] = []
+    old_path: str | None = None
+    for line in diff_text.splitlines():
+        if line.startswith("diff --git "):
+            old_path = None
+        elif line.startswith("rename from "):
+            old_path = _decode_path(line[len("rename from "):], "")
+        elif line.startswith("rename to ") and old_path is not None:
+            new_path = _decode_path(line[len("rename to "):], "")
+            if new_path and _is_test_path(old_path) and not _is_test_path(new_path):
+                findings.append(
+                    Finding(
+                        "TIG001",
+                        "error",
+                        old_path,
+                        None,
+                        "A test file was moved to a path that is not recognized as a test.",
+                        f"{old_path} -> {new_path}",
+                    )
+                )
     return findings

@@ -1,6 +1,6 @@
 diff --git a/tests/test_payment.py b/tests/test_payment.py
 --- a/tests/test_payment.py
 +++ b/tests/test_payment.py
-@@ -1 +1 @@
+@@ -1,1 +1,1 @@
 -    assert balance > 0
 +    assert balance >= 1

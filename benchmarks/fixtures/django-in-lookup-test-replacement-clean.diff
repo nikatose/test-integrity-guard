@@ -2,7 +2,7 @@ diff --git a/tests/lookup/tests.py b/tests/lookup/tests.py
 index 0000000..0000000 100644
 --- a/tests/lookup/tests.py
 +++ b/tests/lookup/tests.py
-@@ -1246,9 +1246,56 @@ def test_in_ignore_none(self):
+@@ -1246,9 +1246,48 @@ def test_in_ignore_none(self):
          sql = ctx.captured_queries[0]["sql"]
          self.assertIn("IN (%s)" % self.a1.pk, sql)
  

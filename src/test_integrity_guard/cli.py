@@ -9,8 +9,8 @@ from pathlib import Path
 from typing import TextIO
 
 from . import __version__
-from .analyzers import analyze_diff
-from .diff_parser import parse_unified_diff
+from .analyzers import analyze_diff, find_moved_out_tests, with_severity
+from .diff_parser import has_malformed_hunk, parse_unified_diff
 from .models import Finding
 
 
@@ -38,7 +38,7 @@ def _parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--format",
-        choices=("text", "json"),
+        choices=("text", "json", "github"),
         default="text",
         help="Output format (default: text).",
     )
@@ -59,6 +59,25 @@ def _render_text(findings: list[Finding], stream: TextIO) -> None:
         print(f"  {finding.evidence}", file=stream)
 
 
+def _escape(value: str, *, attribute: bool = False) -> str:
+    """Escape text for a GitHub workflow command."""
+    value = value.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+    return value.replace(":", "%3A").replace(",", "%2C") if attribute else value
+
+
+def _render_github(findings: list[Finding], stream: TextIO) -> None:
+    for finding in findings:
+        location = f"file={_escape(finding.path, attribute=True)}"
+        if finding.line:
+            location += f",line={finding.line}"
+        print(
+            f"::{finding.severity} {location},title={finding.rule_id}::"
+            f"{_escape(finding.message + ' ' + finding.evidence)}",
+            file=stream,
+        )
+    print(f"{len(findings)} finding(s).", file=stream)
+
+
 def main(argv: list[str] | None = None) -> int:
     """Run the CLI. Return 1 when findings exist, 0 when clean, 2 on input errors."""
     args = _parser().parse_args(argv)
@@ -72,7 +91,12 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: cannot read diff: {exc}", file=sys.stderr)
         return 2
 
-    findings = analyze_diff(parse_unified_diff(diff_text))
+    if has_malformed_hunk(diff_text):
+        print("error: malformed diff: hunk length does not match its header", file=sys.stderr)
+        return 2
+
+    findings = with_severity(analyze_diff(parse_unified_diff(diff_text)))
+    findings += find_moved_out_tests(diff_text)
 
     if args.format == "json":
         by_rule: dict[str, int] = {}
@@ -94,6 +118,8 @@ def main(argv: list[str] | None = None) -> int:
                 indent=2,
             )
         )
+    elif args.format == "github":
+        _render_github(findings, sys.stdout)
     else:
         _render_text(findings, sys.stdout)
 

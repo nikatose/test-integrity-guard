@@ -1,7 +1,7 @@
 diff --git a/sklearn/datasets/tests/test_common.py b/sklearn/datasets/tests/test_common.py
 --- a/sklearn/datasets/tests/test_common.py
 +++ b/sklearn/datasets/tests/test_common.py
-@@ -8,6 +8,14 @@
+@@ -8,7 +8,19 @@
  import sklearn.datasets
  
  

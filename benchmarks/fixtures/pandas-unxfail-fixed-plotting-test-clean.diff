@@ -2,7 +2,7 @@ diff --git a/pandas/tests/plotting/test_datetimelike.py b/pandas/tests/plotting/
 index 0000000..0000000 100644
 --- a/pandas/tests/plotting/test_datetimelike.py
 +++ b/pandas/tests/plotting/test_datetimelike.py
-@@ -1930,19 +1930,15 @@ def test_overlapping_datetime(self):
+@@ -1930,18 +1930,14 @@ def test_overlapping_datetime(self):
          s2.plot(ax=ax)
          s1.plot(ax=ax)
  
