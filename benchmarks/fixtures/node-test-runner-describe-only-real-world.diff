@@ -1,0 +1,13 @@
+diff --git a/test/message/test_runner_only_tests.js b/test/message/test_runner_only_tests.js
+new file mode 100644
+--- /dev/null
++++ b/test/message/test_runner_only_tests.js
+@@ -0,0 +1,8 @@
++'use strict';
++const { describe, it } = require('node:test');
++
++describe.only('describe only = true, with subtests', () => {
++  it('subtest should run', () => {});
++
++  it('async subtest should run', async () => {});
++});
