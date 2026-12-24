@@ -1,0 +1,13 @@
+diff --git a/lib/matplotlib/tests/test_axes.py b/lib/matplotlib/tests/test_axes.py
+index 0000000..0000000 100644
+--- a/lib/matplotlib/tests/test_axes.py
++++ b/lib/matplotlib/tests/test_axes.py
+@@ -10172,0 +10173,8 @@
++def test_ecdf_pandas_weights(pd):
++    df = pd.DataFrame({"x": [3, 1, 2], "w": [1, 2, 5]}, index=[10, 11, 12])
++    fig, ax = plt.subplots()
++    line = ax.ecdf("x", weights="w", data=df)
++    np.testing.assert_allclose(line.get_xdata(), [1, 1, 2, 3])
++    np.testing.assert_allclose(line.get_ydata(), [0, 2/8, 7/8, 1])
++
++
