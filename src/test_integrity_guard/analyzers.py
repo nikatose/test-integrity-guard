@@ -10,17 +10,17 @@ from .assertion_rules import find_weakened_assertions
 from .models import DiffLine, Finding
 
 _TEST_DEFINITION = re.compile(
-    r"^\\s*(?:(?:async\\s+)?def\\s+test_[A-Za-z0-9_]*\\b|(?:async\\s+)?def\\s+test[A-Z][A-Za-z0-9_]*\\b|"
-    r"class\\s+Test[A-Za-z0-9_]*\\b|"
-    r"func\\s+Test[A-Z][A-Za-z0-9_]*\\s*\\(|"
-    r"#\\[\\s*(?:(?:tokio)::)?test\\s*\\]|"
-    r"fn\\s+test_[A-Za-z0-9_]*\\s*\\(|"
-    r"\\[\\s*(?:Fact|Theory|Test|TestCase|TestMethod)\\s*\\]|"
-    r"@\\s*(?:Test|ParameterizedTest|RepeatedTest|TestFactory|TestTemplate|Nested)\\b)"
+    r"^\s*(?:(?:async\s+)?def\s+test_[A-Za-z0-9_]*\b|(?:async\s+)?def\s+test[A-Z][A-Za-z0-9_]*\b|"
+    r"class\s+Test[A-Za-z0-9_]*\b|"
+    r"func\s+Test[A-Z][A-Za-z0-9_]*\s*\(|"
+    r"#\[\s*(?:(?:tokio)::)?test\s*\]|"
+    r"fn\s+test_[A-Za-z0-9_]*\s*\(|"
+    r"\[\s*(?:Fact|Theory|Test|TestCase|TestMethod)\s*\]|"
+    r"@\s*(?:Test|ParameterizedTest|RepeatedTest|TestFactory|TestTemplate|Nested)\b)"
 )
 _DSL_TEST_DEFINITION = re.compile(
-    r"""^\\s*(?:(?:it|specify|test|describe|context|suite)(?:\\.(?:only|skip))?\\s*\\(|"""
-    r"""(?:it|specify|describe|context)\\s+['"])"""
+    r"""^\s*(?:(?:it|specify|test|describe|context|suite)(?:\.(?:only|skip))?\s*\(|"""
+    r"""(?:it|specify|describe|context)\s+['"])"""
 )
 _JS_TEST_EXTENSIONS = {".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".mts", ".cts"}
 _JAVA_JUNIT3_TEST_DEFINITION = re.compile(
