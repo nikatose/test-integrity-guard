@@ -1,0 +1,23 @@
+diff --git a/pandas/tests/io/test_parquet.py b/pandas/tests/io/test_parquet.py
+index 0000000..0000000 100644
+--- a/pandas/tests/io/test_parquet.py
++++ b/pandas/tests/io/test_parquet.py
+@@ -1521,3 +1523,18 @@ def test_invalid_dtype_backend(self, engine, temp_file):
+         df.to_parquet(temp_file)
+         with pytest.raises(ValueError, match=msg):
+             read_parquet(temp_file, dtype_backend="numpy")
+ 
+ 
++@pytest.mark.xfail(
++    reason="Upstream PyArrow fails to cast FIXED_LEN_BYTE_ARRAY to UUID - GH 61602"
++)
++@td.skip_if_no("pyarrow", min_version="24.0.0")
++def test_to_parquet_uuid_supported(temp_file):
++    # GH 61602
++    expected = pd.DataFrame({"id": [uuid.uuid4(), uuid.uuid4()]})
++
++    expected.to_parquet(temp_file, engine="pyarrow")
++
++    result = read_parquet(temp_file, engine="pyarrow")
++
++    tm.assert_frame_equal(result, expected)
