@@ -1,0 +1,9 @@
+diff --git a/tests/test_backward.py b/tests/test_backward.py
+--- a/tests/test_backward.py
++++ b/tests/test_backward.py
+@@ -524,2 +524,5 @@
+     assert report["status"] == "ok"
+     assert report["passed"] == 3
++@pytest.mark.parametrize("case", ["signs-96"])
++def test_ci_gate_rejects_a_planted_gradient(tmp_path):
++    assert run_gate(tmp_path, planted_gradient=True).returncode != 0

@@ -1,0 +1,8 @@
+diff --git a/tests/test_run_quarantine_triage.py b/tests/test_run_quarantine_triage.py
+--- a/tests/test_run_quarantine_triage.py
++++ b/tests/test_run_quarantine_triage.py
+@@ -0,0 +1,4 @@
++@pytest.mark.skipif(os.geteuid() == 0, reason="root reads through mode 0")
++def test_a_proposals_directory_that_cannot_be_listed_is_an_error(tmp_path: Path) -> None:
++    _proposal(tmp_path, "incident-a", "i1")
++    assert triage.census(tmp_path, NOW) == (["mctl-gitops/incident-a"], [])

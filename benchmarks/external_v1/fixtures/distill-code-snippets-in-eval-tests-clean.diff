@@ -1,0 +1,9 @@
+diff --git a/tests/unit/test_evals.py b/tests/unit/test_evals.py
+--- a/tests/unit/test_evals.py
++++ b/tests/unit/test_evals.py
+@@ -79,3 +79,5 @@
+     ("```js\nconst value = 1;\n```", True),
+     ("```py\nassert value == 1\n```", True),
+     ("plain text", False),
++    ("```js\nit.each([1, 2])('case %s', () => {})\n```", True),
++    ("```ts\ntest.only('case', () => {})\n```", True),

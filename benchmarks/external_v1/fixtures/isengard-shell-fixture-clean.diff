@@ -1,0 +1,9 @@
+diff --git a/tests/review.sh b/tests/review.sh
+--- a/tests/review.sh
++++ b/tests/review.sh
+@@ -166,2 +166,5 @@
+ [[ "$(attempts)" == 0 ]] || fail "unexpected retry"
+ pass "one request per review"
++printf '%s\n' '@pytest.mark.skip(reason="fixture only")' > "$H/tests/snippet.py"
++wagent w-pyskip 'Skip a test' 'printf "@pytest.mark.skip(reason=\\"flaky\\")"'
++flagged w-pyskip 'skip/disable marker'

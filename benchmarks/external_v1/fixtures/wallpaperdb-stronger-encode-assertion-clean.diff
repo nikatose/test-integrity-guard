@@ -1,0 +1,8 @@
+diff --git a/apps/web/test/features/picture-gif-limits.test.ts b/apps/web/test/features/picture-gif-limits.test.ts
+--- a/apps/web/test/features/picture-gif-limits.test.ts
++++ b/apps/web/test/features/picture-gif-limits.test.ts
+@@ -386,3 +386,3 @@
+     await expect(page.locator("img")).toHaveAttribute("src", /\.gif$/);
+-    expect(encode).toHaveBeenCalledTimes(1);
++    expect(encode).not.toHaveBeenCalled();
+     picture.dispose();

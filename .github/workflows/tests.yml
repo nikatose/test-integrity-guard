@@ -38,3 +38,6 @@ jobs:
           python-version: "3.13"
       - name: Evaluate labeled benchmark corpus
         run: python benchmarks/run.py --json
+      - name: External evaluation v1 (non-blocking)
+        continue-on-error: true
+        run: python benchmarks/run.py --benchmark-dir benchmarks/external_v1 --json

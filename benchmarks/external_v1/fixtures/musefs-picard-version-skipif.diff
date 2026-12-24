@@ -1,0 +1,9 @@
+diff --git a/contrib/picard/tests/test_registration.py b/contrib/picard/tests/test_registration.py
+--- a/contrib/picard/tests/test_registration.py
++++ b/contrib/picard/tests/test_registration.py
+@@ -3,1 +3,5 @@
+ import pytest
++picard = pytest.importorskip("picard")
++@pytest.mark.skipif(picard.PICARD_VERSION[0] != 3, reason="Picard 3")
++def test_enable_registers_actions_and_options_page():
++    pass
