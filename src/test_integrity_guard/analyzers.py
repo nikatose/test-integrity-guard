@@ -685,15 +685,22 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
     preserved_exception_assertions = _preserved_exception_assertions(deleted, added)
     multiline_pytestmark_skip_lines: set[DiffLine] = set()
     pytestmark_groups: dict[tuple[str, int | None], list[DiffLine]] = {}
-    for candidate in added:
-        pytestmark_groups.setdefault((candidate.path, candidate.hunk_id), []).append(candidate)
+    for candidate in all_lines:
+        # Inspect the new-file side of each hunk: context lines can contain
+        # the opening pytestmark assignment while only the skip marker is new.
+        if (
+            candidate.kind in {"context", "add"}
+            and _is_test_path(candidate.path)
+            and not _is_comment_line(candidate.path, candidate.content)
+        ):
+            pytestmark_groups.setdefault((candidate.path, candidate.hunk_id), []).append(candidate)
     for group in pytestmark_groups.values():
         in_pytestmark_list = False
         for candidate in group:
-            code = signal_text(candidate)
+            code = signal_text(candidate) if candidate.kind == "add" else _without_quoted_strings(candidate.content, candidate.path)
             if re.search(r"\bpytestmark\s*=\s*\[", code):
                 in_pytestmark_list = True
-            elif in_pytestmark_list and re.search(r"\bpytest\.mark\.skip(?:if)?\b", code):
+            elif candidate.kind == "add" and in_pytestmark_list and re.search(r"\bpytest\.mark\.skip(?:if)?\b", code):
                 multiline_pytestmark_skip_lines.add(candidate)
             if in_pytestmark_list and "]" in code:
                 in_pytestmark_list = False
