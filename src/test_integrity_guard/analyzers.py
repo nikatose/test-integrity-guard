@@ -33,9 +33,7 @@ _DOTNET_TEST_CLASS_DEFINITION = re.compile(
 _PHP_TEST_DEFINITION = re.compile(
     r"^\s*(?:public\s+)?function\s+test[A-Za-z0-9_]*\s*\("
 )
-_PHP_TEST_ATTRIBUTE = re.compile(
-    r"^\\s*#\\[\\s*(?:\\\\?[A-Za-z_][A-Za-z0-9_\\\\]*\\\\)?Test\\s*\\]"
-)
+_PHP_TEST_ATTRIBUTE = re.compile(r"^\s*#\[\s*Test\s*\]")
 _RUBY_TEST_DEFINITION = re.compile(r"^\s*def\s+test_[A-Za-z0-9_]*\b")
 
 _RUBY_ASSERTION = re.compile(r"\b(?:assert|refute)_[A-Za-z_][A-Za-z0-9_]*(?=\s|\()")
