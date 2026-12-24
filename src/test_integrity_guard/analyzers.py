@@ -414,14 +414,14 @@ def _mask_multiline_literals(
                 index = 0
                 if is_ruby and ruby_block_comment:
                     masked[(item, side)] = " " * len(content)
-                    if re.match(r"^=end(?:\\s|$)", content):
+                    if re.match(r"^=end(?:\s|$)", content):
                         ruby_block_comment = False
                     continue
                 if (
                     is_ruby
                     and active is None
                     and ruby_heredoc_label is None
-                    and re.match(r"^=begin(?:\\s|$)", content)
+                    and re.match(r"^=begin(?:\s|$)", content)
                 ):
                     masked[(item, side)] = " " * len(content)
                     ruby_block_comment = True
