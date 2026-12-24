@@ -20,14 +20,14 @@ class AnalyzeDiffTests(unittest.TestCase):
 
     def test_reports_removed_test_when_renamed_out_of_test_directory(self):
         diff = (
-            "diff --git a/tests/test_old.py b/src/test_old.py\\n"
-            "similarity index 80%\\n"
-            "rename from tests/test_old.py\\n"
-            "rename to src/test_old.py\\n"
-            "--- a/tests/test_old.py\\n"
-            "+++ b/src/test_old.py\\n"
-            "@@ -1 +0,0 @@\\n"
-            "-def test_payment():\\n"
+            "diff --git a/tests/test_old.py b/src/test_old.py\n"
+            "similarity index 80%\n"
+            "rename from tests/test_old.py\n"
+            "rename to src/test_old.py\n"
+            "--- a/tests/test_old.py\n"
+            "+++ b/src/test_old.py\n"
+            "@@ -1 +0,0 @@\n"
+            "-def test_payment():\n"
         )
         findings = self.analyze(diff)
         self.assertEqual([item.rule_id for item in findings], ["TIG001"])
@@ -35,14 +35,14 @@ class AnalyzeDiffTests(unittest.TestCase):
 
     def test_uses_new_test_path_when_renamed_into_test_directory(self):
         diff = (
-            "diff --git a/src/payment.py b/tests/test_payment.py\\n"
-            "similarity index 80%\\n"
-            "rename from src/payment.py\\n"
-            "rename to tests/test_payment.py\\n"
-            "--- a/src/payment.py\\n"
-            "+++ b/tests/test_payment.py\\n"
-            "@@ -0,0 +1 @@\\n"
-            "+def test_payment():\\n"
+            "diff --git a/src/payment.py b/tests/test_payment.py\n"
+            "similarity index 80%\n"
+            "rename from src/payment.py\n"
+            "rename to tests/test_payment.py\n"
+            "--- a/src/payment.py\n"
+            "+++ b/tests/test_payment.py\n"
+            "@@ -0,0 +1 @@\n"
+            "+def test_payment():\n"
         )
         findings = self.analyze(diff)
         self.assertEqual([item.rule_id for item in findings], ["TIG001"])
