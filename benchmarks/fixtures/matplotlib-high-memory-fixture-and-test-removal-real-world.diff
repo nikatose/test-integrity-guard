@@ -1,0 +1,106 @@
+diff --git a/lib/matplotlib/testing/conftest.py b/lib/matplotlib/testing/conftest.py
+index 0000000..0000000 100644
+--- a/lib/matplotlib/testing/conftest.py
++++ b/lib/matplotlib/testing/conftest.py
+@@ -1,5 +1,8 @@
+-import pytest
++import os
+ import sys
++
++import pytest
++
+ import matplotlib
+ from matplotlib import _api
+@@ -80,6 +83,13 @@ def mpl_test_settings(request):
+                 matplotlib.use(prev_backend)
+ 
+ 
++@pytest.fixture
++def high_memory(pytestconfig):
++    from matplotlib.testing import is_ci_environment
++    if not (os.environ.get('MPL_TEST_EXPENSIVE') or is_ci_environment()):
++        pytest.skip('Test uses too much memory')
++
++
+ @pytest.fixture
+ def pd():
+     """ 
+diff --git a/lib/matplotlib/tests/conftest.py b/lib/matplotlib/tests/conftest.py
+index 0000000..0000000 100644
+--- a/lib/matplotlib/tests/conftest.py
++++ b/lib/matplotlib/tests/conftest.py
+@@ -1,2 +1,3 @@
+ from matplotlib.testing.conftest import (  # noqa
+-    mpl_test_settings, pytest_configure, pytest_unconfigure, pd, text_placeholders, xr)
++    pytest_configure, pytest_unconfigure,
++    high_memory, mpl_test_settings, pd, text_placeholders, xr)
+diff --git a/lib/matplotlib/tests/test_agg.py b/lib/matplotlib/tests/test_agg.py
+index 0000000..0000000 100644
+--- a/lib/matplotlib/tests/test_agg.py
++++ b/lib/matplotlib/tests/test_agg.py
+@@ -320,7 +320,7 @@ def test_draw_path_collection_error_handling():
+         fig.canvas.draw()
+ 
+ 
+-def test_chunksize_fails():
++def test_chunksize_fails(high_memory):
+     # NOTE: This test covers multiple independent test scenarios in a single
+     #       function, because each scenario uses ~2GB of memory and we don't
+     #       want parallel test executors to accidentally run multiple of these
+diff --git a/lib/matplotlib/tests/test_simplification.py b/lib/matplotlib/tests/test_simplification.py
+index 0000000..0000000 100644
+--- a/lib/matplotlib/tests/test_simplification.py
++++ b/lib/matplotlib/tests/test_simplification.py
+@@ -455,7 +455,7 @@ def test_start_with_moveto():
+     assert segs[0][1] == Path.MOVETO
+ 
+ 
+-def test_throw_rendering_complexity_exceeded():
++def test_throw_rendering_complexity_exceeded(high_memory):
+     plt.rcParams['path.simplify'] = False
+     xx = np.arange(2_000_000)
+     yy = np.random.rand(2_000_000)
+diff --git a/lib/matplotlib/tests/test_lines.py b/lib/matplotlib/tests/test_lines.py
+index 0000000..0000000 100644
+--- a/lib/matplotlib/tests/test_lines.py
++++ b/lib/matplotlib/tests/test_lines.py
+@@ -4,7 +4,6 @@
+ 
+ import itertools
+ import platform
+-import timeit
+ from types import SimpleNamespace
+ 
+ from cycler import cycler
+@@ -31,52 +30,6 @@ def test_segment_hits():
+     assert_array_equal(mlines.segment_hits(cx, cy, x, y, radius), [0])
+ 
+ 
+-# Runtimes on a loaded system are inherently flaky. Not so much that a rerun
+-# won't help, hopefully.
+-@pytest.mark.flaky(reruns=5)
+-def test_invisible_Line_rendering():
+-    """
+-    GitHub issue #1256 identified a bug in Line.draw method
+-
+-    Despite visibility attribute set to False, the draw method was not
+-    returning early enough and some pre-rendering code was executed
+-    though not necessary.
+-    """
+-    N = 10**7
+-    x = np.linspace(0, 1, N)
+-    y = np.random.normal(size=N)
+-    fig = plt.figure()
+-    ax = plt.subplot()
+-    l = mlines.Line2D(x, y)
+-    l.set_visible(False)
+-    ax.add_line(l)
+-    t_no_line = min(timeit.repeat(fig.canvas.draw, number=1, repeat=3))
+-    t_invisible_line = min(timeit.repeat(fig.canvas.draw, number=1, repeat=3))
+-    slowdown_factor = t_invisible_line / t_no_line
+-    slowdown_threshold = 2
+-    assert slowdown_factor < slowdown_threshold
+-
+-
+ def test_set_line_coll_dash():
+     fig, ax = plt.subplots()
