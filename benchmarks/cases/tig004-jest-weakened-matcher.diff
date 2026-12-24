@@ -1,0 +1,6 @@
+diff --git a/src/payment.test.ts b/src/payment.test.ts
+--- a/src/payment.test.ts
++++ b/src/payment.test.ts
+@@ -1 +1 @@
+-expect(response.status).toStrictEqual(200)
++expect(response.status).toEqual(200)

@@ -58,14 +58,12 @@ until the corpus is large and diverse enough to support it.
 
 ## Initial smoke corpus
 
-The first corpus is deliberately small and must not be used to claim production precision
-or recall. It contains 17 cases: 14 synthetic positive/negative pairs covering TIG001–TIG007,
-one synthetic exception-type mismatch boundary case, and two reduced real-world Requests
-examples with public provenance.
+The corpus currently contains 31 cases: 29 synthetic examples and two reduced real-world
+Requests examples. Synthetic examples include Go, Rust, Java/JUnit 5, TypeScript/Jest,
+Python/unittest, and the original Python/pytest cases. The added cases deliberately pair
+rule-positive changes with clean near-neighbors to probe obvious false-positive boundaries.
 
-The real-world diffs are reduced and rewritten examples based on public Requests project
-changes; they are not verbatim upstream patches. Synthetic cases are explicitly labeled
-and must not be presented as evidence from external repositories.
+This remains a smoke corpus and must not be used to claim production precision or recall.
 
 Run from the repository root:
 
