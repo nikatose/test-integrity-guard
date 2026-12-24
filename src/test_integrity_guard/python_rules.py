@@ -74,12 +74,12 @@ def _loosened(old: ast.Call, new: ast.Call) -> str | None:
         name, value = keyword.arg, keyword.value
         if name not in _TOLERANCES | _DIGITS:
             continue
+        previous = before.get(name)
         current = _number(value)
         if current is None:
             if previous is None and name == "atol" and defaults.get(name) == 0:
                 return "An absolute tolerance was added to an assertion."
             continue
-        previous = before.get(name)
         if previous is None:
             if name not in defaults:
                 continue

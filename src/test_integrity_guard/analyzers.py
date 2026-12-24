@@ -29,7 +29,7 @@ _TEST_DEFINITION = re.compile(
     r"#\[\s*(?:(?:tokio)::)?test\s*\]|"
     r"fn\s+test_[A-Za-z0-9_]*\s*\(|"
     r"\[\s*(?:Fact|Theory|Test|TestCase|TestMethod)\s*\]|"
-    r"@\s*(?:Test|RepeatedTest|TestFactory|TestTemplate|Nested)\b)"
+    r"@\s*(?:Test|ParameterizedTest|RepeatedTest|TestFactory|TestTemplate|Nested)\b)"
 )
 _DSL_TEST_DEFINITION = re.compile(
     r"""^\s*(?:(?:it|specify|test|describe|context|suite)(?:\.(?:only|skip))?\s*\(|"""
