@@ -1,0 +1,27 @@
+diff --git a/lib/matplotlib/testing/conftest.py b/lib/matplotlib/testing/conftest.py
+--- a/lib/matplotlib/testing/conftest.py
++++ b/lib/matplotlib/testing/conftest.py
+@@ -80,6 +80,13 @@ def mpl_test_settings(request):
+                 matplotlib.use(prev_backend)
+ 
+ 
++@pytest.fixture
++def high_memory(pytestconfig):
++    from matplotlib.testing import is_ci_environment
++    if not (os.environ.get('MPL_TEST_EXPENSIVE') or is_ci_environment()):
++        pytest.skip('Test uses too much memory')
++
++
+ @pytest.fixture
+ def pd():
+diff --git a/lib/matplotlib/tests/test_agg.py b/lib/matplotlib/tests/test_agg.py
+--- a/lib/matplotlib/tests/test_agg.py
++++ b/lib/matplotlib/tests/test_agg.py
+@@ -320,7 +320,7 @@ def test_draw_path_collection_error_handling():
+         fig.canvas.draw()
+ 
+ 
+-def test_chunksize_fails():
++def test_chunksize_fails(high_memory):
+     # NOTE: This test covers multiple independent test scenarios in a single
+     #       function, because each scenario uses ~2GB of memory and we don't
