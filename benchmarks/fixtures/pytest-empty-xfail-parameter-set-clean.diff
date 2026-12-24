@@ -1,0 +1,23 @@
+diff --git a/testing/test_skipping.py b/testing/test_skipping.py
+index 0000000..0000000 100644
+--- a/testing/test_skipping.py
++++ b/testing/test_skipping.py
+@@ -545,0 +546,17 @@
++    def test_runxfail_with_empty_parameter_set_mark_xfail(
++        self, pytester: Pytester
++    ) -> None:
++        """--runxfail on an empty xfail set fails cleanly, not crashes."""
++        p = pytester.makepyfile(
++            """
++            import pytest
++
++            @pytest.mark.parametrize(("a", "b"), ())
++            def test(a, b):
++                pass
++            """
++        )
++        result = pytester.runpytest(
++            p, "--runxfail", "-o", "empty_parameter_set_mark=xfail"
++        )
++        result.stdout.fnmatch_lines(["*got empty parameter set for*nothing to run*"])
++        result.assert_outcomes(errors=1)
