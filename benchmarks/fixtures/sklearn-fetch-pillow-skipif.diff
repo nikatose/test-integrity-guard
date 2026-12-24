@@ -1,0 +1,23 @@
+diff --git a/sklearn/datasets/tests/test_common.py b/sklearn/datasets/tests/test_common.py
+--- a/sklearn/datasets/tests/test_common.py
++++ b/sklearn/datasets/tests/test_common.py
+@@ -8,6 +8,14 @@
+ import sklearn.datasets
+ 
+ 
++def is_pillow_installed():
++    try:
++        import PIL  # noqa
++        return True
++    except ImportError:
++        return False
++
++
+ FETCH_PYTEST_MARKERS = {
+     "return_X_y": {
++        "fetch_lfw_people": pytest.mark.skipif(
++            not is_pillow_installed(),
++            reason="pillow is not installed"
++        )
+     },
+ }
