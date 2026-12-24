@@ -58,7 +58,7 @@ until the corpus is large and diverse enough to support it.
 
 ## Current corpus
 
-The corpus contains 53 cases: 29 synthetic examples and 24 reduced real-world fixtures.
+The corpus contains 54 cases: 29 synthetic examples and 25 reduced real-world fixtures.
 The synthetic set spans Go, Rust, Java/JUnit 5, TypeScript/Jest, Python/unittest, and Python/pytest.
 Real-world fixtures are reduced test-only changes from public CPython, Flask, Jest, Node.js, Prometheus, pytest, Requests, pandas, NumPy, Tokio, and Vitest PRs;
 each manifest entry records its source and the nature of the reduction. The expanded set now includes
