@@ -38,4 +38,4 @@ Recognizes a small set of pytest, Jest/Vitest and CI patterns. Other ways of nar
 
 ## TIG009: early return in a test
 
-Python only, and only when the `def` line is visible in the diff context.
+Python only. Flags a bare `return` before the test reaches an assertion or explicit skip, when the test `def` is visible in the diff context. Nested helper returns and returns after checks are ignored.

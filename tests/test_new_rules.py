@@ -171,6 +171,42 @@ class NewRuleTests(unittest.TestCase):
         )
         self.assertIn("TIG001", {f.rule_id for f in analyze_diff(parse_unified_diff(diff))})
 
+    def test_early_return_after_setup_is_detected(self):
+        self.assertEqual(
+            rules(" def test_payment():",
+                  "     payment = make_payment()",
+                  "+    return",
+                  "     assert refund(payment) == expected"),
+            ["TIG009"],
+        )
+
+    def test_conditional_early_return_before_assertion_is_detected(self):
+        self.assertEqual(
+            rules(" def test_payment():",
+                  "     payment = make_payment()",
+                  "     if payment is None:",
+                  "+        return",
+                  "     assert refund(payment) == expected"),
+            ["TIG009"],
+        )
+
+    def test_nested_helper_return_is_not_a_test_early_return(self):
+        self.assertEqual(
+            rules(" def test_payment():",
+                  "     def make_payment():",
+                  "+        return None",
+                  "     assert refund(make_payment()) == expected"),
+            [],
+        )
+
+    def test_return_after_assertion_is_clean(self):
+        self.assertEqual(
+            rules(" def test_payment():",
+                  "     assert refund() == expected",
+                  "+    return"),
+            [],
+        )
+
     def test_xfail_variants(self):
         self.assertEqual(rules('+    pytest.param(1, marks=pytest.mark.xfail(reason="x")),'), ["TIG005"])
         self.assertEqual(rules(" @pytest.mark.xfail(", "+    strict=False,", " )"), ["TIG005"])
