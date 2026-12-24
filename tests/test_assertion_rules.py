@@ -322,6 +322,35 @@ class WeakenedAssertionTests(unittest.TestCase):
         self.assertEqual([item.rule_id for item in findings], ["TIG002"])
 
 
+class GenericAssertionArgumentTests(unittest.TestCase):
+    def test_java_generic_commas_do_not_split_assertion_arguments(self):
+        message = _weakening(
+            "assertEquals(expected, factory.createMap<Key, Value>())",
+            "assertNotNull(factory.createMap<Key, Value>())",
+        )
+        self.assertIn("assertNotNull", message)
+
+    def test_nested_generic_commas_do_not_split_assertion_arguments(self):
+        message = _weakening(
+            "assertEquals(expected, factory.createMap<Key, List<Value>>())",
+            "assertNotNull(factory.createMap<Key, List<Value>>())",
+        )
+        self.assertIn("assertNotNull", message)
+
+    def test_generic_commas_are_handled_in_csharp_assertions(self):
+        message = _weakening(
+            "Assert.Equal(expected, factory.CreateMap<Key, Value>())",
+            "Assert.NotNull(factory.CreateMap<Key, Value>())",
+        )
+        self.assertIn("non-null", message)
+
+    def test_comparison_operators_do_not_create_generic_nesting(self):
+        self.assertEqual(
+            _split_call_arguments("left < limit, right > floor"),
+            ["left < limit", "right > floor"],
+        )
+
+
 class JestRelationalWeakeningTests(unittest.TestCase):
     def test_greater_than_weakened_to_greater_than_or_equal(self):
         message = _weakening(
