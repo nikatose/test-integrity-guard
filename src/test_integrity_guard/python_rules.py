@@ -319,33 +319,107 @@ def relaxed_xfail(lines: list[DiffLine]) -> list[Finding]:
 
 
 def early_returns(lines: list[DiffLine]) -> list[Finding]:
-    """A bare `return` added as the first statement of a test."""
+    """Report a bare return before a test reaches any assertion or explicit skip."""
     findings: list[Finding] = []
-    previous: DiffLine | None = None
+    current_key: tuple[str, int | None] | None = None
+    test_indent: int | None = None
+    nested_indent: int | None = None
+    has_check = False
+    first_body_statement = False
     docstring_quote: str | None = None
+
+    def reset(key: tuple[str, int | None] | None = None) -> None:
+        nonlocal current_key, test_indent, nested_indent, has_check
+        nonlocal first_body_statement, docstring_quote
+        current_key = key
+        test_indent = None
+        nested_indent = None
+        has_check = False
+        first_body_statement = False
+        docstring_quote = None
+
+    def is_check(content: str) -> bool:
+        stripped = content.strip()
+        return bool(
+            re.match(r"^assert\b", stripped)
+            or re.search(r"\b(?:self|cls)\.assert[A-Za-z0-9_]*\s*\(", stripped)
+            or re.search(r"\bassertRaises\s*\(", stripped)
+            or re.search(r"\bpytest\.(?:raises|fail|skip)\s*\(", stripped)
+            or re.search(r"\bself\.skipTest\s*\(", stripped)
+            or re.match(r"^raise\s+AssertionError\b", stripped)
+            or _call(content)
+        )
+
     for item in lines:
         if item.kind == "delete":
             continue
+        key = _hunk(item)
+        if key != current_key:
+            reset(key)
+        stripped = item.content.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+
         if docstring_quote is not None:
             if docstring_quote in item.content:
                 docstring_quote = None
             continue
+
+        definition = re.match(r"^(\s*)(?:async\s+)?(def|class)\s+([A-Za-z_]\w*)\s*\(", item.content)
+        if definition is not None:
+            indent = len(definition.group(1))
+            if test_indent is not None and nested_indent is not None and indent <= nested_indent:
+                nested_indent = None
+            if test_indent is not None and indent > test_indent:
+                nested_indent = indent
+                continue
+            if test_indent is not None and indent <= test_indent:
+                reset(key)
+            test_definition = _DEF.match(item.content)
+            if test_definition is not None:
+                test_indent = len(test_definition.group(1))
+                has_check = False
+                first_body_statement = True
+                continue
+            continue
+
+        if test_indent is None:
+            continue
+
+        indent = len(item.content) - len(item.content.lstrip(" "))
+        if nested_indent is not None:
+            if indent > nested_indent:
+                continue
+            nested_indent = None
+        if indent <= test_indent:
+            continue
+
+        if first_body_statement:
+            first_body_statement = False
+            docstring = re.match(r"""^(?:[rubfRUBF]{0,2})?(['"]{3})""", stripped)
+            if docstring is not None:
+                quote = docstring.group(1)
+                if stripped.count(quote) < 2:
+                    docstring_quote = quote
+                continue
+
         if (
-            item.kind == "add" and previous is not None and _hunk(previous) == _hunk(item)
-            and item.path.endswith(".py") and _DEF.match(previous.content)
+            item.kind == "add"
+            and item.path.endswith(".py")
+            and not has_check
             and re.match(r"^\s+return(?:\s+None)?\s*(?:#.*)?$", item.content)
         ):
             findings.append(
-                Finding("TIG009", "error", item.path, item.new_line,
-                        "A test now returns before doing anything.", item.content.strip())
+                Finding(
+                    "TIG009",
+                    "error",
+                    item.path,
+                    item.new_line,
+                    "A test now returns before reaching an assertion or explicit skip.",
+                    item.content.strip(),
+                )
             )
-        stripped = item.content.strip()
-        docstring = re.match(r"""^(?:[rubfRUBF]{0,2})?(['"]{3})""", stripped)
-        if previous is not None and _DEF.match(previous.content) and docstring:
-            quote = docstring.group(1)
-            if stripped.count(quote) < 2:
-                docstring_quote = quote
-            continue
-        if stripped and not stripped.startswith("#"):
-            previous = item
+        if is_check(item.content):
+            has_check = True
+
     return findings
