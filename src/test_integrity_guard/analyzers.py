@@ -717,21 +717,21 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
             (
                 _TEST_DEFINITION.search(definition_text(item))
                 or (
-                    PurePosixPath(item.path.lower()).suffix in _JS_TEST_EXTENSIONS | {".rb"}
+                    PurePosixPath(source_path(item).lower()).suffix in _JS_TEST_EXTENSIONS | {".rb"}
                     and _DSL_TEST_DEFINITION.search(definition_text(item))
                 )
             )
             or _PHP_TEST_DEFINITION.search(definition_text(item))
             or (
-                PurePosixPath(item.path.lower()).suffix == ".java"
+                PurePosixPath(source_path(item).lower()).suffix == ".java"
                 and _JAVA_JUNIT3_TEST_DEFINITION.search(definition_text(item))
             )
             or (
-                PurePosixPath(item.path.lower()).suffix == ".cs"
+                PurePosixPath(source_path(item).lower()).suffix == ".cs"
                 and _DOTNET_TEST_CLASS_DEFINITION.search(definition_text(item))
             )
             or (
-                PurePosixPath(item.path.lower()).suffix == ".rb"
+                PurePosixPath(source_path(item).lower()).suffix == ".rb"
                 and _RUBY_TEST_DEFINITION.search(definition_text(item))
             )
         ):
@@ -767,15 +767,15 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                 _ASSERTION.search(signal_text(item)) or
                 _JS_ASSERTION_COUNT_GUARD.search(signal_text(item))
                 or (
-                    PurePosixPath(item.path.lower()).suffix == ".kt"
+                    PurePosixPath(source_path(item).lower()).suffix == ".kt"
                     and _KOTLIN_ASSERTION.search(signal_text(item))
                 )
                 or (
-                    PurePosixPath(item.path.lower()).suffix == ".cs"
+                    PurePosixPath(source_path(item).lower()).suffix == ".cs"
                     and _CSHARP_EXPECTED_EXCEPTION.search(signal_text(item))
                 )
                 or (
-                    PurePosixPath(item.path.lower()).suffix == ".rb"
+                    PurePosixPath(source_path(item).lower()).suffix == ".rb"
                     and _RUBY_ASSERTION.search(signal_text(item))
                 )
             )
