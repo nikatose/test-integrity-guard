@@ -96,6 +96,9 @@ def _split_call_arguments(arguments: str) -> list[str]:
 
 def _weakening(old: str, new: str) -> str | None:
     """Return an explanation only for recognized, semantics-preserving weakenings."""
+    # Parenthesized Python assert expressions are common in multiline diffs.
+    old = re.sub(r"^(\s*assert)\s*\((.*)\)\s*$", r"\1 \2", old, flags=re.DOTALL)
+    new = re.sub(r"^(\s*assert)\s*\((.*)\)\s*$", r"\1 \2", new, flags=re.DOTALL)
     old_truthy = _PY_ASSERT_BARE.match(old)
     new_not_none = _PY_ASSERT_NOT_NONE.match(new)
     if old_truthy and new_not_none:
@@ -416,7 +419,7 @@ def _logical_statements(
                 if changed:
                     statements.append((
                         changed[0],
-                        re.sub(r"\\s+", " ", " ".join(parts)).strip(),
+                        re.sub(r"\s+", " ", " ".join(parts)).strip(),
                     ))
                 index = end + 1
             else:
