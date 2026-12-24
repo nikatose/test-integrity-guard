@@ -1,0 +1,20 @@
+diff --git a/numpy/lib/tests/test_arraypad.py b/numpy/lib/tests/test_arraypad.py
+--- a/numpy/lib/tests/test_arraypad.py
++++ b/numpy/lib/tests/test_arraypad.py
+@@ -344,6 +344,20 @@ def test_check_mean_2(self):
+             )
+         assert_array_equal(a, b)
+ 
++    @pytest.mark.parametrize("mode", [
++        pytest.param("mean", marks=pytest.mark.xfail(reason="gh-11216")),
++        "median",
++        "minimum",
++        "maximum"
++    ])
++    def test_same_prepend_append(self, mode):
++        """ Test that appended and prepended values are equal """
++        # This test is constructed to trigger floating point rounding errors in
++        # a way that caused gh-11216 for mode=='mean'
++        a = np.array([-1, 2, -1]) + np.array([0, 1e-12, 0], dtype=np.float64)
++        a = np.pad(a, (1, 1), mode)
++        assert_equal(a[0], a[-1])
