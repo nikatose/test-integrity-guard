@@ -158,6 +158,19 @@ class NewRuleTests(unittest.TestCase):
             [],
         )
 
+    def test_rust_inline_test_module_removal_is_detected(self):
+        diff = (
+            "diff --git a/src/lib.rs b/src/lib.rs\n"
+            "--- a/src/lib.rs\n+++ b/src/lib.rs\n"
+            "@@ -10,5 +10,3 @@\n"
+            " #[cfg(test)]\n"
+            " mod tests {\n"
+            "-    #[test]\n"
+            "-    fn test_old_behavior() {}\n"
+            " }\n"
+        )
+        self.assertIn("TIG001", {f.rule_id for f in analyze_diff(parse_unified_diff(diff))})
+
     def test_xfail_variants(self):
         self.assertEqual(rules('+    pytest.param(1, marks=pytest.mark.xfail(reason="x")),'), ["TIG005"])
         self.assertEqual(rules(" @pytest.mark.xfail(", "+    strict=False,", " )"), ["TIG005"])

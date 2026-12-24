@@ -132,6 +132,8 @@ def _is_test_path(path: str) -> bool:
         or (raw_filename[:4].lower() == "test" and len(raw_filename) > 4 and raw_filename[4].isupper())
     ):
         return True
+    if filename in {"tests.rs", "test.rs"} or filename.endswith("_tests.rs"):
+        return True
     if filename.endswith(("_test.py", "_test.go", "_spec.rb", "_test.rb", "_test.rs")):
         return True
     if filename.endswith(("test.php", "test.java")):
@@ -785,9 +787,24 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
             code.startswith("@") and not code.rstrip().endswith("(")
         )
 
+    rust_test_paths: set[str] = set()
+    for candidate in all_lines:
+        path = source_path(candidate)
+        if not path.lower().endswith(".rs") or _is_comment_line(path, candidate.content):
+            continue
+        code = multiline_masks.get((candidate, candidate.kind), candidate.content)
+        if (
+            re.match(r"^\s*#\[\s*(?:(?:tokio)::)?test\s*\]", code)
+            or re.match(r"^\s*#\[\s*cfg\s*\(\s*test\s*\)\s*\]", code)
+            or re.match(r"^\s*mod\s+tests\b", code)
+        ):
+            rust_test_paths.add(path)
+
     changed = [
         item for item in all_lines
-        if _is_test_path(source_path(item)) and not _is_comment_line(source_path(item), item.content)
+        if (
+            _is_test_path(source_path(item)) or source_path(item) in rust_test_paths
+        ) and not _is_comment_line(source_path(item), item.content)
     ]
     deleted = [item for item in changed if item.kind == "delete"]
     added = [item for item in changed if item.kind == "add"]
