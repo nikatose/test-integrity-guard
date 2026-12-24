@@ -1,0 +1,9 @@
+diff --git a/src-tauri/tests/provider_route.rs b/src-tauri/tests/provider_route.rs
+--- a/src-tauri/tests/provider_route.rs
++++ b/src-tauri/tests/provider_route.rs
+@@ -1072,2 +1072,5 @@ async fn turning_the_opt_in_off_ends_the_key_route_after_the_running_turn() {
+     assert_eq!(h.fake.creates(&member).last().unwrap().route, Route::ApiKey);
+     assert_eq!(route_changes(&h.sink, &member), [Route::ApiKey]);
++    eventually(&h.sink, "the prompt of the long task", async || {
++        h.fake.calls(&member).iter().any(|call| matches!(call, FakeCall::Prompt(text) if text.contains("the long task")))
++    }).await;
