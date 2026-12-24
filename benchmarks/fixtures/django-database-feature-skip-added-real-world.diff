@@ -1,0 +1,16 @@
+diff --git a/tests/schema/tests.py b/tests/schema/tests.py
+index 0000000..0000000 100644
+--- a/tests/schema/tests.py
++++ b/tests/schema/tests.py
+@@ -656,7 +656,11 @@ def test_fk_alter_on_delete_python_level_noop(self):
+             editor.alter_field(Book, new_field, old_field, strict=True)
+ 
+     @isolate_apps("schema")
+-    @skipUnlessDBFeature("supports_foreign_keys", "can_introspect_foreign_keys")
++    @skipUnlessDBFeature(
++        "supports_foreign_keys",
++        "can_introspect_foreign_keys",
++        "supports_on_delete_db_cascade",
++    )
+     def test_fk_alter_on_delete_db_level(self):
+         class DBOnDeleteParent(Model):
