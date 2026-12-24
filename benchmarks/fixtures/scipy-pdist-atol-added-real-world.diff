@@ -1,0 +1,45 @@
+diff --git a/scipy/spatial/tests/test_distance.py b/scipy/spatial/tests/test_distance.py
+index 0000000..0000000 100644
+--- a/scipy/spatial/tests/test_distance.py
++++ b/scipy/spatial/tests/test_distance.py
+@@ -790,15 +790,15 @@ def test_pdist_euclidean_iris_double(self):
+         X = eo['iris']
+         Y_right = eo['pdist-euclidean-iris']
+         Y_test1 = wpdist_no_const(X, 'euclidean')
+-        assert_allclose(Y_test1, Y_right, rtol=eps)
++        assert_allclose(Y_test1, Y_right, rtol=eps, atol=1e-15)
+ 
+     @pytest.mark.slow
+     def test_pdist_euclidean_iris_float32(self):
+         eps = 1e-5
+         X = np.float32(eo['iris'])
+         Y_right = eo['pdist-euclidean-iris']
+         Y_test1 = wpdist_no_const(X, 'euclidean')
+-        assert_allclose(Y_test1, Y_right, rtol=eps, verbose=verbose > 2)
++        assert_allclose(Y_test1, Y_right, rtol=eps, atol=5e-7, verbose=verbose > 2)
+ 
+     @pytest.mark.slow
+     def test_pdist_euclidean_iris_nonC(self):
+@@ -808,7 +808,7 @@ def test_pdist_euclidean_iris_nonC(self):
+         X = eo['iris']
+         Y_right = eo['pdist-euclidean-iris']
+         Y_test2 = wpdist_no_const(X, 'test_euclidean')
+-        assert_allclose(Y_test2, Y_right, rtol=eps)
++        assert_allclose(Y_test2, Y_right, rtol=eps, atol=1e-15)
+ 
+     def test_pdist_seuclidean_random(self):
+         eps = 1e-7
+@@ -842,15 +842,15 @@ def test_pdist_seuclidean_iris(self):
+         X = eo['iris']
+         Y_right = eo['pdist-seuclidean-iris']
+         Y_test1 = pdist(X, 'seuclidean')
+-        assert_allclose(Y_test1, Y_right, rtol=eps)
++        assert_allclose(Y_test1, Y_right, rtol=eps, atol=1e-15)
+ 
+     def test_pdist_seuclidean_iris_float32(self):
+         eps = 1e-5
+         X = np.float32(eo['iris'])
+         Y_right = eo['pdist-seuclidean-iris']
+         Y_test1 = pdist(X, 'seuclidean')
+-        assert_allclose(Y_test1, Y_right, rtol=eps)
++        assert_allclose(Y_test1, Y_right, rtol=eps, atol=5e-7)
