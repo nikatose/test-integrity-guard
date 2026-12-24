@@ -31,3 +31,11 @@ Full-line comments are filtered for the comment prefixes currently recognized by
 ## Compatibility and maintenance
 
 The recognized patterns are heuristic and evolve over time. The README is the concise overview; this page records the intended scope and the main limitations of each rule. When a rule changes, its positive and negative regression tests should be updated together with this reference.
+
+## TIG008: tests excluded by configuration or CI
+
+Recognizes a small set of pytest, Jest/Vitest and CI patterns. Other ways of narrowing a run are not detected.
+
+## TIG009: early return in a test
+
+Python only, and only when the `def` line is visible in the diff context.

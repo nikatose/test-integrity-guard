@@ -2,7 +2,7 @@ diff --git a/scipy/signal/tests/test_fir_filter_design.py b/scipy/signal/tests/t
 index 0000000..0000000 100644
 --- a/scipy/signal/tests/test_fir_filter_design.py
 +++ b/scipy/signal/tests/test_fir_filter_design.py
-@@ -770,7 +770,7 @@ def test_nyquist(self, N, dtype, xp):
+@@ -770,5 +770,5 @@ def test_nyquist(self, N, dtype, xp):
          H_min_mag = xp.abs(rfft(h_min_sig, N))
          error = H_mag - H_min_mag
 -        atol = dict(float32=1e-5, float64=1e-13)[dtype]
@@ -13,21 +13,21 @@ diff --git a/scipy/signal/tests/test_spectral.py b/scipy/signal/tests/test_spect
 index 0000000..0000000 100644
 --- a/scipy/signal/tests/test_spectral.py
 +++ b/scipy/signal/tests/test_spectral.py
-@@ -1942,7 +1942,7 @@ def test_roundtrip_scaling(self):
+@@ -1942,5 +1942,5 @@ def test_roundtrip_scaling(self):
  
          # Test round trip:
          x1 = istft(Zs, boundary=True, scaling='spectrum')[1]
 -        assert_allclose(x1, x)
 +        assert_allclose(x1, x, atol=np.finfo(x.dtype).resolution)
  
-@@ -1972,7 +1972,7 @@ def test_roundtrip_scaling(self):
+@@ -1972,5 +1972,5 @@ def test_roundtrip_scaling(self):
  
          # Test round trip:
          x1 = istft(Zp, input_onesided=False, boundary=True, scaling='psd')[1]
 -        assert_allclose(x1, x)
 +        assert_allclose(x1, x, atol=np.finfo(x.dtype).resolution)
  
-@@ -1992,7 +1992,7 @@ def test_roundtrip_scaling(self):
+@@ -1992,4 +1992,4 @@ def test_roundtrip_scaling(self):
  
          # Test round trip:
          x1 = istft(Zp0, input_onesided=True, boundary=True, scaling='psd')[1]

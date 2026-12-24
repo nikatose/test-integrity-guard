@@ -22,6 +22,13 @@ The project has not published its first release yet. Until then, current develop
 - GitHub Actions workflow for scanning pull requests targeting the default project branch.
 - Automated tests and package build/install validation across supported Python versions.
 
+### Changed
+
+- CI installs a pinned scanner; skips, expected failures and focused tests are errors.
+- Malformed diffs exit with status 2 instead of passing.
+- TIG008 (configuration and CI), TIG009 (early return), a reusable action and GitHub annotations.
+- Tolerance loosening detection and fewer false positives for renames, signature changes and `.fit()`.
+
 ### Notes
 
 - Findings are heuristic review signals, not proof that a test was intentionally weakened or is incorrect.

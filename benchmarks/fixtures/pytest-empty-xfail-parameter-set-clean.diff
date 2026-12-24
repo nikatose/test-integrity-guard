@@ -2,7 +2,7 @@ diff --git a/testing/test_skipping.py b/testing/test_skipping.py
 index 0000000..0000000 100644
 --- a/testing/test_skipping.py
 +++ b/testing/test_skipping.py
-@@ -545,0 +546,17 @@
+@@ -545,0 +546,18 @@
 +    def test_runxfail_with_empty_parameter_set_mark_xfail(
 +        self, pytester: Pytester
 +    ) -> None:

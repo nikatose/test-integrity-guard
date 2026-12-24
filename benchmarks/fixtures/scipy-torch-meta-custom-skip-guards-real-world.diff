@@ -35,7 +35,7 @@ index 0000000..0000000 100644
      def test_basic(self, shape, dtype, xp):
          np_dtype = getattr(np, dtype)
          xp_dtype = getattr(xp, dtype)
-@@ -118,6 +123,7 @@ def test_log(self, shape, dtype, xp):
+@@ -118,7 +123,8 @@ def test_log(self, shape, dtype, xp):
          ref = xp.tan(x)
          xp_assert_close(xp.exp(xp.real(res.f)), ref)
  

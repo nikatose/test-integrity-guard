@@ -2,7 +2,7 @@ diff --git a/testing/_py/test_local.py b/testing/_py/test_local.py
 index 0000000..0000000 100644
 --- a/testing/_py/test_local.py
 +++ b/testing/_py/test_local.py
-@@ -207,13 +207,9 @@ def test_visit_norecurse(self, path1):
+@@ -207,14 +207,10 @@ def test_visit_norecurse(self, path1):
          assert "sampledir" in lst
          assert path1.sep.join(["sampledir", "otherfile"]) not in lst
  
@@ -19,7 +19,7 @@ index 0000000..0000000 100644
          assert len(lst), 2  # noqa: PLC1802,RUF040
          assert "sampledir" in lst
  
-@@ -463,12 +459,11 @@ def test_fspath_func_match_strpath(self, path1):
+@@ -463,11 +459,10 @@ def test_fspath_func_match_strpath(self, path1):
  
          assert fspath(path1) == path1.strpath
  

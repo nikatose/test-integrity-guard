@@ -2,7 +2,7 @@ diff --git a/sklearn/linear_model/tests/test_logistic.py b/sklearn/linear_model/
 index 0000000..0000000 100644
 --- a/sklearn/linear_model/tests/test_logistic.py
 +++ b/sklearn/linear_model/tests/test_logistic.py
-@@ -3348,3 +3348,28 @@ def test_intercept_scaling_deprecated(est, intercept_scaling):
+@@ -3348,5 +3348,26 @@ def test_intercept_scaling_deprecated(est, intercept_scaling):
      msg = "The parameter 'intercept_scaling' was deprecated"
      with pytest.warns(FutureWarning, match=msg):
          lr.fit(X, y)

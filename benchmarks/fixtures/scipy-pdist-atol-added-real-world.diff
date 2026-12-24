@@ -29,7 +29,7 @@ index 0000000..0000000 100644
  
      def test_pdist_seuclidean_random(self):
          eps = 1e-7
-@@ -842,15 +842,15 @@ def test_pdist_seuclidean_iris(self):
+@@ -842,11 +842,11 @@ def test_pdist_seuclidean_iris(self):
          X = eo['iris']
          Y_right = eo['pdist-seuclidean-iris']
          Y_test1 = pdist(X, 'seuclidean')

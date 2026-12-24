@@ -1,7 +1,7 @@
 diff --git a/lib/matplotlib/testing/conftest.py b/lib/matplotlib/testing/conftest.py
 --- a/lib/matplotlib/testing/conftest.py
 +++ b/lib/matplotlib/testing/conftest.py
-@@ -80,6 +80,13 @@ def mpl_test_settings(request):
+@@ -80,5 +80,12 @@ def mpl_test_settings(request):
                  matplotlib.use(prev_backend)
  
  
@@ -17,7 +17,7 @@ diff --git a/lib/matplotlib/testing/conftest.py b/lib/matplotlib/testing/conftes
 diff --git a/lib/matplotlib/tests/test_agg.py b/lib/matplotlib/tests/test_agg.py
 --- a/lib/matplotlib/tests/test_agg.py
 +++ b/lib/matplotlib/tests/test_agg.py
-@@ -320,7 +320,7 @@ def test_draw_path_collection_error_handling():
+@@ -320,6 +320,6 @@ def test_draw_path_collection_error_handling():
          fig.canvas.draw()
  
  

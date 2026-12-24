@@ -1,7 +1,7 @@
 diff --git a/test_requests.py b/test_requests.py
 --- a/test_requests.py
 +++ b/test_requests.py
-@@ -1272,13 +1272,6 @@ def test_copy(self):
+@@ -1272,12 +1272,5 @@ def test_copy(self):
          cid['changed'] = True
          assert cid != cid_copy
  

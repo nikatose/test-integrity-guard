@@ -1,7 +1,7 @@
 diff --git a/tokio/tests/io_split.rs b/tokio/tests/io_split.rs
 --- a/tokio/tests/io_split.rs
 +++ b/tokio/tests/io_split.rs
-@@ -120,0 +121,49 @@ fn method_delegation() {
+@@ -120,0 +121,48 @@ fn method_delegation() {
 +#[test]
 +#[cfg(panic = "unwind")]
 +fn panic_in_one_half_does_not_break_the_other() {

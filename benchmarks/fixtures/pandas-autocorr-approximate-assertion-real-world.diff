@@ -1,7 +1,7 @@
 diff --git a/pandas/tests/series/methods/test_autocorr.py b/pandas/tests/series/methods/test_autocorr.py
 --- a/pandas/tests/series/methods/test_autocorr.py
 +++ b/pandas/tests/series/methods/test_autocorr.py
-@@ -14,7 +16,10 @@ class TestAutoCorr:
+@@ -14,7 +16,9 @@ class TestAutoCorr:
              assert np.isnan(corr1)
              assert np.isnan(corr2)
          else:

@@ -2,7 +2,7 @@ diff --git a/sklearn/callback/tests/test_progressbar.py b/sklearn/callback/tests
 index 0000000..0000000 100644
 --- a/sklearn/callback/tests/test_progressbar.py
 +++ b/sklearn/callback/tests/test_progressbar.py
-@@ -18,12 +18,15 @@
+@@ -18,14 +18,15 @@
  from sklearn.utils._testing import assert_run_python_script_without_output
  from sklearn.utils.parallel import Parallel, delayed
  

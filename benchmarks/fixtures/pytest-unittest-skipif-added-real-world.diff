@@ -2,7 +2,7 @@ diff --git a/testing/test_unittest.py b/testing/test_unittest.py
 index 0000000..0000000 100644
 --- a/testing/test_unittest.py
 +++ b/testing/test_unittest.py
-@@ -244,6 +244,27 @@ def tearDownClass(self):
+@@ -244,4 +244,25 @@ def tearDownClass(self):
      reprec.assertoutcome(skipped=1)
  
  

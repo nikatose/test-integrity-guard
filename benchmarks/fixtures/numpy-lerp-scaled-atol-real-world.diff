@@ -2,7 +2,7 @@ diff --git a/numpy/lib/tests/test_function_base.py b/numpy/lib/tests/test_functi
 index 0000000..0000000 100644
 --- a/numpy/lib/tests/test_function_base.py
 +++ b/numpy/lib/tests/test_function_base.py
-@@ -4800,7 +4800,9 @@ def test_linear_interpolation_formula_symmetric(self, t, a, b):
+@@ -4800,4 +4800,6 @@ def test_linear_interpolation_formula_symmetric(self, t, a, b):
          # double subtraction is needed to remove the extra precision of t < 0.5
          left = nfb._lerp(a, b, 1 - (1 - t))
          right = nfb._lerp(b, a, 1 - t)

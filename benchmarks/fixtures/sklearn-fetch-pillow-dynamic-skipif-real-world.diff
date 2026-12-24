@@ -47,3 +47,4 @@ index 0000000..0000000 100644
 +            marks.append(markers_fetch.get(name, pytest.mark.basic))
  
              yield pytest.param(name, obj, marks=marks)
+ 

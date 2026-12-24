@@ -2,7 +2,7 @@ diff --git a/scipy/stats/tests/test_rank.py b/scipy/stats/tests/test_rank.py
 index 0000000..0000000 100644
 --- a/scipy/stats/tests/test_rank.py
 +++ b/scipy/stats/tests/test_rank.py
-@@ -141,40 +140,6 @@ def test_basic(self, xp):
+@@ -141,39 +140,5 @@ def test_basic(self, xp):
          r = rankdata(a2d)
          xp_assert_equal(r, expected)
  

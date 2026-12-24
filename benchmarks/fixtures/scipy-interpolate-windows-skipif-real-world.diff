@@ -2,7 +2,7 @@ diff --git a/scipy/interpolate/tests/test_fitpack2.py b/scipy/interpolate/tests/
 index 0000000..0000000 100644
 --- a/scipy/interpolate/tests/test_fitpack2.py
 +++ b/scipy/interpolate/tests/test_fitpack2.py
-@@ -1404,6 +1404,9 @@ def _sample_large_2d_data(self, nx, ny):
+@@ -1404,5 +1404,8 @@ def _sample_large_2d_data(self, nx, ny):
          return x, y, z.astype(np.float64)
  
      @pytest.mark.slow()
