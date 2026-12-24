@@ -310,5 +310,29 @@ class AnalyzerLexicalFalsePositiveTests(unittest.TestCase):
         self.assertEqual([item.rule_id for item in findings], ["TIG003"])
         self.assertEqual(findings[0].line, 3)
 
+    def test_ignores_assertion_inside_ruby_embedded_documentation_comment(self):
+        diff = (
+            "diff --git a/test/payment_test.rb b/test/payment_test.rb\n"
+            "--- a/test/payment_test.rb\n+++ b/test/payment_test.rb\n"
+            "@@ -1,3 +0,0 @@\n"
+            "-=begin\n"
+            "-assert false\n"
+            "-=end\n"
+        )
+        self.assertEqual(analyze_diff(parse_unified_diff(diff)), [])
+
+    def test_ignores_skip_signal_inside_ruby_embedded_documentation_comment(self):
+        signal = "skip"
+        diff = (
+            "diff --git a/test/payment_test.rb b/test/payment_test.rb\n"
+            "--- a/test/payment_test.rb\n+++ b/test/payment_test.rb\n"
+            "@@ -0,0 +1,3 @@\n"
+            "+=begin\n"
+            f"+{signal}('documentation only')\n"
+            "+=end\n"
+        )
+        self.assertEqual(analyze_diff(parse_unified_diff(diff)), [])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -404,6 +404,7 @@ def _mask_multiline_literals(
             rust_raw_string_terminator: str | None = None
             csharp_raw_string_terminator: str | None = None
             block_comment_depth = 0
+            ruby_block_comment = False
             template_expression_depths: list[int] = []
             for item in group:
                 if item.kind not in {"context", side}:
@@ -411,6 +412,20 @@ def _mask_multiline_literals(
                 content = _mask_python_fstring_literals(item.content) if is_python else item.content
                 output: list[str] = []
                 index = 0
+                if is_ruby and ruby_block_comment:
+                    masked[(item, side)] = " " * len(content)
+                    if re.match(r"^=end(?:\s|$)", content):
+                        ruby_block_comment = False
+                    continue
+                if (
+                    is_ruby
+                    and active is None
+                    and ruby_heredoc_label is None
+                    and re.match(r"^=begin(?:\s|$)", content)
+                ):
+                    masked[(item, side)] = " " * len(content)
+                    ruby_block_comment = True
+                    continue
                 if suffix == ".cs" and csharp_raw_string_terminator is not None:
                     terminator_index = content.find(csharp_raw_string_terminator)
                     if terminator_index < 0:
