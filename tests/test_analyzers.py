@@ -1124,5 +1124,17 @@ class AnalyzeDiffTests(unittest.TestCase):
                 )
                 self.assertIn("TIG002", [item.rule_id for item in self.analyze(diff)])
 
+    def test_phpunit_test_attribute_removal_is_detected(self):
+        diff = (
+            "diff --git a/tests/PaymentTest.php b/tests/PaymentTest.php\n"
+            "--- a/tests/PaymentTest.php\n+++ b/tests/PaymentTest.php\n"
+            "@@ -1 +0,0 @@\n"
+            "-#[Test]\n"
+        )
+        findings = analyze_diff(parse_unified_diff(diff))
+        self.assertEqual([item.rule_id for item in findings], ["TIG001"])
+        self.assertEqual(findings[0].evidence, "#[Test]")
+
+
 if __name__ == "__main__":
     unittest.main()
