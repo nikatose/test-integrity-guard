@@ -9,7 +9,7 @@ how often the current rules match independently labeled examples.
 The corpus is a JSON Lines manifest at `benchmarks/cases.jsonl`. Each line is one case:
 
 - `id`: stable, unique case identifier.
-- `diff`: path to a unified diff, relative to the repository root.
+- `diff`: path to a unified diff, relative to the benchmark directory.
 - `source_type`: `synthetic` or `real_world`.
 - `language` and `framework`: the language/framework represented by the diff.
 - `expected_rules`: exact set of rule IDs expected from the analyzer; an empty array means
