@@ -1,0 +1,13 @@
+diff --git a/Lib/test/test_pdb.py b/Lib/test/test_pdb.py
+--- a/Lib/test/test_pdb.py
++++ b/Lib/test/test_pdb.py
+@@ -5109,4 +5109,8 @@
+-    @unittest.skipIf(not pdb._pyrepl_available(), "pyrepl is not available")
+     def test_gen_colors(self):
++        # Check availability at runtime, after the test runner may replace streams.
++        if not pdb._pyrepl_available():
++            self.skipTest("pyrepl is not available")
+         p = pdb.Pdb()
++        if p.pyrepl_input is None:
++            self.skipTest("pyrepl input is not available")
+         gen_colors = p.pyrepl_input.gen_colors
