@@ -58,10 +58,10 @@ until the corpus is large and diverse enough to support it.
 
 ## Current corpus
 
-The corpus contains 63 cases: 29 synthetic examples and 34 reduced real-world fixtures.
+The corpus contains 64 cases: 29 synthetic examples and 35 reduced real-world fixtures.
 The synthetic set spans Go, Rust, Java/JUnit 5, TypeScript/Jest, Python/unittest, and Python/pytest.
 Real-world fixtures are reduced test-only changes from public CPython, Flask, Jest, Matplotlib, Node.js, Prometheus, pytest, Requests, pandas, NumPy, scikit-learn, Tokio, and Vitest PRs;
-each manifest entry records its source and the nature of the reduction. The expanded set covers expected-failure and skip-marker additions, removed tests and assertions, clean skip removals and refactors, focused-test modifiers, parameterized cases, cross-framework regression tests, preserved assertion refactors, approximate assertion changes, and platform-specific concurrency guards.
+each manifest entry records its source and the nature of the reduction. The expanded set covers expected-failure and skip-marker additions, removed tests and assertions, clean skip removals and refactors, focused-test modifiers, parameterized cases, cross-framework regression tests, preserved assertion refactors, approximate assertion changes, platform-specific concurrency guards, and clean Matplotlib ECDF coverage using pandas DataFrame weights.
 
 The corpus is still small and real-world coverage is concentrated in Python/pytest. It must not be used to
 claim production precision or recall.
