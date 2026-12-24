@@ -58,11 +58,10 @@ until the corpus is large and diverse enough to support it.
 
 ## Initial smoke corpus
 
-The corpus currently contains 31 cases: 28 synthetic examples and two reduced real-world
-Requests examples, plus one synthetic exception-type mismatch boundary case. Synthetic
-examples now include Go, Rust, Java/JUnit, TypeScript/Jest, Python/unittest, and the original
-Python/pytest cases. The added cases deliberately pair rule-positive changes with clean
-near-neighbors to probe obvious false-positive boundaries.
+The corpus currently contains 31 cases: 29 synthetic examples and two reduced real-world
+Requests examples. Synthetic examples include Go, Rust, Java/JUnit 5, TypeScript/Jest,
+Python/unittest, and the original Python/pytest cases. The added cases deliberately pair
+rule-positive changes with clean near-neighbors to probe obvious false-positive boundaries.
 
 This remains a smoke corpus and must not be used to claim production precision or recall.
 
