@@ -1,0 +1,20 @@
+diff --git a/test/integration/fixtures/regression/issue-2406.js b/test/integration/fixtures/regression/issue-2406.js
+index 0000000..0000000 100644
+--- a/test/integration/fixtures/regression/issue-2406.js
++++ b/test/integration/fixtures/regression/issue-2406.js
+@@ -0,0 +1,15 @@
++describe('outer describe', function() {
++  it('should not run this test', function() {});
++  describe('this suite should not run', function() {
++    it('should not run this test', function() {});
++  });
++  describe.only('this .only suite should run', function() {
++    describe('this suite should run', function() {
++      it('should run this test in a nested suite', function() {});
++    });
++    it('should run this test', function() {});
++  });
++  describe('this suite should not run', function() {
++    it('should not run this test', function() {});
++  });
++});
