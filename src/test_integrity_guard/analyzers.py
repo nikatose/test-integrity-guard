@@ -367,12 +367,18 @@ def _mask_multiline_literals(
     lines: list[DiffLine],
 ) -> dict[tuple[DiffLine, str], str]:
     """Mask multiline Python strings and JavaScript template literals per diff side."""
-    groups: dict[tuple[str, int | None], list[DiffLine]] = {}
+    groups: dict[tuple[str, int | None, str], list[DiffLine]] = {}
     for item in lines:
-        groups.setdefault((item.path, item.hunk_id), []).append(item)
+        if item.kind == "delete":
+            groups.setdefault((item.old_path or item.path, item.hunk_id, "delete"), []).append(item)
+        elif item.kind == "add":
+            groups.setdefault((item.path, item.hunk_id, "add"), []).append(item)
+        else:
+            groups.setdefault((item.old_path or item.path, item.hunk_id, "delete"), []).append(item)
+            groups.setdefault((item.path, item.hunk_id, "add"), []).append(item)
 
     masked: dict[tuple[DiffLine, str], str] = {}
-    for (path, _), group in groups.items():
+    for (path, _, side), group in groups.items():
         suffix = PurePosixPath(path.lower()).suffix
         is_python = suffix == ".py"
         is_ruby = suffix == ".rb"
@@ -390,7 +396,7 @@ def _mask_multiline_literals(
         else:
             delimiters = ()
 
-        for side in ("delete", "add"):
+        for side in (side,):
             active: str | None = None
             active_verbatim = False
             php_heredoc_label: str | None = None
