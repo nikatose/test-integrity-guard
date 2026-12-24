@@ -1,0 +1,8 @@
+diff --git a/tsdb/db_test.go b/tsdb/db_test.go
+--- a/tsdb/db_test.go
++++ b/tsdb/db_test.go
+@@ -3122,0 +3124,4 @@ func TestNoPanicOnTSDBOpenError(t *testing.T) {
++func TestQuerier_ShouldNotPanicIfHeadChunkIsTruncatedWhileReadingQueriedChunks(t *testing.T) {
++	t.Skip("TODO: investigate why process crash in CI")
++}
++
