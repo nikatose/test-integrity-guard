@@ -1,0 +1,12 @@
+diff --git a/e2e/__tests__/toMatchSnapshot.test.ts b/e2e/__tests__/toMatchSnapshot.test.ts
+--- a/e2e/__tests__/toMatchSnapshot.test.ts
++++ b/e2e/__tests__/toMatchSnapshot.test.ts
+@@ -87,7 +87,7 @@ test('error thrown before snapshot', () => {
+       [filename]: template(['false', '{a: "original"}']),
+     });
+     const {stderr, exitCode} = runJest(DIR, ['-w=1', '--ci=false', filename]);
+-    expect(stderr).not.toMatch('1 obsolete snapshot found');
++    expect(stderr).toMatch('Snapshots:   0 total');
+     expect(exitCode).toBe(1);
+   }
+ });
