@@ -1,0 +1,91 @@
+diff --git a/pandas/tests/extension/base/ops.py b/pandas/tests/extension/base/ops.py
+index 0000000..0000000 100644
+--- a/pandas/tests/extension/base/ops.py
++++ b/pandas/tests/extension/base/ops.py
+@@ -134,12 +130,6 @@ class BaseArithmeticOpsTests(BaseOpsUtil):
+     series_array_exc: type[Exception] | None = TypeError
+     divmod_exc: type[Exception] | None = TypeError
+ 
+-    @pytest.mark.xfail(
+-        using_string_dtype() and not HAS_PYARROW,
+-        reason="TODO(infer_string)",
+-        strict=False,
+-    )
+     def test_arith_series_with_scalar(self, data, all_arithmetic_operators):
+         # series & scalar
+         if all_arithmetic_operators == "__rmod__" and is_string_dtype(data.dtype):
+             return
+-    @pytest.mark.xfail(
+-        using_string_dtype() and not HAS_PYARROW,
+-        reason="TODO(infer_string)",
+-        strict=False,
+-    )
+     def test_arith_frame_with_scalar(self, data, all_arithmetic_operators):
+         # frame & scalar
+         if all_arithmetic_operators == "__rmod__" and is_string_dtype(data.dtype):
+             return
+-    @pytest.mark.xfail(
+-        using_string_dtype() and not HAS_PYARROW,
+-        reason="TODO(infer_string)",
+-        strict=False,
+-    )
+     def test_arith_series_with_array(self, data, all_arithmetic_operators):
+         # ndarray & other series
+         op_name = all_arithmetic_operators
+         ser = pd.Series(data)
+-    @pytest.mark.xfail(
+-        using_string_dtype() and not HAS_PYARROW,
+-        reason="TODO(infer_string)",
+-        strict=False,
+-    )
+     def test_divmod(self, data):
+         ser = pd.Series(data)
+         self._check_divmod_op(ser, divmod, 1)
+diff --git a/pandas/tests/extension/test_categorical.py b/pandas/tests/extension/test_categorical.py
+index 0000000..0000000 100644
+--- a/pandas/tests/extension/test_categorical.py
++++ b/pandas/tests/extension/test_categorical.py
+@@ -140,7 +140,6 @@ def test_map(self, data, na_action):
+         result = data.map(lambda x: x, na_action=na_action)
+         tm.assert_extension_array_equal(result, data)
+ 
+-    @pytest.mark.xfail(using_string_dtype(), reason="TODO(infer_string)", strict=False)
+     def test_arith_frame_with_scalar(self, data, all_arithmetic_operators, request):
+         # frame & scalar
+         op_name = all_arithmetic_operators
+-    @pytest.mark.xfail(using_string_dtype(), reason="TODO(infer_string)", strict=False)
+     def test_arith_series_with_scalar(self, data, all_arithmetic_operators, request):
+         op_name = all_arithmetic_operators
+diff --git a/pandas/tests/extension/test_numpy.py b/pandas/tests/extension/test_numpy.py
+index 0000000..0000000 100644
+--- a/pandas/tests/extension/test_numpy.py
++++ b/pandas/tests/extension/test_numpy.py
+@@ -257,15 +255,13 @@ class TestNumpy:
+     frame_scalar_exc = None
+     series_array_exc = None
+ 
+-    @pytest.mark.xfail(using_string_dtype(), reason="TODO(infer_string)", strict=False)
+     def test_divmod(self, data):
+         divmod_exc = None
+         if data.dtype.kind == "O":
+             divmod_exc = TypeError
+         self.divmod_exc = divmod_exc
+         super().test_divmod(data)
+ 
+-    @pytest.mark.xfail(using_string_dtype(), reason="TODO(infer_string)", strict=False)
+     def test_divmod_series_array(self, data):
+         ser = pd.Series(data)
+         exc = None
+             self.divmod_exc = exc
+-    @pytest.mark.xfail(using_string_dtype(), reason="TODO(infer_string)", strict=False)
+     def test_arith_series_with_scalar(self, data, all_arithmetic_operators, request):
+         opname = all_arithmetic_operators
+         series_scalar_exc = None
+-    @pytest.mark.xfail(using_string_dtype(), reason="TODO(infer_string)", strict=False)
+     def test_arith_series_with_array(self, data, all_arithmetic_operators):
+         opname = all_arithmetic_operators
+         series_array_exc = None
+-    @pytest.mark.xfail(using_string_dtype(), reason="TODO(infer_string)", strict=False)
+     def test_arith_frame_with_scalar(self, data, all_arithmetic_operators, request):
+         opname = all_arithmetic_operators
+         frame_scalar_exc = None
