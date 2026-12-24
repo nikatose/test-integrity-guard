@@ -65,7 +65,7 @@ each manifest entry records its source and the nature of the reduction. The expa
 real-world expected-failure additions, including a parameter-level `pytest.param(..., marks=...)` case
 that tests whether TIG005 recognizes nested xfail markers.
 
-The corpus is still small and heavily weighted toward clean examples. It must not be used to
+The corpus is still small and real-world coverage is concentrated in Python/pytest. It must not be used to
 claim production precision or recall.
 
 Run from the repository root:
