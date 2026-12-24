@@ -322,6 +322,22 @@ class WeakenedAssertionTests(unittest.TestCase):
         self.assertEqual([item.rule_id for item in findings], ["TIG004"])
         self.assertEqual(findings[0].line, 2)
 
+    def test_multiline_assertion_with_python_floor_division_is_paired(self):
+        diff = (
+            "diff --git a/tests/test_balance.py b/tests/test_balance.py\\n"
+            "--- a/tests/test_balance.py\\n"
+            "+++ b/tests/test_balance.py\\n"
+            "@@ -1,5 +1,5 @@\\n"
+            " assert (\\n"
+            "     value // factory(\\n"
+            "         [1, 2]\\n"
+            "-    ) > 0\\n"
+            "+    ) >= 0\\n"
+            " )\\n"
+        )
+        findings = analyze_diff(parse_unified_diff(diff))
+        self.assertEqual([item.rule_id for item in findings], ["TIG004"])
+
     def test_assertions_in_separate_hunks_are_not_paired(self):
         diff = (
             "diff --git a/tests/test_balance.py b/tests/test_balance.py\n"
