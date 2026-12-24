@@ -1,0 +1,23 @@
+diff --git a/numpy/random/tests/test_direct.py b/numpy/random/tests/test_direct.py
+index 0000000..0000000 100644
+--- a/numpy/random/tests/test_direct.py
++++ b/numpy/random/tests/test_direct.py
+@@ -185,0 +186,18 @@
++@pytest.mark.skipif(IS_WASM, reason="no threading support in wasm")
++@pytest.mark.thread_unsafe(reason="test is already explicitly multi-threaded")
++def test_parallel_seedsequence_spawn():
++    num_threads = 4
++    num_children = 500
++    ss = np.random.SeedSequence(100)
++    results = [None] * num_threads
++
++    def func(i, barrier):
++        barrier.wait()
++        results[i] = ss.spawn(num_children)
++
++    run_threaded(func, num_threads, pass_count=True, pass_barrier=True)
++
++    total = num_threads * num_children
++    keys = sorted(c.spawn_key for children in results for c in children)
++    assert keys == [(i,) for i in range(total)]
++    assert ss.n_children_spawned == total
