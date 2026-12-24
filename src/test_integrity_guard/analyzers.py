@@ -13,13 +13,16 @@ _TEST_DEFINITION = re.compile(
     r"^\s*(?:(?:async\s+)?def\s+test_[A-Za-z0-9_]*\b|(?:async\s+)?def\s+test[A-Z][A-Za-z0-9_]*\b|"
     r"class\s+Test[A-Za-z0-9_]*\b|"
     r"func\s+Test[A-Z][A-Za-z0-9_]*\s*\(|"
-    r"(?:it|specify|test|describe|context|suite)(?:\.(?:only|skip))?\s*\(|"
-    r"""(?:it|specify|describe|context)\s+['"]""" + r"|"
     r"#\[\s*(?:(?:tokio)::)?test\s*\]|"
     r"fn\s+test_[A-Za-z0-9_]*\s*\(|"
     r"\[\s*(?:Fact|Theory|Test|TestCase|TestMethod)\s*\]|"
     r"@\s*(?:Test|ParameterizedTest|RepeatedTest|TestFactory|TestTemplate|Nested)\b)"
 )
+_DSL_TEST_DEFINITION = re.compile(
+    r"""^\s*(?:(?:it|specify|test|describe|context|suite)(?:\.(?:only|skip))?\s*\(|"""
+    r"""(?:it|specify|describe|context)\s+['"])"""
+)
+_JS_TEST_EXTENSIONS = {".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".mts", ".cts"}
 _JAVA_JUNIT3_TEST_DEFINITION = re.compile(
     r"^\s*public\s+void\s+test[A-Z][A-Za-z0-9_]*\s*\("
 )
@@ -700,7 +703,13 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
 
     for item in changed:
         if item.kind == "delete" and (
-            _TEST_DEFINITION.search(definition_text(item))
+            (
+                _TEST_DEFINITION.search(definition_text(item))
+                or (
+                    PurePosixPath(item.path.lower()).suffix in _JS_TEST_EXTENSIONS | {".rb"}
+                    and _DSL_TEST_DEFINITION.search(definition_text(item))
+                )
+            )
             or _PHP_TEST_DEFINITION.search(definition_text(item))
             or (
                 PurePosixPath(item.path.lower()).suffix == ".java"
