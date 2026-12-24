@@ -1135,3 +1135,6 @@ class AnalyzeDiffTests(unittest.TestCase):
         self.assertEqual([item.rule_id for item in findings], ["TIG001"])
         self.assertEqual(findings[0].evidence, "#[Test]")
 
+
+if __name__ == "__main__":
+    unittest.main()
