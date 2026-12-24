@@ -681,7 +681,27 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
     deleted = [item for item in changed if item.kind == "delete"]
     added = [item for item in changed if item.kind == "add"]
     context = [item for item in changed if item.kind == "context"]
-    weakened = find_weakened_assertions(deleted, added, context)
+    # Assertion pairing must not inspect source-looking text inside multiline
+    # strings, templates, or block comments; those lines are masked for the
+    # individual TIG rules below as well.
+    assertion_deleted = [
+        item for item in deleted
+        if multiline_masks.get((item, "delete"), item.content).strip()
+    ]
+    assertion_added = [
+        item for item in added
+        if multiline_masks.get((item, "add"), item.content).strip()
+    ]
+    assertion_context = [
+        item for item in context
+        if (
+            multiline_masks.get((item, "delete"), item.content).strip()
+            or multiline_masks.get((item, "add"), item.content).strip()
+        )
+    ]
+    weakened = find_weakened_assertions(
+        assertion_deleted, assertion_added, assertion_context
+    )
     weakened_old = {old for old, _, _ in weakened}
     preserved_exception_assertions = _preserved_exception_assertions(deleted, added)
     multiline_pytestmark_skip_lines: set[DiffLine] = set()
