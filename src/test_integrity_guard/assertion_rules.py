@@ -63,11 +63,55 @@ _KOTLIN_THROWS = re.compile(
 )
 
 
+def _generic_type_argument_close(arguments: str, start: int) -> int | None:
+    """Return the matching '>' for a likely generic argument list."""
+    if start == 0 or start + 1 >= len(arguments):
+        return None
+    if arguments[start - 1].isspace() or arguments[start + 1].isspace():
+        return None
+    if not (arguments[start - 1].isalnum() or arguments[start - 1] in "_$.)]>"):
+        return None
+    if not (arguments[start + 1].isalnum() or arguments[start + 1] in "_$?@"):
+        return None
+
+    depth = 1
+    quote: str | None = None
+    escaped = False
+    for index in range(start + 1, len(arguments)):
+        char = arguments[index]
+        if quote is not None:
+            if escaped:
+                escaped = False
+            elif char == "\\\\":
+                escaped = True
+            elif char == quote:
+                quote = None
+            continue
+        if char in {"'", '"'}:
+            quote = char
+        elif char == "<":
+            depth += 1
+        elif char == ">":
+            depth -= 1
+            if depth == 0:
+                following = index + 1
+                while following < len(arguments) and arguments[following].isspace():
+                    following += 1
+                if following == len(arguments) or arguments[following] in "([.,:)]}":
+                    return index
+                return None
+        elif char in ";=|&":
+            return None
+    return None
+
+
 def _split_call_arguments(arguments: str) -> list[str]:
-    """Split a Java/Kotlin call's arguments at top-level commas."""
+    """Split call arguments at top-level commas, including generic type lists."""
     parts: list[str] = []
     start = 0
     depth = 0
+    angle_depth = 0
+    generic_closers: set[int] = set()
     quote: str | None = None
     escaped = False
 
@@ -75,18 +119,23 @@ def _split_call_arguments(arguments: str) -> list[str]:
         if quote is not None:
             if escaped:
                 escaped = False
-            elif char == "\\":
+            elif char == "\\\\":
                 escaped = True
             elif char == quote:
                 quote = None
             continue
         if char in {"'", '"'}:
             quote = char
+        elif char == "<" and _generic_type_argument_close(arguments, index) is not None:
+            angle_depth += 1
+            generic_closers.add(_generic_type_argument_close(arguments, index))
+        elif char == ">" and angle_depth and index in generic_closers:
+            angle_depth -= 1
         elif char in "([{":
             depth += 1
         elif char in ")]}":
             depth -= 1
-        elif char == "," and depth == 0:
+        elif char == "," and depth == 0 and angle_depth == 0:
             parts.append(arguments[start:index].strip())
             start = index + 1
 
