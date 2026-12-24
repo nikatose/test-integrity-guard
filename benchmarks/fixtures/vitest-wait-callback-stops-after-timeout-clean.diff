@@ -1,0 +1,59 @@
+diff --git a/test/core/test/wait.test.ts b/test/core/test/wait.test.ts
+--- a/test/core/test/wait.test.ts
++++ b/test/core/test/wait.test.ts
+@@ -99,6 +99,28 @@ describe('waitFor', () => {
+ 
+     vi.useRealTimers()
+   })
++
++  test('callback stops running after timeout', async () => {
++    vi.useFakeTimers()
++    let timedOut = false
++    let callbackRanAfterTimeout = false
++    try {
++      await vi.waitFor(() => {
++        callbackRanAfterTimeout = timedOut
++        throw new Error('waitFor error')
++      }, {
++        interval: 100,
++        timeout: 200,
++      })
++    }
++    catch (error) {
++      timedOut = true
++    }
++    await vi.advanceTimersByTimeAsync(100)
++    expect(timedOut).toBe(true)
++    expect(callbackRanAfterTimeout).toBe(false)
++    vi.useRealTimers()
++  })
+ })
+ 
+ describe('waitUntil', () => {
+@@ -180,4 +202,26 @@ describe('waitUntil', () => {
+ 
+     vi.useRealTimers()
+   })
++
++  test('callback stops running after timeout', async () => {
++    vi.useFakeTimers()
++    let timedOut = false
++    let callbackRanAfterTimeout = false
++    try {
++      await vi.waitUntil(() => {
++        callbackRanAfterTimeout = timedOut
++        return false
++      }, {
++        interval: 100,
++        timeout: 200,
++      })
++    }
++    catch (error) {
++      timedOut = true
++    }
++    await vi.advanceTimersByTimeAsync(100)
++    expect(timedOut).toBe(true)
++    expect(callbackRanAfterTimeout).toBe(false)
++    vi.useRealTimers()
++  })
+ })
