@@ -1,0 +1,5 @@
+diff --git a/src/payment.test.js b/src/payment.test.js
+--- a/src/payment.test.js
++++ b/src/payment.test.js
+@@ -0,0 +1 @@
++const docs = "Use test.only() to focus a test";

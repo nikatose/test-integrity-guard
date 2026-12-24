@@ -55,3 +55,24 @@ publish per-rule precision and recall, case counts, and the corpus composition b
 
 The first benchmark run is a baseline, not a release gate. Do not claim a precision target
 until the corpus is large and diverse enough to support it.
+
+## Initial smoke corpus
+
+The first corpus is deliberately small and must not be used to claim production precision
+or recall. It contains 17 cases: 14 synthetic positive/negative pairs covering TIG001–TIG007,
+one synthetic exception-type mismatch boundary case, and two reduced real-world Requests
+examples with public provenance.
+
+The real-world diffs are reduced and rewritten examples based on public Requests project
+changes; they are not verbatim upstream patches. Synthetic cases are explicitly labeled
+and must not be presented as evidence from external repositories.
+
+Run from the repository root:
+
+```bash
+python benchmarks/run.py
+python benchmarks/run.py --json
+```
+
+The next data-collection pass should add independently reviewed examples across frameworks
+and languages until the corpus reaches roughly 100–150 cases.
