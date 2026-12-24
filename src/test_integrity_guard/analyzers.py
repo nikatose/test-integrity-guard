@@ -705,9 +705,9 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
         if item.kind == "delete" and (
             (
                 _TEST_DEFINITION.search(definition_text(item))
-                and (
-                    not _DSL_TEST_DEFINITION.search(definition_text(item))
-                    or PurePosixPath(item.path.lower()).suffix in _JS_TEST_EXTENSIONS | {".rb"}
+                or (
+                    PurePosixPath(item.path.lower()).suffix in _JS_TEST_EXTENSIONS | {".rb"}
+                    and _DSL_TEST_DEFINITION.search(definition_text(item))
                 )
             )
             or _PHP_TEST_DEFINITION.search(definition_text(item))
