@@ -44,6 +44,8 @@ def parse_unified_diff(source: str | Iterable[str]) -> list[DiffLine]:
     """
     lines: Iterator[str] = iter(source.splitlines() if isinstance(source, str) else source)
     current_path: str | None = None
+    current_old_path: str | None = None
+    current_new_path: str | None = None
     old_line: int | None = None
     new_line: int | None = None
     hunk_id: int | None = None
@@ -56,7 +58,9 @@ def parse_unified_diff(source: str | Iterable[str]) -> list[DiffLine]:
 
         if line.startswith("diff --git "):
             match = _DIFF_HEADER_RE.match(line)
-            current_path = _decode_path(match.group(2), "b/") if match else None
+            current_old_path = _decode_path(match.group(1), "a/") if match else None
+            current_new_path = _decode_path(match.group(2), "b/") if match else None
+            current_path = current_new_path or current_old_path
             old_line = new_line = hunk_id = None
             old_remaining = new_remaining = 0
             next_hunk_id = 0
@@ -64,13 +68,24 @@ def parse_unified_diff(source: str | Iterable[str]) -> list[DiffLine]:
 
         if line.startswith("+++ ") and old_line is None:
             candidate = line[4:].split("\t", 1)[0].strip()
-            if candidate != "/dev/null":
+            if candidate == "/dev/null":
+                current_new_path = None
+            else:
                 decoded = _decode_path(candidate, "b/")
                 if decoded is not None:
-                    current_path = decoded
+                    current_new_path = decoded
+            current_path = current_new_path or current_old_path
             continue
 
         if line.startswith("--- ") and old_line is None:
+            candidate = line[4:].split("\t", 1)[0].strip()
+            if candidate == "/dev/null":
+                current_old_path = None
+            else:
+                decoded = _decode_path(candidate, "a/")
+                if decoded is not None:
+                    current_old_path = decoded
+            current_path = current_new_path or current_old_path
             continue
 
         hunk = _HUNK_RE.match(line)
@@ -103,7 +118,7 @@ def parse_unified_diff(source: str | Iterable[str]) -> list[DiffLine]:
                 old_remaining = new_remaining = 0
                 continue
             parsed.append(
-                DiffLine(current_path, "add", line[1:], new_line=new_line, hunk_id=hunk_id)
+                DiffLine(current_path, "add", line[1:], new_line=new_line, hunk_id=hunk_id, old_path=current_old_path)
             )
             new_line += 1
             new_remaining -= 1
@@ -113,7 +128,7 @@ def parse_unified_diff(source: str | Iterable[str]) -> list[DiffLine]:
                 old_remaining = new_remaining = 0
                 continue
             parsed.append(
-                DiffLine(current_path, "delete", line[1:], old_line=old_line, hunk_id=hunk_id)
+                DiffLine(current_path, "delete", line[1:], old_line=old_line, hunk_id=hunk_id, old_path=current_old_path)
             )
             old_line += 1
             old_remaining -= 1
@@ -126,6 +141,7 @@ def parse_unified_diff(source: str | Iterable[str]) -> list[DiffLine]:
                 DiffLine(
                     current_path, "context", line[1:],
                     old_line=old_line, new_line=new_line, hunk_id=hunk_id,
+                    old_path=current_old_path,
                 )
             )
             old_line += 1

@@ -367,12 +367,18 @@ def _mask_multiline_literals(
     lines: list[DiffLine],
 ) -> dict[tuple[DiffLine, str], str]:
     """Mask multiline Python strings and JavaScript template literals per diff side."""
-    groups: dict[tuple[str, int | None], list[DiffLine]] = {}
+    groups: dict[tuple[str, int | None, str], list[DiffLine]] = {}
     for item in lines:
-        groups.setdefault((item.path, item.hunk_id), []).append(item)
+        if item.kind == "delete":
+            groups.setdefault((item.old_path or item.path, item.hunk_id, "delete"), []).append(item)
+        elif item.kind == "add":
+            groups.setdefault((item.path, item.hunk_id, "add"), []).append(item)
+        else:
+            groups.setdefault((item.old_path or item.path, item.hunk_id, "delete"), []).append(item)
+            groups.setdefault((item.path, item.hunk_id, "add"), []).append(item)
 
     masked: dict[tuple[DiffLine, str], str] = {}
-    for (path, _), group in groups.items():
+    for (path, _, side), group in groups.items():
         suffix = PurePosixPath(path.lower()).suffix
         is_python = suffix == ".py"
         is_ruby = suffix == ".rb"
@@ -390,7 +396,7 @@ def _mask_multiline_literals(
         else:
             delimiters = ()
 
-        for side in ("delete", "add"):
+        for side in (side,):
             active: str | None = None
             active_verbatim = False
             php_heredoc_label: str | None = None
@@ -657,15 +663,20 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
     all_lines = list(lines)
     multiline_masks = _mask_multiline_literals(all_lines)
 
+    def source_path(item: DiffLine) -> str:
+        if item.kind == "delete" and item.old_path is not None:
+            return item.old_path
+        return item.path
+
     def definition_text(item: DiffLine) -> str:
         return multiline_masks.get((item, item.kind), item.content)
 
     def signal_text(item: DiffLine) -> str:
-        return _without_quoted_strings(definition_text(item), item.path)
+        return _without_quoted_strings(definition_text(item), source_path(item))
 
     changed = [
         item for item in all_lines
-        if _is_test_path(item.path) and not _is_comment_line(item.path, item.content)
+        if _is_test_path(source_path(item)) and not _is_comment_line(source_path(item), item.content)
     ]
     deleted = [item for item in changed if item.kind == "delete"]
     added = [item for item in changed if item.kind == "add"]
@@ -728,7 +739,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                 Finding(
                     rule_id="TIG001",
                     severity="warning",
-                    path=item.path,
+                    path=source_path(item),
                     line=item.old_line,
                     message="A test function or test class was removed.",
                     evidence=item.content.strip(),
@@ -742,7 +753,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                 Finding(
                     rule_id="TIG007",
                     severity="warning",
-                    path=item.path,
+                    path=source_path(item),
                     line=item.old_line,
                     message="A parameterized test case or data-source marker was removed.",
                     evidence=item.content.strip(),
@@ -773,7 +784,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                 Finding(
                     rule_id="TIG002",
                     severity="warning",
-                    path=item.path,
+                    path=source_path(item),
                     line=item.old_line,
                     message="An assertion or expected-exception check was removed.",
                     evidence=item.content.strip(),
@@ -784,7 +795,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                 Finding(
                     rule_id="TIG003",
                     severity="warning",
-                    path=item.path,
+                    path=source_path(item),
                     line=item.new_line,
                     message="A test-skip marker or skip call was introduced.",
                     evidence=item.content.strip(),
@@ -799,7 +810,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                 Finding(
                     rule_id="TIG003",
                     severity="warning",
-                    path=item.path,
+                    path=source_path(item),
                     line=item.new_line,
                     message="A Ruby Minitest skip call was introduced.",
                     evidence=item.content.strip(),
@@ -810,7 +821,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                 Finding(
                     rule_id="TIG005",
                     severity="warning",
-                    path=item.path,
+                    path=source_path(item),
                     line=item.new_line,
                     message="A test was marked as an expected failure.",
                     evidence=item.content.strip(),
@@ -821,7 +832,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                 Finding(
                     rule_id="TIG006",
                     severity="warning",
-                    path=item.path,
+                    path=source_path(item),
                     line=item.new_line,
                     message="A focused-test modifier was introduced; other tests may be excluded from the run.",
                     evidence=item.content.strip(),

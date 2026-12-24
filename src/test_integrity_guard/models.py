@@ -14,6 +14,7 @@ class DiffLine:
     old_line: int | None = None
     new_line: int | None = None
     hunk_id: int | None = None
+    old_path: str | None = None
 
 
 @dataclass(frozen=True)

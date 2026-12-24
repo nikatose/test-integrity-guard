@@ -153,6 +153,7 @@ rename to tests/test_new.py
         parsed = parse_unified_diff(diff)
         self.assertEqual(len(parsed), 1)
         self.assertEqual(parsed[0].path, "tests/test_new.py")
+        self.assertEqual(parsed[0].old_path, "tests/test_old.py")
 
     def test_resets_hunk_ids_for_each_file(self):
         diff = """diff --git a/tests/test_a.py b/tests/test_a.py
