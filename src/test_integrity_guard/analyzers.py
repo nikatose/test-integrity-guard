@@ -680,7 +680,8 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
     ]
     deleted = [item for item in changed if item.kind == "delete"]
     added = [item for item in changed if item.kind == "add"]
-    weakened = find_weakened_assertions(deleted, added)
+    context = [item for item in changed if item.kind == "context"]
+    weakened = find_weakened_assertions(deleted, added, context)
     weakened_old = {old for old, _, _ in weakened}
     preserved_exception_assertions = _preserved_exception_assertions(deleted, added)
     multiline_pytestmark_skip_lines: set[DiffLine] = set()
