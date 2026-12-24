@@ -1,0 +1,10 @@
+diff --git a/tests/test_lowlevel.py b/tests/test_lowlevel.py
+--- a/tests/test_lowlevel.py
++++ b/tests/test_lowlevel.py
+@@ -0,0 +1,6 @@
++def test_digestauth_401_count_reset_on_redirect():
++    response = requests.get(url, auth=requests.auth.HTTPDigestAuth("user", "pass"))
++    assert response.status_code == 200
++    assert "Authorization" in response.request.headers
++    assert response.history[0].status_code == 302
++    assert response.request.headers["Authorization"].startswith("Digest ")

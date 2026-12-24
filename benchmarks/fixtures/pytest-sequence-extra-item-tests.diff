@@ -1,0 +1,9 @@
+diff --git a/testing/test_assertion.py b/testing/test_assertion.py
+--- a/testing/test_assertion.py
++++ b/testing/test_assertion.py
+@@ -0,0 +1,5 @@
++def test_sequence_extra_item_message():
++    lines = callequal([1, 2, 3], [1, 2, 0, 3], verbose=1)
++    assert lines is not None
++    assert "Right contains one more item: 0" in lines
++    assert "At index 2 diff: 3 != 0" in lines
