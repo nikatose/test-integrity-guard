@@ -1,0 +1,23 @@
+diff --git a/scipy/signal/tests/test_signaltools.py b/scipy/signal/tests/test_signaltools.py
+index 0000000..0000000 100644
+--- a/scipy/signal/tests/test_signaltools.py
++++ b/scipy/signal/tests/test_signaltools.py
+@@ -2335,8 +2335,7 @@ class TestLinearFilterComplexExtended(_TestLinearFilter):
+     dtype = np.dtype('G')
+ 
+ 
+-@make_xp_test_case(lfilter)
+-def test_lfilter_bad_object(xp):
++def test_lfilter_bad_object():  # array-like is np-only
+     # lfilter: object arrays with non-numeric objects raise TypeError.
+     # Regression test for ticket #1452.
+     if hasattr(sys, 'abiflags') and 'd' in sys.abiflags:
+@@ -2346,22 +2345,23 @@ def test_lfilter_bad_object(xp):
+     assert_raises(TypeError, lfilter, [None], [1.0], [1.0, 2.0, 3.0])
+ 
+ 
+-@make_xp_test_case(lfilter)
+-def test_lfilter_notimplemented_input(xp):
++def test_lfilter_notimplemented_input():  # array-like input is np-only
+     # Should not crash, gh-7991
+     assert_raises(NotImplementedError, lfilter, [2,3], [4,5], [1,2,3,4,5])
