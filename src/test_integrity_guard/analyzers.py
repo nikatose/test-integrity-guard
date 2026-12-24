@@ -16,6 +16,7 @@ from .python_rules import (
     early_returns,
     loosened_tolerance_assignments,
     messages_moved_to_match,
+    preserved_pytest_raises_contexts,
     redefined_tests,
     relaxed_xfail,
     stricter_assertions,
@@ -832,6 +833,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
     kept = _unchanged_apart_from_name_or_message(deleted, added)
     kept |= redefined_tests(deleted, added)
     kept |= messages_moved_to_match(deleted, added)
+    kept |= preserved_pytest_raises_contexts(deleted, added)
     kept |= stricter_assertions(deleted, added)
     kept |= _preserved_javascript_assertions(deleted, added)
     loosened, same_checks = compare_assertion_calls(deleted, added)

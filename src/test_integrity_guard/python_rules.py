@@ -281,6 +281,31 @@ def messages_moved_to_match(deleted: list[DiffLine], added: list[DiffLine]) -> s
     return kept
 
 
+def preserved_pytest_raises_contexts(
+    deleted: list[DiffLine], added: list[DiffLine]
+) -> set[DiffLine]:
+    """Preserve an exception assertion when its message check moves into match=."""
+    old_pattern = re.compile(
+        r"^\s*with\s+pytest\.raises\(\s*([A-Za-z_][A-Za-z0-9_.]*)\s*\)"
+    )
+    new_pattern = re.compile(
+        r"^\s*with\s+pytest\.raises\(\s*([A-Za-z_][A-Za-z0-9_.]*)\s*,\s*match\s*="
+    )
+    kept: set[DiffLine] = set()
+    for old in deleted:
+        before = old_pattern.match(old.content)
+        if before is None:
+            continue
+        if any(
+            item.path == old.path
+            and (after := new_pattern.match(item.content))
+            and after.group(1) == before.group(1)
+            for item in added
+        ):
+            kept.add(old)
+    return kept
+
+
 def relaxed_xfail(lines: list[DiffLine]) -> list[Finding]:
     """`strict=False` added inside an existing xfail marker."""
     markers = {_hunk(i) for i in lines if i.kind == "context" and "mark.xfail(" in i.content}

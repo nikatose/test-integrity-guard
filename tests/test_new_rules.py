@@ -122,6 +122,15 @@ class NewRuleTests(unittest.TestCase):
             [],
         )
 
+    def test_pytest_raises_message_refactor_preserves_exception_check(self):
+        self.assertEqual(
+            rules("-    with pytest.raises(ValueError) as excinfo:",
+                  "+    with pytest.raises(ValueError, match='.*must be absolute'):",
+                  "         flask.Flask(__name__, instance_path='instance')",
+                  "-    assert 'must be absolute' in str(excinfo.value)"),
+            [],
+        )
+
     def test_javascript_matcher_replacement_is_not_removed(self):
         self.assertEqual(
             rules("-    expect(stderr).not.toMatch('old')",
