@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from pathlib import PurePosixPath
 
 from .models import DiffLine
 
@@ -385,8 +386,21 @@ def _delimiter_balance(
     escaped: bool = False,
     block_comment_depth: int = 0,
     nested_block_comments: bool = False,
+    path: str = "",
 ) -> tuple[int, str | None, bool, int]:
-    """Count delimiters outside strings and comments, preserving multiline state."""
+    """Count delimiters outside strings and language-appropriate comments."""
+    suffix = PurePosixPath(path.lower()).suffix
+    if suffix in {".py", ".rb", ".sh", ".yml", ".yaml"}:
+        line_comment_markers = ("#",)
+    elif suffix == ".php":
+        line_comment_markers = ("//", "#")
+    elif suffix in {
+        ".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".mts", ".cts",
+        ".go", ".rs", ".java", ".kt", ".cs",
+    }:
+        line_comment_markers = ("//",)
+    else:
+        line_comment_markers = ()
     balance = 0
     index = 0
     while index < len(content):
@@ -421,7 +435,7 @@ def _delimiter_balance(
             index += 2
         elif char in {"'", '"', chr(96)}:
             quote = char
-        elif content.startswith("//", index) or char == "#":
+        elif any(content.startswith(marker, index) for marker in line_comment_markers):
             break
         elif char in "([{":
             balance += 1
@@ -449,8 +463,13 @@ def _logical_statements(
             first = group[index]
             parts = [first.content.strip()]
             nested_block_comments = first.path.lower().endswith(".rs")
+            statement_path = (
+                first.old_path if side == "old" and first.old_path else first.path
+            )
             balance, quote, escaped, block_comment_depth = _delimiter_balance(
-                first.content, nested_block_comments=nested_block_comments
+                first.content,
+                nested_block_comments=nested_block_comments,
+                path=statement_path,
             )
             end = index
             previous_line = first.old_line if side == "old" else first.new_line
@@ -464,6 +483,7 @@ def _logical_statements(
                 delta, quote, escaped, block_comment_depth = _delimiter_balance(
                     following.content, quote, escaped, block_comment_depth,
                     nested_block_comments=nested_block_comments,
+                    path=statement_path,
                 )
                 balance += delta
                 previous_line = following_line
