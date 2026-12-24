@@ -1,7 +1,7 @@
 import unittest
 
 from test_integrity_guard.analyzers import analyze_diff
-from test_integrity_guard.assertion_rules import _weakening
+from test_integrity_guard.assertion_rules import _split_call_arguments, _weakening
 from test_integrity_guard.diff_parser import parse_unified_diff
 
 
