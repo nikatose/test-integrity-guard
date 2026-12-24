@@ -33,7 +33,7 @@ _DOTNET_TEST_CLASS_DEFINITION = re.compile(
 _PHP_TEST_DEFINITION = re.compile(
     r"^\s*(?:public\s+)?function\s+test[A-Za-z0-9_]*\s*\("
 )
-_PHP_TEST_ATTRIBUTE = re.compile(r"^\s*#\[\s*Test\s*\]")
+_PHP_TEST_ATTRIBUTE = re.compile(r"^\s*#\[\s*(?:\\?PHPUnit\\Framework\\Attributes\\)?Test\s*\]")
 _RUBY_TEST_DEFINITION = re.compile(r"^\s*def\s+test_[A-Za-z0-9_]*\b")
 
 _RUBY_ASSERTION = re.compile(r"\b(?:assert|refute)_[A-Za-z_][A-Za-z0-9_]*(?=\s|\()")
@@ -86,7 +86,7 @@ _PARAMETERIZED_CASE = re.compile(
     r"\bself\.subTest\s*\(|"
     r"\[\s*(?:InlineData|MemberData|ClassData|TestCase|TestCaseSource|DataRow|DynamicData)\s*\("
 )
-_PHP_DATA_PROVIDER = re.compile(r"^\s*#\[\s*DataProvider(?:External)?\s*\(")
+_PHP_DATA_PROVIDER = re.compile(r"^\s*#\[\s*(?:\\?PHPUnit\\Framework\\Attributes\\)?DataProvider(?:External)?\s*\(")
 _XFAIL = re.compile(
     r"@pytest\.mark\.xfail\b|\bpytest\.xfail\s*\(|"
     r"@unittest\.expectedFailure\b|\b(?:test|it)\.failing\s*\("
