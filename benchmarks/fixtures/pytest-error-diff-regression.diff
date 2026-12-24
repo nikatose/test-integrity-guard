@@ -1,0 +1,9 @@
+diff --git a/testing/test_error_diffs.py b/testing/test_error_diffs.py
+--- a/testing/test_error_diffs.py
++++ b/testing/test_error_diffs.py
+@@ -0,0 +1,5 @@
++def test_inserted_sequence_item_output():
++    expected = "Right contains one more item: 0"
++    actual = render_assertion_diff([1, 2, 3], [1, 2, 0, 3])
++    assert expected in actual
++    assert "At index 2 diff: 3 != 0" in actual

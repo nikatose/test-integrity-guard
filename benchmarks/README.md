@@ -56,14 +56,15 @@ publish per-rule precision and recall, case counts, and the corpus composition b
 The first benchmark run is a baseline, not a release gate. Do not claim a precision target
 until the corpus is large and diverse enough to support it.
 
-## Initial smoke corpus
+## Current corpus
 
-The corpus currently contains 31 cases: 29 synthetic examples and two reduced real-world
-Requests examples. Synthetic examples include Go, Rust, Java/JUnit 5, TypeScript/Jest,
-Python/unittest, and the original Python/pytest cases. The added cases deliberately pair
-rule-positive changes with clean near-neighbors to probe obvious false-positive boundaries.
+The corpus contains 37 cases: 29 synthetic examples and eight reduced real-world fixtures.
+The synthetic set spans Go, Rust, Java/JUnit 5, TypeScript/Jest, Python/unittest, and Python/pytest.
+Real-world fixtures are reduced test-only changes from public Flask, pytest, and Requests PRs;
+each manifest entry records its source and the nature of the reduction.
 
-This remains a smoke corpus and must not be used to claim production precision or recall.
+The corpus is still small and heavily weighted toward clean examples. It must not be used to
+claim production precision or recall.
 
 Run from the repository root:
 
@@ -73,4 +74,4 @@ python benchmarks/run.py --json
 ```
 
 The next data-collection pass should add independently reviewed examples across frameworks
-and languages until the corpus reaches roughly 100–150 cases.
+and include real-world cases that exercise each rule, until the corpus reaches roughly 100–150.

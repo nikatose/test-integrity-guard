@@ -1,0 +1,6 @@
+diff --git a/tests/test_basic.py b/tests/test_basic.py
+--- a/tests/test_basic.py
++++ b/tests/test_basic.py
+@@ -1,2 +1 @@
+-@pytest.mark.skipif(sys.version_info < (3, 6), reason="requires Python >= 3.6")
+ def test_static_folder_with_pathlib_path(app):

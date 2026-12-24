@@ -1,0 +1,9 @@
+diff --git a/tests/test_helpers.py b/tests/test_helpers.py
+--- a/tests/test_helpers.py
++++ b/tests/test_helpers.py
+@@ -0,0 +1,5 @@
++@pytest.mark.parametrize("encoding", ("utf-8", "utf-16-le"))
++def test_open_resource_with_encoding(tmp_path, encoding):
++    (tmp_path / "test").write_text("test", encoding=encoding)
++    with app.open_resource("test", mode="rt", encoding=encoding) as resource:
++        assert resource.read() == "test"

@@ -1,0 +1,11 @@
+diff --git a/tests/test_testing.py b/tests/test_testing.py
+--- a/tests/test_testing.py
++++ b/tests/test_testing.py
+@@ -0,0 +1,7 @@
++def test_session_transaction_ipv6(app):
++    base_url = "http://[::1]:8000/"
++    client = app.test_client()
++    with client.session_transaction(base_url=base_url) as session:
++        session["value"] = 42
++    response = client.get("/", base_url=base_url)
++    assert response.text == "42"
