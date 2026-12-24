@@ -96,6 +96,9 @@ def _split_call_arguments(arguments: str) -> list[str]:
 
 def _weakening(old: str, new: str) -> str | None:
     """Return an explanation only for recognized, semantics-preserving weakenings."""
+    # Parenthesized Python assert expressions are common in multiline diffs.
+    old = re.sub(r"^(\s*assert)\s*\((.*)\)\s*$", r"\1 \2", old, flags=re.DOTALL)
+    new = re.sub(r"^(\s*assert)\s*\((.*)\)\s*$", r"\1 \2", new, flags=re.DOTALL)
     old_truthy = _PY_ASSERT_BARE.match(old)
     new_not_none = _PY_ASSERT_NOT_NONE.match(new)
     if old_truthy and new_not_none:
@@ -376,15 +379,16 @@ def _delimiter_balance(
 
 
 def _logical_statements(
-    lines: list[DiffLine],
+    lines: list[DiffLine], side: str
 ) -> list[tuple[DiffLine, str]]:
-    """Join contiguous changed lines when a delimiter-balanced statement spans lines."""
+    """Join diff-side statements, retaining only statements with changed lines."""
     groups: dict[tuple[str, int | None], list[DiffLine]] = {}
     for item in lines:
         groups.setdefault((item.path, item.hunk_id), []).append(item)
 
     statements: list[tuple[DiffLine, str]] = []
     for group in groups.values():
+        group.sort(key=lambda item: (item.old_line if side == "old" else item.new_line) or 0)
         index = 0
         while index < len(group):
             first = group[index]
@@ -394,10 +398,10 @@ def _logical_statements(
                 first.content, nested_block_comments=nested_block_comments
             )
             end = index
-            previous_line = first.old_line if first.kind == "delete" else first.new_line
+            previous_line = first.old_line if side == "old" else first.new_line
             while balance > 0 and end + 1 < len(group):
                 following = group[end + 1]
-                following_line = following.old_line if following.kind == "delete" else following.new_line
+                following_line = following.old_line if side == "old" else following.new_line
                 if previous_line is None or following_line != previous_line + 1:
                     break
                 end += 1
@@ -409,21 +413,39 @@ def _logical_statements(
                 balance += delta
                 previous_line = following_line
 
+            members = group[index:end + 1]
+            changed = [item for item in members if item.kind != "context"]
             if end > index and balance <= 0 and quote is None:
-                statements.append((first, re.sub(r"\s+", " ", " ".join(parts)).strip()))
+                if changed:
+                    statements.append((
+                        changed[0],
+                        re.sub(r"\s+", " ", " ".join(parts)).strip(),
+                    ))
                 index = end + 1
             else:
-                statements.append((first, first.content))
+                if first.kind != "context":
+                    statements.append((first, first.content))
                 index += 1
     return statements
 
 
 def find_weakened_assertions(
-    deleted: list[DiffLine], added: list[DiffLine]
+    deleted: list[DiffLine],
+    added: list[DiffLine],
+    context: list[DiffLine] | None = None,
 ) -> list[tuple[DiffLine, DiffLine, str]]:
-    """Pair changed assertion lines only within the same file and diff hunk."""
-    deleted_statements = _logical_statements(deleted)
-    added_statements = _logical_statements(added)
+    """Pair weakened assertions using unchanged context within the same hunk."""
+    context = context or []
+    old_side = sorted(
+        deleted + [item for item in context if item.old_line is not None],
+        key=lambda item: item.old_line or 0,
+    )
+    new_side = sorted(
+        added + [item for item in context if item.new_line is not None],
+        key=lambda item: item.new_line or 0,
+    )
+    deleted_statements = _logical_statements(old_side, "old")
+    added_statements = _logical_statements(new_side, "new")
     deleted_by_hunk: dict[
         tuple[str, int | None], list[tuple[int, DiffLine, str]]
     ] = {}

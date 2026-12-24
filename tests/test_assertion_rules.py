@@ -292,6 +292,22 @@ class WeakenedAssertionTests(unittest.TestCase):
         self.assertEqual([item.rule_id for item in findings], ["TIG004"])
         self.assertEqual(findings[0].line, 1)
 
+
+    def test_pairs_multiline_assertion_when_only_inner_line_changes(self):
+        diff = (
+            "diff --git a/tests/test_balance.py b/tests/test_balance.py\n"
+            "--- a/tests/test_balance.py\n"
+            "+++ b/tests/test_balance.py\n"
+            "@@ -1,3 +1,3 @@\n"
+            " assert (\n"
+            "-    balance > 0\n"
+            "+    balance >= 0\n"
+            " )\n"
+        )
+        findings = analyze_diff(parse_unified_diff(diff))
+        self.assertEqual([item.rule_id for item in findings], ["TIG004"])
+        self.assertEqual(findings[0].line, 2)
+
     def test_assertions_in_separate_hunks_are_not_paired(self):
         diff = (
             "diff --git a/tests/test_balance.py b/tests/test_balance.py\n"
