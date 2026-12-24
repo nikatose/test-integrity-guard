@@ -1,0 +1,9 @@
+diff --git a/tests/test_instance_config.py b/tests/test_instance_config.py
+--- a/tests/test_instance_config.py
++++ b/tests/test_instance_config.py
+@@ -11,4 +11,3 @@
+-    with pytest.raises(ValueError) as excinfo:
++    with pytest.raises(ValueError, match=".*must be absolute"):
+         flask.Flask(__name__, instance_path="instance")
+-    assert "must be absolute" in str(excinfo.value)
+ 
