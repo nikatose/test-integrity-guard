@@ -194,7 +194,7 @@ def early_returns(lines: list[DiffLine]) -> list[Finding]:
         if (
             item.kind == "add" and previous is not None and _hunk(previous) == _hunk(item)
             and item.path.endswith(".py") and _DEF.match(previous.content)
-            and re.match(r"^\\s+return(?:\\s+None)?\\s*(?:#.*)?$", item.content)
+            and re.match(r"^\s+return(?:\s+None)?\s*(?:#.*)?$", item.content)
         ):
             findings.append(
                 Finding("TIG009", "error", item.path, item.new_line,
@@ -209,3 +209,4 @@ def early_returns(lines: list[DiffLine]) -> list[Finding]:
             continue
         if stripped and not stripped.startswith("#"):
             previous = item
+    return findings

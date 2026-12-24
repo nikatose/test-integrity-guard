@@ -44,16 +44,16 @@ class NewRuleTests(unittest.TestCase):
 
     def test_custom_skip_decorator_defined_with_skip_unless(self):
         diff = (
-            "diff --git a/django/test/utils.py b/django/test/utils.py\\n"
-            "--- a/django/test/utils.py\\n+++ b/django/test/utils.py\\n"
-            "@@ -1,0 +2,2 @@\\n"
-            "+requires_gil = skipUnless(condition, 'reason')\\n"
-            "+\\n"
-            "diff --git a/tests/test_memory.py b/tests/test_memory.py\\n"
-            "--- a/tests/test_memory.py\\n+++ b/tests/test_memory.py\\n"
-            "@@ -1,0 +2,2 @@\\n"
-            "+@requires_gil\\n"
-            "+def test_memory():\\n"
+            "diff --git a/django/test/utils.py b/django/test/utils.py\n"
+            "--- a/django/test/utils.py\n+++ b/django/test/utils.py\n"
+            "@@ -1,0 +2,2 @@\n"
+            "+requires_gil = skipUnless(condition, 'reason')\n"
+            "+\n"
+            "diff --git a/tests/test_memory.py b/tests/test_memory.py\n"
+            "--- a/tests/test_memory.py\n+++ b/tests/test_memory.py\n"
+            "@@ -1,0 +2,2 @@\n"
+            "+@requires_gil\n"
+            "+def test_memory():\n"
         )
         self.assertIn("TIG003", {f.rule_id for f in analyze_diff(parse_unified_diff(diff))})
 

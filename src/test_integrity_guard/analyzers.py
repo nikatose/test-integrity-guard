@@ -796,7 +796,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
         if candidate.kind == "add"
         and PurePosixPath(candidate.path.lower()).suffix == ".py"
         and (match := re.match(
-            r"^\\s*([A-Za-z_]\\w*)\\s*=\\s*(?:unittest\\.)?skipUnless\\s*\\(",
+            r"^\s*([A-Za-z_]\w*)\s*=\s*(?:unittest\.)?skipUnless\s*\(",
             candidate.content,
         ))
     }
@@ -804,7 +804,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
         candidate
         for candidate in changed
         if candidate.kind == "add"
-        and (match := re.match(r"^\\s*@([A-Za-z_]\\w*)\\b", candidate.content))
+        and (match := re.match(r"^\s*@([A-Za-z_]\w*)\b", candidate.content))
         and match.group(1) in custom_skip_decorators
     }
     multiline_pytestmark_skip_lines: set[DiffLine] = set()
