@@ -1,0 +1,17 @@
+{"id":"tig001-removed-pytest-function","diff":"cases/tig001-removed-pytest-function.diff","source_type":"synthetic","language":"python","framework":"pytest","expected_rules":["TIG001"]}
+{"id":"tig001-added-function-clean","diff":"cases/tig001-added-function-clean.diff","source_type":"synthetic","language":"python","framework":"pytest","expected_rules":[]}
+{"id":"tig002-removed-assertion","diff":"cases/tig002-removed-assertion.diff","source_type":"synthetic","language":"python","framework":"pytest","expected_rules":["TIG002"]}
+{"id":"tig002-comment-only-clean","diff":"cases/tig002-comment-only-clean.diff","source_type":"synthetic","language":"python","framework":"pytest","expected_rules":[]}
+{"id":"tig003-added-pytest-skip","diff":"cases/tig003-added-pytest-skip.diff","source_type":"synthetic","language":"python","framework":"pytest","expected_rules":["TIG003"]}
+{"id":"tig003-skip-string-clean","diff":"cases/tig003-skip-string-clean.diff","source_type":"synthetic","language":"python","framework":"pytest","expected_rules":[]}
+{"id":"tig004-weakened-comparison","diff":"cases/tig004-weakened-comparison.diff","source_type":"synthetic","language":"python","framework":"pytest","expected_rules":["TIG004"]}
+{"id":"tig004-changed-threshold-clean","diff":"cases/tig004-changed-threshold-clean.diff","source_type":"synthetic","language":"python","framework":"pytest","expected_rules":[]}
+{"id":"tig005-added-xfail","diff":"cases/tig005-added-xfail.diff","source_type":"synthetic","language":"python","framework":"pytest","expected_rules":["TIG005"]}
+{"id":"tig005-xfail-string-clean","diff":"cases/tig005-xfail-string-clean.diff","source_type":"synthetic","language":"python","framework":"pytest","expected_rules":[]}
+{"id":"tig006-added-focused-test","diff":"cases/tig006-added-focused-test.diff","source_type":"synthetic","language":"javascript","framework":"jest","expected_rules":["TIG006"]}
+{"id":"tig006-focused-text-clean","diff":"cases/tig006-focused-text-clean.diff","source_type":"synthetic","language":"javascript","framework":"jest","expected_rules":[]}
+{"id":"tig007-removed-pytest-parameterization","diff":"cases/tig007-removed-pytest-parameterization.diff","source_type":"synthetic","language":"python","framework":"pytest","expected_rules":["TIG007"]}
+{"id":"tig007-parameterization-comment-clean","diff":"cases/tig007-parameterization-comment-clean.diff","source_type":"synthetic","language":"python","framework":"pytest","expected_rules":[]}
+{"id":"requests-digest-auth-clean","diff":"fixtures/requests-digest-auth-addition.diff","source_type":"real_world","language":"python","framework":"pytest","expected_rules":[],"provenance":{"url":"https://github.com/psf/requests/pull/7095","note":"Reduced and rewritten test-only addition for digest-auth path normalization; expected clean."}}
+{"id":"requests-exception-refactor-clean","diff":"fixtures/requests-exception-refactor.diff","source_type":"real_world","language":"python","framework":"pytest","expected_rules":[],"provenance":{"url":"https://github.com/psf/requests/issues/7639","note":"Reduced exception assertion refactor retaining pytest.raises and the message assertion; expected clean."}}
+{"id":"exception-type-mismatch-keeps-warning","diff":"cases/exception-type-mismatch-keeps-warning.diff","source_type":"synthetic","language":"python","framework":"pytest","expected_rules":["TIG002"]}
