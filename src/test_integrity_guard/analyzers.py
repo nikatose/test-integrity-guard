@@ -14,9 +14,11 @@ from .diff_parser import _decode_path
 from .python_rules import (
     compare_assertion_calls,
     early_returns,
+    loosened_tolerance_assignments,
     messages_moved_to_match,
     redefined_tests,
     relaxed_xfail,
+    stricter_assertions,
 )
 from .models import DiffLine, Finding
 
@@ -27,7 +29,7 @@ _TEST_DEFINITION = re.compile(
     r"#\[\s*(?:(?:tokio)::)?test\s*\]|"
     r"fn\s+test_[A-Za-z0-9_]*\s*\(|"
     r"\[\s*(?:Fact|Theory|Test|TestCase|TestMethod)\s*\]|"
-    r"@\s*(?:Test|ParameterizedTest|RepeatedTest|TestFactory|TestTemplate|Nested)\b)"
+    r"@\s*(?:Test|RepeatedTest|TestFactory|TestTemplate|Nested)\b)"
 )
 _DSL_TEST_DEFINITION = re.compile(
     r"""^\s*(?:(?:it|specify|test|describe|context|suite)(?:\.(?:only|skip))?\s*\(|"""
@@ -735,6 +737,31 @@ def _unchanged_apart_from_name_or_message(
     return kept
 
 
+def _preserved_javascript_assertions(
+    deleted: list[DiffLine], added: list[DiffLine]
+) -> set[DiffLine]:
+    """Keep a changed matcher from being misreported as a removed assertion."""
+    matcher = re.compile(r"^\s*expect\((.+?)\)\.(?:not\.)?[A-Za-z_$][A-Za-z0-9_$]*\s*\(")
+    kept: set[DiffLine] = set()
+    for old in deleted:
+        if PurePosixPath(old.path.lower()).suffix not in _JS_TEST_EXTENSIONS:
+            continue
+        old_match = matcher.match(old.content)
+        if old_match is None:
+            continue
+        indent = len(old.content) - len(old.content.lstrip())
+        for new in added:
+            if (
+                (new.path, new.hunk_id) == (old.path, old.hunk_id)
+                and len(new.content) - len(new.content.lstrip()) == indent
+                and (new_match := matcher.match(new.content))
+                and new_match.group(1).strip() == old_match.group(1).strip()
+            ):
+                kept.add(old)
+                break
+    return kept
+
+
 def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
     """Return findings for changed lines in files recognized as test files."""
     all_lines = list(lines)
@@ -758,6 +785,21 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
     deleted = [item for item in changed if item.kind == "delete"]
     added = [item for item in changed if item.kind == "add"]
     context = [item for item in changed if item.kind == "context"]
+    removed_test_hunks = {
+        (item.path, item.hunk_id)
+        for item in deleted
+        if item.path.endswith(".py") and _TEST_DEFINITION.search(definition_text(item))
+    }
+    removed_skip_hunks = {
+        (item.path, item.hunk_id)
+        for item in deleted
+        if _SKIP.search(signal_text(item))
+    }
+    redefined_test_hunks = {
+        (item.path, item.hunk_id) for item in redefined_tests(deleted, added)
+    }
+    parameterization_skip_hunks = removed_skip_hunks & redefined_test_hunks
+
     # Assertion pairing must not inspect source-looking text inside multiline
     # strings, templates, or block comments; those lines are masked for the
     # individual TIG rules below as well.
@@ -784,8 +826,11 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
     kept = _unchanged_apart_from_name_or_message(deleted, added)
     kept |= redefined_tests(deleted, added)
     kept |= messages_moved_to_match(deleted, added)
+    kept |= stricter_assertions(deleted, added)
+    kept |= _preserved_javascript_assertions(deleted, added)
     loosened, same_checks = compare_assertion_calls(deleted, added)
     kept |= same_checks
+    weakened += loosened_tolerance_assignments(deleted, added)
     already = {old for old, _, _ in weakened}
     weakened += [pair for pair in loosened if pair[0] not in already]
     # Only infer a custom decorator's skip semantics when the same diff
@@ -806,6 +851,27 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
         if candidate.kind == "add"
         and (match := re.match(r"^\s*@([A-Za-z_]\w*)\b", candidate.content))
         and match.group(1) in custom_skip_decorators
+    }
+    # A newly added pytest fixture that calls pytest.skip disables tests
+    # that start requesting that fixture, even though the skip is in conftest.py.
+    fixture_groups: dict[tuple[str, int | None], list[DiffLine]] = {}
+    for candidate in all_lines:
+        if candidate.kind in {"context", "add"} and candidate.path.endswith(".py"):
+            fixture_groups.setdefault((candidate.path, candidate.hunk_id), []).append(candidate)
+    skipping_fixtures: set[str] = set()
+    for group in fixture_groups.values():
+        has_fixture = any(re.match(r"^\s*@pytest\.fixture\b", x.content) for x in group)
+        has_skip = any(x.kind == "add" and re.search(r"\bpytest\.skip\s*\(", x.content) for x in group)
+        if has_fixture and has_skip:
+            skipping_fixtures.update(
+                match.group(1)
+                for x in group
+                if (match := re.match(r"^\s*def\s+([A-Za-z_]\w*)\s*\(", x.content))
+            )
+    fixture_skip_lines = {
+        item for item in added
+        if (match := re.match(r"^\s*def\s+test\w*\s*\(([^)]*)\)", item.content))
+        and any(re.search(rf"\b{re.escape(name)}\b", match.group(1)) for name in skipping_fixtures)
     }
     multiline_pytestmark_skip_lines: set[DiffLine] = set()
     pytestmark_groups: dict[tuple[str, int | None], list[DiffLine]] = {}
@@ -883,8 +949,12 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                 )
             )
         elif item.kind == "delete" and (
-            _PARAMETERIZED_CASE.search(signal_text(item))
-            or _PHP_DATA_PROVIDER.search(item.content)
+            (item.path, item.hunk_id) not in removed_test_hunks
+            and (item.path, item.hunk_id) not in parameterization_skip_hunks
+            and (
+                _PARAMETERIZED_CASE.search(signal_text(item))
+                or _PHP_DATA_PROVIDER.search(item.content)
+            )
         ):
             findings.append(
                 Finding(
@@ -898,6 +968,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
             )
         elif (
             item.kind == "delete"
+            and (item.path, item.hunk_id) not in removed_test_hunks
             and item not in weakened_old
             and item not in preserved_exception_assertions
             and (
@@ -927,7 +998,11 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                     evidence=item.content.strip(),
                 )
             )
-        elif item.kind == "add" and (_SKIP.search(signal_text(item)) or item in multiline_pytestmark_skip_lines or item in custom_skip_lines):
+        elif item.kind == "add" and (
+            ( _SKIP.search(signal_text(item)) or item in multiline_pytestmark_skip_lines
+              or item in custom_skip_lines or item in fixture_skip_lines)
+            and (item.path, item.hunk_id) not in removed_skip_hunks
+        ):
             findings.append(
                 Finding(
                     rule_id="TIG003",
@@ -964,7 +1039,11 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                     evidence=item.content.strip(),
                 )
             )
-        elif item.kind == "add" and _FOCUSED.search(signal_text(item)):
+        elif (
+            item.kind == "add"
+            and PurePosixPath(item.path.lower()).suffix in _JS_TEST_EXTENSIONS
+            and _FOCUSED.search(signal_text(item))
+        ):
             findings.append(
                 Finding(
                     rule_id="TIG006",

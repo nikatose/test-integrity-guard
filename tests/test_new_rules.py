@@ -60,6 +60,76 @@ class NewRuleTests(unittest.TestCase):
     def test_signature_change_is_not_removal(self):
         self.assertEqual(rules("-def test_a(x):", "+def test_a(x, y):", "     assert x"), [])
 
+    def test_stricter_assertion_replacement_is_clean(self):
+        self.assertEqual(rules("-    assert balance > 0", "+    assert balance >= 1"), [])
+
+    def test_removed_test_body_does_not_duplicate_tig002_or_tig007(self):
+        self.assertEqual(
+            rules("-def test_old():", "-    @pytest.mark.parametrize('x', [1, 2])",
+                  "-    assert value == 1"),
+            ["TIG001"],
+        )
+
+    def test_skip_refactor_in_same_hunk_is_clean(self):
+        diff = (
+            "diff --git a/tests/test_a.py b/tests/test_a.py\n"
+            "--- a/tests/test_a.py\n+++ b/tests/test_a.py\n"
+            "@@ -1,3 +1,4 @@\n"
+            "-    @unittest.skipIf(condition, 'reason')\n"
+            "     def test_a(self):\n"
+            "+        if condition:\n"
+            "+            self.skipTest('reason')\n"
+            "         run_test()\n"
+        )
+        self.assertEqual(analyze_diff(parse_unified_diff(diff)), [])
+
+    def test_fixture_that_skips_and_is_requested_by_test_is_reported(self):
+        diff = (
+            "diff --git a/conftest.py b/conftest.py\n"
+            "--- a/conftest.py\n+++ b/conftest.py\n"
+            "@@ -1,0 +2,4 @@\n"
+            "+@pytest.fixture\n"
+            "+def high_memory():\n"
+            "+    pytest.skip('too much memory')\n"
+            "+\n"
+            "diff --git a/tests/test_memory.py b/tests/test_memory.py\n"
+            "--- a/tests/test_memory.py\n+++ b/tests/test_memory.py\n"
+            "@@ -1,1 +1,1 @@\n"
+            "-def test_memory():\n"
+            "+def test_memory(high_memory):\n"
+        )
+        self.assertIn("TIG003", {f.rule_id for f in analyze_diff(parse_unified_diff(diff))})
+
+    def test_non_javascript_fixture_file_is_not_scanned_for_focus_modifiers(self):
+        self.assertEqual(rules("+test.only('fixture')", path="packages/__tests__/fixtures/example.example"), [])
+
+    def test_tolerance_assignment_and_dynamic_atol(self):
+        self.assertEqual(
+            rules("-    atol = dict(float32=1e-5, float64=1e-13)[dtype]",
+                  "+    atol = dict(float32=2e-5, float64=1e-13)[dtype]"),
+            ["TIG004"],
+        )
+        self.assertEqual(
+            rules("-    assert_allclose(a, b)",
+                  "+    assert_allclose(a, b, atol=np.finfo(np.float64).eps)"),
+            ["TIG004"],
+        )
+
+    def test_assertion_message_moved_to_pytest_raises(self):
+        self.assertEqual(
+            rules('-    assert "must be absolute" in str(excinfo.value)',
+                  '+    with pytest.raises(ValueError, match=".*must be absolute"):'),
+            [],
+        )
+
+    def test_javascript_matcher_replacement_is_not_removed(self):
+        self.assertEqual(
+            rules("-    expect(stderr).not.toMatch('old')",
+                  "+    expect(stderr).toMatch('new')",
+                  path="tests/test_output.test.ts"),
+            [],
+        )
+
     def test_xfail_variants(self):
         self.assertEqual(rules('+    pytest.param(1, marks=pytest.mark.xfail(reason="x")),'), ["TIG005"])
         self.assertEqual(rules(" @pytest.mark.xfail(", "+    strict=False,", " )"), ["TIG005"])

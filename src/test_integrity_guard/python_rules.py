@@ -76,6 +76,8 @@ def _loosened(old: ast.Call, new: ast.Call) -> str | None:
             continue
         current = _number(value)
         if current is None:
+            if previous is None and name == "atol" and defaults.get(name) == 0:
+                return "An absolute tolerance was added to an assertion."
             continue
         previous = before.get(name)
         if previous is None:
@@ -149,6 +151,118 @@ def compare_assertion_calls(
                 weakened.append((old, item, reason))
             break
     return weakened, kept
+
+
+def stricter_assertions(
+    deleted: list[DiffLine], added: list[DiffLine]
+) -> set[DiffLine]:
+    """Recognize numeric comparison edits that make a Python assert stricter."""
+    def comparison(content: str) -> tuple[str, str, float] | None:
+        try:
+            node = ast.parse(content.strip()).body[0]
+        except (SyntaxError, IndexError):
+            return None
+        if not isinstance(node, ast.Assert) or not isinstance(node.test, ast.Compare):
+            return None
+        if len(node.test.ops) != 1 or len(node.test.comparators) != 1:
+            return None
+        value = _number(node.test.comparators[0])
+        if value is None:
+            return None
+        op = type(node.test.ops[0]).__name__
+        if op not in {"Gt", "GtE", "Lt", "LtE"}:
+            return None
+        return ast.dump(node.test.left), op, value
+
+    kept: set[DiffLine] = set()
+    for old in deleted:
+        before = comparison(old.content)
+        if before is None:
+            continue
+        for new in added:
+            if (new.path, new.hunk_id) != (old.path, old.hunk_id):
+                continue
+            after = comparison(new.content)
+            if after is None or before[0] != after[0]:
+                continue
+            old_op, new_op = before[1], after[1]
+            if old_op in {"Gt", "GtE"} and new_op in {"Gt", "GtE"}:
+                stricter = after[2] > before[2] or (
+                    after[2] == before[2] and old_op == "GtE" and new_op == "Gt"
+                )
+            elif old_op in {"Lt", "LtE"} and new_op in {"Lt", "LtE"}:
+                stricter = after[2] < before[2] or (
+                    after[2] == before[2] and old_op == "LtE" and new_op == "Lt"
+                )
+            else:
+                stricter = False
+            if stricter:
+                kept.add(old)
+                break
+    return kept
+
+
+def loosened_tolerance_assignments(
+    deleted: list[DiffLine], added: list[DiffLine]
+) -> list[tuple[DiffLine, DiffLine, str]]:
+    """Detect increased numeric values assigned to variables named as tolerances."""
+    def assignment(content: str) -> tuple[str, ast.expr] | None:
+        try:
+            node = ast.parse(content.strip()).body[0]
+        except (SyntaxError, IndexError):
+            return None
+        if not isinstance(node, ast.Assign) or len(node.targets) != 1:
+            return None
+        if not isinstance(node.targets[0], ast.Name) or node.targets[0].id not in _TOLERANCES | _DIGITS:
+            return None
+        return node.targets[0].id, node.value
+
+    def shape_and_numbers(node: ast.expr) -> tuple[str, list[float]]:
+        class Normalize(ast.NodeTransformer):
+            def visit_Constant(self, item: ast.Constant) -> ast.expr:
+                if isinstance(item.value, (int, float)) and not isinstance(item.value, bool):
+                    return ast.copy_location(ast.Constant(value=0), item)
+                return item
+        normalized = Normalize().visit(ast.fix_missing_locations(ast.parse(ast.unparse(node), mode="eval").body))
+        numbers = [
+            float(item.value) for item in ast.walk(node)
+            if isinstance(item, ast.Constant) and isinstance(item.value, (int, float))
+            and not isinstance(item.value, bool)
+        ]
+        return ast.dump(normalized, include_attributes=False), numbers
+
+    old_by_hunk: dict[tuple[str, int | None, str], list[tuple[DiffLine, ast.expr]]] = {}
+    for item in deleted:
+        found = assignment(item.content)
+        if found:
+            old_by_hunk.setdefault((item.path, item.hunk_id, found[0]), []).append((item, found[1]))
+    findings: list[tuple[DiffLine, DiffLine, str]] = []
+    used: set[DiffLine] = set()
+    for item in added:
+        found = assignment(item.content)
+        if found is None:
+            continue
+        name, value = found
+        for old, previous in old_by_hunk.get((item.path, item.hunk_id, name), []):
+            if old in used:
+                continue
+            old_shape, old_numbers = shape_and_numbers(previous)
+            new_shape, new_numbers = shape_and_numbers(value)
+            if old_shape != new_shape or len(old_numbers) != len(new_numbers) or not old_numbers:
+                continue
+            if name in _DIGITS:
+                weaker = any(n < o for o, n in zip(old_numbers, new_numbers)) and not any(
+                    n > o for o, n in zip(old_numbers, new_numbers)
+                )
+            else:
+                weaker = any(n > o for o, n in zip(old_numbers, new_numbers)) and not any(
+                    n < o for o, n in zip(old_numbers, new_numbers)
+                )
+            if weaker:
+                findings.append((old, item, f"The {name} tolerance assigned by a test was increased."))
+                used.add(old)
+                break
+    return findings
 
 
 def messages_moved_to_match(deleted: list[DiffLine], added: list[DiffLine]) -> set[DiffLine]:

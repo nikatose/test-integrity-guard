@@ -2,7 +2,9 @@ diff --git a/tests/playwright-test/types-2.spec.ts b/tests/playwright-test/types
 index 0000000..0000000 100644
 --- a/tests/playwright-test/types-2.spec.ts
 +++ b/tests/playwright-test/types-2.spec.ts
-@@ -47,6 +47,25 @@ test('basics should work', async ({ runTSC }) => {
+@@ -47,8 +47,27 @@ test('basics should work', async ({ runTSC }) => {
+   const result = await runTSC({
+     'a.spec.ts': `
        test.foo();
        test.describe.configure({ mode: 'parallel' });
        test.describe.configure({ retries: 3, timeout: 123 });
