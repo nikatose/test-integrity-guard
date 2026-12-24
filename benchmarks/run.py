@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from test_integrity_guard.analyzers import analyze_diff  # noqa: E402
 from test_integrity_guard.diff_parser import parse_unified_diff  # noqa: E402
 
-RULES = tuple(f"TIG00{number}" for number in range(1, 8))
+RULES = tuple(f"TIG00{number}" for number in range(1, 10))
 
 
 def load_cases(benchmark_dir: Path) -> list[dict[str, Any]]:
