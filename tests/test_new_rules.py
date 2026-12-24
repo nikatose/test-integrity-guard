@@ -130,6 +130,25 @@ class NewRuleTests(unittest.TestCase):
             [],
         )
 
+    def test_skip_scope_expansion_is_reported(self):
+        self.assertEqual(rules("-    @pytest.mark.skipif(condition, reason='old')",
+                               "+pytestmark = pytest.mark.skipif("), ["TIG003"])
+        self.assertEqual(
+            rules('-    @skipUnlessDBFeature("supports_fk")',
+                  "+    @skipUnlessDBFeature(",
+                  '+        "supports_fk",',
+                  '+        "supports_cascade",',
+                  "+    )"),
+            ["TIG003"],
+        )
+
+    def test_skip_replacement_in_same_hunk_is_clean(self):
+        self.assertEqual(
+            rules('-    @unittest.skipIf(condition, "reason")',
+                  '+    @unittest.skipIf(narrower_condition, "reason")'),
+            [],
+        )
+
     def test_xfail_variants(self):
         self.assertEqual(rules('+    pytest.param(1, marks=pytest.mark.xfail(reason="x")),'), ["TIG005"])
         self.assertEqual(rules(" @pytest.mark.xfail(", "+    strict=False,", " )"), ["TIG005"])

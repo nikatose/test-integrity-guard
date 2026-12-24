@@ -778,6 +778,12 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
     def signal_text(item: DiffLine) -> str:
         return _without_quoted_strings(definition_text(item), source_path(item))
 
+    def skip_addition_is_replacement(item: DiffLine) -> bool:
+        code = signal_text(item).strip()
+        return code.startswith("self.skipTest(") or (
+            code.startswith("@") and not code.rstrip().endswith("(")
+        )
+
     changed = [
         item for item in all_lines
         if _is_test_path(source_path(item)) and not _is_comment_line(source_path(item), item.content)
@@ -788,7 +794,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
     removed_test_hunks = {
         (item.path, item.hunk_id)
         for item in deleted
-        if item.path.endswith(".py") and _TEST_DEFINITION.search(definition_text(item))
+        if _TEST_DEFINITION.search(definition_text(item))
     }
     removed_skip_hunks = {
         (item.path, item.hunk_id)
@@ -1001,7 +1007,10 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
         elif item.kind == "add" and (
             ( _SKIP.search(signal_text(item)) or item in multiline_pytestmark_skip_lines
               or item in custom_skip_lines or item in fixture_skip_lines)
-            and (item.path, item.hunk_id) not in removed_skip_hunks
+            and not (
+                (item.path, item.hunk_id) in removed_skip_hunks
+                and skip_addition_is_replacement(item)
+            )
         ):
             findings.append(
                 Finding(

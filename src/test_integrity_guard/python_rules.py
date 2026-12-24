@@ -271,7 +271,7 @@ def messages_moved_to_match(deleted: list[DiffLine], added: list[DiffLine]) -> s
     for old in deleted:
         found = re.match(r"^\s*assert\s+(['\"])(.+?)\1\s+in\s+str\(\w+\.value\)\s*$", old.content)
         if found and any(
-            _hunk(item) == _hunk(old)
+            item.path == old.path
             and "pytest.raises(" in item.content
             and "match=" in item.content
             and found.group(2) in item.content
