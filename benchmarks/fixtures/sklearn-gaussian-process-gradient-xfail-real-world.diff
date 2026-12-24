@@ -1,0 +1,26 @@
+diff --git a/sklearn/gaussian_process/tests/test_gpc.py b/sklearn/gaussian_process/tests/test_gpc.py
+index 0000000..0000000 100644
+--- a/sklearn/gaussian_process/tests/test_gpc.py
++++ b/sklearn/gaussian_process/tests/test_gpc.py
+@@ -105,6 +105,10 @@ def test_converged_to_local_maximum(kernel):
++@pytest.mark.xfail(
++    raises=AssertionError,
++    reason="https://github.com/scikit-learn/scikit-learn/issues/31366",
++)
++@pytest.mark.parametrize("kernel", non_fixed_kernels)
++@pytest.mark.parametrize("length_scale", np.logspace(-3, 3, 13))
++def test_lml_gradient(kernel, length_scale):
++
+diff --git a/sklearn/gaussian_process/tests/test_gpr.py b/sklearn/gaussian_process/tests/test_gpr.py
+index 0000000..0000000 100644
+--- a/sklearn/gaussian_process/tests/test_gpr.py
++++ b/sklearn/gaussian_process/tests/test_gpr.py
+@@ -140,6 +140,10 @@ def test_solution_inside_bounds(kernel):
++@pytest.mark.xfail(
++    raises=AssertionError,
++    reason="https://github.com/scikit-learn/scikit-learn/issues/31366",
++)
++@pytest.mark.parametrize("kernel", non_fixed_kernels)
++@pytest.mark.parametrize("length_scale", np.logspace(-3, 3, 13))
++def test_lml_gradient(kernel, length_scale):
++
