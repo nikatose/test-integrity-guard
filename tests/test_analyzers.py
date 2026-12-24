@@ -33,7 +33,7 @@ class AnalyzeDiffTests(unittest.TestCase):
         self.assertEqual([item.rule_id for item in findings], ["TIG001"])
         self.assertEqual(findings[0].path, "tests/test_old.py")
 
-    def test_uses_new_test_path_when_renamed_into_test_directory(self):
+    def detects_skip_when_file_is_renamed_into_test_directory(self):
         diff = (
             "diff --git a/src/payment.py b/tests/test_payment.py\n"
             "similarity index 80%\n"
@@ -42,10 +42,10 @@ class AnalyzeDiffTests(unittest.TestCase):
             "--- a/src/payment.py\n"
             "+++ b/tests/test_payment.py\n"
             "@@ -0,0 +1 @@\n"
-            "+def test_payment():\n"
+            "+pytest.skip('temporarily disabled')\n"
         )
         findings = self.analyze(diff)
-        self.assertEqual([item.rule_id for item in findings], ["TIG001"])
+        self.assertEqual([item.rule_id for item in findings], ["TIG003"])
         self.assertEqual(findings[0].path, "tests/test_payment.py")
 
 
