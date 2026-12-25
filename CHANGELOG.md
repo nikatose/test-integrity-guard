@@ -9,6 +9,7 @@ The project is pre-1.0.0. Current development changes are tracked under **Unrele
 ### Added
 
 - Optional English/Russian plain-language explanations for every rule, with risk and a suggested question for the coding agent. Existing JSON and scanner exit behavior remain compatible.
+- Local optional Claude Code Stop hook: one correction attempt per session/worktree, explicit human handoff, and no changes to test expectations or scanner rules.
 
 ### Fixed
 
