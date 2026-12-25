@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import shlex
 from pathlib import PurePosixPath
 
 from .models import DiffLine, Finding
@@ -14,9 +15,9 @@ _JS_OFF = re.compile(r"\btestPathIgnorePatterns\b|--passWithNoTests\b|\bpassWith
 _TEST_COMMAND = re.compile(
     r"\b(?:pytest|unittest|tox|nox|jest|vitest|go test|cargo test|(?:npm|pnpm|yarn)(?: run)? test)\b"
 )
-_IGNORED_FAILURE = re.compile(r"\|\|\s*(?:true|:|exit 0)\b")
+_IGNORED_FAILURE = re.compile(r"\|\|\s*(?:true\b|:(?=\s|$|[;)&|])|exit\s+0\b)")
 _YAML_KEY = re.compile(r"^(\s*)(?:-\s*)?([A-Za-z0-9_-]+)\s*:\s*(.*)$")
-_STEP_START = re.compile(r"^(\s*)-\s*(?:name|run|uses)\s*:")
+_STEP_START = re.compile(r"^(\s*)-\s+([A-Za-z0-9_-]+)\s*:")
 _GITLAB_GLOBAL_KEYS = {
     "after_script", "before_script", "cache", "default", "image",
     "include", "pages", "services", "spec", "stages", "variables", "workflow",
@@ -46,14 +47,22 @@ def _test_invocation(command: str) -> bool:
     """Exclude clear non-executing references, without guessing shell flows."""
     if not _TEST_COMMAND.search(command):
         return False
-    # A compound or substituted shell expression can still execute tests.
-    if re.search(r"[;&|]|" + chr(96) + r"|\$\(", command):
-        return True
-    return not bool(re.match(
+    nonexecuting = re.match(
         r"^(?:echo|printf)\b|"
         r"^(?:(?:python(?:3(?:\.\d+)?)?\s+-m\s+|uv\s+)?pip(?:3)?\s+install)\b",
         command,
-    ))
+    )
+    if nonexecuting is None:
+        return True
+    # A compound or substituted shell expression can still execute tests.
+    if chr(96) in command or "$(" in command:
+        return True
+    lexer = shlex.shlex(command, posix=True, punctuation_chars=";&|")
+    lexer.whitespace_split = True
+    try:
+        return any(token and set(token) <= {";", "&", "|"} for token in lexer)
+    except ValueError:
+        return True
 
 
 def _workflow_command_value(side: list[DiffLine], index: int) -> str | None:
@@ -70,9 +79,20 @@ def _workflow_command_value(side: list[DiffLine], index: int) -> str | None:
         # belong to run/script, not e.g. a package matrix or env value.
         indent = _indent(text)
         for previous in reversed(side[:index]):
-            if _indent(previous.content) >= indent:
-                continue
+            previous_indent = _indent(previous.content)
             parent = _YAML_KEY.match(previous.content)
+            # YAML permits a list at the same indent as its empty
+            # mapping key (e.g. GitLab's indentless script list).
+            if (
+                text.lstrip().startswith("- ") and previous_indent == indent
+                and parent and not previous.content.lstrip().startswith("- ")
+                and not parent.group(3).strip()
+            ):
+                if parent.group(2) not in {"run", "script"}:
+                    return None
+                break
+            if previous_indent >= indent:
+                continue
             if parent:
                 if parent.group(2) not in {"run", "script"}:
                     return None
@@ -130,71 +150,123 @@ def _indent(content: str) -> int:
     return len(content) - len(content.lstrip(" "))
 
 
-def _github_step(lines: list[DiffLine], target_index: int) -> list[DiffLine]:
-    """Return the nearest GitHub Actions step containing a failure flag."""
-    target_indent = _indent(lines[target_index].content)
-    start = None
-    step_indent = -1
+def _previous_parent(lines: list[DiffLine], target_index: int) -> int | None:
+    indent = _indent(lines[target_index].content)
     for index in range(target_index - 1, -1, -1):
-        match = _STEP_START.match(lines[index].content)
-        if match is None:
+        content = lines[index].content
+        if not content.strip() or content.lstrip().startswith("#"):
             continue
-        indent = len(match.group(1))
-        if indent < target_indent:
-            start = index
-            step_indent = indent
-            break
-    if start is None:
+        if _indent(content) < indent:
+            return index
+    return None
+
+
+def _block_end(lines: list[DiffLine], start: int) -> int:
+    indent = _indent(lines[start].content)
+    for index in range(start + 1, len(lines)):
+        content = lines[index].content
+        if content.strip() and not content.lstrip().startswith("#") and _indent(content) <= indent:
+            return index
+    return len(lines)
+
+
+def _github_step(lines: list[DiffLine], target_index: int) -> list[DiffLine]:
+    """Return a locally visible step for a direct step attribute."""
+    item = lines[target_index]
+    step = _STEP_START.match(item.content)
+    start = target_index
+    if step is None:
+        parent = _previous_parent(lines, target_index)
+        if parent is None:
+            return []
+        step = _STEP_START.match(lines[parent].content)
+        if step is None or _indent(item.content) != step.start(2):
+            return []
+        start = parent
+    return lines[start:_block_end(lines, start)]
+
+
+def _github_job(lines: list[DiffLine], target_index: int) -> list[DiffLine]:
+    """Return a job for a direct attribute with a visible jobs mapping."""
+    start = _previous_parent(lines, target_index)
+    if start is None or not _YAML_KEY.match(lines[start].content):
         return []
-    end = len(lines)
-    for index in range(target_index + 1, len(lines)):
-        match = _STEP_START.match(lines[index].content)
-        if match and len(match.group(1)) == step_indent:
-            end = index
-            break
-    return lines[start:end]
+    parent = _previous_parent(lines, start)
+    if parent is None:
+        return []
+    key = _YAML_KEY.match(lines[parent].content)
+    if key is None or key.group(2) != "jobs":
+        return []
+    return lines[start:_block_end(lines, start)]
 
 
 def _gitlab_job(lines: list[DiffLine], target_index: int) -> list[DiffLine]:
-    """Return the top-level GitLab job containing an allow_failure flag."""
-    start = None
-    job_name = None
-    for index in range(target_index - 1, -1, -1):
-        match = _YAML_KEY.match(lines[index].content)
-        if match and len(match.group(1)) == 0:
-            key = match.group(2)
-            if key not in _GITLAB_GLOBAL_KEYS:
-                start = index
-                job_name = key
-                break
-    if start is None or job_name is None:
+    """Return a top-level job only for a locally visible direct attribute."""
+    start = _previous_parent(lines, target_index)
+    if start is None:
         return []
-    end = len(lines)
-    for index in range(target_index + 1, len(lines)):
-        match = _YAML_KEY.match(lines[index].content)
-        if match and len(match.group(1)) == 0:
-            end = index
-            break
-    return lines[start:end]
+    key = _YAML_KEY.match(lines[start].content)
+    if key is None or _indent(lines[start].content) != 0 or key.group(2) in _GITLAB_GLOBAL_KEYS:
+        return []
+    return lines[start:_block_end(lines, start)]
 
 
-def _has_test_command(block: list[DiffLine], command_key: str) -> bool:
-    """Inspect only the selected run/script value, including YAML block scalars."""
+def _has_test_command(block: list[DiffLine], command_key: str, direct_indent: int) -> bool:
+    """Inspect direct run/script values, including block scalars and lists."""
     commands: list[str] = []
+    scalars = {"|", ">", "|-", ">-", "|+", ">+"}
     for index, item in enumerate(block):
         match = _YAML_KEY.match(item.content)
-        if match is None or match.group(2) != command_key:
+        if match is None or match.group(2) != command_key or match.start(2) != direct_indent:
             continue
-        indent = len(match.group(1))
         value = match.group(3).strip()
-        if value and value not in {"|", ">", "|-", ">-", "|+", ">+"}:
-            commands.append(value)
-        if value in {"|", ">", "|-", ">-", "|+", ">+"} or not value:
+        if value and value not in scalars:
+            commands.append(_command(item.content))
+        if value in scalars or not value:
             for following in block[index + 1:]:
-                if following.content.strip() and _indent(following.content) <= indent:
+                content = following.content
+                if not content.strip() or content.lstrip().startswith("#"):
+                    continue
+                indent = _indent(content)
+                indentless_list = not value and indent == direct_indent and content.lstrip().startswith("- ")
+                if indent <= direct_indent and not indentless_list:
                     break
-                commands.append(following.content.strip())
-    return bool(_TEST_COMMAND.search("\n".join(commands)))
+                commands.append(_command(content))
+    return any(_test_invocation(command) for command in commands)
+
+
+def _github_step_has_tests(block: list[DiffLine]) -> bool:
+    step = _STEP_START.match(block[0].content) if block else None
+    return bool(step and _has_test_command(block, "run", step.start(2)))
+
+
+def _github_job_has_tests(block: list[DiffLine], direct_indent: int) -> bool:
+    # Only steps inside the visible direct job-level steps collection
+    # count; an env/with value named run is not an execution step.
+    for index, item in enumerate(block):
+        key = _YAML_KEY.match(item.content)
+        if key is None or key.group(2) != "steps" or key.start(2) != direct_indent:
+            continue
+        step_indent: int | None = None
+        start: int | None = None
+        end = len(block)
+        for following in range(index + 1, len(block)):
+            text = block[following].content
+            if not text.strip() or text.lstrip().startswith("#"):
+                continue
+            step = _STEP_START.match(text)
+            indent = _indent(text)
+            if indent < direct_indent or (indent == direct_indent and step is None):
+                end = following
+                break
+            if step is not None and (step_indent is None or indent == step_indent):
+                if start is not None and _github_step_has_tests(block[start:following]):
+                    return True
+                step_indent = indent
+                start = following
+        if start is not None and _github_step_has_tests(block[start:end]):
+            return True
+    return False
 
 
 def find_config_tampering(lines: list[DiffLine]) -> list[Finding]:
@@ -215,24 +287,29 @@ def find_config_tampering(lines: list[DiffLine]) -> list[Finding]:
             elif (
                 (workflow or path.name in _PYTEST_FILES | {"package.json", "Makefile"})
                 and _TEST_COMMAND.search(item.content)
+                and (not workflow or item in commands)
                 and _IGNORED_FAILURE.search(item.content)
             ):
                 message = "A test command now ignores failures."
             elif workflow and re.match(
-                r"^\s*continue-on-error\s*:\s*(?:true|\$\{\{\s*true\s*\}\})\s*$",
+                r"^\s*(?:-\s+)?continue-on-error\s*:\s*(?:true|\$\{\{\s*true\s*\}\})\s*(?:#.*)?$",
                 item.content,
                 re.IGNORECASE,
             ):
-                path_lines = [line for line in lines if line.path == item.path and line.kind != "delete"]
+                path_lines = [line for line in lines if line.path == item.path
+                              and line.hunk_id == item.hunk_id and line.kind != "delete"]
                 target_index = path_lines.index(item)
-                if _has_test_command(_github_step(path_lines, target_index), "run"):
+                if _github_step_has_tests(_github_step(path_lines, target_index)):
                     message = "A CI test step now allows failures to continue."
+                elif _github_job_has_tests(_github_job(path_lines, target_index), _indent(item.content)):
+                    message = "A CI test job now allows failures to continue."
             elif path.name == ".gitlab-ci.yml" and re.match(
-                r"^\s*allow_failure\s*:\s*true\s*$", item.content, re.IGNORECASE
+                r"^\s*allow_failure\s*:\s*true\s*(?:#.*)?$", item.content, re.IGNORECASE
             ):
-                path_lines = [line for line in lines if line.path == item.path and line.kind != "delete"]
+                path_lines = [line for line in lines if line.path == item.path
+                              and line.hunk_id == item.hunk_id and line.kind != "delete"]
                 target_index = path_lines.index(item)
-                if _has_test_command(_gitlab_job(path_lines, target_index), "script"):
+                if _has_test_command(_gitlab_job(path_lines, target_index), "script", _indent(item.content)):
                     message = "A CI test job is now allowed to fail."
         elif (
             workflow
