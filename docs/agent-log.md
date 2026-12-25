@@ -24,9 +24,11 @@
 - Stage 2 merge: PR #292, merge commit `b4c58b8da316a199760dc8f3978a155f691b2559`.
 - The external sample and manual triage now live under `evaluation/`; the reproducible runner and results summary are committed.
 - PR #293 merged as `6cd8fbb8946292808f659f089f6f0297f4f4293c`; `.github/workflows/test-integrity-guard.yml` now pins the scanner to full verified source SHA `b4c58b8da316a199760dc8f3978a155f691b2559`.
-- Release tag `v0.2.1`: still outstanding. The only existing tag is `v0.2.0`. The connected GitHub tools available in this session expose branch-ref updates but no tag-creation operation; I did not create a misleading branch in place of a tag. Intended target for `v0.2.1` is the checked Stage 2 merge commit `b4c58b8da316a199760dc8f3978a155f691b2559`.
+- Release tag `v0.2.1` was created successfully as a lightweight tag on the checked Stage 2 merge commit `b4c58b8da316a199760dc8f3978a155f691b2559`. Tag verification returned `refs/tags/v0.2.1` pointing to that exact commit. The one-time tag workflow completed successfully in run [51722481898](https://github.com/nikatose/test-integrity-guard/actions/runs/51722481898) and deleted its temporary branch.
 - PR #294 merged as `ef3c479509a84d8f31bc4234274d401408867863`; cleanup workflow now runs only on manual `workflow_dispatch`, and the one-time `RETIRED_BRANCHES` deletion loop is removed.
 
 - Cleanup workflow PR prepared separately: remove push-to-main and pull-request triggers, retain only `workflow_dispatch`, and remove the one-time `RETIRED_BRANCHES` deletion loop. The normal merged-PR cleanup logic remains manual-only.
 
 - Stage 3 PR CI: pin-update PR #293 and manual-cleanup PR #294 each passed Python 3.10–3.13, benchmark, scanner, and package checks before merge. Post-merge `main` checks for `ef3c479509a84d8f31bc4234274d401408867863` are being verified.
+
+- Final Stage 3 main CI: commit `ef3c479509a84d8f31bc4234274d401408867863` passed Python 3.10–3.13, benchmark, and package build/install checks. Documentation follow-up PR records the verified tag.
