@@ -46,7 +46,9 @@ def redefined_tests(deleted: list[DiffLine], added: list[DiffLine]) -> set[DiffL
 
 
 
-def moved_test_lines(deleted: list[DiffLine], added: list[DiffLine]) -> set[DiffLine]:
+def moved_test_lines(
+    deleted: list[DiffLine], added: list[DiffLine], context: list[DiffLine]
+) -> set[DiffLine]:
     """Pair Python tests moved between files without hiding removed assertions.
 
     A definition is paired only with a same-named, same-signature test in a
@@ -67,7 +69,9 @@ def moved_test_lines(deleted: list[DiffLine], added: list[DiffLine]) -> set[Diff
             grouped.setdefault((path, item.hunk_id), []).append(item)
 
         found = []
-        for (path, _), group in grouped.items():
+        for (path, _), unsorted_group in grouped.items():
+            line_number = (lambda item: item.old_line) if old else (lambda item: item.new_line)
+            group = sorted(unsorted_group, key=lambda item: line_number(item) or 0)
             for index, item in enumerate(group):
                 definition = _DEF.match(item.content)
                 if definition is None:
@@ -97,8 +101,8 @@ def moved_test_lines(deleted: list[DiffLine], added: list[DiffLine]) -> set[Diff
                 )
         return found
 
-    old_blocks = blocks(deleted, old=True)
-    new_blocks = blocks(added, old=False)
+    old_blocks = blocks(deleted + context, old=True)
+    new_blocks = blocks(added + context, old=False)
     used_new: set[int] = set()
     kept: set[DiffLine] = set()
 
