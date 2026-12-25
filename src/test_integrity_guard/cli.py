@@ -13,6 +13,10 @@ from typing import TextIO
 from . import __version__
 from .analyzers import (
     _ASSERTION,
+    _DSL_TEST_DEFINITION,
+    _JS_ASSERTION_COUNT_GUARD,
+    _PARAMETERIZED_CASE,
+    _TEST_DEFINITION,
     _contextual_assertion_losses,
     _JS_TEST_EXTENSIONS,
     _is_test_path,
@@ -24,6 +28,8 @@ from .analyzers import (
 )
 from .diff_parser import _decode_path, has_malformed_hunk, parse_unified_diff
 from .models import DiffLine, Finding
+from .python_rules import moved_test_lines
+from .javascript_rules import moved_javascript_test_lines
 from .quiet_skip_policy import new_conditional_skip_locations
 
 
@@ -222,34 +228,6 @@ def _has_meaningful_python_check(body: list[str]) -> bool:
     return False
 
 
-def _meaningful_test_names(path: str, source: list[str]) -> set[str]:
-    """Return test names whose added bodies contain a non-trivial check."""
-    if path.lower().endswith(".py"):
-        blocks = _python_test_blocks(list(enumerate(source, start=1)))
-        return {
-            name for name, _, _, body in blocks
-            if _has_meaningful_python_check(body)
-        }
-
-    name_patterns = (
-        re.compile(r"\b(?:def|fn)\s+(test_[A-Za-z0-9_]+)\b"),
-        re.compile(r"\b(?:it|test|describe|specify)\s*\(\s*['\"\x60]([^'\"\x60]+)"),
-    )
-    definitions = {
-        match.group(1)
-        for line in source
-        for pattern in name_patterns
-        if (match := pattern.search(line))
-    }
-    if not definitions:
-        return set()
-    has_check = any(
-        _ASSERTION.search(line)
-        and not re.search(r"\bassert\s+(?:True|1\s*==\s*1|0\s*==\s*0)\s*;?\s*$", line.strip())
-        for line in source
-    )
-    return definitions if has_check else set()
-
 def _python_tests_losing_all_checks(
     diff_text: str, contextual_losses: set[DiffLine] | None = None,
 ) -> set[tuple[str, int]]:
@@ -322,57 +300,107 @@ def _python_tests_losing_all_checks(
 
 
 def _deleted_test_file_paths(diff_text: str) -> set[str]:
-    """Return whole-file test deletions that lack a meaningful test replacement."""
-    deleted: list[tuple[str, set[str]]] = []
-    added: list[tuple[str, set[str], list[str]]] = []
+    """Find whole test-file deletions without complete replacement evidence.
+
+    An exact new file may replace one deleted file. Otherwise, for Python
+    and JS/TS, all visible test definitions and recognized checks must
+    survive in one-to-one, actual added test bodies. A name, basename, or
+    one surviving test does not establish replacement of an entire suite.
+    """
+    deleted_files: dict[str, list[DiffLine]] = {}
+    new_files: dict[str, list[DiffLine]] = {}
     chunks = re.split(r"(?=^diff --git )", diff_text, flags=re.MULTILINE)
-
-    definition_patterns = (
-        re.compile(r"\b(?:def|fn)\s+(test_[A-Za-z0-9_]+)\b"),
-        re.compile(r"\b(?:it|test|describe|specify)\s*\(\s*['\"\x60]([^'\"\x60]+)"),
-    )
-
+    all_lines: list[DiffLine] = []
     for chunk in chunks:
         old_path: str | None = None
         new_path: str | None = None
-        removed_source: list[str] = []
-        added_source: list[str] = []
+        old_null = new_null = False
+        # Inspect only metadata, never source lines resembling file headers.
         for line in chunk.splitlines():
+            if line.startswith("@@"):
+                break
             if line.startswith("--- "):
                 raw = line[4:].split("\t", 1)[0].strip()
-                old_path = None if raw == "/dev/null" else _decode_path(raw, "a/")
+                old_null = raw == "/dev/null"
+                old_path = None if old_null else _decode_path(raw, "a/")
             elif line.startswith("+++ "):
                 raw = line[4:].split("\t", 1)[0].strip()
-                new_path = "/dev/null" if raw == "/dev/null" else _decode_path(raw, "b/")
-            elif line.startswith("-") and not line.startswith("---"):
-                removed_source.append(line[1:])
-            elif line.startswith("+") and not line.startswith("+++"):
-                added_source.append(line[1:])
+                new_null = raw == "/dev/null"
+                new_path = None if new_null else _decode_path(raw, "b/")
+        parsed = parse_unified_diff(chunk)
+        all_lines.extend(parsed)
+        if new_null and old_path and _is_quiet_test_source(old_path):
+            deleted_files[old_path] = [item for item in parsed if item.kind == "delete"]
+        elif old_null and new_path and _is_quiet_test_source(new_path):
+            new_files[new_path] = [item for item in parsed if item.kind == "add"]
 
-        if new_path == "/dev/null" and old_path and _is_quiet_test_source(old_path):
-            source = "\n".join(removed_source)
-            names = {match.group(1) for pattern in definition_patterns for match in pattern.finditer(source)}
-            deleted.append((old_path, names))
-        elif old_path is None and new_path and _is_quiet_test_source(new_path):
-            source = "\n".join(added_source)
-            names = {match.group(1) for pattern in definition_patterns for match in pattern.finditer(source)}
-            added.append((new_path, names, added_source))
+    if not deleted_files:
+        return set()
 
-    unmatched: set[str] = set()
-    for old_path, old_names in deleted:
-        old_basename = old_path.rsplit("/", 1)[-1].lower()
-        has_replacement = False
-        for new_path, new_names, new_source in added:
-            meaningful_names = _meaningful_test_names(new_path, new_source)
-            new_basename = new_path.rsplit("/", 1)[-1].lower()
-            if meaningful_names and (
-                old_basename == new_basename or old_names.intersection(meaningful_names)
-            ):
-                has_replacement = True
+    def complete_source(items: list[DiffLine], side: str) -> tuple[str, ...] | None:
+        numbers = [item.old_line if side == "delete" else item.new_line for item in items]
+        if not items or numbers != list(range(1, len(items) + 1)):
+            return None
+        return tuple(item.content for item in items)
+
+    unmatched = set(deleted_files)
+    used_new: set[str] = set()
+    for old_path, items in deleted_files.items():
+        source = complete_source(items, "delete")
+        if source is None:
+            continue
+        for new_path, candidate in new_files.items():
+            if new_path in used_new or PurePosixPath(old_path).suffix.lower() != PurePosixPath(new_path).suffix.lower():
+                continue
+            if source == complete_source(candidate, "add"):
+                unmatched.remove(old_path)
+                used_new.add(new_path)
                 break
-        if not has_replacement:
-            unmatched.add(old_path)
+
+    if not unmatched:
+        return unmatched
+
+    masks = _mask_multiline_literals(all_lines)
+
+    def mask(item: DiffLine, side: str) -> str:
+        return masks.get((item, side), item.content)
+
+    def signal(item: DiffLine, side: str) -> str:
+        path = (item.old_path or item.path) if side == "delete" else item.path
+        return _without_quoted_strings(mask(item, side), path)
+
+    old = [item for path, items in deleted_files.items() if path in unmatched for item in items]
+    added = [item for item in all_lines if item.kind == "add" and item.path not in used_new
+             and _is_quiet_test_source(item.path)]
+    context = [item for item in all_lines if item.kind == "context" and item.path not in used_new
+               and _is_quiet_test_source(item.path)]
+    preserved = moved_test_lines(old, added, context, mask, exact_body=True)
+    preserved |= moved_javascript_test_lines(old, added, context, signal, exact_body=True)
+
+    for path in tuple(unmatched):
+        suffix = PurePosixPath(path.lower()).suffix
+        if suffix != ".py" and suffix not in _JS_TEST_EXTENSIONS:
+            continue
+        items = deleted_files[path]
+        definitions = {
+            item for item in items
+            if _TEST_DEFINITION.search(mask(item, "delete"))
+            or (suffix in _JS_TEST_EXTENSIONS and _DSL_TEST_DEFINITION.search(mask(item, "delete")))
+        }
+        checks = {
+            item for item in items
+            if _ASSERTION.search(signal(item, "delete"))
+            or _JS_ASSERTION_COUNT_GUARD.search(signal(item, "delete"))
+        }
+        cases = {item for item in items if _PARAMETERIZED_CASE.search(signal(item, "delete"))}
+        meaningful = (
+            _has_meaningful_python_check([item.content for item in items])
+            if suffix == ".py" else bool(checks)
+        )
+        if definitions and checks and meaningful and (definitions | checks | cases) <= preserved:
+            unmatched.remove(path)
     return unmatched
+
 
 def _js_brace_delta(source: str, in_comment: bool = False) -> tuple[int, bool]:
     """Count JavaScript braces outside quoted strings and comments."""
@@ -567,6 +595,7 @@ def _apply_mode(findings: list[Finding], diff_text: str, mode: str) -> list[Find
         return findings
 
     deleted_paths = _deleted_test_file_paths(diff_text)
+    moved_out_paths = {finding.path for finding in find_moved_out_tests(diff_text)}
     contextual_losses = _contextual_assertion_losses(list(parse_unified_diff(diff_text)))
     javascript_empty_check_lines = _javascript_tests_losing_all_checks(diff_text, contextual_losses)
     empty_check_lines = _python_tests_losing_all_checks(diff_text, contextual_losses)
@@ -602,6 +631,7 @@ def _apply_mode(findings: list[Finding], diff_text: str, mode: str) -> list[Find
                 finding.rule_id == "TIG001"
                 and (
                     finding.path in deleted_paths
+                    or (finding.line is None and finding.path in moved_out_paths)
                     or (finding.path, finding.line) in empty_check_lines
                 )
             )
