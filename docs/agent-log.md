@@ -207,3 +207,11 @@
 - 603 unit tests, including six new methods with real benchmark CLI inputs for all rules in both languages/modes, unchanged 113/113 and 13/13 benchmarks. No earlier test, label or expected result changed.
 - PR CI 51864519897/51864519967/51864519867 and main CI 51864636867/51864636886 green.
 - No empirical new accuracy claim; next stage is one bounded Claude Code hook using current official hook contract.
+
+## v0.4.0 roadmap — stage 3: Claude Code hook
+
+- #350 merged `e55b3024cce2bf9fcaca281dd442774b8f620a04`: installed `tig-claude-hook` uses the current [official Stop hook contract](https://code.claude.com/docs/en/hooks). Quiet red receives localized guidance and at most one automatic correction per worktree/session (atomic marker plus active flag); unresolved red or input errors visibly hand off to the owner.
+- Shared scan entry point preserves rules and results. Git diff uses resolved commits, no external diffs/text conversion; no raw patch content fed to agent instructions. Untracked files require review. [Setup and bypass limitations](claude-code-hook.md) keep pinned CI as independent second lock.
+- 614 unit tests, 11 new protocol/adapter/marker/control tests, 113/113 and 13/13 regression corpora. Actual existing TIG Git checkout exercised with untracked handoff; no other repo created/changed, no Claude session run (host not installed/authenticated). Live Claude integration remains an explicitly unverified condition, not claimed tested.
+- PR CI 51865186133/51865186087/51865186155; main 51865273250/51865273300 green.
+- Next: stage 4, one updatable PR summary and non-overwriting installer; keep fork read-only/log fallback and least privilege.
