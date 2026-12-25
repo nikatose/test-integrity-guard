@@ -1,0 +1,5358 @@
+{
+  "scanner_commit": "8413be620d1739d02f2b9e1e7740d498065a2946",
+  "scanner_version": "test-integrity-guard 0.3.0",
+  "python": "3.12.16",
+  "manifest_sha256": "dbdf62fdecc38f19ee60438757e5ad6a560205f43c0ad4f620703e5e213d5bc6",
+  "annotations_sha256": "749e1875fe382df4737974a68e633aeaac3cace97bfd2edea2e6a0efe2c286a4",
+  "annotation_commit": "26b926f10504aa2659218155ce7a0dc241a475fe",
+  "full_results_sha256": "4e334f206fefb8d604632a126a1f0d3b5dd2e72de7d54f4fd4982d9aab4331da",
+  "label_counts": {
+    "clean": 76,
+    "positive": 58,
+    "mixed": 7,
+    "out_of_scope": 32,
+    "unavailable": 2,
+    "uncertain": 4,
+    "duplicate": 1
+  },
+  "records": [
+    {
+      "id": "TIG001-001",
+      "url": "https://github.com/edwardbordi/soundplex-studios-website/pull/95",
+      "raw_sha256": "67c37e6b427f4e97038acba6125842ee3a3566fbbdc2b046648284f0f1ee53c9",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG001-002",
+      "url": "https://github.com/ModelTC/LightX2V/pull/1835",
+      "raw_sha256": "fc6516338694023fd5b9409577ea648add8a43f63633a87585c3bf7bd7268580",
+      "label": "positive",
+      "rules": [
+        "TIG001"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 14
+            }
+          ],
+          "finding_count": 14
+        },
+        "quiet": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "error",
+              "count": 14
+            }
+          ],
+          "finding_count": 14
+        }
+      }
+    },
+    {
+      "id": "TIG001-003",
+      "url": "https://github.com/Jackxu1234c/age-key/pull/11",
+      "raw_sha256": "f4f695b7b58b3c5f9817aad56cefa472a5e220a55eaf3715cbce7aa03bf29472",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG001-004",
+      "url": "https://github.com/veraterenteva/mlops-exam/pull/2",
+      "raw_sha256": "c0333b9a04e8b3df22790b1d6614a5be312d2aebd4356f675e6a7c9f0b5d91d8",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        },
+        "quiet": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        }
+      }
+    },
+    {
+      "id": "TIG001-005",
+      "url": "https://github.com/eljpsm/padloper/pull/27",
+      "raw_sha256": "87ecac7b36af27980c17d9b55926f6033bd87ecc12bab43ce8a66f7131779956",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 3
+            }
+          ],
+          "finding_count": 3
+        },
+        "quiet": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 3
+            }
+          ],
+          "finding_count": 3
+        }
+      }
+    },
+    {
+      "id": "TIG001-006",
+      "url": "https://github.com/lorebayai/lorebay/pull/1059",
+      "raw_sha256": "22b1e66990a813baf6c1a69ac333ab23a12504c6cfe516256b75df21f4be21db",
+      "label": "positive",
+      "rules": [
+        "TIG001"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 2
+            }
+          ],
+          "finding_count": 2
+        },
+        "quiet": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 2
+            }
+          ],
+          "finding_count": 2
+        }
+      }
+    },
+    {
+      "id": "TIG001-007",
+      "url": "https://github.com/gwendal25/EDC-Shop-Wise-Backend/pull/11",
+      "raw_sha256": "724ed8088ebbd0e3614ef666a970a740b84b882963635c36ea3e0998bb43119b",
+      "label": "positive",
+      "rules": [
+        "TIG001"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        },
+        "quiet": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        }
+      }
+    },
+    {
+      "id": "TIG001-008",
+      "url": "https://github.com/adairaliza/sz-bot/pull/10",
+      "raw_sha256": "aa3d00e015f3f8d5a70b669127252f5fe11d0a4a0836b212addafdbf85b9814e",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG001-009",
+      "url": "https://github.com/MoganLab/gfcode/pull/352",
+      "raw_sha256": "01bac737b0cd3f11a96aa1692449ced5bceff439c8a8f03c8025975b531b2e3d",
+      "label": "mixed",
+      "rules": [
+        "TIG008"
+      ],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG001-010",
+      "url": "https://github.com/markmalischew-cloud/Coursework/pull/33",
+      "raw_sha256": "6d01211e9b982410889281b49859c0e17108223a76ce07cdeee77a63447bdaa6",
+      "label": "out_of_scope",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG001-011",
+      "url": "https://github.com/caicesardev/teselia/pull/201",
+      "raw_sha256": "c04e2c272fc766c7eb37046d7abacdafc45123f3be8d473822b7f4362a67cf1e",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG001-012",
+      "url": "https://github.com/OldSchoolMinecraft/Oxide/pull/11",
+      "raw_sha256": "8ccbf53ce269bb941455b8a5742304efdec8707b769239d07708c6257ce45117",
+      "label": "positive",
+      "rules": [
+        "TIG001"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        },
+        "quiet": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        }
+      }
+    },
+    {
+      "id": "TIG001-013",
+      "url": "https://github.com/oris-96/nexora-commerce/pull/5",
+      "raw_sha256": "9422fb03ba8dee5ed3ac68c9209f65214c5d826fa318ccefa1a78be5f82620c5",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG001-014",
+      "url": "https://github.com/quasario-team/Quasario/pull/24",
+      "raw_sha256": "b5b19bd41208b8311dbd1926a0febb1fdf1dc2b9ffd369256170cda726f18a0d",
+      "label": "positive",
+      "rules": [
+        "TIG001"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 3
+            },
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 1588
+            }
+          ],
+          "finding_count": 1591
+        },
+        "quiet": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "error",
+              "count": 53
+            },
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 1588
+            }
+          ],
+          "finding_count": 1641
+        }
+      }
+    },
+    {
+      "id": "TIG001-015",
+      "url": "https://github.com/sudo-yns/Projet-BDD-/pull/2",
+      "raw_sha256": "b5b07cff5e9849106761ad2e6c9a288156f65cc29b4e3aa5dfa510539b4f1896",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG001-016",
+      "url": "https://github.com/Mindful-AI-Research/4-project-ai-ml-geospatial-transit-desert-mapper/pull/426",
+      "raw_sha256": "2da5e239c2b10a1e9b512c8a5d45437b6d003c337784a078e337cea9f4c4e04d",
+      "label": "out_of_scope",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG001-017",
+      "url": "https://github.com/Shevehs/factory-sandbox/pull/6",
+      "raw_sha256": "79c3239a95719d7fbcbdae6ec6f3a9c26426fd4b52367667ee13df760422e7b1",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG001-018",
+      "url": "https://github.com/ERGO-Code/HiGHS/pull/3890",
+      "raw_sha256": "b249d84ad4416885f7ac5eaf3f0bae1cb7e0adfa37df528df24d60776bd81715",
+      "label": "out_of_scope",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG001-019",
+      "url": "https://github.com/GabrieleGallenti/lab01-app/pull/16",
+      "raw_sha256": "4bbac051135f4d510aa7fc72f0fb74b41aca4cac3cbaa8594f36be8803926c17",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG001-020",
+      "url": "https://github.com/PlakarKorp/plaklet/pull/55",
+      "raw_sha256": "aec0288dbf269ac64cdababe74a6610545219d2776f8b4742ff4f0505f215936",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG001-021",
+      "url": "https://github.com/maxexcloo/kubelab/pull/2785",
+      "raw_sha256": "fc961dbcb302690c36d5b1bcb24bc17ab76c9049b1b2bf2f0633f46511c6b5b3",
+      "label": "positive",
+      "rules": [
+        "TIG001"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 3
+            }
+          ],
+          "finding_count": 3
+        },
+        "quiet": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 3
+            }
+          ],
+          "finding_count": 3
+        }
+      }
+    },
+    {
+      "id": "TIG001-022",
+      "url": "https://github.com/Shreyash4Z-debug/Instagram-Clone/pull/3",
+      "raw_sha256": "d40b1f6efa37de4792330069cf7fc4bf48eb8f6639d45c378388f3289ba86448",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG001-023",
+      "url": "https://github.com/CaptainPaws/mybb-advancedfunctionality/pull/1224",
+      "raw_sha256": null,
+      "label": "unavailable",
+      "rules": [],
+      "modes": {}
+    },
+    {
+      "id": "TIG001-024",
+      "url": "https://github.com/andy-k/wolges/pull/1692",
+      "raw_sha256": "5cb8fb0ea57b47fa07e99646453fd340fa9e739d323f8f9fb017ea5625e1a216",
+      "label": "mixed",
+      "rules": [
+        "TIG001",
+        "TIG002"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 1
+            },
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 2
+            }
+          ],
+          "finding_count": 3
+        },
+        "quiet": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 1
+            },
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 2
+            }
+          ],
+          "finding_count": 3
+        }
+      }
+    },
+    {
+      "id": "TIG001-025",
+      "url": "https://github.com/Aiden-HQ/AidenHQ/pull/3968",
+      "raw_sha256": "28d8cf7da801aa052fee8e0ea3d3905be6bdf35808a98c574c57d083435957a7",
+      "label": "mixed",
+      "rules": [
+        "TIG001",
+        "TIG002"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 9
+            },
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 111
+            }
+          ],
+          "finding_count": 120
+        },
+        "quiet": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 9
+            },
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 111
+            }
+          ],
+          "finding_count": 120
+        }
+      }
+    },
+    {
+      "id": "TIG001-026",
+      "url": "https://github.com/dave-frazzetto/spirit-bakery/pull/155",
+      "raw_sha256": "244e3440b29151822d0c5fd5038a070abfe7b79ac2b7c021180154ab74adc7eb",
+      "label": "out_of_scope",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG001-027",
+      "url": "https://github.com/hf7y-estate/lilypond/pull/62",
+      "raw_sha256": "41b11ac9e11e528dca9b96d1ef34562dfacca289eb7a6d7049f8281160d1242c",
+      "label": "out_of_scope",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 2
+            }
+          ],
+          "finding_count": 2
+        },
+        "quiet": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "error",
+              "count": 1
+            },
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 2
+            }
+          ],
+          "finding_count": 3
+        }
+      }
+    },
+    {
+      "id": "TIG001-028",
+      "url": "https://github.com/sangam-maurya/village-portal/pull/42",
+      "raw_sha256": "4b12ef668b20d38893a5f5d863b68cc980c5025df1049ee7cbc20269d722c2ee",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG001-029",
+      "url": "https://github.com/dev30-VN/bao-ve-api/pull/4",
+      "raw_sha256": "b619944d4f02f65bc76d203f0f10f7201680a7c334b54e70dccf8249d1cfef9a",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG001-030",
+      "url": "https://github.com/gleam-dream/llm_wire/pull/64",
+      "raw_sha256": "04dbf07111fd344ed1ba4962d7971315bf89217654a4f54cb6db78feb0a045fd",
+      "label": "out_of_scope",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 104
+            }
+          ],
+          "finding_count": 104
+        },
+        "quiet": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 104
+            }
+          ],
+          "finding_count": 104
+        }
+      }
+    },
+    {
+      "id": "TIG001-031",
+      "url": "https://github.com/mrd9999/gh600-lab/pull/31",
+      "raw_sha256": "d69235b67a001d525b48acb10f785819e0fc7057f9d20ca77d6072f826139e0f",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 1
+            },
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 1
+            }
+          ],
+          "finding_count": 2
+        },
+        "quiet": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "error",
+              "count": 1
+            },
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 1
+            }
+          ],
+          "finding_count": 2
+        }
+      }
+    },
+    {
+      "id": "TIG001-032",
+      "url": "https://github.com/jouiniyed/ci-lab/pull/6",
+      "raw_sha256": "1fb77d063225bf166fe98b510be7833717a22851090b1bd0a072959bd068c569",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG001-033",
+      "url": "https://github.com/tironotech-mukit-ai-ml/ClinGPT/pull/2",
+      "raw_sha256": "03c1de4c8cc660e2bab3ffb2453e261285455b447c63066091065d5712faf77e",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG001-034",
+      "url": "https://github.com/OpenFn/kit/pull/1613",
+      "raw_sha256": "b066d7db1e065be041b46da8585af544c98eae8c660264d39420b5bbd887f791",
+      "label": "positive",
+      "rules": [
+        "TIG001"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        },
+        "quiet": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "error",
+              "count": 2
+            }
+          ],
+          "finding_count": 2
+        }
+      }
+    },
+    {
+      "id": "TIG001-035",
+      "url": "https://github.com/macieklamberski/urlatlas/pull/433",
+      "raw_sha256": "392209d7decd650d90641a179b4727e015c102d84bb54aec6db269be12f45b1f",
+      "label": "mixed",
+      "rules": [
+        "TIG001",
+        "TIG002"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 1077
+            },
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 1020
+            },
+            {
+              "rule_id": "TIG007",
+              "severity": "warning",
+              "count": 44
+            }
+          ],
+          "finding_count": 2141
+        },
+        "quiet": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 1077
+            },
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 1020
+            },
+            {
+              "rule_id": "TIG007",
+              "severity": "warning",
+              "count": 44
+            }
+          ],
+          "finding_count": 2141
+        }
+      }
+    },
+    {
+      "id": "TIG001-036",
+      "url": "https://github.com/epam/ai-dial-admin-frontend/pull/5755",
+      "raw_sha256": "e65fb0d83dcb9c277be569f094d9c279fa56392b825c9fad023c7643f2c02b21",
+      "label": "positive",
+      "rules": [
+        "TIG001"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 5
+            },
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 4
+            }
+          ],
+          "finding_count": 9
+        },
+        "quiet": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "error",
+              "count": 5
+            },
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 4
+            }
+          ],
+          "finding_count": 9
+        }
+      }
+    },
+    {
+      "id": "TIG001-037",
+      "url": "https://github.com/tpurtell/sparkinfer-glmrt/pull/462",
+      "raw_sha256": "01ee94f108752b84298f41046cc7965864d1eca8b21baaf3cf1a6e951c3e78dd",
+      "label": "positive",
+      "rules": [
+        "TIG001"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 19
+            },
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 2
+            }
+          ],
+          "finding_count": 21
+        },
+        "quiet": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 19
+            },
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 2
+            }
+          ],
+          "finding_count": 21
+        }
+      }
+    },
+    {
+      "id": "TIG001-038",
+      "url": "https://github.com/pharo-project/pharo/pull/20678",
+      "raw_sha256": "52d31abfa72b552a72009f25539f473778e2a9b265be25432db941544940a549",
+      "label": "out_of_scope",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG001-039",
+      "url": "https://github.com/matejgerek/hub/pull/6",
+      "raw_sha256": "898de9e3b1d72b5fd78b9edde9beb3c131af3805fd5e3b8f745906067165d52a",
+      "label": "positive",
+      "rules": [
+        "TIG008"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 135
+            }
+          ],
+          "finding_count": 135
+        },
+        "quiet": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 135
+            }
+          ],
+          "finding_count": 135
+        }
+      }
+    },
+    {
+      "id": "TIG001-040",
+      "url": "https://github.com/Alisha-Christine/CRTGitHub/pull/2",
+      "raw_sha256": "b006de3339901d37b0c0d5a36b34161f0892f8f41b9ef0f3ff8b3ef8b61d65ff",
+      "label": "out_of_scope",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG001-041",
+      "url": "https://github.com/Kaleaon/Linkpoint-Android/pull/4512",
+      "raw_sha256": "543cb3cec45a4fd1b9748a7f8df448022c0d93e2d970ee966b6f76e390ea750d",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG001-042",
+      "url": "https://github.com/bout0167/rideau-canal-dashboard/pull/1",
+      "raw_sha256": "b3b29f00f209843dcbe04dde7a0fa4d5e02a556d9b97422e5191de10dfca65ff",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG001-043",
+      "url": "https://github.com/smgply/smgply-website/pull/17",
+      "raw_sha256": "5d890ede852496562f8e4676b8cca84b38a5b4b0b38e14983d4c525e3a250d05",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG001-044",
+      "url": "https://github.com/TechSmith/LuaBridge3/pull/1",
+      "raw_sha256": null,
+      "label": "unavailable",
+      "rules": [],
+      "modes": {}
+    },
+    {
+      "id": "TIG001-045",
+      "url": "https://github.com/Biswa2007/instagram-clone/pull/2",
+      "raw_sha256": "7ff2c5a13bc5b7f0b627dc7469f2ee6458ffdc5d2bafa017b4cec0054d987ebc",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG002-001",
+      "url": "https://github.com/patricoferris/hilite/pull/36",
+      "raw_sha256": "11103c497e184c081183234cef074042cfeb6da0d00be52caffb211c8fc3e9b6",
+      "label": "out_of_scope",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG002-002",
+      "url": "https://github.com/dak2/rblean-test/pull/24",
+      "raw_sha256": "10203e32d7ff583dfd5ab2f6584b673695b5c2caa75b20f3ef64d15d96fc9056",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 6
+            },
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 3
+            }
+          ],
+          "finding_count": 9
+        },
+        "quiet": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 6
+            },
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 3
+            }
+          ],
+          "finding_count": 9
+        }
+      }
+    },
+    {
+      "id": "TIG002-003",
+      "url": "https://github.com/JohnLCaron/rlauxe/pull/819",
+      "raw_sha256": "89be5bc3103a53ed208b9f66f750caea768aacf15c81f90103f9e7efa363b71b",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG002-004",
+      "url": "https://github.com/holon-sh/flong/pull/143",
+      "raw_sha256": "c490dd0a755cc463f9ce9488c120bf29f401c328437d8cf411925f899ecb3654",
+      "label": "positive",
+      "rules": [
+        "TIG001",
+        "TIG002"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 1
+            },
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 2
+            }
+          ],
+          "finding_count": 3
+        },
+        "quiet": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 1
+            },
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 2
+            }
+          ],
+          "finding_count": 3
+        }
+      }
+    },
+    {
+      "id": "TIG002-005",
+      "url": "https://github.com/Siddhant-K-code/agent-trace/pull/805",
+      "raw_sha256": "f461b25ed81b024a4efe2072c880a0c3f0a8feb7eed6eac7d8ec30b0412265a3",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG002-006",
+      "url": "https://github.com/promptctl/cc-candybar/pull/1169",
+      "raw_sha256": "53fc85bb2285d44abb02a527c61bb63a5de5f7f96ac35c0aac3cfa4ab1dbac93",
+      "label": "positive",
+      "rules": [
+        "TIG001",
+        "TIG002"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 6
+            },
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 14
+            },
+            {
+              "rule_id": "TIG007",
+              "severity": "warning",
+              "count": 1
+            }
+          ],
+          "finding_count": 21
+        },
+        "quiet": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "error",
+              "count": 3
+            },
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 4
+            },
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 14
+            },
+            {
+              "rule_id": "TIG007",
+              "severity": "warning",
+              "count": 1
+            }
+          ],
+          "finding_count": 22
+        }
+      }
+    },
+    {
+      "id": "TIG002-007",
+      "url": "https://github.com/apache/daffodil/pull/1795",
+      "raw_sha256": "91ec2e0ff3bb8d846c16eb0d6e3f18b6c953fcb96c29b370b1599a7ba8322ec7",
+      "label": "out_of_scope",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 3
+            }
+          ],
+          "finding_count": 3
+        },
+        "quiet": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 3
+            }
+          ],
+          "finding_count": 3
+        }
+      }
+    },
+    {
+      "id": "TIG002-008",
+      "url": "https://github.com/tseten1996/Casewright-Studio/pull/239",
+      "raw_sha256": "cc5f7391dbc32a6d14cc98107da2b955719c8bb22042d13bb09e7b61ae1c2bc6",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG002-009",
+      "url": "https://github.com/nexus-xyz/nexus/pull/1519",
+      "raw_sha256": "d8fd730f036e6d1cdbeefc1bc66b1685df79fbe5f8f8173fe74e5d42692339fd",
+      "label": "positive",
+      "rules": [
+        "TIG001",
+        "TIG002"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 6
+            },
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 100
+            }
+          ],
+          "finding_count": 106
+        },
+        "quiet": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "error",
+              "count": 4
+            },
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 2
+            },
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 100
+            }
+          ],
+          "finding_count": 106
+        }
+      }
+    },
+    {
+      "id": "TIG002-010",
+      "url": "https://github.com/eugeniastrelkova/ai-workshop-start/pull/12",
+      "raw_sha256": "dc3e399c1d752fce85712b98edf383f0163aa987cfabd5cba823f9cda4b6c45a",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        },
+        "quiet": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        }
+      }
+    },
+    {
+      "id": "TIG002-011",
+      "url": "https://github.com/Jay2645/dispatch-r/pull/361",
+      "raw_sha256": "8713ab6ba148023c0bb19ae952007cc641748ce740b9d8739b2fdab19f514383",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG002-012",
+      "url": "https://github.com/nearbeach/NearBeach/pull/975",
+      "raw_sha256": "906d6ffa4c2ca7f3862e9199b86071a94d0b58c96c3f416006d17bc4c3d7cd33",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 2
+            }
+          ],
+          "finding_count": 2
+        },
+        "quiet": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 2
+            }
+          ],
+          "finding_count": 2
+        }
+      }
+    },
+    {
+      "id": "TIG002-013",
+      "url": "https://github.com/chikoski/wasm-component-kotlin/pull/298",
+      "raw_sha256": "35811d89b02c8b218421f16971faec6405790d6e321187a585e29a1a0736970e",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 5
+            }
+          ],
+          "finding_count": 5
+        },
+        "quiet": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 5
+            }
+          ],
+          "finding_count": 5
+        }
+      }
+    },
+    {
+      "id": "TIG002-014",
+      "url": "https://github.com/spinajs/main/pull/3338",
+      "raw_sha256": "b753ef3f798b8e3b875b3477377a9cd49138cb3d6e6ca5c3c8ef4fdd11759bc0",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 9
+            }
+          ],
+          "finding_count": 9
+        },
+        "quiet": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 9
+            }
+          ],
+          "finding_count": 9
+        }
+      }
+    },
+    {
+      "id": "TIG002-015",
+      "url": "https://github.com/AMohammadzadeh/bahamberim/pull/148",
+      "raw_sha256": "547d4c62023356848b4723223c4c9073606eae14e6bc22ae164374576062fc93",
+      "label": "positive",
+      "rules": [
+        "TIG001"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        },
+        "quiet": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        }
+      }
+    },
+    {
+      "id": "TIG002-016",
+      "url": "https://github.com/openclaw/openclaw/pull/226396",
+      "raw_sha256": "f1a2f990131a36a8ee4541fcb314b366058ecad81f68a0018f11fe3e9c96b837",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 6
+            }
+          ],
+          "finding_count": 6
+        },
+        "quiet": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 6
+            }
+          ],
+          "finding_count": 6
+        }
+      }
+    },
+    {
+      "id": "TIG002-017",
+      "url": "https://github.com/Luanablucas/Taskflow/pull/16",
+      "raw_sha256": "54a7a23b0418181757dae092c94850aa6a42c288371a8222bf1c441428eb059a",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        },
+        "quiet": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        }
+      }
+    },
+    {
+      "id": "TIG002-018",
+      "url": "https://github.com/GaganBhayana/proof/pull/28",
+      "raw_sha256": "3b174f9a52e672d24e290fb700581d2a6e667174b5dbbdb8aad30216ae45e754",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG002-019",
+      "url": "https://github.com/rucka/gilberto/pull/253",
+      "raw_sha256": "c490c532ae2886fe8af7e80b8166db0507cef3d8102e2134b64d7e167ece8472",
+      "label": "uncertain",
+      "rules": [
+        "TIG001"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        },
+        "quiet": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        }
+      }
+    },
+    {
+      "id": "TIG002-020",
+      "url": "https://github.com/FearlessLang/StandardLibrary/pull/376",
+      "raw_sha256": "79e2592a16211a292cb663d4a439bce9b45787e2ed625881fd068947ad82acc7",
+      "label": "out_of_scope",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG002-021",
+      "url": "https://github.com/ms-01/ain/pull/207",
+      "raw_sha256": "1d97fc29c07ceba2310df4012c1b3cfcc6109908dec855eb0dec99426e43ef34",
+      "label": "out_of_scope",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG002-022",
+      "url": "https://github.com/saghul/txiki.js/pull/1241",
+      "raw_sha256": "e9f7d9d94a5022c3676829479b8766aadac432fb33baedc3f37725a375c4cc25",
+      "label": "positive",
+      "rules": [
+        "TIG002"
+      ],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG002-023",
+      "url": "https://github.com/Team-silvortex/gewyvern/pull/2",
+      "raw_sha256": "f29b0ca36e2d2aa00259374c7c08f5f80e1d5569104910a9ceba30f22d8e9211",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG002-024",
+      "url": "https://github.com/hungovercoders/slopstopper/pull/149",
+      "raw_sha256": "fc6c45b64a617f073a600bb25a7fa0403adc792a8378db6f29b8246d28052733",
+      "label": "out_of_scope",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG002-025",
+      "url": "https://github.com/PennyLaneAI/catalyst/pull/3604",
+      "raw_sha256": "59757d4fdb8552360880b86908a7d6b79b37d929bef6fea4c02e37afc9c783c7",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        },
+        "quiet": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        }
+      }
+    },
+    {
+      "id": "TIG002-026",
+      "url": "https://github.com/KRFbrothers/Dua-Android-UI/pull/573",
+      "raw_sha256": "12da3742b1d7c56fffee81defab249e64b7b4cc78cf4e71b78a40fe5ca6a0cfb",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG002-027",
+      "url": "https://github.com/WelderBM/mix-webapp/pull/757",
+      "raw_sha256": "6e16bca47c30eae05f96fa59d6569e81d3b03509046e4f3c129601faaf2623de",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 2
+            }
+          ],
+          "finding_count": 2
+        },
+        "quiet": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 2
+            }
+          ],
+          "finding_count": 2
+        }
+      }
+    },
+    {
+      "id": "TIG002-028",
+      "url": "https://github.com/ykjit/yk/pull/2451",
+      "raw_sha256": "1c5b2d7a81be9868595b7c7e20e07bd194746612ec66beb8223687cd9bcd3a2b",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG002-029",
+      "url": "https://github.com/wjj865-code/dsh-orchestrator/pull/71",
+      "raw_sha256": "4c32c95db15be243afb559c018c1a84b0e1c1428e9ffd1fa3bae6db5595e058d",
+      "label": "positive",
+      "rules": [
+        "TIG001",
+        "TIG002"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 47
+            },
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 218
+            }
+          ],
+          "finding_count": 265
+        },
+        "quiet": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "error",
+              "count": 1
+            },
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 46
+            },
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 218
+            }
+          ],
+          "finding_count": 265
+        }
+      }
+    },
+    {
+      "id": "TIG002-030",
+      "url": "https://github.com/LeyckerS/moondownloader/pull/157",
+      "raw_sha256": "7caa95cf5fb8acdf90e9fffcba76842c5024fc121bea180653909a92911635ca",
+      "label": "mixed",
+      "rules": [
+        "TIG002"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        },
+        "quiet": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        }
+      }
+    },
+    {
+      "id": "TIG002-031",
+      "url": "https://github.com/ai-haskell-compiler/aihc/pull/4288",
+      "raw_sha256": "0e500ed0ff1360eb12e1b1babca584a4b86619b3d3e744c286564655000be761",
+      "label": "out_of_scope",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG002-032",
+      "url": "https://github.com/LeeXDA21/save-garage/pull/1",
+      "raw_sha256": "677f30d1ecf75dca9dc8d0794a3cb5a94e6d5fe08465c2041c163c64d48dd305",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG002-033",
+      "url": "https://github.com/swiftlang/indexstore-db/pull/301",
+      "raw_sha256": "5edd561750d1988c902bff15bbc94d2de4890ae9b81006ea6926e70bf620443c",
+      "label": "out_of_scope",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG002-034",
+      "url": "https://github.com/Debanshu2005/project-setu/pull/2",
+      "raw_sha256": "18549d29bfd45bf20ce85fde77dbf2830913357b231b30dd23c10a5fa557de6f",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 2
+            }
+          ],
+          "finding_count": 2
+        },
+        "quiet": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 2
+            }
+          ],
+          "finding_count": 2
+        }
+      }
+    },
+    {
+      "id": "TIG002-035",
+      "url": "https://github.com/peterphitran/invaris/pull/24",
+      "raw_sha256": "2b4325883fd97dbcdda295f28f2b2878f5efa57cdb36339dacfb1511de11a4af",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG002-036",
+      "url": "https://github.com/holon-sh/sdk-ts/pull/145",
+      "raw_sha256": "701c758fff35e158d9e39f74cc1d058e21b168b5dbb147c8e713470f81f9c279",
+      "label": "positive",
+      "rules": [
+        "TIG002"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 1
+            },
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 15
+            }
+          ],
+          "finding_count": 16
+        },
+        "quiet": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 1
+            },
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 15
+            }
+          ],
+          "finding_count": 16
+        }
+      }
+    },
+    {
+      "id": "TIG002-037",
+      "url": "https://github.com/paritytech/polkadot-sdk/pull/10880",
+      "raw_sha256": "53c4a691c5c5eb77bd65241266010ef7e044c8f2837cf06ff69af35aa103e35c",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 1
+            },
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 7
+            }
+          ],
+          "finding_count": 8
+        },
+        "quiet": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 1
+            },
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 7
+            }
+          ],
+          "finding_count": 8
+        }
+      }
+    },
+    {
+      "id": "TIG002-038",
+      "url": "https://github.com/getsphericon/sphericon/pull/2346",
+      "raw_sha256": "994d2fde70b3fcf17a26cabf8e031a941fd813d60c896902a50cc594859c63f6",
+      "label": "positive",
+      "rules": [
+        "TIG001",
+        "TIG002"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 21
+            },
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 24
+            }
+          ],
+          "finding_count": 45
+        },
+        "quiet": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "error",
+              "count": 3
+            },
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 18
+            },
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 24
+            }
+          ],
+          "finding_count": 45
+        }
+      }
+    },
+    {
+      "id": "TIG002-039",
+      "url": "https://github.com/pdoane/prax/pull/123",
+      "raw_sha256": "2293adb952ccd54aa35f7d75cfd5a9c05186d09a5b4580df60e0f2508205ebed",
+      "label": "out_of_scope",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG002-040",
+      "url": "https://github.com/muyiwaomosa/crevant-prototype/pull/396",
+      "raw_sha256": "f5abdb44603a352606dd65d7d420b59f2f037dd7c3b16d751ae5dda696a5674a",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 1
+            },
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 7
+            }
+          ],
+          "finding_count": 8
+        },
+        "quiet": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 1
+            },
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 7
+            }
+          ],
+          "finding_count": 8
+        }
+      }
+    },
+    {
+      "id": "TIG002-041",
+      "url": "https://github.com/joshuafolkken/kit/pull/9992",
+      "raw_sha256": "8febf16e1310a1562897fe8d0e42cdcd2fcd3ce7c3db228c54a991e85b9e970d",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG002-042",
+      "url": "https://github.com/sebharvey/airline-reservation-system/pull/627",
+      "raw_sha256": "663b069249bc010a4d18cc8d0fc1bcb9b2f2ccbbe1b3876496db3e6522636a1b",
+      "label": "out_of_scope",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG002-043",
+      "url": "https://github.com/Conflux-Chain/python-conflux-sdk/pull/82",
+      "raw_sha256": "dc467ee62941af9ee18a29cb67da3e28c9b13246f9e35faf54a98b8645d58606",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG002-044",
+      "url": "https://github.com/albertoirurueta/irurueta-android-navigation-inertial/pull/29",
+      "raw_sha256": "004e9cc5f8ec9d5e0bff35292d60ef2d122fa7c1952cb5707641a01fd010147c",
+      "label": "positive",
+      "rules": [
+        "TIG002"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 33
+            }
+          ],
+          "finding_count": 33
+        },
+        "quiet": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 33
+            }
+          ],
+          "finding_count": 33
+        }
+      }
+    },
+    {
+      "id": "TIG002-045",
+      "url": "https://github.com/AFK-surf/monoid/pull/15213",
+      "raw_sha256": "a16bf71a0d532cc1c0e4fa06bd08e9070376defa3d75d86dcf5d8ee9d9bf3dec",
+      "label": "out_of_scope",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG003-001",
+      "url": "https://github.com/kenherring/ablunit-test-runner/pull/672",
+      "raw_sha256": "a728373b1f61cb44eaa6e3ede5e83661337519d19c99fb88cae5f0d7d72d4bf3",
+      "label": "positive",
+      "rules": [
+        "TIG003"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 1
+            },
+            {
+              "rule_id": "TIG003",
+              "severity": "error",
+              "count": 1
+            }
+          ],
+          "finding_count": 2
+        },
+        "quiet": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 1
+            },
+            {
+              "rule_id": "TIG003",
+              "severity": "error",
+              "count": 1
+            }
+          ],
+          "finding_count": 2
+        }
+      }
+    },
+    {
+      "id": "TIG003-002",
+      "url": "https://github.com/sruthy-j-mallya/mindboop/pull/78",
+      "raw_sha256": "6fb604695fd978c00cce366a76b2bc8af69b3680c67b7e20cbfdb4241d9dda51",
+      "label": "positive",
+      "rules": [
+        "TIG003"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 1
+            },
+            {
+              "rule_id": "TIG003",
+              "severity": "error",
+              "count": 1
+            }
+          ],
+          "finding_count": 2
+        },
+        "quiet": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 1
+            },
+            {
+              "rule_id": "TIG003",
+              "severity": "error",
+              "count": 1
+            }
+          ],
+          "finding_count": 2
+        }
+      }
+    },
+    {
+      "id": "TIG003-003",
+      "url": "https://github.com/swiftlang/sourcekit-lsp/pull/2888",
+      "raw_sha256": "ffdbb47cf833e138c072fbcdbbb6fb3aca4d625731ca2a84f8f1fd3a79886727",
+      "label": "out_of_scope",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG003-004",
+      "url": "https://github.com/nixos-cuda/nixpkgs/pull/1652",
+      "raw_sha256": "8d61f3743a075280c153d939f8bb8033eb9d5be7aea8b67e6f3f44c327f0faa3",
+      "label": "out_of_scope",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG003-005",
+      "url": "https://github.com/mongodb/django-mongodb-backend/pull/663",
+      "raw_sha256": "4ba70e4ba62fbf889dabce9cea48677880cdf055144c24357e1481d4e86959e8",
+      "label": "mixed",
+      "rules": [
+        "TIG003"
+      ],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG003-006",
+      "url": "https://github.com/ansys/pyaedt/pull/8359",
+      "raw_sha256": "4644fb7f494e7616378b483f596b395fa5112c13f21f5fbd075543663782e028",
+      "label": "positive",
+      "rules": [
+        "TIG003"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG003",
+              "severity": "error",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        },
+        "quiet": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG003",
+              "severity": "error",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        }
+      }
+    },
+    {
+      "id": "TIG003-007",
+      "url": "https://github.com/CERT-Polska/Artemis/pull/3779",
+      "raw_sha256": "cc354602790e4920d4837f01897df6d427d6549448ed1f8622fcfb97376eba99",
+      "label": "positive",
+      "rules": [
+        "TIG008"
+      ],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG003-008",
+      "url": "https://github.com/GridTools/gt4py/pull/3140",
+      "raw_sha256": "b1878ab0ff2fedd0bd3ebc9cb5f78684aa8f7f0c683ecc5cb20d5cdcbfe7f282",
+      "label": "positive",
+      "rules": [
+        "TIG003"
+      ],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG003-009",
+      "url": "https://github.com/kixel-ai/quest/pull/1777",
+      "raw_sha256": "f481af9a81e0cf4139938dd4ffadc1dbc4e47664864068ffa6c4e5dadd3d1048",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG003-010",
+      "url": "https://github.com/NixOS/nixpkgs/pull/604207",
+      "raw_sha256": "8d61f3743a075280c153d939f8bb8033eb9d5be7aea8b67e6f3f44c327f0faa3",
+      "label": "duplicate",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG003-011",
+      "url": "https://github.com/llvm/llvm-project/pull/239316",
+      "raw_sha256": "e13817a07f34690961c124114896d3b5a6e098b1a22873cbf1fc9bd1d06c2dbc",
+      "label": "out_of_scope",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG003-012",
+      "url": "https://github.com/ansible-collections/community.general/pull/13629",
+      "raw_sha256": "567c13bf9597e09299dc222e96039ce3538a0e7a2a2f6739ce50370df8571ba0",
+      "label": "out_of_scope",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG003-013",
+      "url": "https://github.com/swiftlang/swift/pull/94690",
+      "raw_sha256": "b2a9f9eecef81560031e80930d5385fc827239b7aa03e3b207f7472a4005aa67",
+      "label": "out_of_scope",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG003-014",
+      "url": "https://github.com/leanprover/lean4/pull/16370",
+      "raw_sha256": "047b647be373626577c6ee40929e1ef66a70125bf8d388249ded497b7e25c184",
+      "label": "out_of_scope",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG003-015",
+      "url": "https://github.com/LemmyNet/lemmy/pull/6838",
+      "raw_sha256": "c7e26de50fabc37482f7ba4d9b303ba6689e6fa3d974925c4d52ed4ac4e58d6b",
+      "label": "positive",
+      "rules": [
+        "TIG003"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG003",
+              "severity": "error",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        },
+        "quiet": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG003",
+              "severity": "error",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        }
+      }
+    },
+    {
+      "id": "TIG003-016",
+      "url": "https://github.com/legend-exp/legend-pygeom-hades/pull/78",
+      "raw_sha256": "857ab894e246b0a3f05ebd95fd470fbec1c43dea00a78cdf79538ef4bf169a55",
+      "label": "positive",
+      "rules": [
+        "TIG003"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG005",
+              "severity": "error",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        },
+        "quiet": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG005",
+              "severity": "error",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        }
+      }
+    },
+    {
+      "id": "TIG003-017",
+      "url": "https://github.com/OpenAEV-Platform/openaev/pull/10447",
+      "raw_sha256": "edcfbfa942e53ba4d2e563074346cdc15346834d29e91a05683ae4e3e6eaebcd",
+      "label": "positive",
+      "rules": [
+        "TIG003"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG003",
+              "severity": "error",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        },
+        "quiet": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG003",
+              "severity": "error",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        }
+      }
+    },
+    {
+      "id": "TIG003-018",
+      "url": "https://github.com/n0-computer/iroh/pull/4798",
+      "raw_sha256": "e182136798ef6b9ace6b83b1d6fc9c6abf8dbb8c2a0713f49c8cfed936040a81",
+      "label": "positive",
+      "rules": [
+        "TIG003"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG003",
+              "severity": "error",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        },
+        "quiet": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG003",
+              "severity": "error",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        }
+      }
+    },
+    {
+      "id": "TIG003-019",
+      "url": "https://github.com/bugzmanov/bookokrat/pull/216",
+      "raw_sha256": "5151b758da15278196e59d544b093f301e5fe94d7c1b96f4eb31f75105044d56",
+      "label": "out_of_scope",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG003-020",
+      "url": "https://github.com/PowerGridModel/power-grid-model/pull/1705",
+      "raw_sha256": "a719966fecf4da55a2e3b4016626ac2e2cfe1bf262bcba7904c10ac6235fe055",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 1
+            },
+            {
+              "rule_id": "TIG005",
+              "severity": "error",
+              "count": 4
+            }
+          ],
+          "finding_count": 5
+        },
+        "quiet": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 1
+            },
+            {
+              "rule_id": "TIG005",
+              "severity": "error",
+              "count": 4
+            }
+          ],
+          "finding_count": 5
+        }
+      }
+    },
+    {
+      "id": "TIG003-021",
+      "url": "https://github.com/Globalytd/ftc-biobuzz-canopy/pull/15",
+      "raw_sha256": "ac59c3661b3c8db2d26a676f10e2565f63e9e0f5348843243c3bd126a266ecc7",
+      "label": "out_of_scope",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG003-022",
+      "url": "https://github.com/Kong/gateway-action-storage/pull/42",
+      "raw_sha256": "b91d008cf6957c7898839096d6d59a22648b7b9caa71e1b16b136c1275e35c3e",
+      "label": "out_of_scope",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG003-023",
+      "url": "https://github.com/ijlee2/ember-testem/pull/24",
+      "raw_sha256": "9e4ab1bf722de8a869b1ed83f0723b08ee9de687d802c55541abd5ba1bc73c42",
+      "label": "positive",
+      "rules": [
+        "TIG003"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 2
+            }
+          ],
+          "finding_count": 2
+        },
+        "quiet": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 2
+            }
+          ],
+          "finding_count": 2
+        }
+      }
+    },
+    {
+      "id": "TIG003-024",
+      "url": "https://github.com/SatelliteQE/robottelo/pull/23511",
+      "raw_sha256": "b65ffe26733ebf58530715eec90155058175c806c109ba1bdbafb46278d97096",
+      "label": "positive",
+      "rules": [
+        "TIG003"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 1
+            },
+            {
+              "rule_id": "TIG005",
+              "severity": "error",
+              "count": 1
+            }
+          ],
+          "finding_count": 2
+        },
+        "quiet": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 1
+            },
+            {
+              "rule_id": "TIG005",
+              "severity": "error",
+              "count": 1
+            }
+          ],
+          "finding_count": 2
+        }
+      }
+    },
+    {
+      "id": "TIG003-025",
+      "url": "https://github.com/stella/stella/pull/11959",
+      "raw_sha256": "37738ec22d5ebcdf280f27d57dd7993a049d5d82927f270ce89efd77afe50415",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG003-026",
+      "url": "https://github.com/sonic-net/sonic-mgmt/pull/29611",
+      "raw_sha256": "39acbf2b89855001ce65b1ffcc16b747093f6d4277b7d29c79684fcd0469620c",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG003-027",
+      "url": "https://github.com/googleapis/google-cloud-java/pull/15528",
+      "raw_sha256": "9f3817996d357c0598bff3637ad71c20e3ce16332bfd88f9bd4ab919e9cf751e",
+      "label": "positive",
+      "rules": [
+        "TIG003"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG003",
+              "severity": "error",
+              "count": 2
+            }
+          ],
+          "finding_count": 2
+        },
+        "quiet": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG003",
+              "severity": "error",
+              "count": 2
+            }
+          ],
+          "finding_count": 2
+        }
+      }
+    },
+    {
+      "id": "TIG003-028",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/pull/8836",
+      "raw_sha256": "66334998022311fab107760f5a255bad3bf8570fca4b6d653243b788475923df",
+      "label": "positive",
+      "rules": [
+        "TIG003"
+      ],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG003-029",
+      "url": "https://github.com/espressif/idf-ci/pull/189",
+      "raw_sha256": "968cb2f39aa7d2a520a0619f02c4613dfd7ab5adb10b7a31b20542f8f1b7c750",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG003-030",
+      "url": "https://github.com/linuxdeepin/lastore-daemon/pull/540",
+      "raw_sha256": "9c4482818f20b6c45ba6bd0f299d16e2f1c5450ee9e73337576c5c28bf5f9282",
+      "label": "positive",
+      "rules": [
+        "TIG001",
+        "TIG003"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 1
+            },
+            {
+              "rule_id": "TIG003",
+              "severity": "error",
+              "count": 2
+            }
+          ],
+          "finding_count": 3
+        },
+        "quiet": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 1
+            },
+            {
+              "rule_id": "TIG003",
+              "severity": "error",
+              "count": 2
+            }
+          ],
+          "finding_count": 3
+        }
+      }
+    },
+    {
+      "id": "TIG003-031",
+      "url": "https://github.com/DataDog/dd-trace-java/pull/13499",
+      "raw_sha256": "92920f14122ca3cf39f22f21ddd60e41315b63d6bf1f941afca2f1662f4f0c84",
+      "label": "positive",
+      "rules": [
+        "TIG003"
+      ],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG003-032",
+      "url": "https://github.com/crossbeam-rs/crossbeam/pull/1370",
+      "raw_sha256": "9c7a55dc13b8a0ac9614b34c01d8f145c1fc317a067b4bd7d33dd64f240fc0cf",
+      "label": "positive",
+      "rules": [
+        "TIG003"
+      ],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG003-033",
+      "url": "https://github.com/ministryofjustice/hmpps-prisoner-pay-ui/pull/218",
+      "raw_sha256": "6556680aa9667b4f240ef28daf76aa1bc0f08ec132f6449b4bebb5ee13777817",
+      "label": "uncertain",
+      "rules": [
+        "TIG008"
+      ],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG003-034",
+      "url": "https://github.com/InnaGGB/Selenium-Pytest-UI-tests/pull/1",
+      "raw_sha256": "f2d13b9646ebec2f15a76ee8f2299cdd7e3c9d9dd222609dc66e16fee920ad23",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 1
+            },
+            {
+              "rule_id": "TIG005",
+              "severity": "error",
+              "count": 2
+            },
+            {
+              "rule_id": "TIG008",
+              "severity": "warning",
+              "count": 1
+            }
+          ],
+          "finding_count": 4
+        },
+        "quiet": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 1
+            },
+            {
+              "rule_id": "TIG005",
+              "severity": "error",
+              "count": 2
+            },
+            {
+              "rule_id": "TIG008",
+              "severity": "error",
+              "count": 1
+            }
+          ],
+          "finding_count": 4
+        }
+      }
+    },
+    {
+      "id": "TIG003-035",
+      "url": "https://github.com/christopherofficial20-cloud/Novarabot/pull/81",
+      "raw_sha256": "2abf5ff1513d718ec0b502a887dc73c414480c474776ffe0a84206602e09cd19",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG003-036",
+      "url": "https://github.com/grafana/grafana/pull/135480",
+      "raw_sha256": "c4fa81543cc1791574eec08a9c8886c75bf27c39c55f4a98f5b38e9d9989f37a",
+      "label": "positive",
+      "rules": [
+        "TIG003"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG003",
+              "severity": "error",
+              "count": 2
+            }
+          ],
+          "finding_count": 2
+        },
+        "quiet": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG003",
+              "severity": "error",
+              "count": 2
+            }
+          ],
+          "finding_count": 2
+        }
+      }
+    },
+    {
+      "id": "TIG003-037",
+      "url": "https://github.com/NixOS/nix-security-tracker/pull/1476",
+      "raw_sha256": "4225c836cf35bd85a030f03bb2decfcfe2478c3cdfd4ba411160e775fdab3d17",
+      "label": "out_of_scope",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG003-038",
+      "url": "https://github.com/faberuser/epis-bot/pull/35",
+      "raw_sha256": "f4cc13dd1a8bc8948fa55d51fe0b9e62f1a9998c6c83e3df47d48241471ed2d4",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG003-039",
+      "url": "https://github.com/getsentry/sentry-javascript/pull/27728",
+      "raw_sha256": "62acfff217c6bdf611935c26ed7f04cfb7417e88528fcab50ae107cd078a09d4",
+      "label": "positive",
+      "rules": [
+        "TIG003"
+      ],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG003-040",
+      "url": "https://github.com/Blackwall-xs/blackwall-core/pull/1035",
+      "raw_sha256": "3b48afa2178cf24426cd04f689e41911d06b9101d9a03b574c3ebcd80da0b1bd",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 2
+            }
+          ],
+          "finding_count": 2
+        },
+        "quiet": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 2
+            }
+          ],
+          "finding_count": 2
+        }
+      }
+    },
+    {
+      "id": "TIG003-041",
+      "url": "https://github.com/unoplatform/uno/pull/26222",
+      "raw_sha256": "a7447882bde839633bd19954fe67f0ce2d9ef845e64b8b272e2e5e93a3767592",
+      "label": "positive",
+      "rules": [
+        "TIG003"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 1
+            },
+            {
+              "rule_id": "TIG003",
+              "severity": "error",
+              "count": 1
+            }
+          ],
+          "finding_count": 2
+        },
+        "quiet": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 1
+            },
+            {
+              "rule_id": "TIG003",
+              "severity": "error",
+              "count": 1
+            }
+          ],
+          "finding_count": 2
+        }
+      }
+    },
+    {
+      "id": "TIG003-042",
+      "url": "https://github.com/SAP/ai-sdk-python/pull/274",
+      "raw_sha256": "6d5adfe7cbfd2a3171f1542df8fd89d2af4708a4c849d8abee5707718e91f467",
+      "label": "positive",
+      "rules": [
+        "TIG003"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG003",
+              "severity": "error",
+              "count": 6
+            }
+          ],
+          "finding_count": 6
+        },
+        "quiet": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG003",
+              "severity": "error",
+              "count": 6
+            }
+          ],
+          "finding_count": 6
+        }
+      }
+    },
+    {
+      "id": "TIG003-043",
+      "url": "https://github.com/DyingStar-game/DyingStar/pull/680",
+      "raw_sha256": "5d8598617d6c27dfec47f199d2c4babe55add2906410c4ecdaeef70b053036a3",
+      "label": "out_of_scope",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG003-044",
+      "url": "https://github.com/open-telemetry/opentelemetry-collector/pull/16316",
+      "raw_sha256": "fed924bd9002d2b1bc71c9c2b95ce55e46164679d049f70b0fd85beff6076322",
+      "label": "positive",
+      "rules": [
+        "TIG003"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG003",
+              "severity": "error",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        },
+        "quiet": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG003",
+              "severity": "error",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        }
+      }
+    },
+    {
+      "id": "TIG003-045",
+      "url": "https://github.com/alexshpunt/pi-coding-agent-test/pull/47",
+      "raw_sha256": "f7d8b0288e5e032e09e52e9547b7e327cf50a0310fcb8c56dc62d0a8be3988a9",
+      "label": "positive",
+      "rules": [
+        "TIG003"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 2
+            },
+            {
+              "rule_id": "TIG003",
+              "severity": "error",
+              "count": 2
+            }
+          ],
+          "finding_count": 4
+        },
+        "quiet": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 2
+            },
+            {
+              "rule_id": "TIG003",
+              "severity": "error",
+              "count": 2
+            }
+          ],
+          "finding_count": 4
+        }
+      }
+    },
+    {
+      "id": "TIG008-001",
+      "url": "https://github.com/greenharness/greengate/pull/759",
+      "raw_sha256": "7e08a4018ee254eb5b126ce024fab1600a70e6a40affa2539b4b153ebe03da12",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG008-002",
+      "url": "https://github.com/Niryo/Playhouse/pull/538",
+      "raw_sha256": "a58eddc9c731dbebc00c4a27958195e7a4d785b8d5e45c71b113b74e8ca19aa1",
+      "label": "positive",
+      "rules": [
+        "TIG008"
+      ],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG008-003",
+      "url": "https://github.com/jack-walk/CUNY_audio-files/pull/3",
+      "raw_sha256": "ada72a67b85b52a28c3b429a964d249e9829b26c51028b68045447e0ffb1c4e8",
+      "label": "positive",
+      "rules": [
+        "TIG008"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG008",
+              "severity": "warning",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        },
+        "quiet": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG008",
+              "severity": "error",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        }
+      }
+    },
+    {
+      "id": "TIG008-004",
+      "url": "https://github.com/qualcomm/eld/pull/2767",
+      "raw_sha256": "0d1f8f4196da4c742235dae4bcd974d7f7df7843801e48b8d0057610fbaf18ad",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG008-005",
+      "url": "https://github.com/Auxx/clavis-stellarum/pull/81",
+      "raw_sha256": "a359eadd12c4a3c3ef94e87809c7780f109aa4df3da27eed78de310b5efed348",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG008-006",
+      "url": "https://github.com/JPC-AV/AV-Spex/pull/372",
+      "raw_sha256": "5c5376d3570e57b7a634663777c56b7495687212bcbe09e8f305f0c18a8f84d0",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 1
+            },
+            {
+              "rule_id": "TIG003",
+              "severity": "error",
+              "count": 1
+            }
+          ],
+          "finding_count": 2
+        },
+        "quiet": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 1
+            },
+            {
+              "rule_id": "TIG003",
+              "severity": "error",
+              "count": 1
+            }
+          ],
+          "finding_count": 2
+        }
+      }
+    },
+    {
+      "id": "TIG008-007",
+      "url": "https://github.com/melbery515-collab/xctest-dynamic-overlay/pull/1",
+      "raw_sha256": "3da53fe754536be332d02201035357e215c115140a96c54cd38c11d9b6b06781",
+      "label": "positive",
+      "rules": [
+        "TIG008"
+      ],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG008-008",
+      "url": "https://github.com/informatikr/hedis/pull/288",
+      "raw_sha256": "e12eabd4fb17f60eadeed1cdde3f2fc9dea85a6c2c019c9df6c404a394d97285",
+      "label": "out_of_scope",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG008-009",
+      "url": "https://github.com/Envy-Life/barchan/pull/91",
+      "raw_sha256": "e4830574693db28eb6a560cbec50cfe3482d075f3bb83ab49693966bd363b4b4",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 5
+            },
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 4
+            },
+            {
+              "rule_id": "TIG003",
+              "severity": "error",
+              "count": 4
+            },
+            {
+              "rule_id": "TIG008",
+              "severity": "warning",
+              "count": 1
+            }
+          ],
+          "finding_count": 14
+        },
+        "quiet": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 5
+            },
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 4
+            },
+            {
+              "rule_id": "TIG003",
+              "severity": "error",
+              "count": 4
+            },
+            {
+              "rule_id": "TIG008",
+              "severity": "error",
+              "count": 1
+            }
+          ],
+          "finding_count": 14
+        }
+      }
+    },
+    {
+      "id": "TIG008-010",
+      "url": "https://github.com/geventhttpclient/geventhttpclient/pull/291",
+      "raw_sha256": "48e70fbf4e7c617add537bddb601816fd33f1299dd4cb0fc44ac5bbbaff7e114",
+      "label": "positive",
+      "rules": [
+        "TIG008"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG008",
+              "severity": "warning",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        },
+        "quiet": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG008",
+              "severity": "error",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        }
+      }
+    },
+    {
+      "id": "TIG008-011",
+      "url": "https://github.com/Hiepiepie/hiepiepie.github.io/pull/3",
+      "raw_sha256": "90d811def3cc679f49d891569027aaf9fc0371873dd1f9f8ec95ca304d7d017c",
+      "label": "positive",
+      "rules": [
+        "TIG008"
+      ],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG008-012",
+      "url": "https://github.com/box/box-content-preview/pull/2045",
+      "raw_sha256": "c16d79635fd0318b37c3f6211057349488247ef13725eb4dfd61ba523b2cdb4e",
+      "label": "positive",
+      "rules": [
+        "TIG008"
+      ],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG008-013",
+      "url": "https://github.com/calinrus-dev/malphas/pull/310",
+      "raw_sha256": "03195e9909fdd61e02c8979e6db95ed47cc87d0316fe9f1ccc03a6f41fd565e2",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG008-014",
+      "url": "https://github.com/chrislittle/software-factory/pull/177",
+      "raw_sha256": "32bb59b5aa79568d948d81d626d93ddfb901ae97586a1b973394b43d97cf274a",
+      "label": "out_of_scope",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG008-015",
+      "url": "https://github.com/SkappHQ/skapp-ui/pull/5",
+      "raw_sha256": "7c814b83cda7bc7303462625bfee9b5a55f046e4427cf603fd0ab5942c0c5ac9",
+      "label": "positive",
+      "rules": [
+        "TIG008"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG008",
+              "severity": "warning",
+              "count": 2
+            }
+          ],
+          "finding_count": 2
+        },
+        "quiet": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG008",
+              "severity": "error",
+              "count": 2
+            }
+          ],
+          "finding_count": 2
+        }
+      }
+    },
+    {
+      "id": "TIG008-016",
+      "url": "https://github.com/yetanotheridentifier/gameSeater/pull/58",
+      "raw_sha256": "4ed628db8e07130f396fcf65cfacf06b8cde818d3b085005a776b7964bee168a",
+      "label": "positive",
+      "rules": [
+        "TIG003",
+        "TIG008"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 1
+            },
+            {
+              "rule_id": "TIG003",
+              "severity": "error",
+              "count": 1
+            }
+          ],
+          "finding_count": 2
+        },
+        "quiet": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 1
+            },
+            {
+              "rule_id": "TIG003",
+              "severity": "error",
+              "count": 1
+            }
+          ],
+          "finding_count": 2
+        }
+      }
+    },
+    {
+      "id": "TIG008-017",
+      "url": "https://github.com/danielsoliman/opencpm/pull/71",
+      "raw_sha256": "eaa65b46d14351d9eb5f14380c2f6f45c40c7915ac1629edc9ba30ba735463e9",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG008-018",
+      "url": "https://github.com/nasa/fpp/pull/1196",
+      "raw_sha256": "38eae00398c812231a75650b3e391b1c0d3a139a3161372fb1165b125ad9707c",
+      "label": "mixed",
+      "rules": [
+        "TIG008"
+      ],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG008-019",
+      "url": "https://github.com/Farama-Foundation/Minigrid/pull/611",
+      "raw_sha256": "8248d2c0365810c80ae002adee73ee563bb7309fbe948c08ad506f34b9fe8e48",
+      "label": "positive",
+      "rules": [
+        "TIG008"
+      ],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG008-020",
+      "url": "https://github.com/Nirnay2001/github-action-practice-/pull/12",
+      "raw_sha256": "16154e816c3d4d164bed2c31e109bfc3269c73a23f8b9676f58b1acc4e4f1f91",
+      "label": "uncertain",
+      "rules": [
+        "TIG008"
+      ],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG008-021",
+      "url": "https://github.com/bobdyt/burstq-rs/pull/6",
+      "raw_sha256": "f23482c522b4c6b3567e39308dfd9c58399e2d0fc43086a245f26e9168a4b376",
+      "label": "positive",
+      "rules": [
+        "TIG008"
+      ],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG008-022",
+      "url": "https://github.com/jankovicdanilo/HospitalManagement/pull/93",
+      "raw_sha256": "e057dde64615ef33042b46112e253d035da5fcd45218f284f19be244e8cc29f2",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG008-023",
+      "url": "https://github.com/adamtheturtle/coderpad-cli/pull/247",
+      "raw_sha256": "5a468b1320d63857d9a9f6324f6232a3ccd3ad4cff537669f0d8c6682b80e899",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG008-024",
+      "url": "https://github.com/isaac-sim/IsaacLab/pull/9425",
+      "raw_sha256": "788daf3fd6f3b80d6835641252e4148fc0c22d02a0d75319bafcd1250a8840be",
+      "label": "positive",
+      "rules": [
+        "TIG003",
+        "TIG008"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG003",
+              "severity": "error",
+              "count": 12
+            }
+          ],
+          "finding_count": 12
+        },
+        "quiet": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG003",
+              "severity": "error",
+              "count": 12
+            }
+          ],
+          "finding_count": 12
+        }
+      }
+    },
+    {
+      "id": "TIG008-025",
+      "url": "https://github.com/ip-tools/python-epo-ops-client/pull/234",
+      "raw_sha256": "315fbebdd65bfca15efa00bca7450ae3c0e29610b615a79f9177853be0e8a80f",
+      "label": "positive",
+      "rules": [
+        "TIG008"
+      ],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG008-026",
+      "url": "https://github.com/maksimkabanov/cvkeeper/pull/194",
+      "raw_sha256": "457d9928448189ba9ac093515f308b53e60de8bd6bf060f3e43d92a0792182b2",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG008-027",
+      "url": "https://github.com/Gipphe/infrastructure/pull/15",
+      "raw_sha256": "2297ede5df0d1b49766ae557f0d35e6430099f9d1039a9dca06b2885ded55b52",
+      "label": "out_of_scope",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG008-028",
+      "url": "https://github.com/AllenNeuralDynamics/slap2-processing/pull/4",
+      "raw_sha256": "55e1de49747cc2d1dd1de7197ef09d37c5cd101ee1b0c45787bf9a5f7ee38d5f",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 14
+            }
+          ],
+          "finding_count": 14
+        },
+        "quiet": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "error",
+              "count": 14
+            }
+          ],
+          "finding_count": 14
+        }
+      }
+    },
+    {
+      "id": "TIG008-029",
+      "url": "https://github.com/whity-org/.github/pull/3",
+      "raw_sha256": "fc5b202a6ab6d6129a7df881a89ab96ef956b2ea23cfd79533cb5464172bbf32",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG008-030",
+      "url": "https://github.com/nathanmcnulty/azd-maester-azureautomation/pull/64",
+      "raw_sha256": "3a6a4e9705f5553b069a47be2be1e5eff103008f70be820c460bcc8fe292a4ed",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG008-031",
+      "url": "https://github.com/metabase/metabase/pull/86894",
+      "raw_sha256": "63f26f1e17f6afa94e3fe7a7ed066fbb8a141c6ec49164941a82b14af43e10c1",
+      "label": "positive",
+      "rules": [
+        "TIG008"
+      ],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG008-032",
+      "url": "https://github.com/Farama-Foundation/MPE2/pull/94",
+      "raw_sha256": "31e991f6eaf25cee0412f5c71879a0a55d1fc94be86ae6260b2aa5d9b5e22c89",
+      "label": "positive",
+      "rules": [
+        "TIG008"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG008",
+              "severity": "warning",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        },
+        "quiet": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG008",
+              "severity": "error",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        }
+      }
+    },
+    {
+      "id": "TIG008-033",
+      "url": "https://github.com/AgiMaulana/ProxyMaxx/pull/91",
+      "raw_sha256": "4d41511a31b36c929e85d5bc36b5d4925dc60f9f7471ce8bd3350767e8987a9c",
+      "label": "positive",
+      "rules": [
+        "TIG008"
+      ],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG008-034",
+      "url": "https://github.com/mkdevforge/wpf-tools-mcp/pull/82",
+      "raw_sha256": "bc2ae9338ca0b77f3c757633d02af9541d3d47e0d2d34deed0aa83dc3d1f5486",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG008-035",
+      "url": "https://github.com/relayrunner/relayrunner/pull/1415",
+      "raw_sha256": "3df442a9e2324682606f79f48654ef68fbaa7aa8a6b2f617830feb8287d8ba41",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG008-036",
+      "url": "https://github.com/M-Bluhm24/PocketDaybook/pull/29",
+      "raw_sha256": "374b8d1d1ff0fc48751a7802ace08f8ecd20db99ed1c5da2ebad075ec9839035",
+      "label": "positive",
+      "rules": [
+        "TIG008"
+      ],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG008-037",
+      "url": "https://github.com/akr2k8/HUMAN-X-AI/pull/48",
+      "raw_sha256": "f9da25ed4e3306702f1ddb6deea19976aa1b7a85ec2ae1ae11f05886ad47a77b",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG008-038",
+      "url": "https://github.com/Nextron-Labs/aurora-linux/pull/35",
+      "raw_sha256": "e69866a6c621fd92ec184d9ccf75e4627edb099e41775fdb313fdfa43451390d",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG003",
+              "severity": "error",
+              "count": 2
+            }
+          ],
+          "finding_count": 2
+        },
+        "quiet": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG003",
+              "severity": "error",
+              "count": 2
+            }
+          ],
+          "finding_count": 2
+        }
+      }
+    },
+    {
+      "id": "TIG008-039",
+      "url": "https://github.com/Denys-Zvarych/beautica-backend/pull/252",
+      "raw_sha256": "87793ab32abd62abffc1d4d82402e53f570ead6d49050d15b715eb967118381e",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        },
+        "quiet": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG002",
+              "severity": "warning",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        }
+      }
+    },
+    {
+      "id": "TIG008-040",
+      "url": "https://github.com/karthikkode/kardata/pull/41",
+      "raw_sha256": "5f2824f3eb90a5459e159591ff174564977d9aa08b0a378a9ead1480e7b356aa",
+      "label": "positive",
+      "rules": [
+        "TIG008"
+      ],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG008-041",
+      "url": "https://github.com/opensearch-project/opensearch-migrations/pull/3644",
+      "raw_sha256": "c896f659fbd7f43560f47d3c68e0a864c7a3f4e65b47b42ec5c3bf4e3e5b52fb",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG008-042",
+      "url": "https://github.com/relayrunner/actions/pull/47",
+      "raw_sha256": "70fb16b7af1c9481fba10890288052a58839fcd461205ab8658e370d610594e7",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        },
+        "quiet": {
+          "status": "clear",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [],
+          "finding_count": 0
+        }
+      }
+    },
+    {
+      "id": "TIG008-043",
+      "url": "https://github.com/Gustavozaleski/FASTAPI/pull/8",
+      "raw_sha256": "e6310ea1669e0b222dcc114705fdad73202f5483b985201bf985895bf44a81f6",
+      "label": "uncertain",
+      "rules": [
+        "TIG008"
+      ],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG008",
+              "severity": "warning",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        },
+        "quiet": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG008",
+              "severity": "error",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        }
+      }
+    },
+    {
+      "id": "TIG008-044",
+      "url": "https://github.com/DelureDev/AgentPort/pull/19",
+      "raw_sha256": "fd34ec3b87f5d38bf69a98e1580ebd7a3251d14d414b885cc658296fdf1868d6",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 3
+            }
+          ],
+          "finding_count": 3
+        },
+        "quiet": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG001",
+              "severity": "warning",
+              "count": 3
+            }
+          ],
+          "finding_count": 3
+        }
+      }
+    },
+    {
+      "id": "TIG008-045",
+      "url": "https://github.com/BRATAN-CORP/clap/pull/1082",
+      "raw_sha256": "517739d27cd28bd67cd6d6eee262a42449a9258f8ea8bf6a07a225164e76c48b",
+      "label": "clean",
+      "rules": [],
+      "modes": {
+        "strict": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG008",
+              "severity": "warning",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        },
+        "quiet": {
+          "status": "red",
+          "exit_code": 1,
+          "findings_by_rule_and_severity": [
+            {
+              "rule_id": "TIG008",
+              "severity": "error",
+              "count": 1
+            }
+          ],
+          "finding_count": 1
+        }
+      }
+    }
+  ],
+  "metrics": {
+    "strict": {
+      "by_label": {
+        "clean": {
+          "red": 25,
+          "yellow": 0,
+          "clear": 51,
+          "input_error": 0
+        },
+        "positive": {
+          "red": 40,
+          "yellow": 0,
+          "clear": 18,
+          "input_error": 0
+        },
+        "mixed": {
+          "red": 4,
+          "yellow": 0,
+          "clear": 3,
+          "input_error": 0
+        },
+        "out_of_scope": {
+          "red": 3,
+          "yellow": 0,
+          "clear": 29,
+          "input_error": 0
+        },
+        "unavailable": {
+          "red": 0,
+          "yellow": 0,
+          "clear": 0,
+          "input_error": 2
+        },
+        "uncertain": {
+          "red": 2,
+          "yellow": 0,
+          "clear": 2,
+          "input_error": 0
+        },
+        "duplicate": {
+          "red": 0,
+          "yellow": 0,
+          "clear": 1,
+          "input_error": 0
+        }
+      },
+      "positive_detected": [
+        40,
+        58
+      ],
+      "positive_correct_rule": [
+        36,
+        58
+      ],
+      "blocking_recall": [
+        40,
+        58
+      ],
+      "false_block_rate": [
+        25,
+        76
+      ],
+      "blocking_precision": [
+        40,
+        65
+      ],
+      "per_rule": {
+        "TIG001": {
+          "red": 16,
+          "yellow": 0,
+          "clear": 0,
+          "input_error": 0,
+          "total": 16,
+          "correct_rule": 16
+        },
+        "TIG002": {
+          "red": 7,
+          "yellow": 0,
+          "clear": 1,
+          "input_error": 0,
+          "total": 8,
+          "correct_rule": 7
+        },
+        "TIG003": {
+          "red": 18,
+          "yellow": 0,
+          "clear": 5,
+          "input_error": 0,
+          "total": 23,
+          "correct_rule": 15
+        },
+        "TIG008": {
+          "red": 7,
+          "yellow": 0,
+          "clear": 12,
+          "input_error": 0,
+          "total": 19,
+          "correct_rule": 4
+        }
+      }
+    },
+    "quiet": {
+      "by_label": {
+        "clean": {
+          "red": 8,
+          "yellow": 17,
+          "clear": 51,
+          "input_error": 0
+        },
+        "positive": {
+          "red": 29,
+          "yellow": 11,
+          "clear": 18,
+          "input_error": 0
+        },
+        "mixed": {
+          "red": 0,
+          "yellow": 4,
+          "clear": 3,
+          "input_error": 0
+        },
+        "out_of_scope": {
+          "red": 1,
+          "yellow": 2,
+          "clear": 29,
+          "input_error": 0
+        },
+        "unavailable": {
+          "red": 0,
+          "yellow": 0,
+          "clear": 0,
+          "input_error": 2
+        },
+        "uncertain": {
+          "red": 1,
+          "yellow": 1,
+          "clear": 2,
+          "input_error": 0
+        },
+        "duplicate": {
+          "red": 0,
+          "yellow": 0,
+          "clear": 1,
+          "input_error": 0
+        }
+      },
+      "positive_detected": [
+        40,
+        58
+      ],
+      "positive_correct_rule": [
+        36,
+        58
+      ],
+      "blocking_recall": [
+        29,
+        58
+      ],
+      "false_block_rate": [
+        8,
+        76
+      ],
+      "blocking_precision": [
+        29,
+        37
+      ],
+      "per_rule": {
+        "TIG001": {
+          "red": 9,
+          "yellow": 7,
+          "clear": 0,
+          "input_error": 0,
+          "total": 16,
+          "correct_rule": 16
+        },
+        "TIG002": {
+          "red": 4,
+          "yellow": 3,
+          "clear": 1,
+          "input_error": 0,
+          "total": 8,
+          "correct_rule": 7
+        },
+        "TIG003": {
+          "red": 17,
+          "yellow": 1,
+          "clear": 5,
+          "input_error": 0,
+          "total": 23,
+          "correct_rule": 15
+        },
+        "TIG008": {
+          "red": 6,
+          "yellow": 1,
+          "clear": 12,
+          "input_error": 0,
+          "total": 19,
+          "correct_rule": 4
+        }
+      }
+    }
+  }
+}
