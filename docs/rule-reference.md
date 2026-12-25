@@ -1,10 +1,10 @@
 # Rule reference
 
-Test Integrity Guard reports line-level signals in unified Git diffs. Every current finding uses warning severity. A finding is a prompt for human review, not a verdict that a change is incorrect.
+Test Integrity Guard reports review signals in unified Git diffs. Findings are warnings by default; added skip/xfail/focused-test behavior, early returns, test files moved out of recognized test paths, and added CI/configuration settings that disable tests or allow test failures are errors. Removed CI test commands remain warnings. A finding is a prompt for human review, not a verdict that a change is incorrect.
 
 ## Where rules run
 
-Rules are applied only to files matching the test-path conventions described in the [README](../README.md#scope-and-limitations). The analyzer examines changed diff lines; it does not load the repository, execute tests, resolve imports, or build an abstract syntax tree.
+Rules are applied only to files matching the test-path conventions described in the [README](../README.md#scope-and-limitations). The analyzer examines diff hunks rather than loading the full repository. Most rules use deterministic line and syntax patterns; TIG009 parses syntactically complete Python hunk fragments with the standard-library AST. The analyzer does not execute tests, resolve imports, or build a full-project syntax tree.
 
 Full-line comments are filtered for the comment prefixes currently recognized by each language family. This is a lightweight filter, not a language parser. Comment-like text inside multiline blocks, string literals, generated code, and unusual formatting can still affect results.
 
@@ -12,13 +12,15 @@ Full-line comments are filtered for the comment prefixes currently recognized by
 
 | ID | Signal | What is currently recognized | Important limitation |
 | --- | --- | --- | --- |
-| TIG001 | Removed test definition or test container | Common Python test functions/classes, including CamelCase `unittest` methods; JavaScript test and suite declarations; Go `TestXxx` functions; Rust test functions; Ruby RSpec examples/groups; Java, Kotlin, and C# test annotations/containers; PHP/PHPUnit `test*` methods. | A removed helper or dynamically registered test may not be recognized. Some suite/container declarations are intentionally treated as test structure. |
+| TIG001 | Removed test definition or test container | Common Python test functions/classes, including CamelCase `unittest` methods and conservative cross-file matching for moved Python tests; JavaScript test and suite declarations; Go `TestXxx` functions; Rust test functions; Ruby RSpec examples/groups; Java, Kotlin, and C# test annotations/containers; PHP/PHPUnit `test*` methods. | A removed helper or dynamically registered test may not be recognized. Some suite/container declarations are intentionally treated as test structure. |
 | TIG002 | Removed assertion or expected-exception check | Common Python assertions and `pytest.raises`; JavaScript/Jest-style expectations; Go testing and common testify/assert or testify/require methods; Rust assertion macros; selected Java, Kotlin, Ruby, and .NET assertion APIs. | Detection is based on recognized line patterns. Assertions split across lines, wrapped in helpers, or expressed through custom APIs may be missed. |
 | TIG003 | Added skip or ignore behavior | Common pytest/unittest skip markers and calls; Jest/Vitest skip/todo declarations; Mocha skip calls; Rust `#[ignore]`; selected xUnit, NUnit, MSTest, JUnit, TestNG, and PHPUnit-style markers/calls. | The rule detects recognized additions, not every framework's skip mechanism. Conditional logic and indirect helpers may not be understood. |
 | TIG004 | Weakened assertion | Selected strict-to-inclusive comparisons, broader exception expectations, removed pytest `raises(match=...)` constraints, selected truthiness changes, and known matcher weakenings in supported frameworks. | Only narrow, explicitly recognized transformations are reported. The rule does not compare arbitrary program semantics or infer whether a new assertion is equivalent. |
 | TIG005 | Added expected-failure marker | Recognized pytest/unittest expected-failure markers/calls and Jest `test.failing()` / `it.failing()` declarations. | Framework-specific and custom expected-failure mechanisms outside the recognized patterns may be missed. |
 | TIG006 | Added focused-test modifier | Recognized focused declarations such as Jest/Vitest `only` modifiers and common focused suite/test forms. | Dynamically constructed declarations and uncommon framework syntax may not be recognized. |
 | TIG007 | Removed parameterized case or data source | Selected pytest/parameterized decorators, unittest subtests, Rust rstest case/value/matrix markers, Jest/Vitest `each` declarations, common JUnit/.NET data-source annotations, and PHPUnit `#[DataProvider]` / `#[DataProviderExternal]` attributes. | The rule recognizes a limited set of data-source forms. Removing data indirectly or changing data in place may not be detected. |
+| TIG008 | Tests excluded by configuration or CI | Selected pytest and Jest/Vitest configuration patterns; removed CI test commands; shell failure suppression; GitHub Actions `continue-on-error` tied to a step's `run`; GitLab `allow_failure` tied to a job's `script`. | The YAML reader is intentionally narrow and diff-local. Other CI providers, dynamic settings, and incomplete hunks may not be recognized. |
+| TIG009 | Early return in a test | Python only. Added `return` statements, including value returns, that are reachable before an assertion or explicit skip on at least one path. The hunk is parsed with Python AST; checks in another branch do not protect the return. | The test definition must be visible and the hunk must be syntactically complete enough to parse. Nested helper returns are ignored; other languages are not covered. |
 
 ## Interpreting findings
 
@@ -38,4 +40,4 @@ Recognizes a small set of pytest, Jest/Vitest and CI patterns. Other ways of nar
 
 ## TIG009: early return in a test
 
-Python only. Flags a bare `return` before the test reaches an assertion or explicit skip, when the test `def` is visible in the diff context. Nested helper returns and returns after checks are ignored.
+Python only. Flags an added `return`, with or without a value, when at least one path can reach it before an assertion or explicit skip. Uses AST control-flow traversal within a syntactically complete diff hunk; nested helper returns and returns after checks on that path are ignored.
