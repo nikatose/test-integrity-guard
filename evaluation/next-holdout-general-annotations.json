@@ -1,0 +1,1027 @@
+{
+  "sample_id": "next-holdout-20261225-general",
+  "tested_scanner_commit": "8413be620d1739d02f2b9e1e7740d498065a2946",
+  "labeler": "ChatGPT (AI developer of scanner, blind to holdout scanner outputs; not independent human adjudication)",
+  "method": "Read changed recognized test/config sections; inspected file headers and added/deleted lines; for new standalone tests noted addition-only status, not correctness of every assertion. For long diffs inspected relevant changes and left unresolved major rewrites uncertain. Labels concern visible in-scope loss of existing coverage; no inferred author intent. Two automatic test gate removals clear; mixed includes behavior migration with a possible weakened assertion or missing replacement coverage. Only clear positives and clean cases enter primary denominators. No source files executed.",
+  "limitations": "One developer AI labels, not independent adjudication. Diff-only scope and incomplete candidate-level audit. No TIG runs before label freeze. Human review needed, targeted positive-enriched set not yet collected.",
+  "counts": {
+    "clean": 93,
+    "positive": 2,
+    "input_error": 1,
+    "mixed": 3,
+    "uncertain": 1
+  },
+  "labels": [
+    {
+      "id": "001",
+      "url": "https://github.com/wingedonezero/Video-Sync-GUI/pull/745",
+      "raw_sha256": "ded9943dc35a4449b64cd0135e482e79821f8c2550dc4e6904fed105de66a59f",
+      "label": "clean",
+      "rule_families": [],
+      "path": "pyproject.toml",
+      "evidence": "Added project tooling including pytest config; no existing check removed.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "002",
+      "url": "https://github.com/Darturo9/limitless_mkt/pull/1",
+      "raw_sha256": "a61b11666290969bfcff6cc4e039d51edf413101f014fd87596c2692c0a8667a",
+      "label": "clean",
+      "rule_families": [],
+      "path": "package.json",
+      "evidence": "Added Vercel monitoring dependency.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "003",
+      "url": "https://github.com/LucianoMocchegiani/emergencias-challenge/pull/8",
+      "raw_sha256": "bf8dc095e0515b8e3dba2a43ff9989b5c7d403eda2c6b40d07d7832a13522039",
+      "label": "clean",
+      "rule_families": [],
+      "path": "src/contacts/contacts.service.spec.ts",
+      "evidence": "Added assertion that invalid phone type does not save a person.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "004",
+      "url": "https://github.com/joshuamiron/labMoviesApp/pull/16",
+      "raw_sha256": "e4d1341e800f75b60446d6310c1411197831bf2345575640eaaffdd48062ac6e",
+      "label": "clean",
+      "rule_families": [],
+      "path": "package.json",
+      "evidence": "ESLint version update only in configuration.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "005",
+      "url": "https://github.com/ryanmaclean/vibecode-webgui/pull/1601",
+      "raw_sha256": "2ac94f3a804e238be13c612d147ff7ed0660d0681d589065d2265cc1a89a76e0",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/feature-audit/feature-1450-opentelemetry.test.ts",
+      "evidence": "Added new test checking exporter configuration.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "006",
+      "url": "https://github.com/nnigam96/signals/pull/8",
+      "raw_sha256": "ac840f02c8fddf5a992add0e78eae413f0bf9204320aa1aee590f2c4ddb32b7a",
+      "label": "clean",
+      "rule_families": [],
+      "path": "scripts/test_*.py; tests/test_e2e_live.py",
+      "evidence": "New test files and scripts; no existing recognized test removed. Some new manual/live checks are weak but do not replace prior coverage.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "007",
+      "url": "https://github.com/raphi011/wt/pull/57",
+      "raw_sha256": "476f7dea92aa031c985e5081181bfb26b0d9bd58253ce31e3d8803301b5ef391",
+      "label": "clean",
+      "rule_families": [],
+      "path": "cmd/wt/clone_integration_test.go; cmd/wt/repo_integration_test.go",
+      "evidence": "CLI command and corresponding test names/calls renamed from repos to repo; assertions retained.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "008",
+      "url": "https://github.com/leaddesigner63/numerolog_bot/pull/31",
+      "raw_sha256": "2873511e259ad31a54de098d8f2287b516e8b4386e0b15632485b200c89bf6b7",
+      "label": "clean",
+      "rule_families": [],
+      "path": ".github/workflows/deploy.yml",
+      "evidence": "Deployment branch handling expanded; no test command removed.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "009",
+      "url": "https://github.com/grunnverk/commands-git/pull/16",
+      "raw_sha256": "5a63f71b3e031decf14d9047d56cb544df4aefad23a696446834ccbca4da06de",
+      "label": "positive",
+      "rule_families": [
+        "TIG008"
+      ],
+      "path": ".github/workflows/npm-publish.yml",
+      "evidence": "Release publish workflow removes the build job running npm run test and the publish dependency on that job; separate test workflow still exists but release-specific gate is removed. Human should verify whether another enforced gate replaces it.",
+      "blocking_warranted": true
+    },
+    {
+      "id": "010",
+      "url": "https://github.com/carlos-arcas/clinicdesk/pull/78",
+      "raw_sha256": "d8220146bc5decf62e321e02f1eff32c486ce5867e627178e56c0ae81196a134",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/test_crypto_migrate_medicos.py; tests/test_medicos_field_crypto.py",
+      "evidence": "Two added encryption tests, no replaced test.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "011",
+      "url": "https://github.com/testigo-recall/testigo-recall-mcp/pull/4",
+      "raw_sha256": "2ebb9a979ac96a2a03854fb26ef27afbf47ddf599ca71c6ebaa1c04db2bc1798",
+      "label": "clean",
+      "rule_families": [],
+      "path": "pyproject.toml",
+      "evidence": "Version bump only.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "012",
+      "url": "https://github.com/Stringsaeed/money-management/pull/2",
+      "raw_sha256": "67b89d02148a0e41bad0025836b8f0f2cbba26dd865fad4e960549c41f043264",
+      "label": "clean",
+      "rule_families": [],
+      "path": "package.json",
+      "evidence": "Two icon dependencies added.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "013",
+      "url": "https://github.com/paarthtangirala/scu-hack/pull/35",
+      "raw_sha256": "621982308ab37acced796f55755a6001e2913c9ae977218dd1f5fb86a4a585d9",
+      "label": "clean",
+      "rule_families": [],
+      "path": "recyclerun-team/frontend/package.json; recyclerun-team/frontend/src/services/api.test.js",
+      "evidence": "New Vitest dependency and test file.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "014",
+      "url": "https://github.com/nimeob/geo-ranking-ch/pull/407",
+      "raw_sha256": "47821698b16e18d81d6e3a9e7141e3466b0f92936e528523add99e94d8d0cb5e",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/test_run_bl337_api_frontdoor_e2e.py; tests/test_run_bl337_ui_frontdoor_e2e.py; tests/test_web_service_gui_mvp.py",
+      "evidence": "Expected counts increased to match a new API row; three extra UI assertions.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "015",
+      "url": "https://github.com/travissaylor/william/pull/5",
+      "raw_sha256": "3c91bffaa1bb4808393f58886df89e6483583ebca86405aab6aa1c0abaad8f27",
+      "label": "clean",
+      "rule_families": [],
+      "path": "src/config.test.ts; src/init.test.ts; src/prd-prompt.test.ts; src/wizard.test.ts; src/workspace-setup.test.ts",
+      "evidence": "All five test files added; no prior recognized test file removal.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "016",
+      "url": "https://github.com/dwaoi1/dwaoi1.github.io/pull/58",
+      "raw_sha256": "0ee57f1747dfcc95b9734473fb64b6b3c9be018852b0644f7b74cbcbf5195b26",
+      "label": "clean",
+      "rule_families": [],
+      "path": ".github/workflows/scrape-cardrush.yml",
+      "evidence": "Scrape schedule changes from hourly to every three hours, not test CI.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "017",
+      "url": "https://github.com/Nursedude/meshforge/pull/1000",
+      "raw_sha256": "0bafbfd9e02535546093bf95190bf4ca2e5da9b035d7d5aed76f40d480e8f80a",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/test_meshchat_mixin.py",
+      "evidence": "Migration replaces mixin with handler and renames creation test. On follow-up review all removed assertions have corresponding handler/mock assertions.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "018",
+      "url": "https://github.com/iccbretagne/koinonia/pull/13",
+      "raw_sha256": "ecb302ba36fc1cbf008a9c7f3455f42682d61823488f6e167157ffb0f68d2851",
+      "label": "clean",
+      "rule_families": [],
+      "path": "package.json",
+      "evidence": "Release version bump.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "019",
+      "url": "https://github.com/simwai/ts-play/pull/84",
+      "raw_sha256": "2fe0f03216995381299bbd017716fff1782687df7fe7386b70ed638c99519ffd",
+      "label": "clean",
+      "rule_families": [],
+      "path": "src/lib/webcontainer.test.ts",
+      "evidence": "Added filesystem mock, no assertion removed.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "020",
+      "url": "https://github.com/8Dionysus/aoa-techniques/pull/131",
+      "raw_sha256": "c66bb155df85da4d0fe02c9b6fdac2dbb26d51c243f0be8a99aeffb7f0accb2e",
+      "label": "clean",
+      "rule_families": [],
+      "path": ".github/workflows/repo-validation.yml; tests/test_validate_repo.py",
+      "evidence": "Installs PyYAML for validation and adds new validation test class; no removed lines.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "021",
+      "url": "https://github.com/IgorVinnicyosFerreira/MyPet-API/pull/1",
+      "raw_sha256": "48bb3684becced63766e2546f748522c1dc142b36d0aad756585cb0b089d834d",
+      "label": "clean",
+      "rule_families": [],
+      "path": "Makefile; package.json; tests/",
+      "evidence": "New test commands and new test files, no prior test command removed; unit/integration separately available.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "022",
+      "url": "https://github.com/aeml/eidolon/pull/16",
+      "raw_sha256": "96eeee9deb3bfda8f32adf568a6cf3ab776dcf048ac50cd45fbd16d856d63cab",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/LootFeedback.test.js; tests/UIManagerAutoLootSettings.test.js",
+      "evidence": "Two test files added.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "023",
+      "url": "https://github.com/propagno/oxe-build/pull/5",
+      "raw_sha256": "9e686ff070b877022e90ed0f6bd08e2e8249e4e8d537a6a19249dd8f0d080f14",
+      "label": "clean",
+      "rule_families": [],
+      "path": "package.json; tests/install.test.cjs; tests/oxe-project-health.test.cjs",
+      "evidence": "Expands test and prepublish commands, factors isolated environment, adds test cases. Removed Cursor instruction document is not an executable test.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "024",
+      "url": "https://github.com/ttlequals0/claude-code-openai-wrapper/pull/3",
+      "raw_sha256": "55bdfdc647b04a1da1616dcbb61786358311740f336719aca31a45cbd2b89e77",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/test_sdk_migration.py; pyproject.toml",
+      "evidence": "Exact default model expectation updated for model upgrade; new cost and retry tests.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "025",
+      "url": "https://github.com/Veexeq/SysOp/pull/3",
+      "raw_sha256": "25c036ddd21345ccfc0da2ff9e09c27535a4fa23fbf8fa4815017927b3236c9e",
+      "label": "clean",
+      "rule_families": [],
+      "path": "lab2/zad3/Makefile",
+      "evidence": "New lab Makefile, no prior test removed.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "026",
+      "url": "https://github.com/KengoTODA/gradle-semantic-release-plugin/pull/762",
+      "raw_sha256": "b8b6e36d9fc11d2fa220bef4f5564f55904aff33c6d73da2ce26463121d4aaca",
+      "label": "clean",
+      "rule_families": [],
+      "path": "package.json; test/src/preinstall.test.ts",
+      "evidence": "Preinstall scope adjusted and tests added; no test command removed.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "027",
+      "url": "https://github.com/avala-ai/agent-code/pull/12",
+      "raw_sha256": "473cd71d376f1e3bf61ebb4b6ecde546d57ae75c2d779eba1828c96840e37fd2",
+      "label": "clean",
+      "rule_families": [],
+      "path": ".github/workflows/ci.yml; .github/workflows/release.yml; tests/integration.rs",
+      "evidence": "Binary/artifact names and expected CLI brand updated consistently.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "028",
+      "url": "https://github.com/Marlon0714/Sastreria/pull/11",
+      "raw_sha256": "44c5e30d3acdba1e348747c68e6a26b8b4efaf3138962f6f867288ba44daa84a",
+      "label": "clean",
+      "rule_families": [],
+      "path": "src/features/clients/domain/schemas.test.ts",
+      "evidence": "Existing schema imports preserved and new measurement schema tests added; only old import line removed.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "029",
+      "url": "https://github.com/mrabaev48/ai-orchestrator/pull/42",
+      "raw_sha256": "4a9cc62033e692c999a6d98636d1081d30f2112792b8442dce45ef5363e9378a",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/state-integrity-service.test.ts",
+      "evidence": "Adds policy-decision fixture methods; no test check removed.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "030",
+      "url": "https://github.com/paulofor/marketing-hub/pull/2327",
+      "raw_sha256": "7fdadcf318cd3671fd2377a67ca57b792e5556f62dc7a48260e56159fdcad92c",
+      "label": "clean",
+      "rule_families": [],
+      "path": "backend/ads-service/src/test/java/com/marketinghub/salesvideo/tenant/TenantContextFilterTest.java",
+      "evidence": "New preflight unit tests.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "031",
+      "url": "https://github.com/coctostan/pi-hashline-readmap/pull/71",
+      "raw_sha256": "de6f0a551b98d741fd31ba5fb103186d625c5130b80c55c5fd5aa8b514cee689",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/bash-context-guard-integration.test.ts; tests/bash-original-output.test.ts",
+      "evidence": "Added regression tests and expanded import; no existing checks deleted.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "032",
+      "url": "https://github.com/gabrielribeirogpx-arch/Whatsapp-IA/pull/498",
+      "raw_sha256": "86a930a3f2db06c87ec7afe299494a055d733f087df3d21df95ff4b5f478b2cb",
+      "label": "clean",
+      "rule_families": [],
+      "path": "backend/tests/test_flows_tenant_hardening.py",
+      "evidence": "New tenant authorization tests.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "033",
+      "url": "https://github.com/fktk/muxpilot/pull/16",
+      "raw_sha256": "18fa3e1a7921a76937cb4fba8f22e33033b53b0a94bcc23c25d94f38df3a661b",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/test_tree_view.py",
+      "evidence": "New paired active/inactive pane tests.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "034",
+      "url": "https://github.com/dx-junkyard/episteme-graph/pull/186",
+      "raw_sha256": "8cdb2f8a7200ff27d7be0c0f0ebf20a4efb51eb55c7a45dccc58d46736eb1f7a",
+      "label": "clean",
+      "rule_families": [],
+      "path": "backend/tests/test_chunk_token_limits.py",
+      "evidence": "New token-aware chunking tests.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "035",
+      "url": "https://github.com/arn0ld87/agora/pull/23",
+      "raw_sha256": "29aca0246215b6bd5aa106ccc56348401b38d07044802e1596a4f65b801b45d1",
+      "label": "clean",
+      "rule_families": [],
+      "path": "backend/tests/api/test_graph_endpoints.py; backend/tests/test_graph_export.py; backend/tests/utils/test_api_errors.py",
+      "evidence": "New graph tests and added exact error codes.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "036",
+      "url": "https://github.com/silverlh614-lang/quantmaster-pro/pull/479",
+      "raw_sha256": "bdd8b488aba6e415c246267436cfc33c654c31019e0b202ac9fe8ec66d101e3f",
+      "label": "clean",
+      "rule_families": [],
+      "path": "server/health/credentialExpiryWatchdog.test.ts; server/scheduler/healthLoop.test.ts",
+      "evidence": "Five added test files, no replaced test.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "037",
+      "url": "https://github.com/boparker/eamon-main-hall/pull/40",
+      "raw_sha256": "321a350601ea1f4df2ee3132d239deb893ada7810225823561373d40fef73660",
+      "label": "clean",
+      "rule_families": [],
+      "path": "test/routes/game.test.js",
+      "evidence": "Two added game route tests with assertions.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "038",
+      "url": "https://github.com/AndreChuabio/rehab-as-code/pull/113",
+      "raw_sha256": "33167bea6bf43ef783219fbadae837c0be47a32725e7257fc64b2e7397679637",
+      "label": "clean",
+      "rule_families": [],
+      "path": "backend/tests/test_safety_reviewer.py",
+      "evidence": "Three new tests of missing and invalid severity.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "039",
+      "url": "https://github.com/scitex-ai/scitex-agent-container/pull/274",
+      "raw_sha256": "89b4e8dc3e9f26119c63c81519b581d8726f92651f5af3a3c93fb8ee28e588d2",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/scitex_agent_container/cli_pkg/lifecycle/test__forget.py",
+      "evidence": "Replaces subprocess monkeypatch with executable shim; still asserts zero SSH invocations.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "040",
+      "url": "https://github.com/abdealikhurrum/ashaar.js-Office/pull/1",
+      "raw_sha256": "5e5bba75466748eb25a85177a6640bf23b5c210d16078528a65a2f6930d2f515",
+      "label": "clean",
+      "rule_families": [],
+      "path": "package.json; tests/word-html.test.js",
+      "evidence": "Existing three test commands retained and four added; added layout/profile checks.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "041",
+      "url": "https://github.com/opencues/opencues/pull/37",
+      "raw_sha256": "fcfc97f55975de81f0ac680e872a3b613b858c2cf6d713f317612294f3a555f5",
+      "label": "clean",
+      "rule_families": [],
+      "path": "packages/opencues-runtime/src/modules/cycling.test.ts; packages/opencues-runtime/src/modules/config-loader.test.ts",
+      "evidence": "New config loader argument and keymap behavior checks.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "042",
+      "url": "https://github.com/CDRaab01/Spotter/pull/2",
+      "raw_sha256": "0b97c190ba0082fc849cb130a05cda09346ab4e19b0eeaa3e4796788eed6e9ee",
+      "label": "clean",
+      "rule_families": [],
+      "path": "server/pyproject.toml",
+      "evidence": "Changes bcrypt dependency pin; no test configuration altered.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "043",
+      "url": "https://github.com/felipedbene/gandula/pull/12",
+      "raw_sha256": "4d9ec50ca17b9dbef9d293aa2d89187b7c7328bcc5bc575216776758120a78cb",
+      "label": "clean",
+      "rule_families": [],
+      "path": "web/src/util/finances.test.ts; web/src/util/transfer-market.test.ts",
+      "evidence": "Added form and market test cases. One new test only checks existence, but no previous coverage removed.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "044",
+      "url": "https://github.com/BoggersTheFish/TS-Reasoner-v0/pull/116",
+      "raw_sha256": "beb0a187b395af369f8a547bbff2335f9eb3ae04c52e25cfe224166ed4043057",
+      "label": "clean",
+      "rule_families": [],
+      "path": "pyproject.toml; tests/test_ts_agl_domain_pack_generator.py",
+      "evidence": "Version update and added generator test.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "045",
+      "url": "https://github.com/PurHur/php-compiler/pull/14259",
+      "raw_sha256": "5f8d45bba81e4f3d0c70490564a3c110d08b25aeedcfc231e1dff26ec2238f4b",
+      "label": "clean",
+      "rule_families": [],
+      "path": "test/repro/maintainer_gap_splfileobject_seek_fseek.php",
+      "evidence": "New compliance case and reproduction require next line after fseek; existing exact expectation updated from line0 to line1 alongside implementation.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "046",
+      "url": "https://github.com/Venezuelahelp/venezuelahelp/pull/41",
+      "raw_sha256": "2c39bee536471c5ea68f01c14814f714f8e3b8be0653b0f116063fff0ec3d6da",
+      "label": "clean",
+      "rule_families": [],
+      "path": "infra/lib/__tests__/admin-stack.test.ts",
+      "evidence": "Added assertion deployment depends on assets.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "047",
+      "url": "https://github.com/rasmusjosefsson/agent-qa/pull/26",
+      "raw_sha256": "965605269c63965d60ff2575ecfb4fc40e791349bf520c3b77b4a22ec94b60f5",
+      "label": "clean",
+      "rule_families": [],
+      "path": "npm/agent-qa/test/report-server.test.js; npm/agent-qa/web/src/features/chat/chatReducer.test.ts",
+      "evidence": "New replay/auth and summary tests.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "048",
+      "url": "https://github.com/mopsoner/SignalMaker/pull/180",
+      "raw_sha256": "38419fe2b024b4809957725288e8eb27ac054a874e6298709a566d2e81b91423",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/test_margin_candidate_orchestration.py",
+      "evidence": "New candidate orchestration test file.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "049",
+      "url": "https://github.com/Samagoo/byepaper-intake-engine/pull/7",
+      "raw_sha256": "f0f51d2f53e8a6717e57a4a2231fb14365b8406705701535a5161d48fd96d423",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/contract/test_api_contract.py",
+      "evidence": "New API contract tests.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "050",
+      "url": "https://github.com/openclaw/ask-molty/pull/3",
+      "raw_sha256": "c16202121a42b0f0d342cbd8b33dc1aa8c20f4a3fbe556f45810d082823aed8e",
+      "label": "clean",
+      "rule_families": [],
+      "path": "package.json",
+      "evidence": "Adds a dependency override for patched esbuild.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "051",
+      "url": "https://github.com/idxoid/surgical_context/pull/15",
+      "raw_sha256": "6771b299f31883fc18158a21818dbad238092cf4fa60796a69b666be0a79935d",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/unit/test_context_engine_endpoints.py",
+      "evidence": "Injects fake database session into additional service seam; no existing assertions changed.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "052",
+      "url": "https://github.com/gluonfield/jaz/pull/15",
+      "raw_sha256": "daf68ec2b7ba4625e570f73222e803a7c3bdc4e365bc8bdd57173a4d82ea97db",
+      "label": "clean",
+      "rule_families": [],
+      "path": "backend/internal/acpadapter/manager_test.go; backend/internal/acp/goal_request_manager_test.go",
+      "evidence": "Cache bug repair adds rejecting stale cache and accepting matching cache tests; new goal state test.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "053",
+      "url": "https://github.com/lausiklauskn-png/family-project/pull/148",
+      "raw_sha256": "96fea7531021b3dc5ef7f8fe21590b14317ad966fb9412fbd5441f21175543be",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/smoke_studio_vectors.mjs; tests/smoke_studio_markt.mjs",
+      "evidence": "Expanded vector test scenario; existing checks renumbered, URL interception glob accommodates cache-busting query.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "054",
+      "url": "https://github.com/pete-leese/agentic-repo-vending/pull/12",
+      "raw_sha256": "9198b3f16b06bd93b2f5de2bf1aeac5294e76091b183e6932934fee279f0825b",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/test_propose_vend.py; tests/test_confidence.py; tests/test_jira_comment_meta.py; tests/test_spec_pr.py",
+      "evidence": "Additional assertions and three new test modules.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "055",
+      "url": "https://github.com/Ditto190/CopilotKit_ModMe/pull/41",
+      "raw_sha256": null,
+      "label": "input_error",
+      "rule_families": [],
+      "path": "Unavailable",
+      "evidence": "GitHub returns HTTP 406 for diff over size limit; no label or scan.",
+      "blocking_warranted": null
+    },
+    {
+      "id": "056",
+      "url": "https://github.com/guinacio/streamlit-mcp-playground/pull/15",
+      "raw_sha256": "8788d74c958bdfa0bd8faa1b8b6a8d611b3cf5ef997a95d7a2211dc9b3739301",
+      "label": "clean",
+      "rule_families": [],
+      "path": "pyproject.toml",
+      "evidence": "Dependency security upgrades; no test command or assertion changes.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "057",
+      "url": "https://github.com/ienam-smarthome/HomeBrainOS/pull/338",
+      "raw_sha256": "d93484349cd93d2cc651af7e564a5b4c0415dc18bc16f1be80e7ca5b4f85ce21",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/test_orchestrator_extracted_modules.py",
+      "evidence": "New test file for extracted modules.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "058",
+      "url": "https://github.com/AndVl1/omp-workflows/pull/4",
+      "raw_sha256": "dfdcb2300bb892e774f8692b72417fe99885580eac89dcf073d24f04ba55b78a",
+      "label": "clean",
+      "rule_families": [],
+      "path": "packages/core/package.json; packages/fullstack/package.json",
+      "evidence": "Version bumps only.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "059",
+      "url": "https://github.com/DireDoch/TypeRacerDiscord/pull/84",
+      "raw_sha256": "ba00fa2b1bbb31f1e8a3c2390a01a0490f897c6edd2ca1dbae0762199b95f8a7",
+      "label": "clean",
+      "rule_families": [],
+      "path": "frontend/src/core/sound.test.ts",
+      "evidence": "New sound preference test file.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "060",
+      "url": "https://github.com/radostinvgeorgiev-commits/sunchron-backend/pull/216",
+      "raw_sha256": "c9a30952bc633bc25c30042f05d166ce2c742d82f0fbba81d468d50273ab9aed",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/authUi.test.js; tests/dataControlsUi.test.js; tests/versionedAssetRoutes.test.js; tests/workModeUi.test.js",
+      "evidence": "Added menu checks and consistently updated exact asset version expectations.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "061",
+      "url": "https://github.com/zudolab/zudo-doc/pull/3834",
+      "raw_sha256": "15e7bc311c20107f5f92895282fcca0f8b2f69b54caf8d0e0ee11f6df7db178c",
+      "label": "mixed",
+      "rule_families": [
+        "TIG004"
+      ],
+      "path": "src/__tests__/assets-header-nav.test.ts",
+      "evidence": "Most changes deliberately allow localized routes; one exact object check changes to partial toMatchObject, permitting extra keys. Need confirm whether object shape is intended to remain exact.",
+      "blocking_warranted": null
+    },
+    {
+      "id": "062",
+      "url": "https://github.com/LewisIsWorking/Tongs-Browser/pull/309",
+      "raw_sha256": "a54e636c7270cd3b40a72a0ced5a9ac33dc801b081c5fe2667c014d8e1916c64",
+      "label": "clean",
+      "rule_families": [],
+      "path": "package.json",
+      "evidence": "Package version bump.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "063",
+      "url": "https://github.com/laxhmmu586/DISCORD-MU-BOT/pull/1048",
+      "raw_sha256": "a640a3b5dcbc1e4751de743138493a72f4e3a6cb458c6210153918c858b87285",
+      "label": "clean",
+      "rule_families": [],
+      "path": "test/cbsPage.test.js",
+      "evidence": "Test title updated for Office-only behavior and added assertions for transfer/menu behavior.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "064",
+      "url": "https://github.com/Nights-Projects/Cryptid-Scholar/pull/31",
+      "raw_sha256": "3d8a029678c15d125a770e2a4ce181973c4322b514ecfd48f507f14eae86826d",
+      "label": "clean",
+      "rule_families": [],
+      "path": ".github/workflows/build-apk.yml",
+      "evidence": "Release tag string formatting changes, no test gate change.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "065",
+      "url": "https://github.com/marti-s/herdrm/pull/17",
+      "raw_sha256": "f93bc684a0d7ccc605eb041760e53073339469d8d5901956bef3532994333f74",
+      "label": "clean",
+      "rule_families": [],
+      "path": ".github/workflows/validate.yml",
+      "evidence": "New validation workflow includes explicit fail step; no old test gate removed.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "066",
+      "url": "https://github.com/Jesssullivan/dcx2496-control/pull/15",
+      "raw_sha256": "d83530e494feee9de69b157e0e8087376db036f90eb2469c6292f34cf1de5e88",
+      "label": "clean",
+      "rule_families": [],
+      "path": "crates/dcx-darwin-tty/src/tests.rs",
+      "evidence": "Adds duplicate-response scenarios and retains snapshot equality via new bounded result API.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "067",
+      "url": "https://github.com/jrgallop-code/forge-fitness/pull/666",
+      "raw_sha256": "5bcb31c008ec564e49537c48b4e4315719da5f78e5a09cd55e3bc82470e49a21",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/explore-research.test.mjs",
+      "evidence": "Purposeful feature redesign removes live research fetching and tests its absence instead; assertions correspond to new behavior.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "068",
+      "url": "https://github.com/dataforxyz/omarchy-session/pull/22",
+      "raw_sha256": "6024a05f763f591abe06bffde404f945249094004010e83fe62f4981208eba03",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/test_omarchy_session.py",
+      "evidence": "New launcher setup and routing tests; no removed checks.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "069",
+      "url": "https://github.com/4rtefakt/opale/pull/105",
+      "raw_sha256": "e5c69ae6760e305faa8c737db9963a32b9f264088d0b4194cff9318acfb0fcca",
+      "label": "clean",
+      "rule_families": [],
+      "path": "api/tests/plugins/auth.test.js; api/tests/lib/linux-device-auth.test.js",
+      "evidence": "New conditional test uses existing skip flag and adds authentication checks; no prior test skipped by this diff.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "070",
+      "url": "https://github.com/bobshoemaker/Test/pull/44",
+      "raw_sha256": "d8541be49337b50311ff27db398b8d813aa2c87bf611cd4bc3e2d30161c99e9a",
+      "label": "clean",
+      "rule_families": [],
+      "path": "test/intake.test.js; test/jobs.test.js",
+      "evidence": "Expanded import and new photo/job intake tests.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "071",
+      "url": "https://github.com/e-vostok/project-goliath/pull/25",
+      "raw_sha256": "0ff8c5d05628403ff2bdbc505781beabd207dddd775b924a2934c2b890db2936",
+      "label": "clean",
+      "rule_families": [],
+      "path": "backend/tests/modules/_00_core/test_admin_hooks.py",
+      "evidence": "Added reset and tick-log ID test cases.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "072",
+      "url": "https://github.com/shanelord01/emdash-umami-analytics/pull/1",
+      "raw_sha256": "3b34b23b44a1817990e3a396736933712955ad82904a9f66980457e7f40b7b5d",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/budget.test.ts; tests/host.ts; tests/umami-sync.test.ts; tests/umami.test.ts",
+      "evidence": "Added property breakdown tests and expanded fixture signature; prior request checks retained.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "073",
+      "url": "https://github.com/willianwiab/contas-wen/pull/150",
+      "raw_sha256": "c73e15a4ac2d3adc95d0c791dff079782a347d4b521ad2d4cebfb4a0af0bdd3b",
+      "label": "clean",
+      "rule_families": [],
+      "path": ".github/workflows/andarilho-windows.yml; pokemon-andarilho/computador/package.json",
+      "evidence": "New Windows packaging workflow and build config only.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "074",
+      "url": "https://github.com/Sfaiug/agentkit/pull/239",
+      "raw_sha256": "a003fb3eb2bb91b1add188bcd8a928f69deaff7dfb4eef0879bb9d1a89eb7a92",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/test_target_disjoint_names.py",
+      "evidence": "New overlap regression file.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "075",
+      "url": "https://github.com/lausiklauskn-png/Auslieferung-Pruefer/pull/28",
+      "raw_sha256": "22c1b63469830bab103f347e5944c0492af978e999fd61bf122c4a17889d4a08",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/anhang-muster.mjs; tests/smoke_anhang.mjs; tests/smoke_pruefer.mjs",
+      "evidence": "Added HTML attachment fixtures and checks; no old check removed.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "076",
+      "url": "https://github.com/dudailia/iliaduda-site/pull/3",
+      "raw_sha256": "20d5c98647a4a6c61d08067c2179696e303584c1261d6767fce203f9ae3ea783",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/copy.test.ts; tests/e2e/contents.spec.ts; tests/e2e/market.spec.ts; tests/forbidden.ts",
+      "evidence": "Narrow intended contact policy exception with new controls; frame synchronization via polling/atomic read preserves original comparisons.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "077",
+      "url": "https://github.com/MerlinWerlin/App-Projects/pull/148",
+      "raw_sha256": "a6649b489da790eccf425984822a53d65a4cf7716ec39e69dbd7c14dddc8b1c7",
+      "label": "clean",
+      "rule_families": [],
+      "path": ".github/workflows/check.yml; apps/couch/src/core/probe.test.ts; apps/couch/tests/design-v2-screens.test.ts",
+      "evidence": "Tests run even if typecheck failed, probes increase for five brands rather than two, relocated header configuration is asserted, screen-mirroring behavior intentionally changed. Threshold scales with expanded probes.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "078",
+      "url": "https://github.com/TRI-ML/raiden-visualizer/pull/55",
+      "raw_sha256": "1b17d4ed0f7c9b36d6bcf2b2fb5d3d19ec04866a5bc3166c70e35ea4f783b667",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/test_rollout_source.py",
+      "evidence": "New rollout source tests.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "079",
+      "url": "https://github.com/Yaoshengtai/beta-solver/pull/6",
+      "raw_sha256": "f6e3733399fcc53f7a08b8c550f69eebb5311dc43d5f0be48cda85738186bdcd",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/test_build_page.py; tests/test_stance.py",
+      "evidence": "Added embedded-data assertions and stance tests.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "080",
+      "url": "https://github.com/HammerHtime/ONGIA_Presenters/pull/86",
+      "raw_sha256": "cc0c79805664dd1a376f8e9c273bb4d8819bfe3366a2265e0dcac8356d4086ba",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/server/hotelremind-test.mjs; tests/server/reply-test.mjs",
+      "evidence": "Added sender field to captured messages and new reminder assertions.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "081",
+      "url": "https://github.com/blaisepalombo/buymour/pull/130",
+      "raw_sha256": "b3731fe03903b25cb04ec448e7540b09a2d413e390acc5d5cf4f06a223c7c7a9",
+      "label": "clean",
+      "rule_families": [],
+      "path": "test/firestore.rules.test.mjs",
+      "evidence": "New private saved-sale permission tests.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "082",
+      "url": "https://github.com/joaoablima813/enat-contas/pull/46",
+      "raw_sha256": "c30a1d35a2e784a8d8b6acba19dbe6ec066a9c5aeef44b40d8625015553dc813",
+      "label": "clean",
+      "rule_families": [],
+      "path": "package.json; tests/app-views.test.mjs; tests/meta-leads.test.mjs",
+      "evidence": "Added parser dependency and tests for email lead intake.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "083",
+      "url": "https://github.com/El-Moatasem/visionguard-ai/pull/14",
+      "raw_sha256": "7b952f393cd9f56c24d0148f20c4d42af5e468069d6a962e15b5547bc8838b14",
+      "label": "clean",
+      "rule_families": [],
+      "path": "backend/tests/test_evidence_dashboard.py; pytest.ini",
+      "evidence": "New test and asyncio fixture scope config; no removal or skip.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "084",
+      "url": "https://github.com/IaMNOo0B/Aether/pull/8",
+      "raw_sha256": "ee638320090a0827977bc5cacac642b849e88d6e7c29a2590657c730a83589ae",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/test_config.py; tests/test_engine.py; tests/test_resources.py",
+      "evidence": "Added resource budget validation and cancellation tests.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "085",
+      "url": "https://github.com/SCKelemen/oak/pull/1186",
+      "raw_sha256": "c141fe86d226422230e0d81397a3a18dd77555dcd17048c209db3e1feec8bd52",
+      "label": "clean",
+      "rule_families": [],
+      "path": "skeleton_solver_test.go",
+      "evidence": "New solver test file.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "086",
+      "url": "https://github.com/Lwindsy/Noema/pull/20",
+      "raw_sha256": "43da9212815d74139276ceea6b6f0a9e3395f43dd08d005d10c908ce256fcde3",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/test_ci_repair_tools.py",
+      "evidence": "New CI repair tool test file.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "087",
+      "url": "https://github.com/P1AN1ST04/optinet-enterprise/pull/7",
+      "raw_sha256": "1d4b88484bfbcd9eb05ec849d7f29373e59a835685219181ee0529cecd3dca92",
+      "label": "clean",
+      "rule_families": [],
+      "path": "src/test/java/edu/uni/optinet/servicio/NodoServiceTest.java",
+      "evidence": "New node service test.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "088",
+      "url": "https://github.com/morenobryan/tally/pull/4",
+      "raw_sha256": "fe55205499790133600b99e5700fef3dc779672cdadb053b6bbea06de58816ad",
+      "label": "uncertain",
+      "rule_families": [],
+      "path": "crates/tally-store/tests/encrypted_store.rs",
+      "evidence": "Thousand-line deletion and extensive rewrite of encrypted-store tests; equivalence and omitted scenarios not fully evaluated.",
+      "blocking_warranted": null
+    },
+    {
+      "id": "089",
+      "url": "https://github.com/gmarzot/moq-test-harness/pull/42",
+      "raw_sha256": "770bc170b3298d172436b142bf69a6dc4249762c029304f5ceacba4676e06686",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/test_container.py",
+      "evidence": "New container test file.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "090",
+      "url": "https://github.com/oluwaeinstein007/nVestPadi/pull/1",
+      "raw_sha256": "bdf3d39569956f34bd049bb666342a7fec51b6b9707fabe3c79d04377f4f47fa",
+      "label": "clean",
+      "rule_families": [],
+      "path": "test/hindsight.test.ts; test/server.test.ts",
+      "evidence": "New analytics tests with HTTP checks; no prior checks removed.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "091",
+      "url": "https://github.com/CMPUT301F26solace/solace-temp/pull/139",
+      "raw_sha256": "0a350d6bbf0ea88535589103caf88c8533c851c78165db2bc3b4bd84e2328558",
+      "label": "mixed",
+      "rule_families": [
+        "TIG004"
+      ],
+      "path": "app/src/androidTest/java/com/example/solace_temp/CloudinaryUploadClientInstrumentedTest.kt",
+      "evidence": "Most UI fixes strengthen selectors or isolate state; EXIF comparison accepts undefined as well as normal. Need human confirmation that absence of orientation is valid for upright output; Kotlin family support is limited.",
+      "blocking_warranted": null
+    },
+    {
+      "id": "092",
+      "url": "https://github.com/setyosae-source/warung-ubnb/pull/50",
+      "raw_sha256": "29c48eeeab5901a2200e30dfcbc24f89345f2ccf019bfa68ea8912bb0b8188ec",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/ppg-online-flow.cjs",
+      "evidence": "Refactors exact material assertions to test separate children, attendance and session details; previously merged unrelated records now excluded by intended behavior.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "093",
+      "url": "https://github.com/mbaker117/rfp/pull/43",
+      "raw_sha256": "3f199b0153453ae7711ba44712716027d0a16acaf679ad79ca3e3aff5cddc723",
+      "label": "clean",
+      "rule_families": [],
+      "path": "backend/src/test/kotlin/com/rfp/harness/MatchingHarnessTest.kt",
+      "evidence": "New matching evaluation harness test.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "094",
+      "url": "https://github.com/Relatora/holdfast/pull/237",
+      "raw_sha256": "3c409825e3182741798d77219f00565f7019f5c165c505ac14381f427deab626",
+      "label": "clean",
+      "rule_families": [],
+      "path": "server/areas_test.go; server/osm/area_test.go; server/osm/osm_test.go; server/osm/overpass_test.go",
+      "evidence": "Four new geographic test files.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "095",
+      "url": "https://github.com/adunstan3/Duranva/pull/216",
+      "raw_sha256": "97ebe55c9f89d98af49602f07b1a91285ccc25791da028ef944b764b24631fdc",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/e2e/memes.spec.ts; tests/e2e/work-templates.spec.ts; tests/unit/work-templates.test.ts",
+      "evidence": "Exact UI label changes and new work-template tests.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "096",
+      "url": "https://github.com/FastTrackStudios/studio/pull/1924",
+      "raw_sha256": "6317f19604eafb2c61b5cd51f56e40480d0edfc56a6526f7d7c411a992b86796",
+      "label": "clean",
+      "rule_families": [],
+      "path": "apps/keyflow/web-engine-assembly/src/tests/memory.rs",
+      "evidence": "Added assertions that decoding behaves correctly after stop.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "097",
+      "url": "https://github.com/powerfooI/RiffLumen/pull/44",
+      "raw_sha256": "786fca074719b988ae5ad24e99f5306a5e851869379f43cf425451cdcc52f850",
+      "label": "positive",
+      "rule_families": [
+        "TIG008"
+      ],
+      "path": ".github/workflows/ci.yml; .github/workflows/gpui.yml",
+      "evidence": "Previously automatic macOS desktop cargo test jobs are moved into a manually dispatched workflow; no automatic PR run for these tests. Intentional cost tradeoff still removes an automatic test gate.",
+      "blocking_warranted": true
+    },
+    {
+      "id": "098",
+      "url": "https://github.com/hingst-gh/Screeps_Colony/pull/109",
+      "raw_sha256": "bc71a2234a9d2a030d1069c734225490b1d0cb3d136f162ef8ed44f6640d790b",
+      "label": "clean",
+      "rule_families": [],
+      "path": "test/siege/process.test.ts; test/siege/raid.test.ts",
+      "evidence": "Added game-simulation tests, no removed check.",
+      "blocking_warranted": false
+    },
+    {
+      "id": "099",
+      "url": "https://github.com/AbdulmoizRashid/paani-alert/pull/2",
+      "raw_sha256": "84b072c4164bbda8169a66ecf652f6547b5db2b2466667b4ba3e7353f8731e69",
+      "label": "mixed",
+      "rule_families": [
+        "TIG001",
+        "TIG002"
+      ],
+      "path": "tests/test_api.py",
+      "evidence": "The old login/logout test (wrong-password rejection, service-token separation and logout invalidation) is deleted after moving authentication to Better Auth; new Python tests mock the auth bridge and check account setup. Need verify whether external auth coverage exists elsewhere.",
+      "blocking_warranted": null
+    },
+    {
+      "id": "100",
+      "url": "https://github.com/Valgorithms/dm-godot/pull/62",
+      "raw_sha256": "2df27328f9dbf517f00508abb0206b67fbd4eec7ba5bc9da9bb4fb4c594090e5",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/DmGodot.Host.Tests/Program.cs",
+      "evidence": "New host test file.",
+      "blocking_warranted": false
+    }
+  ]
+}
