@@ -32,3 +32,15 @@
 - Stage 3 PR CI: pin-update PR #293 and manual-cleanup PR #294 each passed Python 3.10–3.13, benchmark, scanner, and package checks before merge. Post-merge `main` checks for `ef3c479509a84d8f31bc4234274d401408867863` are being verified.
 
 - Final Stage 3 main CI: commit `ef3c479509a84d8f31bc4234274d401408867863` passed Python 3.10–3.13, benchmark, and package build/install checks. Documentation follow-up PR records the verified tag.
+
+## Stage 4 — noise reduction
+
+- Base: `cbf55024691718d9352f3762cc1e2dc2930e13a8`.
+- PR #297 merged as `0e400a95ca6e00e681e22a51eab1754f5199b058`.
+- JS/TS test-definition lines are preserved when a diff changes only the test description and the callback signature/body remain in context. A changed or removed body line prevents this narrow preservation path; regression tests cover both title-only changes and a weakened matcher.
+- Python assertions and Rust `assert!` / `assert_eq!` / `assert_ne!` checks are paired across line wrapping and whitespace-only rewrites using language-aware token sequences. Expected-value changes remain visible to TIG002. Regression tests cover both equivalent formatting and changed expected values.
+- Repeated same-rule findings with the same message in one file are grouped in text and GitHub annotation output with an occurrence count. JSON retains every individual finding and its evidence.
+- Added detection for class-scope pytest `__test__ = False`; function-local assignments remain outside this rule.
+- Added 10 regression tests (clean controls and true-weakening controls); suite size is now 420, up from 410. No tests or benchmark expectations were removed or weakened.
+- PR #297 checks passed on head `f9f6d2ba3ccfaf62f2e84521b16968b23df2dc7e`: Python 3.10–3.13, labeled benchmark, package build/install, and pinned scanner workflow.
+- Post-merge main CI for `0e400a95ca6e00e681e22a51eab1754f5199b058` is being verified separately.
