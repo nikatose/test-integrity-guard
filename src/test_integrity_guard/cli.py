@@ -129,7 +129,7 @@ def _deleted_test_file_paths(diff_text: str) -> set[str]:
                 raw = line[4:].split("\t", 1)[0].strip()
                 old_path = None if raw == "/dev/null" else _decode_path(raw, "a/")
             elif line.startswith("+++ "):
-                raw = line[4:].split("\\t", 1)[0].strip()
+                raw = line[4:].split("\t", 1)[0].strip()
                 new_path = "/dev/null" if raw == "/dev/null" else _decode_path(raw, "b/")
             elif line.startswith("-") and not line.startswith("---"):
                 removed_source.append(line[1:])
@@ -141,7 +141,7 @@ def _deleted_test_file_paths(diff_text: str) -> set[str]:
             names = {match.group(1) for pattern in definition_patterns for match in pattern.finditer(source)}
             deleted.append((old_path, names))
         elif old_path is None and new_path and _is_test_path(new_path):
-            source = "\\n".join(added_source)
+            source = "\n".join(added_source)
             names = {match.group(1) for pattern in definition_patterns for match in pattern.finditer(source)}
             added.append((new_path, names))
 
