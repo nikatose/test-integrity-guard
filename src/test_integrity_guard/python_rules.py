@@ -54,7 +54,7 @@ def moved_test_lines(deleted: list[DiffLine], added: list[DiffLine]) -> set[Diff
     Only the definition and exactly matching body lines are preserved, so a
     removed assertion remains visible to TIG002.
     """
-    function_start = re.compile(r"^(\\s*)(?:(?:async\\s+)?def\\s+[A-Za-z_]\\w*|class\\s+[A-Za-z_]\\w*)\\b")
+    function_start = re.compile(r"^(\s*)(?:(?:async\s+)?def\s+[A-Za-z_]\w*|class\s+[A-Za-z_]\w*)\b")
     
     def blocks(items: list[DiffLine], *, old: bool) -> list[tuple[str, str, tuple[str, ...], tuple[DiffLine, ...]]]:
         grouped: dict[tuple[str, int | None], list[DiffLine]] = {}
@@ -76,11 +76,11 @@ def moved_test_lines(deleted: list[DiffLine], added: list[DiffLine]) -> set[Diff
                         break
                 block = group[index:end]
                 body = [
-                    (re.sub(r"\\s+", " ", line.content.strip()), line)
+                    (re.sub(r"\s+", " ", line.content.strip()), line)
                     for line in block[1:]
                     if line.content.strip() and not line.content.lstrip().startswith("#")
                 ]
-                header = re.sub(r"\\s+", " ", item.content.strip())
+                header = re.sub(r"\s+", " ", item.content.strip())
                 found.append((path, header, tuple(value for value, _ in body), tuple(line for _, line in body)))
         return found
 
@@ -104,7 +104,7 @@ def moved_test_lines(deleted: list[DiffLine], added: list[DiffLine]) -> set[Diff
         old_definition = next(
             item for item in deleted
             if (item.old_path or item.path) == old_path and _DEF.match(item.content)
-            and re.sub(r"\\s+", " ", item.content.strip()) == old_header
+            and re.sub(r"\s+", " ", item.content.strip()) == old_header
         )
         kept.add(old_definition)
         matcher = SequenceMatcher(None, old_body, new_body, autojunk=False)
