@@ -111,7 +111,7 @@ class AnalyzeDiffTests(unittest.TestCase):
         diff = (
             "diff --git a/tests/test_payment.py b/tests/test_payment.py\n"
             "--- a/tests/test_payment.py\n+++ b/tests/test_payment.py\n"
-            "@@ -1,2 +1,4 @@\n"
+            "@@ -1 +1,4 @@\n"
             "-    assert result == expected\n"
             "+    assert (\n"
             "+        result\n"
@@ -124,7 +124,7 @@ class AnalyzeDiffTests(unittest.TestCase):
         diff = (
             "diff --git a/tests/test_payment.py b/tests/test_payment.py\n"
             "--- a/tests/test_payment.py\n+++ b/tests/test_payment.py\n"
-            "@@ -1,2 +1,4 @@\n"
+            "@@ -1 +1,4 @@\n"
             "-    assert result == expected\n"
             "+    assert (\n"
             "+        result\n"
