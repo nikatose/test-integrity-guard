@@ -66,3 +66,18 @@
 - Meaningful assertion replacements and moved tests retaining their original checks remain non-blocking.
 - Added four CLI regressions: two tests changed to `pass`, meaningful assertion replacement, deleted file replaced by an always-true dummy, and unchanged test moved to a new file.
 - No test, benchmark expectation, language support, or TIG009 behavior was removed or weakened. CI results will be appended after merge.
+
+## Quiet-mode fix verification
+
+- PR #304 merged as `484e064fc84c849a7457a852aaef7692671b15ce`.
+- Post-merge `main` CI for that commit: `Tests` and `Package` completed successfully. The test workflow ran 431 tests across Python 3.10–3.13, including the benchmark.
+- Added an additional regression for replacing the last real Python assertion with `assert True`; this is included with the Stage 6 evaluation tooling PR and does not change analyzer behavior.
+
+## Stage 6 independent sample frozen
+
+- Imported the successful selector artifact from workflow run `51728452253` (artifact `17826946426`), generated at `2026-12-25T05:09:01Z`, before the new sample was scanned.
+- Checked in as `evaluation/stage6-new-pr-sample.json`: exactly 100 merged PRs from 100 distinct repositories.
+- Verified repository-level independence against `evaluation/v0.2.0-pr-sample.json`: 100 baseline repositories, 100 new repositories, **0 overlap**.
+- Selection criteria are recorded in the manifest: 2026 calendar-year window, merged public PRs, at least one recognized test or test/CI configuration path, monthly quota with chronological backfill, one PR per repository. This is a convenience sample, not a random sample of all GitHub activity.
+- The new manifest was frozen and committed before any strict/quiet scan of these 100 PRs. The baseline-only scan that ran alongside the original selection did not scan this new manifest.
+- New-sample manual triage remains pending; the final report will name the annotator and disclose whether review was AI-assisted.
