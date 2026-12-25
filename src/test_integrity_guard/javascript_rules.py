@@ -56,15 +56,15 @@ def moved_javascript_test_lines(
                     code = mask_line(group[following])
                     header_parts.append(re.sub(r"\s+", " ", code.strip()))
 
-                    marker = code.find("=>")
+                    marker = code.rfind("=>")
                     if marker >= 0:
                         callback_seen = True
                         marker += 2
                     else:
-                        function_match = re.search(r"\bfunction\b", code)
-                        if function_match:
+                        function_matches = list(re.finditer(r"\bfunction\b", code))
+                        if function_matches:
                             callback_seen = True
-                            marker = function_match.end()
+                            marker = function_matches[-1].end()
                         else:
                             marker = 0
 
