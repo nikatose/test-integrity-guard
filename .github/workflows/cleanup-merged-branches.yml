@@ -3,6 +3,9 @@ name: Clean up merged branches
 on:
   push:
     branches: [main]
+  pull_request:
+    paths:
+      - .github/workflows/cleanup-merged-branches.yml
   workflow_dispatch:
 
 permissions:
@@ -15,6 +18,7 @@ concurrency:
 
 jobs:
   cleanup:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Delete branches whose merged PR head is still unchanged
