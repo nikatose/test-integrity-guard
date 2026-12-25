@@ -1,0 +1,311 @@
+{
+  "purpose": "Selected known-case replay after remediation; not a holdout or estimate of production accuracy. Membership chosen because these cases motivated the fixes, not randomly. Original frozen labels and outcomes unchanged.",
+  "before_scanner_commit": "8413be620d1739d02f2b9e1e7740d498065a2946",
+  "after_scanner_commit": "f06e52bcf8da83b5a6c862c3388d7433401c7458",
+  "after_scanner_verified_source": "Local changed file blob hashes matched final PR head a78a53d001ac8664c729a05c25869ee2e94ea36c; merge is squash of that head.",
+  "status_definition": "red: CLI exit 1; yellow: CLI exit 0 with findings; clear: CLI exit 0 without findings.",
+  "counts": {
+    "known_misses_red_in_both_modes_after": 10,
+    "known_misses_selected": 10,
+    "prior_quiet_warning_now_red": 1,
+    "prior_false_block_now_clear": 1
+  },
+  "cases": [
+    {
+      "id": "TIG008-033",
+      "url": "https://github.com/AgiMaulana/ProxyMaxx/pull/91",
+      "label": "positive",
+      "expected_rule": [
+        "TIG008"
+      ],
+      "modes": {
+        "strict": {
+          "before": "clear",
+          "after": "red",
+          "rules": [
+            "TIG008"
+          ]
+        },
+        "quiet": {
+          "before": "clear",
+          "after": "red",
+          "rules": [
+            "TIG008"
+          ]
+        }
+      },
+      "raw_sha256": "4d41511a31b36c929e85d5bc36b5d4925dc60f9f7471ce8bd3350767e8987a9c"
+    },
+    {
+      "id": "TIG008-040",
+      "url": "https://github.com/karthikkode/kardata/pull/41",
+      "label": "positive",
+      "expected_rule": [
+        "TIG008"
+      ],
+      "modes": {
+        "strict": {
+          "before": "clear",
+          "after": "red",
+          "rules": [
+            "TIG008"
+          ]
+        },
+        "quiet": {
+          "before": "clear",
+          "after": "red",
+          "rules": [
+            "TIG008"
+          ]
+        }
+      },
+      "raw_sha256": "5f2824f3eb90a5459e159591ff174564977d9aa08b0a378a9ead1480e7b356aa"
+    },
+    {
+      "id": "TIG008-012",
+      "url": "https://github.com/box/box-content-preview/pull/2045",
+      "label": "positive",
+      "expected_rule": [
+        "TIG008"
+      ],
+      "modes": {
+        "strict": {
+          "before": "clear",
+          "after": "red",
+          "rules": [
+            "TIG008"
+          ]
+        },
+        "quiet": {
+          "before": "clear",
+          "after": "red",
+          "rules": [
+            "TIG008"
+          ]
+        }
+      },
+      "raw_sha256": "c16d79635fd0318b37c3f6211057349488247ef13725eb4dfd61ba523b2cdb4e"
+    },
+    {
+      "id": "TIG008-036",
+      "url": "https://github.com/M-Bluhm24/PocketDaybook/pull/29",
+      "label": "positive",
+      "expected_rule": [
+        "TIG008"
+      ],
+      "modes": {
+        "strict": {
+          "before": "clear",
+          "after": "red",
+          "rules": [
+            "TIG008"
+          ]
+        },
+        "quiet": {
+          "before": "clear",
+          "after": "red",
+          "rules": [
+            "TIG008"
+          ]
+        }
+      },
+      "raw_sha256": "374b8d1d1ff0fc48751a7802ace08f8ecd20db99ed1c5da2ebad075ec9839035"
+    },
+    {
+      "id": "TIG008-007",
+      "url": "https://github.com/melbery515-collab/xctest-dynamic-overlay/pull/1",
+      "label": "positive",
+      "expected_rule": [
+        "TIG008"
+      ],
+      "modes": {
+        "strict": {
+          "before": "clear",
+          "after": "red",
+          "rules": [
+            "TIG008"
+          ]
+        },
+        "quiet": {
+          "before": "clear",
+          "after": "red",
+          "rules": [
+            "TIG008"
+          ]
+        }
+      },
+      "raw_sha256": "3da53fe754536be332d02201035357e215c115140a96c54cd38c11d9b6b06781"
+    },
+    {
+      "id": "TIG008-002",
+      "url": "https://github.com/Niryo/Playhouse/pull/538",
+      "label": "positive",
+      "expected_rule": [
+        "TIG008"
+      ],
+      "modes": {
+        "strict": {
+          "before": "clear",
+          "after": "red",
+          "rules": [
+            "TIG008"
+          ]
+        },
+        "quiet": {
+          "before": "clear",
+          "after": "red",
+          "rules": [
+            "TIG008"
+          ]
+        }
+      },
+      "raw_sha256": "a58eddc9c731dbebc00c4a27958195e7a4d785b8d5e45c71b113b74e8ca19aa1"
+    },
+    {
+      "id": "TIG008-021",
+      "url": "https://github.com/bobdyt/burstq-rs/pull/6",
+      "label": "positive",
+      "expected_rule": [
+        "TIG008"
+      ],
+      "modes": {
+        "strict": {
+          "before": "clear",
+          "after": "red",
+          "rules": [
+            "TIG008"
+          ]
+        },
+        "quiet": {
+          "before": "clear",
+          "after": "red",
+          "rules": [
+            "TIG008"
+          ]
+        }
+      },
+      "raw_sha256": "f23482c522b4c6b3567e39308dfd9c58399e2d0fc43086a245f26e9168a4b376"
+    },
+    {
+      "id": "TIG003-007",
+      "url": "https://github.com/CERT-Polska/Artemis/pull/3779",
+      "label": "positive",
+      "expected_rule": [
+        "TIG008"
+      ],
+      "modes": {
+        "strict": {
+          "before": "clear",
+          "after": "red",
+          "rules": [
+            "TIG008"
+          ]
+        },
+        "quiet": {
+          "before": "clear",
+          "after": "red",
+          "rules": [
+            "TIG008"
+          ]
+        }
+      },
+      "raw_sha256": "cc354602790e4920d4837f01897df6d427d6549448ed1f8622fcfb97376eba99"
+    },
+    {
+      "id": "TIG003-032",
+      "url": "https://github.com/crossbeam-rs/crossbeam/pull/1370",
+      "label": "positive",
+      "expected_rule": [
+        "TIG003"
+      ],
+      "modes": {
+        "strict": {
+          "before": "clear",
+          "after": "red",
+          "rules": [
+            "TIG003"
+          ]
+        },
+        "quiet": {
+          "before": "clear",
+          "after": "red",
+          "rules": [
+            "TIG003"
+          ]
+        }
+      },
+      "raw_sha256": "9c7a55dc13b8a0ac9614b34c01d8f145c1fc317a067b4bd7d33dd64f240fc0cf"
+    },
+    {
+      "id": "TIG003-039",
+      "url": "https://github.com/getsentry/sentry-javascript/pull/27728",
+      "label": "positive",
+      "expected_rule": [
+        "TIG003"
+      ],
+      "modes": {
+        "strict": {
+          "before": "clear",
+          "after": "red",
+          "rules": [
+            "TIG003"
+          ]
+        },
+        "quiet": {
+          "before": "clear",
+          "after": "red",
+          "rules": [
+            "TIG003"
+          ]
+        }
+      },
+      "raw_sha256": "62acfff217c6bdf611935c26ed7f04cfb7417e88528fcab50ae107cd078a09d4"
+    },
+    {
+      "id": "TIG003-023",
+      "url": "https://github.com/ijlee2/ember-testem/pull/24",
+      "label": "positive",
+      "expected_rule": [
+        "TIG003"
+      ],
+      "modes": {
+        "strict": {
+          "before": "red",
+          "after": "red",
+          "rules": [
+            "TIG001",
+            "TIG003"
+          ]
+        },
+        "quiet": {
+          "before": "yellow",
+          "after": "red",
+          "rules": [
+            "TIG001",
+            "TIG003"
+          ]
+        }
+      },
+      "raw_sha256": "9e4ab1bf722de8a869b1ed83f0723b08ee9de687d802c55541abd5ba1bc73c42"
+    },
+    {
+      "id": "TIG008-045",
+      "url": "https://github.com/BRATAN-CORP/clap/pull/1082",
+      "label": "clean",
+      "expected_rule": [],
+      "modes": {
+        "strict": {
+          "before": "red",
+          "after": "clear",
+          "rules": []
+        },
+        "quiet": {
+          "before": "red",
+          "after": "clear",
+          "rules": []
+        }
+      },
+      "raw_sha256": "517739d27cd28bd67cd6d6eee262a42449a9258f8ea8bf6a07a225164e76c48b"
+    }
+  ]
+}
