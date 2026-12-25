@@ -334,6 +334,52 @@ class CliTests(unittest.TestCase):
                 self.assertIn("WARNING TIG002", output.getvalue())
                 self.assertNotIn("ERROR TIG002", output.getvalue())
 
+    def test_quiet_mode_documents_other_language_empty_body_limits(self):
+        cases = (
+            ("pkg/a_test.go", "func TestA(t *testing.T) {",
+             '    t.Errorf("unexpected status: %d", status)', '    t.Errorf("failed %d", other)', "}"),
+            ("tests/a_test.rs", "fn test_a() {",
+             "    assert_eq!(actual, expected);", "    assert_eq!(other, expected);", "}"),
+            ("tests/ATest.java", "void testA() {",
+             "    assertEquals(5, f());", "    assertEquals(6, g());", "}"),
+            ("tests/ATest.kt", "fun testA() {",
+             "    assertEquals(5, f())", "    assertEquals(6, g())", "}"),
+            ("tests/ATests.cs", "public void TestA() {",
+             "    Assert.Equal(5, F());", "    Assert.Equal(6, G());", "}"),
+            ("tests/ATest.php", "public function testA() {",
+             "    $this->assertEquals(5, f());", "    $this->assertEquals(6, g());", "}"),
+            ("spec/a_spec.rb", "it 'a' do",
+             "    expect(f).to eq(5)", "    expect(g).to eq(6)", "end"),
+        )
+        for path, header, assertion, replacement, close in cases:
+            for scenario in ("remove", "replace", "move"):
+                with self.subTest(path=path, scenario=scenario):
+                    if scenario == "move":
+                        new_path = "moved/" + path
+                        diff = (
+                            f"diff --git a/{path} b/{new_path}\n"
+                            "similarity index 100%\n"
+                            f"rename from {path}\nrename to {new_path}\n"
+                        )
+                    else:
+                        diff = (
+                            f"diff --git a/{path} b/{path}\n"
+                            f"--- a/{path}\n+++ b/{path}\n"
+                            + ("@@ -1,3 +1,2 @@\n" if scenario == "remove" else "@@ -1,3 +1,3 @@\n")
+                            + f" {header}\n-{assertion}\n"
+                            + (f"+{replacement}\n" if scenario == "replace" else "")
+                            + f" {close}\n"
+                        )
+                    output = io.StringIO()
+                    with patch("sys.stdin", io.StringIO(diff)), redirect_stdout(output):
+                        exit_code = main(["--mode", "quiet"])
+                    self.assertEqual(exit_code, 0)
+                    self.assertNotIn("ERROR ", output.getvalue())
+                    if scenario == "remove":
+                        self.assertIn("WARNING TIG002", output.getvalue())
+                    elif scenario == "move":
+                        self.assertNotIn("TIG002", output.getvalue())
+
     def test_quiet_mode_reports_skip_as_red(self):
         diff = (
             "diff --git a/tests/test_demo.py b/tests/test_demo.py\n"
