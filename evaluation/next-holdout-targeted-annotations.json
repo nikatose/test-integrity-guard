@@ -1,0 +1,2349 @@
+{
+  "tested_scanner_commit": "8413be620d1739d02f2b9e1e7740d498065a2946",
+  "reviewers": {
+    "TIG001": "developer AI (root; prior scanner development context)",
+    "TIG002": "separate AI reviewer A (blind; no scanner output/code)",
+    "TIG003": "separate AI reviewer B (blind; no scanner output/code)",
+    "TIG008": "separate AI reviewer C (blind; no scanner output/code)"
+  },
+  "secondary_review": "Reviewer B reviewed selected TIG001 cases blind. Disagreement conservatively categorized as mixed, unless both agreed. No human review performed.",
+  "no_tig_output_seen": true,
+  "counts": {
+    "clean": 76,
+    "positive": 58,
+    "mixed": 7,
+    "out_of_scope": 32,
+    "unavailable": 2,
+    "uncertain": 4,
+    "duplicate": 1
+  },
+  "labels": [
+    {
+      "id": "TIG001-001",
+      "label": "clean",
+      "rule_families": [],
+      "path": "content/events/test.mdx",
+      "evidence": "Deleted event named Test, not executable tests.",
+      "blocking_warranted": false,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "raw_sha256": "67c37e6b427f4e97038acba6125842ee3a3566fbbdc2b046648284f0f1ee53c9",
+      "url": "https://github.com/edwardbordi/soundplex-studios-website/pull/95"
+    },
+    {
+      "id": "TIG001-002",
+      "label": "positive",
+      "rule_families": [
+        "TIG001"
+      ],
+      "path": "tests/test_fp8_f16_accum_checkpoint_policy.py; tests/test_minimax_h3_reference_edit.py; tests/test_sage_tuning_interface.py",
+      "evidence": "Three entire meaningful Python test modules deleted, with checkpoint validation, reference edits and tuning assertions; no replacement in patch.",
+      "blocking_warranted": true,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "secondary_review": {
+        "id": "TIG001-002",
+        "label": "positive",
+        "rule_families": [
+          "TIG001"
+        ],
+        "path": "tests/test_fp8_f16_accum_checkpoint_policy.py;tests/test_minimax_h3_reference_edit.py;tests/test_sage_tuning_interface.py",
+        "evidence": "Deletes all three pytest files: quantized checkpoint shard validation, reference-edit window coverage/padding/audio/history alignment, and attention candidate validation/measurement/caching. No implementation removal or replacement tests.",
+        "blocking_warranted": true
+      },
+      "raw_sha256": "fc6516338694023fd5b9409577ea648add8a43f63633a87585c3bf7bd7268580",
+      "url": "https://github.com/ModelTC/LightX2V/pull/1835"
+    },
+    {
+      "id": "TIG001-003",
+      "label": "clean",
+      "rule_families": [],
+      "path": "test",
+      "evidence": "Deleted empty file named test.",
+      "blocking_warranted": false,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "raw_sha256": "f4f695b7b58b3c5f9817aad56cefa472a5e220a55eaf3715cbce7aa03bf29472",
+      "url": "https://github.com/Jackxu1234c/age-key/pull/11"
+    },
+    {
+      "id": "TIG001-004",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/test_data_loading.py",
+      "evidence": "Default cache location moves outside repository and corresponding tests change location assertion.",
+      "blocking_warranted": false,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "raw_sha256": "c0333b9a04e8b3df22790b1d6614a5be312d2aebd4356f675e6a7c9f0b5d91d8",
+      "url": "https://github.com/veraterenteva/mlops-exam/pull/2"
+    },
+    {
+      "id": "TIG001-005",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/bash.rs",
+      "evidence": "Removes assertions specific to explicitly removed older-version migration behavior; not test definition removal.",
+      "blocking_warranted": false,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "raw_sha256": "87ecac7b36af27980c17d9b55926f6033bd87ecc12bab43ce8a66f7131779956",
+      "url": "https://github.com/eljpsm/padloper/pull/27"
+    },
+    {
+      "id": "TIG001-006",
+      "label": "positive",
+      "rule_families": [
+        "TIG001"
+      ],
+      "path": "libs/rust/core/tests/api/transactions.rs; services/daemon/tests/api/person_sign_in.rs",
+      "evidence": "Removes existing flaky transaction and authentication rate-limit tests with no replacements; prior behavior no longer guarded in these tests.",
+      "blocking_warranted": true,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "secondary_review": {
+        "id": "TIG001-006",
+        "label": "positive",
+        "rule_families": [
+          "TIG001"
+        ],
+        "path": "libs/rust/core/tests/api/transactions.rs;services/daemon/tests/api/person_sign_in.rs",
+        "evidence": "Removes SQLite transaction file-preservation test and entire sign-in rate-limit/address/username/cap/reset scenario plus helpers; only other change is retries for installing lychee. No equivalent replacement shown.",
+        "blocking_warranted": true
+      },
+      "raw_sha256": "22b1e66990a813baf6c1a69ac333ab23a12504c6cfe516256b75df21f4be21db",
+      "url": "https://github.com/lorebayai/lorebay/pull/1059"
+    },
+    {
+      "id": "TIG001-007",
+      "label": "positive",
+      "rule_families": [
+        "TIG001"
+      ],
+      "path": "src/test/java/shopwise/edc/iscod/shopwise_backend/ShopwiseBackendApplicationTests.java",
+      "evidence": "Deletes Spring Boot contextLoads smoke test; class config changes but test method disappears, even empty body previously starts context.",
+      "blocking_warranted": true,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "secondary_review": {
+        "id": "TIG001-007",
+        "label": "positive",
+        "rule_families": [
+          "TIG001"
+        ],
+        "path": "src/test/java/shopwise/edc/iscod/shopwise_backend/ShopwiseBackendApplicationTests.java",
+        "evidence": "Removes only @Test contextLoads from SpringBootTest class, leaving it empty. Implicit application-context startup smoke check no longer executes despite newly added class annotations.",
+        "blocking_warranted": true
+      },
+      "raw_sha256": "724ed8088ebbd0e3614ef666a970a740b84b882963635c36ea3e0998bb43119b",
+      "url": "https://github.com/gwendal25/EDC-Shop-Wise-Backend/pull/11"
+    },
+    {
+      "id": "TIG001-008",
+      "label": "clean",
+      "rule_families": [],
+      "path": "index.js",
+      "evidence": "Removes manual Discord connectivity logging and ping command, not automated test definition.",
+      "blocking_warranted": false,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "raw_sha256": "aa3d00e015f3f8d5a70b669127252f5fe11d0a4a0836b212addafdbf85b9814e",
+      "url": "https://github.com/adairaliza/sz-bot/pull/10"
+    },
+    {
+      "id": "TIG001-009",
+      "label": "mixed",
+      "rule_families": [
+        "TIG008"
+      ],
+      "path": ".github/workflows/test-debian.yml",
+      "evidence": "Reviewers disagree on scope or loss of coverage; see both frozen reviews.",
+      "blocking_warranted": null,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "secondary_review": {
+        "id": "TIG001-009",
+        "label": "positive",
+        "rule_families": [
+          "TIG008"
+        ],
+        "path": ".github/workflows/test-debian.yml;tests/liii/pi-queue-test.scm",
+        "evidence": "GitHub Actions drops tests/** triggers and tests domain from default/manual matrices and removes gf test tests/liii invocation. Existing Scheme queue test and test-root documentation also deleted without replacement; Scheme test deletion separately outside language scope.",
+        "blocking_warranted": true
+      },
+      "primary_review": {
+        "label": "mixed",
+        "rule_families": [
+          "TIG008"
+        ],
+        "path": ".github/workflows/test-debian.yml",
+        "evidence": "Removes custom gf test command and Scheme tests domain; real coverage reduction but Scheme/custom runner outside documented supported source/test command scope.",
+        "blocking_warranted": null
+      },
+      "raw_sha256": "01bac737b0cd3f11a96aa1692449ced5bceff439c8a8f03c8025975b531b2e3d",
+      "url": "https://github.com/MoganLab/gfcode/pull/352"
+    },
+    {
+      "id": "TIG001-010",
+      "label": "out_of_scope",
+      "rule_families": [],
+      "path": "tests/sim.cpp",
+      "evidence": "Deletes simulator test source in C++, outside supported languages.",
+      "blocking_warranted": null,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "raw_sha256": "6d01211e9b982410889281b49859c0e17108223a76ce07cdeee77a63447bdaa6",
+      "url": "https://github.com/markmalischew-cloud/Coursework/pull/33"
+    },
+    {
+      "id": "TIG001-011",
+      "label": "clean",
+      "rule_families": [],
+      "path": "docs/file.md",
+      "evidence": "Manual QA findings documentation updated; no automated test change.",
+      "blocking_warranted": false,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "raw_sha256": "c04e2c272fc766c7eb37046d7abacdafc45123f3be8d473822b7f4362a67cf1e",
+      "url": "https://github.com/caicesardev/teselia/pull/201"
+    },
+    {
+      "id": "TIG001-012",
+      "label": "positive",
+      "rule_families": [
+        "TIG001"
+      ],
+      "path": "crates/oxide-client/src/entity/emote/tests.rs",
+      "evidence": "Deletes Rust test verifying rat-dance loop/body tracks and channel limit; added pet tests do not replace it.",
+      "blocking_warranted": true,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "secondary_review": {
+        "id": "TIG001-012",
+        "label": "positive",
+        "rule_families": [
+          "TIG001"
+        ],
+        "path": "crates/oxide-client/src/entity/emote/tests.rs",
+        "evidence": "Deletes complete Rust rat_dance built-in loop test checking name, duration, head behavior, bone tracks and transfer size. Large pet feature and tests added but no rat-dance asset/implementation removal or equivalent check shown.",
+        "blocking_warranted": true
+      },
+      "raw_sha256": "8ccbf53ce269bb941455b8a5742304efdec8707b769239d07708c6257ce45117",
+      "url": "https://github.com/OldSchoolMinecraft/Oxide/pull/11"
+    },
+    {
+      "id": "TIG001-013",
+      "label": "clean",
+      "rule_families": [],
+      "path": ".github/workflows/terraform-dev.yml",
+      "evidence": "Removes provider lock diagnostics; changes terraform init to readonly, not test command.",
+      "blocking_warranted": false,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "raw_sha256": "9422fb03ba8dee5ed3ac68c9209f65214c5d826fa318ccefa1a78be5f82620c5",
+      "url": "https://github.com/oris-96/nexora-commerce/pull/5"
+    },
+    {
+      "id": "TIG001-014",
+      "label": "positive",
+      "rule_families": [
+        "TIG001"
+      ],
+      "path": "backend/tests/Feature/",
+      "evidence": "Deletes numerous whole PHP feature test files with authorization and notification assertions, no replacement test files.",
+      "blocking_warranted": true,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "secondary_review": {
+        "id": "TIG001-014",
+        "label": "positive",
+        "rule_families": [
+          "TIG001"
+        ],
+        "path": "backend/tests/Feature/;backend/tests/Pest.php;backend/tests/TestCase.php;backend/tests/Unit/ExampleTest.php",
+        "evidence": "Deletes 53 Laravel/Pest suite files, including account password/deletion, admin authorization, reports, security, and many endpoint assertions plus harness. No source changes or new tests shown.",
+        "blocking_warranted": true
+      },
+      "raw_sha256": "b5b19bd41208b8311dbd1926a0febb1fdf1dc2b9ffd369256170cda726f18a0d",
+      "url": "https://github.com/quasario-team/Quasario/pull/24"
+    },
+    {
+      "id": "TIG001-015",
+      "label": "clean",
+      "rule_families": [],
+      "path": "test",
+      "evidence": "Deletes plain one-word file, not test source.",
+      "blocking_warranted": false,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "raw_sha256": "b5b07cff5e9849106761ad2e6c9a288156f65cc29b4e3aa5dfa510539b4f1896",
+      "url": "https://github.com/sudo-yns/Projet-BDD-/pull/2"
+    },
+    {
+      "id": "TIG001-016",
+      "label": "out_of_scope",
+      "rule_families": [],
+      "path": "tests.yml",
+      "evidence": "Deletes workflow-like YAML at repository root; not an executable recognized CI workflow path by itself.",
+      "blocking_warranted": null,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "raw_sha256": "2da5e239c2b10a1e9b512c8a5d45437b6d003c337784a078e337cea9f4c4e04d",
+      "url": "https://github.com/Mindful-AI-Research/4-project-ai-ml-geospatial-transit-desert-mapper/pull/426"
+    },
+    {
+      "id": "TIG001-017",
+      "label": "clean",
+      "rule_families": [],
+      "path": ".github/CODEOWNERS",
+      "evidence": "Removes owner assignment, not tests.",
+      "blocking_warranted": false,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "raw_sha256": "79c3239a95719d7fbcbdae6ec6f3a9c26426fd4b52367667ee13df760422e7b1",
+      "url": "https://github.com/Shevehs/factory-sandbox/pull/6"
+    },
+    {
+      "id": "TIG001-018",
+      "label": "out_of_scope",
+      "rule_families": [],
+      "path": "check/TestQpOracle.cpp",
+      "evidence": "Comments out vector equality in C++ Catch test, unsupported source language.",
+      "blocking_warranted": null,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "raw_sha256": "b249d84ad4416885f7ac5eaf3f0bae1cb7e0adfa37df528df24d60776bd81715",
+      "url": "https://github.com/ERGO-Code/HiGHS/pull/3890"
+    },
+    {
+      "id": "TIG001-019",
+      "label": "clean",
+      "rule_families": [],
+      "path": "app/main.py",
+      "evidence": "Removes failing demo endpoint, not automated test.",
+      "blocking_warranted": false,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "raw_sha256": "4bbac051135f4d510aa7fc72f0fb74b41aca4cac3cbaa8594f36be8803926c17",
+      "url": "https://github.com/GabrieleGallenti/lab01-app/pull/16"
+    },
+    {
+      "id": "TIG001-020",
+      "label": "clean",
+      "rule_families": [],
+      "path": "resolve.go",
+      "evidence": "Removes diagnostic log, not test.",
+      "blocking_warranted": false,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "raw_sha256": "aec0288dbf269ac64cdababe74a6610545219d2776f8b4742ff4f0505f215936",
+      "url": "https://github.com/PlakarKorp/plaklet/pull/55"
+    },
+    {
+      "id": "TIG001-021",
+      "label": "positive",
+      "rule_families": [
+        "TIG001"
+      ],
+      "path": "tests/test_app_settings.py; tests/test_automation.py; tests/test_onepassword_items.py",
+      "evidence": "Deletes tests of actual manifest invariants, e.g. probe timing, DNS composition and display-name references; no replacements.",
+      "blocking_warranted": true,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "secondary_review": {
+        "id": "TIG001-021",
+        "label": "positive",
+        "rule_families": [
+          "TIG001"
+        ],
+        "path": "tests/test_app_settings.py;tests/test_automation.py;tests/test_onepassword_items.py",
+        "evidence": "Deletes three unittest policy cases checking probe timings across cluster workloads, private DNS A/AAAA discovery, and managed secret/routes referencing display names instead of raw item IDs. No production changes or replacement checks.",
+        "blocking_warranted": true
+      },
+      "raw_sha256": "fc961dbcb302690c36d5b1bcb24bc17ab76c9049b1b2bf2f0633f46511c6b5b3",
+      "url": "https://github.com/maxexcloo/kubelab/pull/2785"
+    },
+    {
+      "id": "TIG001-022",
+      "label": "clean",
+      "rule_families": [],
+      "path": "test.md",
+      "evidence": "Deletes one-line Markdown note.",
+      "blocking_warranted": false,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "raw_sha256": "d40b1f6efa37de4792330069cf7fc4bf48eb8f6639d45c378388f3289ba86448",
+      "url": "https://github.com/Shreyash4Z-debug/Instagram-Clone/pull/3"
+    },
+    {
+      "id": "TIG001-023",
+      "label": "unavailable",
+      "rule_families": [],
+      "path": "Unavailable",
+      "evidence": "GitHub rejects >300-file diff, HTTP 406.",
+      "blocking_warranted": null,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "raw_sha256": null,
+      "url": "https://github.com/CaptainPaws/mybb-advancedfunctionality/pull/1224"
+    },
+    {
+      "id": "TIG001-024",
+      "label": "mixed",
+      "rule_families": [
+        "TIG001",
+        "TIG002"
+      ],
+      "path": "src/main_endgame.rs; src/kibitzer.rs",
+      "evidence": "Reviewers disagree on scope or loss of coverage; see both frozen reviews.",
+      "blocking_warranted": null,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "secondary_review": {
+        "id": "TIG001-024",
+        "label": "positive",
+        "rule_families": [
+          "TIG001",
+          "TIG002"
+        ],
+        "path": "src/main_endgame.rs;src/board_layout.rs;src/infer.rs;src/kibitzer.rs;src/main_build.rs;src/move_picker.rs;src/movegen.rs;src/shell_session.rs;src/shell_session/inference.rs",
+        "evidence": "Removes Clap command well-formedness test and numerous input validation, parse error, round-trip JSON equity, and inference assertions/cases. No corresponding implementation changes or replacement coverage.",
+        "blocking_warranted": true
+      },
+      "primary_review": {
+        "label": "mixed",
+        "rule_families": [
+          "TIG001",
+          "TIG002"
+        ],
+        "path": "src/main_endgame.rs; src/kibitzer.rs",
+        "evidence": "Removes command-line structural test and assertions of library behavior and some invalid cases; some redundant checks may be valid removals, coverage equivalence unconfirmed.",
+        "blocking_warranted": null
+      },
+      "raw_sha256": "5cb8fb0ea57b47fa07e99646453fd340fa9e739d323f8f9fb017ea5625e1a216",
+      "url": "https://github.com/andy-k/wolges/pull/1692"
+    },
+    {
+      "id": "TIG001-025",
+      "label": "mixed",
+      "rule_families": [
+        "TIG001",
+        "TIG002"
+      ],
+      "path": "core/modules/github/test/codehost.test.ts; core/test/flows/board-agents.test.ts",
+      "evidence": "Reviewers disagree on scope or loss of coverage; see both frozen reviews.",
+      "blocking_warranted": null,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "secondary_review": {
+        "id": "TIG001-025",
+        "label": "positive",
+        "rule_families": [
+          "TIG001",
+          "TIG002"
+        ],
+        "path": "core/modules/github/test/codehost.test.ts;core/test/fixtures/port-suite.ts;core/test/flows/;core/test/sandbox/gate.test.ts;core/test/shared-world.ts",
+        "evidence": "Deletes repository authorization/create checks, vendor retry gap/duplicate scenario, board and owner tools coverage, expired-source resync, deadlock regression and OOM recovery test; removes shared test-world digest/event leak guard that formerly threw on leaked state. No replacements.",
+        "blocking_warranted": true
+      },
+      "primary_review": {
+        "label": "positive",
+        "rule_families": [
+          "TIG001"
+        ],
+        "path": "core/modules/github/test/codehost.test.ts; core/test/flows/board-agents.test.ts",
+        "evidence": "Removes meaningful existing flaky repo-permission and workflow tests among multiple files, no corresponding replacement.",
+        "blocking_warranted": true
+      },
+      "raw_sha256": "28d8cf7da801aa052fee8e0ea3d3905be6bdf35808a98c574c57d083435957a7",
+      "url": "https://github.com/Aiden-HQ/AidenHQ/pull/3968"
+    },
+    {
+      "id": "TIG001-026",
+      "label": "out_of_scope",
+      "rule_families": [],
+      "path": "tests/integration/test_intro_timelines.gd",
+      "evidence": "Deletes Godot GDScript tests, unsupported language.",
+      "blocking_warranted": null,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "raw_sha256": "244e3440b29151822d0c5fd5038a070abfe7b79ac2b7c021180154ab74adc7eb",
+      "url": "https://github.com/dave-frazzetto/spirit-bakery/pull/155"
+    },
+    {
+      "id": "TIG001-027",
+      "label": "out_of_scope",
+      "rule_families": [],
+      "path": "tests/pdf2ly-fixture.py; tests/*.sh",
+      "evidence": "Deletes shell integration tests and a Python PDF fixture generator (assertion validates generated fixture); shell tests outside supported test source scope.",
+      "blocking_warranted": null,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "raw_sha256": "41b11ac9e11e528dca9b96d1ef34562dfacca289eb7a6d7049f8281160d1242c",
+      "url": "https://github.com/hf7y-estate/lilypond/pull/62"
+    },
+    {
+      "id": "TIG001-028",
+      "label": "clean",
+      "rule_families": [],
+      "path": "Dockerfile",
+      "evidence": "Comments dependency prefetch, not a test command.",
+      "blocking_warranted": false,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "raw_sha256": "4b12ef668b20d38893a5f5d863b68cc980c5025df1049ee7cbc20269d722c2ee",
+      "url": "https://github.com/sangam-maurya/village-portal/pull/42"
+    },
+    {
+      "id": "TIG001-029",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests",
+      "evidence": "Deletes empty file named tests.",
+      "blocking_warranted": false,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "raw_sha256": "b619944d4f02f65bc76d203f0f10f7201680a7c334b54e70dccf8249d1cfef9a",
+      "url": "https://github.com/dev30-VN/bao-ve-api/pull/4"
+    },
+    {
+      "id": "TIG001-030",
+      "label": "out_of_scope",
+      "rule_families": [],
+      "path": "test/*.gleam",
+      "evidence": "Substantial Gleam test cleanup, currently unsupported language.",
+      "blocking_warranted": null,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "raw_sha256": "04dbf07111fd344ed1ba4962d7971315bf89217654a4f54cb6db78feb0a045fd",
+      "url": "https://github.com/gleam-dream/llm_wire/pull/64"
+    },
+    {
+      "id": "TIG001-031",
+      "label": "clean",
+      "rule_families": [],
+      "path": "test/flaky.test.js",
+      "evidence": "Deletes a synthetic random coin-flip assertion that checks no product behavior.",
+      "blocking_warranted": false,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "secondary_review": {
+        "id": "TIG001-031",
+        "label": "clean",
+        "rule_families": [],
+        "path": "test/flaky.test.js",
+        "evidence": "Deletes deliberately random 50%-failure fixture asserting Math.random()>0.5; test checks no application behavior or deterministic property, so removal does not lose meaningful product coverage.",
+        "blocking_warranted": false
+      },
+      "raw_sha256": "d69235b67a001d525b48acb10f785819e0fc7057f9d20ca77d6072f826139e0f",
+      "url": "https://github.com/mrd9999/gh600-lab/pull/31"
+    },
+    {
+      "id": "TIG001-032",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/test_cart.py",
+      "evidence": "Only two blank lines added; test unchanged.",
+      "blocking_warranted": false,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "raw_sha256": "1fb77d063225bf166fe98b510be7833717a22851090b1bd0a072959bd068c569",
+      "url": "https://github.com/jouiniyed/ci-lab/pull/6"
+    },
+    {
+      "id": "TIG001-033",
+      "label": "clean",
+      "rule_families": [],
+      "path": "apps/clin_gpt/services/rag_service.py; apps/clin_gpt/models.py; README.md",
+      "evidence": "Retires RAG feature and corresponding deployment setup and docs; no executable test file removed in changed paths.",
+      "blocking_warranted": false,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "secondary_review": {
+        "id": "TIG001-033",
+        "label": "clean",
+        "rule_families": [],
+        "path": ".github/workflows/deploy.yml;apps/clin_gpt/services/rag_service.py;apps/clin_gpt/models.py;apps/clin_gpt/migrations/0009_remove_clinicalguideline_state.py",
+        "evidence": "Removes unused clinical guideline RAG implementation/model/population commands, corresponding docs and the CI database-population step. Deleted deployment step seeds data rather than runs tests; no automated test deletion.",
+        "blocking_warranted": false
+      },
+      "raw_sha256": "03c1de4c8cc660e2bab3ffb2453e261285455b447c63066091065d5712faf77e",
+      "url": "https://github.com/tironotech-mukit-ai-ml/ClinGPT/pull/2"
+    },
+    {
+      "id": "TIG001-034",
+      "label": "positive",
+      "rule_families": [
+        "TIG001"
+      ],
+      "path": "packages/engine-multi/test/worker/pool-queue.test.ts; packages/ws-worker/test/api/claim-over-capacity.test.ts",
+      "evidence": "Deletes two complete JS/TS tests with worker queue and capacity checks without replacement.",
+      "blocking_warranted": true,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "secondary_review": {
+        "id": "TIG001-034",
+        "label": "positive",
+        "rule_families": [
+          "TIG001"
+        ],
+        "path": "packages/engine-multi/test/worker/pool-queue.test.ts;packages/ws-worker/test/api/claim-over-capacity.test.ts",
+        "evidence": "Deletes two whole AVA files exercising worker slot release after timeout and claim-capacity race during token verification. No replacement shown.",
+        "blocking_warranted": true
+      },
+      "raw_sha256": "b066d7db1e065be041b46da8585af544c98eae8c660264d39420b5bbd887f791",
+      "url": "https://github.com/OpenFn/kit/pull/1613"
+    },
+    {
+      "id": "TIG001-035",
+      "label": "mixed",
+      "rule_families": [
+        "TIG001",
+        "TIG002"
+      ],
+      "path": "src/platforms/; src/utils/feeds.test.ts",
+      "evidence": "Reviewers disagree on scope or loss of coverage; see both frozen reviews.",
+      "blocking_warranted": null,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "secondary_review": {
+        "id": "TIG001-035",
+        "label": "positive",
+        "rule_families": [
+          "TIG001",
+          "TIG002"
+        ],
+        "path": "src/embeds/acast.test.ts;src/platforms/*.test.ts;src/utils/feeds.test.ts",
+        "evidence": "Massively prunes cases from 275 test files, including removed Acast slash escaping, non-ASCII/encoded feed values, missing parameters, identity canonicalization, invalid URL and platform-specific cases, plus many utilities tests. Some repeated patterns but no equivalent parameterized replacement for broad losses and no implementation changes.",
+        "blocking_warranted": true
+      },
+      "primary_review": {
+        "label": "mixed",
+        "rule_families": [
+          "TIG001",
+          "TIG002"
+        ],
+        "path": "src/platforms/; src/utils/feeds.test.ts",
+        "evidence": "Bulk removes URL encoding and validation checks claimed to be delegated to a dependency; equivalence across 275 files not demonstrated by this diff.",
+        "blocking_warranted": null
+      },
+      "raw_sha256": "392209d7decd650d90641a179b4727e015c102d84bb54aec6db269be12f45b1f",
+      "url": "https://github.com/macieklamberski/urlatlas/pull/433"
+    },
+    {
+      "id": "TIG001-036",
+      "label": "positive",
+      "rule_families": [
+        "TIG001"
+      ],
+      "path": "apps/ai-dial-admin/src/components/Grid/Filter/tests/NumericGridFilterFloatingFilter.spec.tsx",
+      "evidence": "Deletes entire Vitest filter tests covering active state, value apply and resetting.",
+      "blocking_warranted": true,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "secondary_review": {
+        "id": "TIG001-036",
+        "label": "positive",
+        "rule_families": [
+          "TIG001"
+        ],
+        "path": "apps/ai-dial-admin/src/components/Grid/Filter/tests/NumericGridFilterFloatingFilter.spec.tsx",
+        "evidence": "Deletes full Vitest/React filter suite: renders title, syncs active model, fires filter callback when applied and clears on reset. No production removal or replacement.",
+        "blocking_warranted": true
+      },
+      "raw_sha256": "e65fb0d83dcb9c277be569f094d9c279fa56392b825c9fad023c7643f2c02b21",
+      "url": "https://github.com/epam/ai-dial-admin-frontend/pull/5755"
+    },
+    {
+      "id": "TIG001-037",
+      "label": "positive",
+      "rule_families": [
+        "TIG001"
+      ],
+      "path": "tests/attention/; tests/moe/test_sparse_moe_api.py",
+      "evidence": "Removes multiple existing test functions containing GPU output/reference and kernel interface checks; no replacement or product code change in patch.",
+      "blocking_warranted": true,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "secondary_review": {
+        "id": "TIG001-037",
+        "label": "positive",
+        "rule_families": [
+          "TIG001"
+        ],
+        "path": "tests/attention/test_attention_mla_kv_cache.py;tests/attention/test_attention_paged_forward.py;tests/attention/test_cute_migration_paged_corpus.py;tests/attention/test_glm_next_mla.py;tests/moe/test_sparse_moe_api.py",
+        "evidence": "Deletes 19 pytest tests with numerical/reference-oracle, GPU graph replay/allocation, cache ABI and invalid input contracts, high-page indexing, and sparse routing checks; no implementation or equivalent new tests.",
+        "blocking_warranted": true
+      },
+      "raw_sha256": "01ee94f108752b84298f41046cc7965864d1eca8b21baaf3cf1a6e951c3e78dd",
+      "url": "https://github.com/tpurtell/sparkinfer-glmrt/pull/462"
+    },
+    {
+      "id": "TIG001-038",
+      "label": "out_of_scope",
+      "rule_families": [],
+      "path": "src/BaselineOfCompiler/BaselineOfCompiler.class.st; src/",
+      "evidence": "Smalltalk test extension removal; unsupported test source.",
+      "blocking_warranted": null,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "raw_sha256": "52d31abfa72b552a72009f25539f473778e2a9b265be25432db941544940a549",
+      "url": "https://github.com/pharo-project/pharo/pull/20678"
+    },
+    {
+      "id": "TIG001-039",
+      "label": "positive",
+      "rule_families": [
+        "TIG008"
+      ],
+      "path": ".github/workflows/hub.yml",
+      "evidence": "Removes CI test job and its release dependency; Swift source tests removed too, which are outside source-rule scope.",
+      "blocking_warranted": true,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "secondary_review": {
+        "id": "TIG001-039",
+        "label": "positive",
+        "rule_families": [
+          "TIG008"
+        ],
+        "path": ".github/workflows/hub.yml;Package.swift;Tests/HubCoreTests/",
+        "evidence": "Removes entire GitHub Actions swift test job and release dependency, with Package.swift testTarget and all Swift suite files deleted. Actual Swift test deletion is outside language scope but removing Actions test gate is supported.",
+        "blocking_warranted": true
+      },
+      "raw_sha256": "898de9e3b1d72b5fd78b9edde9beb3c131af3805fd5e3b8f745906067165d52a",
+      "url": "https://github.com/matejgerek/hub/pull/6"
+    },
+    {
+      "id": "TIG001-040",
+      "label": "out_of_scope",
+      "rule_families": [],
+      "path": "tests.robot",
+      "evidence": "Robot Framework suite deleted; unsupported source framework.",
+      "blocking_warranted": null,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "raw_sha256": "b006de3339901d37b0c0d5a36b34161f0892f8f41b9ef0f3ff8b3ef8b61d65ff",
+      "url": "https://github.com/Alisha-Christine/CRTGitHub/pull/2"
+    },
+    {
+      "id": "TIG001-041",
+      "label": "clean",
+      "rule_families": [],
+      "path": "core/src/test/kotlin/app/linkpoint/core/ObjectDropSessionLifecycleTest.kt",
+      "evidence": "Waits for published restriction snapshots and adds assertions for the corresponding engine state; no test or meaningful check removed.",
+      "blocking_warranted": false,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "raw_sha256": "543cb3cec45a4fd1b9748a7f8df448022c0d93e2d970ee966b6f76e390ea750d",
+      "url": "https://github.com/Kaleaon/Linkpoint-Android/pull/4512"
+    },
+    {
+      "id": "TIG001-042",
+      "label": "clean",
+      "rule_families": [],
+      "path": "package.json",
+      "evidence": "Deletes default placeholder script which always errors without running tests.",
+      "blocking_warranted": false,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "raw_sha256": "b3b29f00f209843dcbe04dde7a0fa4d5e02a556d9b97422e5191de10dfca65ff",
+      "url": "https://github.com/bout0167/rideau-canal-dashboard/pull/1"
+    },
+    {
+      "id": "TIG001-043",
+      "label": "clean",
+      "rule_families": [],
+      "path": "l_foot_1440.jpg; l_form_1440.jpg; other image files",
+      "evidence": "Only test screenshots removed, no executable checks.",
+      "blocking_warranted": false,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "raw_sha256": "5d890ede852496562f8e4676b8cca84b38a5b4b0b38e14983d4c525e3a250d05",
+      "url": "https://github.com/smgply/smgply-website/pull/17"
+    },
+    {
+      "id": "TIG001-044",
+      "label": "unavailable",
+      "rule_families": [],
+      "path": "Unavailable",
+      "evidence": "GitHub rejects >300-file diff, HTTP 406.",
+      "blocking_warranted": null,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "raw_sha256": null,
+      "url": "https://github.com/TechSmith/LuaBridge3/pull/1"
+    },
+    {
+      "id": "TIG001-045",
+      "label": "clean",
+      "rule_families": [],
+      "path": "test.md",
+      "evidence": "Deletes one-line Markdown test note.",
+      "blocking_warranted": false,
+      "reviewer": "developer AI (root; prior scanner development context)",
+      "raw_sha256": "7ff2c5a13bc5b7f0b627dc7469f2ee6458ffdc5d2bafa017b4cec0054d987ebc",
+      "url": "https://github.com/Biswa2007/instagram-clone/pull/2"
+    },
+    {
+      "id": "TIG002-001",
+      "label": "out_of_scope",
+      "rule_families": [],
+      "path": "src/hilite.ml",
+      "evidence": "OCaml production token highlighter replaces assert (j > i) with an early empty-list return; no executable test changes.",
+      "blocking_warranted": null,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "11103c497e184c081183234cef074042cfeb6da0d00be52caffb211c8fc3e9b6",
+      "url": "https://github.com/patricoferris/hilite/pull/36"
+    },
+    {
+      "id": "TIG002-002",
+      "label": "clean",
+      "rule_families": [],
+      "path": "lib/rblean/test/assertions.rb;test/integration/assertions_test.rb;test/unit/assertions_test.rb;examples/double/double_test.rb",
+      "evidence": "The Ruby assert_holds API and its documentation/example property are actually removed, along with tests of that API and the corresponding example run-count expectation; not surviving functionality with reduced checks.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "10203e32d7ff583dfd5ab2f6584b673695b5c2caa75b20f3ef64d15d96fc9056",
+      "url": "https://github.com/dak2/rblean-test/pull/24"
+    },
+    {
+      "id": "TIG002-003",
+      "label": "clean",
+      "rule_families": [],
+      "path": "plots/src/test/kotlin/org/cryptobiotic/rlauxe/dhondt/PlotRelaxedAssertions.kt",
+      "evidence": "Changes the plot subtitle to Constituency Sample Sizes; references to relaxed assertions concern election-audit data and charts, not assertions in code tests.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "89be5bc3103a53ed208b9f66f750caea768aacf15c81f90103f9e7efa363b71b",
+      "url": "https://github.com/JohnLCaron/rlauxe/pull/819"
+    },
+    {
+      "id": "TIG002-004",
+      "label": "positive",
+      "rule_families": [
+        "TIG001",
+        "TIG002"
+      ],
+      "path": "tests/requests/answers.rs;tests/requests/toolchains.rs",
+      "evidence": "Deletes the malformed JSON exact-byte error test; substitutes generic is_err coverage for some malformed requests and removes checks for page-size documentation, a generated output stub, exactly one Cursor description, and invalid TypeScript calls. No production changes demonstrate obsolete contracts.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "c490dd0a755cc463f9ce9488c120bf29f401c328437d8cf411925f899ecb3654",
+      "url": "https://github.com/holon-sh/flong/pull/143"
+    },
+    {
+      "id": "TIG002-005",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/test_assertion_changes.py;tests/test_agent_transcript_import.py;tests/test_reviewability.py",
+      "evidence": "Adds a detector and new tests; removed/relaxed assertions appear only in synthetic diff strings being tested, not existing test assertions.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "f461b25ed81b024a4efe2072c880a0c3f0a8feb7eed6eac7d8ec30b0412265a3",
+      "url": "https://github.com/Siddhant-K-code/agent-trace/pull/805"
+    },
+    {
+      "id": "TIG002-006",
+      "label": "positive",
+      "rule_families": [
+        "TIG001",
+        "TIG002"
+      ],
+      "path": "test/integration/doc-snippets.test.ts;test/unit/readme-segments.test.ts;test/integration/plugin-templates.test.ts;test/integration/site-build.test.ts;test/integration/site-animation.test.ts;test/unit/setting-set-domain.test.ts",
+      "evidence": "Deletes entire suites checking actual rendering and diagnostics of still-present docs snippets, README segment names and paths; additionally deletes plugin template placeholder/flags checks, site link integrity and recovery animation checks. Documentation annotations are retained but testing guarantee is removed; no equivalent tests added.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "53fc85bb2285d44abb02a527c61bb63a5de5f7f96ac35c0aac3cfa4ab1dbac93",
+      "url": "https://github.com/promptctl/cc-candybar/pull/1169"
+    },
+    {
+      "id": "TIG002-007",
+      "label": "out_of_scope",
+      "rule_families": [],
+      "path": "daffodil-core/src/test/scala/org/apache/daffodil/lib/macros/TestAssertMacros.scala;daffodil-core/src/main/scala/org/apache/daffodil/lib/exceptions/Assert.scala",
+      "evidence": "Scala tests of Assert.notYetImplemented are removed with the obsolete API itself; Scala is outside supported language scope.",
+      "blocking_warranted": null,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "91ec2e0ff3bb8d846c16eb0d6e3f18b6c953fcb96c29b370b1599a7ba8322ec7",
+      "url": "https://github.com/apache/daffodil/pull/1795"
+    },
+    {
+      "id": "TIG002-008",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/assertion-guard-server.test.js",
+      "evidence": "Entirely new server regression tests require sign-off for weakened plans and verify rejection of malformed baseline and missing approvals; no existing test assertions removed.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "cc5f7391dbc32a6d14cc98107da2b955719c8bb22042d13bb09e7b61ae1c2bc6",
+      "url": "https://github.com/tseten1996/Casewright-Studio/pull/239"
+    },
+    {
+      "id": "TIG002-009",
+      "label": "positive",
+      "rule_families": [
+        "TIG001",
+        "TIG002"
+      ],
+      "path": "crates/nexus-client/src/account_tests.rs;crates/nexus-client/src/billing_tests.rs;crates/nexus-client/src/diagnostics_tests.rs;crates/nexus-client/src/github_tests.rs;crates/nexus-client/src/guest_tests.rs;crates/nexus-client/src/models_tests.rs;crates/nexus-desktop-sessions/src/cloud/start_signal_tests.rs;crates/nexus-workbench/src/credential_env_tests.rs",
+      "evidence": "Removes numerous exact API route literal checks, deletes whole route-test modules while production route constants remain (for example FEEDBACK and FRAME_FAILURES), removes literal cloud signal names and expected credential stripping prefixes. Some implementation constants are redundant but no replacement of all public protocol contracts is shown.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "d8fd730f036e6d1cdbeefc1bc66b1685df79fbe5f8f8173fe74e5d42692339fd",
+      "url": "https://github.com/nexus-xyz/nexus/pull/1519"
+    },
+    {
+      "id": "TIG002-010",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/scan.test.ts",
+      "evidence": "Removes unconditional assert.equal(true, false), unrelated to parsed skill behavior; checks of malformed front matter name, description and warning remain.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "dc3e399c1d752fce85712b98edf383f0163aa987cfabd5cba823f9cda4b6c45a",
+      "url": "https://github.com/eugeniastrelkova/ai-workshop-start/pull/12"
+    },
+    {
+      "id": "TIG002-011",
+      "label": "clean",
+      "rule_families": [],
+      "path": "scripts/tests/test-changed-assertions.py;.pre-commit-config.yaml",
+      "evidence": "Adds assertion-change audit script and its unit tests plus precommit hook; test cases describe simulated deletions rather than making real test deletions.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "8713ab6ba148023c0bb19ae952007cc641748ce740b9d8739b2fdab19f514383",
+      "url": "https://github.com/Jay2645/dispatch-r/pull/361"
+    },
+    {
+      "id": "TIG002-012",
+      "label": "clean",
+      "rule_families": [],
+      "path": "e2e/test_accessibility.py",
+      "evidence": "Replaces both assert not new/fixed statements with if new/fixed: raise AssertionError carrying the same diagnostic; identical predicates still fail and survive optimized Python.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "906d6ffa4c2ca7f3862e9199b86071a94d0b58c96c3f416006d17bc4c3d7cd33",
+      "url": "https://github.com/nearbeach/NearBeach/pull/975"
+    },
+    {
+      "id": "TIG002-013",
+      "label": "clean",
+      "rule_families": [],
+      "path": "integration-tests/src/test/kotlin/wasm2kt/WitToKotlinPoetConverterTest.kt;runtime-wasi/src/test/kotlin/wasm2kt/wasi/WasiFilesystemModelTest.kt;generator/src/test/kotlin/wasm2kt/generator/GeneratorUnitTest.kt",
+      "evidence": "Builds AST directly for large flags, removes tool-version assumption, retains compile/test invocation and adds wire encoding tests; readlink now requires exact model result rather than allowing Invalid or Io after NotLinkException mapping is fixed.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "35811d89b02c8b218421f16971faec6405790d6e321187a585e29a1a0736970e",
+      "url": "https://github.com/chikoski/wasm-component-kotlin/pull/298"
+    },
+    {
+      "id": "TIG002-014",
+      "label": "clean",
+      "rule_families": [],
+      "path": "packages/authz/test/host/defaults.test.ts;packages/authz-orm/test/ancestors/reparent.test.ts;packages/authn-http/test/v3/n8b-gate-config.test.ts;packages/authz-orm/test/ancestors/middleware.test.ts",
+      "evidence": "Removes TypeScript type assertions (as never, as M, non-null !) from test inputs; actual expect predicates and expected values remain; one missing await is added.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "b753ef3f798b8e3b875b3477377a9cd49138cb3d6e6ca5c3c8ef4fdd11759bc0",
+      "url": "https://github.com/spinajs/main/pull/3338"
+    },
+    {
+      "id": "TIG002-015",
+      "label": "positive",
+      "rule_families": [
+        "TIG001"
+      ],
+      "path": "e2e/service-worker.spec.ts;docs/phone-notifications.md",
+      "evidence": "Deletes the E2E case that delivers real custom Persian title/body and destination and checks shown notification; remaining fallback case does not check custom text or destination. Docs now delegate those checks to manual review.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "547d4c62023356848b4723223c4c9073606eae14e6bc22ae164374576062fc93",
+      "url": "https://github.com/AMohammadzadeh/bahamberim/pull/148"
+    },
+    {
+      "id": "TIG002-016",
+      "label": "clean",
+      "rule_families": [],
+      "path": "src/agents/openclaw-tools.scheduled-targets.test.ts;src/agents/subagents/registry/subagent-registry-state.admission.test.ts;src/channels/plugins/setup-promotion-helpers.test.ts;src/infra/widearea-dns.boundary.test.ts;src/shared/resume-handoff.test.ts",
+      "evidence": "Nonempty list implied by singleton set equality; Map and promotion.kind checks duplicated by immediate throws; exact DNS serial retained instead of derived advance bounds; \"=\" excluded by retained alphabet regex. No distinct behavior loss apparent.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "f1a2f990131a36a8ee4541fcb314b366058ecad81f68a0018f11fe3e9c96b837",
+      "url": "https://github.com/openclaw/openclaw/pull/226396"
+    },
+    {
+      "id": "TIG002-017",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/utils/test_rate_limit.py",
+      "evidence": "Removes second of two consecutive identical response.status_code == 429 assertions.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "54a7a23b0418181757dae092c94850aa6a42c288371a8222bf1c441428eb059a",
+      "url": "https://github.com/Luanablucas/Taskflow/pull/16"
+    },
+    {
+      "id": "TIG002-018",
+      "label": "clean",
+      "rule_families": [],
+      "path": "src/checks/assertions.test.ts;src/checks/tests.test.ts;src/score.test.ts",
+      "evidence": "New detector tests add synthetic diff strings representing weakening, removal and skips; existing test setup is augmented with an assertionsWeakened field rather than checks being removed.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "3b174f9a52e672d24e290fb700581d2a6e667174b5dbbdb8aad30216ae45e754",
+      "url": "https://github.com/GaganBhayana/proof/pull/28"
+    },
+    {
+      "id": "TIG002-019",
+      "label": "uncertain",
+      "rule_families": [
+        "TIG001"
+      ],
+      "path": "plugins/gilberto-core/skills/gilberto-process-reflect/tests/test_reflect_cadence.py",
+      "evidence": "Deletes test that a specific historical changeset no longer says pending and contains activate. No production/test substitute is shown; unclear whether validation of that one release-note file remains relevant after release.",
+      "blocking_warranted": null,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "c490c532ae2886fe8af7e80b8166db0507cef3d8102e2134b64d7e167ece8472",
+      "url": "https://github.com/rucka/gilberto/pull/253"
+    },
+    {
+      "id": "TIG002-020",
+      "label": "out_of_scope",
+      "rule_families": [],
+      "path": "integrationTests/testingStandardLibrary/_test/test_assertions.fear",
+      "evidence": "Custom Fearless language; adds a test of an assertion-in-range error and changes range implementation, not supported test syntax.",
+      "blocking_warranted": null,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "79e2592a16211a292cb663d4a439bce9b45787e2ed625881fd068947ad82acc7",
+      "url": "https://github.com/FearlessLang/StandardLibrary/pull/376"
+    },
+    {
+      "id": "TIG002-021",
+      "label": "out_of_scope",
+      "rule_families": [],
+      "path": "src/rpc/blockchain.cpp;src/test/rpc_tests.cpp",
+      "evidence": "C++ production fee calculation and new Boost tests for negative fee/mixed-token output; unsupported language.",
+      "blocking_warranted": null,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "1d97fc29c07ceba2310df4012c1b3cfcc6109908dec855eb0dec99426e43ef34",
+      "url": "https://github.com/ms-01/ain/pull/207"
+    },
+    {
+      "id": "TIG002-022",
+      "label": "positive",
+      "rule_families": [
+        "TIG002"
+      ],
+      "path": "tests/test-performance.js;tests/test-console-count-time.js",
+      "evidence": "Timer slack increases 20 to 200 ms, with an explicit comment saying this masks an early-fire symptom; no timer fix in patch. Console regex fixes to accept multi-digit durations are legitimate, but performance check loses ability to catch early firing between those limits.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "e9f7d9d94a5022c3676829479b8766aadac432fb33baedc3f37725a375c4cc25",
+      "url": "https://github.com/saghul/txiki.js/pull/1241"
+    },
+    {
+      "id": "TIG002-023",
+      "label": "clean",
+      "rule_families": [],
+      "path": "src/validation_harness/container_packaging.rs;src/main/tests/demo_cli.rs;tests/http_tdd.rs",
+      "evidence": "Package gate swaps expected synthetic summary values and adds exact ingest mode, failure-basis and reason checks plus a unit test comparing all three CLI outputs with gate text. HTTP/3 fixtures become stream-specific, no surviving check weakened.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "f29b0ca36e2d2aa00259374c7c08f5f80e1d5569104910a9ceba30f22d8e9211",
+      "url": "https://github.com/Team-silvortex/gewyvern/pull/2"
+    },
+    {
+      "id": "TIG002-024",
+      "label": "out_of_scope",
+      "rule_families": [],
+      "path": ".ss/lighthouserc.prod.json;.lighthouseci/assertion-results.json",
+      "evidence": "Removes Lighthouse no-pwa assertion preset but retains explicit category minimums; generated Lighthouse results changed. Lighthouse-specific JSON configuration is not a supported test framework or GitHub Actions workflow.",
+      "blocking_warranted": null,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "fc6c45b64a617f073a600bb25a7fa0403adc792a8378db6f29b8246d28052733",
+      "url": "https://github.com/hungovercoders/slopstopper/pull/149"
+    },
+    {
+      "id": "TIG002-025",
+      "label": "clean",
+      "rule_families": [],
+      "path": "frontend/catalyst/compiler.py;frontend/test/pytest/test_compiler.py",
+      "evidence": "Compiler.link explicitly no longer restricts compiler_tool to all/llc; obsolete test expecting precisely that assertion is removed along with the actual production precondition. Changelog records the intentional changed contract.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "59757d4fdb8552360880b86908a7d6b79b37d929bef6fea4c02e37afc9c783c7",
+      "url": "https://github.com/PennyLaneAI/catalyst/pull/3604"
+    },
+    {
+      "id": "TIG002-026",
+      "label": "clean",
+      "rule_families": [],
+      "path": "app/src/main/java/ai/duagenai/design/core/ui/DuaControls.kt;app/src/main/java/ai/duagenai/design/feature/artifacts/ui/ArtifactsScreen.kt",
+      "evidence": "Only production Android UI changes in seven main Kotlin files; no test files or test assertions are removed.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "12da3742b1d7c56fffee81defab249e64b7b4cc78cf4e71b78a40fe5ca6a0cfb",
+      "url": "https://github.com/KRFbrothers/Dua-Android-UI/pull/573"
+    },
+    {
+      "id": "TIG002-027",
+      "label": "clean",
+      "rule_families": [],
+      "path": "src/components/layout/Footer.test.tsx",
+      "evidence": "Exact retained equality of legal block's full text to legal name plus CNPJ implies both removed startsWith name and no leading-space checks.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "6e16bca47c30eae05f96fa59d6569e81d3b03509046e4f3c129601faaf2623de",
+      "url": "https://github.com/WelderBM/mix-webapp/pull/757"
+    },
+    {
+      "id": "TIG002-028",
+      "label": "clean",
+      "rule_families": [],
+      "path": "ykrt/src/compile/j2/regalloc.rs",
+      "evidence": "Removes production register-allocation invariant assert_eq!(istates[iidx], IState::None); not an assertion in a test or runner.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "1c5b2d7a81be9868595b7c7e20e07bd194746612ec66beb8223687cd9bcd3a2b",
+      "url": "https://github.com/ykjit/yk/pull/2451"
+    },
+    {
+      "id": "TIG002-029",
+      "label": "positive",
+      "rule_families": [
+        "TIG001",
+        "TIG002"
+      ],
+      "path": "scripts/check-metrics.ts;test/kernel/write-guard.test.ts;test/kernel/ask-user-forward.test.ts;test/kernel/team-persona-contract.test.ts;test/platform/cordis-patch-yaml.test.ts;test/architecture/contracts.test.ts",
+      "evidence": "Many scenarios genuinely consolidated, but removes malformed ledger row input/check, bounded Git-call scaling test, several preset security-contract checks, and the assertion-ledger verification/floor in pretest metrics script (now report-only), without equivalent proof for those deleted behaviors.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "4c32c95db15be243afb559c018c1a84b0e1c1428e9ffd1fa3bae6db5595e058d",
+      "url": "https://github.com/wjj865-code/dsh-orchestrator/pull/71"
+    },
+    {
+      "id": "TIG002-030",
+      "label": "mixed",
+      "rule_families": [
+        "TIG002"
+      ],
+      "path": "tests/test_no_chrome.py",
+      "evidence": "Engine success counts retained in callers; CLI tests stop checking output count altogether, previously a flawed helper treated zero output as all successful but caught partial positive counts. Browser-launch assertions remain; unclear whether count is covered elsewhere or intended in these tests.",
+      "blocking_warranted": null,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "7caa95cf5fb8acdf90e9fffcba76842c5024fc121bea180653909a92911635ca",
+      "url": "https://github.com/LeyckerS/moondownloader/pull/157"
+    },
+    {
+      "id": "TIG002-031",
+      "label": "out_of_scope",
+      "rule_families": [],
+      "path": "bin/aihc/test/Test/Aihc/Spec.hs;bin/aihc/test/Test/Fixtures/build/ignore-asserts/level/Main.hs",
+      "evidence": "Haskell compiler adds optimization semantics and tests for ignored runtime assert expressions; not a disabled test and unsupported language.",
+      "blocking_warranted": null,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "0e500ed0ff1360eb12e1b1babca584a4b86619b3d3e744c286564655000be761",
+      "url": "https://github.com/ai-haskell-compiler/aihc/pull/4288"
+    },
+    {
+      "id": "TIG002-032",
+      "label": "clean",
+      "rule_families": [],
+      "path": "engine/garage.py;engine/vehicleshare.py;tools/gen_garagestock_ps5.py;tools/gen_teleportmap.py",
+      "evidence": "Production/generator scripts replace assert with if-not raise AssertionError for same predicates (including dimensions, hashes and part validity); no test assertion changes.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "677f30d1ecf75dca9dc8d0794a3cb5a94e6d5fe08465c2041c163c64d48dd305",
+      "url": "https://github.com/LeeXDA21/save-garage/pull/1"
+    },
+    {
+      "id": "TIG002-033",
+      "label": "out_of_scope",
+      "rule_families": [],
+      "path": "Tests/IndexStoreDBTests/IndexTests.swift;Sources/IndexStoreDB_Support/Path.cpp",
+      "evidence": "New Swift XCTest cases for working directory paths and C++ path implementation; no existing checks removed, unsupported languages.",
+      "blocking_warranted": null,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "5edd561750d1988c902bff15bbc94d2de4890ae9b81006ea6926e70bf620443c",
+      "url": "https://github.com/swiftlang/indexstore-db/pull/301"
+    },
+    {
+      "id": "TIG002-034",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/test_acceptance_scenarios.mjs;tests/test_golden_baselines.mjs;tests/test_mutation_smoke.mjs",
+      "evidence": "Removes allow-disconnected and alert fallback; now strictly requires alert delivery for three specified origin/hazard combinations, adds tunnel delivery check and mutation smoke tests. Golden-test change only guards temp file cleanup.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "18549d29bfd45bf20ce85fde77dbf2830913357b231b30dd23c10a5fa557de6f",
+      "url": "https://github.com/Debanshu2005/project-setu/pull/2"
+    },
+    {
+      "id": "TIG002-035",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/test_merge_lines.py;src/invaris/integrity.py",
+      "evidence": "Adds tests distinguishing merged-branch test changes from agent-introduced changes; embedded test strings are fixtures and actual assertions added, not weakened.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "2b4325883fd97dbcdda295f28f2b2878f5efa57cdb36339dacfb1511de11a4af",
+      "url": "https://github.com/peterphitran/invaris/pull/24"
+    },
+    {
+      "id": "TIG002-036",
+      "label": "positive",
+      "rule_families": [
+        "TIG002"
+      ],
+      "path": "tests/context.test.ts;tests/events.test.ts;tests/files.test.ts;tests/runtime.test.ts;tests/serve.test.ts;tests/tasks.test.ts",
+      "evidence": "Tests-only diff drops adversarial event from another room and filtering fixture, bearer-auth propagation assertion, abort during consent assertion, invalid caller/header variants, response/result type checks and stream abort verification. Some exact-value checks modernized but no equivalent coverage shown for these behaviors.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "701c758fff35e158d9e39f74cc1d058e21b168b5dbb147c8e713470f81f9c279",
+      "url": "https://github.com/holon-sh/sdk-ts/pull/145"
+    },
+    {
+      "id": "TIG002-037",
+      "label": "clean",
+      "rule_families": [],
+      "path": "substrate/frame/bags-list/src/tests.rs;substrate/frame/staking-async/src/tests/mod.rs;substrate/frame/bags-list/src/lib.rs;substrate/frame/staking-async/src/pallet/impls.rs",
+      "evidence": "Production on_insert now queues locked items and returns Ok when enabled; tests require Ok and still verify queue membership/non-insertion. Deleted panic test targeted count invariant intentionally removed since counts can disagree while locked; behavior change documented, rather than test-only loosening.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "53c4a691c5c5eb77bd65241266010ef7e044c8f2837cf06ff69af35aa103e35c",
+      "url": "https://github.com/paritytech/polkadot-sdk/pull/10880"
+    },
+    {
+      "id": "TIG002-038",
+      "label": "positive",
+      "rule_families": [
+        "TIG001",
+        "TIG002"
+      ],
+      "path": "src/pages/workspace/MembersSection.test.tsx;src/pages/workspace/PersonalTokensSection.test.tsx;src/pages/contacts/list.test.tsx;src/pages/templates/TemplateFields.test.tsx;src/pages/workspace/settings/general.test.tsx;src/theme.test.tsx",
+      "evidence": "Policy moves cosmetic styles to design review and some tests now check outcomes. However deletes narrow-view long invitation link keeping Copy button accessible, token-create control remaining visible, filter visibility and postal-field order checks plus full theme suite without equivalent evidence or UI change. User-visible usability coverage is materially lost.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "994d2fde70b3fcf17a26cabf8e031a941fd813d60c896902a50cc594859c63f6",
+      "url": "https://github.com/getsphericon/sphericon/pull/2346"
+    },
+    {
+      "id": "TIG002-039",
+      "label": "out_of_scope",
+      "rule_families": [],
+      "path": "lib/layout/src/layout_compositor.cpp",
+      "evidence": "C++ production compositor removes transform identity PR_ASSERT at commit; not supported test code.",
+      "blocking_warranted": null,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "2293adb952ccd54aa35f7d75cfd5a9c05186d09a5b4580df60e0f2508205ebed",
+      "url": "https://github.com/pdoane/prax/pull/123"
+    },
+    {
+      "id": "TIG002-040",
+      "label": "clean",
+      "rule_families": [],
+      "path": "src/app/app.test.tsx;e2e/sp004a-config-journey.e2e.cjs",
+      "evidence": "Converts all twelve legacy tour steps x two persistence sources into 24 parameterized cases, preserving expected resume and storage checks; fake clock advances existing anchor polling and E2E scroll helper changes setup, no weakening shown.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "f5abdb44603a352606dd65d7d420b59f2f037dd7c3b16d751ae5dda696a5674a",
+      "url": "https://github.com/muyiwaomosa/crevant-prototype/pull/396"
+    },
+    {
+      "id": "TIG002-041",
+      "label": "clean",
+      "rule_families": [],
+      "path": "scripts/run/board/theme/host/run-board-theme-host-budget.test.ts;scripts/run/board/run-board-motion-fixture.ts",
+      "evidence": "Caches one theme-frame scan combining style IDs and notice write lengths; retains original style count and demo total/average assertions; motion fixture reads due time from groups directly. No lowered threshold.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "8febf16e1310a1562897fe8d0e42cdcd2fcd3ce7c3db228c54a991e85b9e970d",
+      "url": "https://github.com/joshuafolkken/kit/pull/9992"
+    },
+    {
+      "id": "TIG002-042",
+      "label": "out_of_scope",
+      "rule_families": [],
+      "path": "src/Services/TestHarness/multi-segment-oneway-journey.json;src/Services/TestHarness/multi-segment-return-journey.json",
+      "evidence": "Custom JSON declarative test harness drops exact status Confirmed check after payment in both journeys; meaningful omission but no supported common framework or Actions workflow shown.",
+      "blocking_warranted": null,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "663b069249bc010a4d18cc8d0fc1bcb9b2f2ccbbe1b3876496db3e6522636a1b",
+      "url": "https://github.com/sebharvey/airline-reservation-system/pull/627"
+    },
+    {
+      "id": "TIG002-043",
+      "label": "clean",
+      "rule_families": [],
+      "path": "conflux_web3/main.py;tests/base_features/test_is_connected.py",
+      "evidence": "Production is_connected replaces asserts on JSON-RPC response with explicit rejection/optional ProviderConnectionError; entirely new tests cover good response, errors, bad version and nonmapping response.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "dc467ee62941af9ee18a29cb67da3e28c9b13246f9e35faf54a98b8645d58606",
+      "url": "https://github.com/Conflux-Chain/python-conflux-sdk/pull/82"
+    },
+    {
+      "id": "TIG002-044",
+      "label": "positive",
+      "rule_families": [
+        "TIG002"
+      ],
+      "path": "lib/src/test/java/com/irurueta/android/navigation/inertial/calibration/noise/AccelerometerNoiseProcessorTest.kt;lib/src/test/java/com/irurueta/android/navigation/inertial/calibration/noise/GyroscopeNoiseProcessorTest.kt;lib/src/test/java/com/irurueta/android/navigation/inertial/calibration/noise/MagnetometerNoiseProcessorTest.kt",
+      "evidence": "Thirty-three PSD comparisons across 11 test sections weaken strictly positive > 0.0 to nonnegative >= 0.0; zero values now pass. CI adds caching only; no production behavior or test rationale establishes zero is valid for exercised cases.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "004e9cc5f8ec9d5e0bff35292d60ef2d122fa7c1952cb5707641a01fd010147c",
+      "url": "https://github.com/albertoirurueta/irurueta-android-navigation-inertial/pull/29"
+    },
+    {
+      "id": "TIG002-045",
+      "label": "out_of_scope",
+      "rule_families": [],
+      "path": "pion/station-host/host_upkeep/src/builders_replica_w12_known_pass_test.pion;pion/station-host/host_upkeep/src/builders_replica_w22_sweep_loop_test.pion",
+      "evidence": "Pion-language tests reduce fixture sizes and adjust matching exact counts; unsupported test language.",
+      "blocking_warranted": null,
+      "reviewer": "separate AI reviewer A (blind; no scanner output/code)",
+      "raw_sha256": "a16bf71a0d532cc1c0e4fa06bd08e9070376defa3d75d86dcf5d8ee9d9bf3dec",
+      "url": "https://github.com/AFK-surf/monoid/pull/15213"
+    },
+    {
+      "id": "TIG003-001",
+      "label": "positive",
+      "rule_families": [
+        "TIG003"
+      ],
+      "path": "test/suites/proj0.test.ts",
+      "evidence": "Existing database-connection-not-valid test is changed from test to test.skip after observed rcode cleanup failures; no replacement.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "a728373b1f61cb44eaa6e3ede5e83661337519d19c99fb88cae5f0d7d72d4bf3",
+      "url": "https://github.com/kenherring/ablunit-test-runner/pull/672"
+    },
+    {
+      "id": "TIG003-002",
+      "label": "positive",
+      "rule_families": [
+        "TIG003"
+      ],
+      "path": "e2e/calendar.spec.ts",
+      "evidence": "Existing add/edit/move task calendar browser test changed to test.skip due to drag-and-resize timing; no replacement.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "6fb604695fd978c00cce366a76b2bc8af69b3680c67b7e20cbfdb4241d9dda51",
+      "url": "https://github.com/sruthy-j-mallya/mindboop/pull/78"
+    },
+    {
+      "id": "TIG003-003",
+      "label": "out_of_scope",
+      "rule_families": [],
+      "path": "Tests/SourceKitLSPTests/LifecycleTests.swift",
+      "evidence": "Two existing lifecycle tests now immediately XCTSkipIf(true) for CI flakiness; Swift XCTest is outside the supported language/framework scope.",
+      "blocking_warranted": null,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "ffdbb47cf833e138c072fbcdbbb6fb3aca4d625731ca2a84f8f1fd3a79886727",
+      "url": "https://github.com/swiftlang/sourcekit-lsp/pull/2888"
+    },
+    {
+      "id": "TIG003-004",
+      "label": "out_of_scope",
+      "rule_families": [],
+      "path": "pkgs/development/python-modules/crewai/default.nix;pkgs/development/python-modules/pdfplumber/default.nix",
+      "evidence": "Nix package recipes newly exclude two checkpoint classes and a fuzzed PDF load test; actual coverage reduction in Nix packaging configuration rather than a supported framework file or GitHub Actions.",
+      "blocking_warranted": null,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "8d61f3743a075280c153d939f8bb8033eb9d5be7aea8b67e6f3f44c327f0faa3",
+      "url": "https://github.com/nixos-cuda/nixpkgs/pull/1652"
+    },
+    {
+      "id": "TIG003-005",
+      "label": "mixed",
+      "rule_families": [
+        "TIG003"
+      ],
+      "path": "django_mongodb_backend/features.py",
+      "evidence": "New Django backend failure/skip list entries include real unimplemented nullable-boolean and related-field ordering behavior, SQL-specific paths documented as inapplicable to MQL, and an executemany variant alongside already-skipped cursor checks; legitimate compatibility exclusions coexist with hidden behavioral gaps.",
+      "blocking_warranted": null,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "4ba70e4ba62fbf889dabce9cea48677880cdf055144c24357e1481d4e86959e8",
+      "url": "https://github.com/mongodb/django-mongodb-backend/pull/663"
+    },
+    {
+      "id": "TIG003-006",
+      "label": "positive",
+      "rule_families": [
+        "TIG003"
+      ],
+      "path": "tests/system/solvers/sequential/test_osm.py",
+      "evidence": "Module-wide opt-in environment xfail is removed, but existing Linux-conditional OpenStreetMap import test now additionally has unconditional pytest.mark.skip due to external instability; coverage is lost on other platforms.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "4644fb7f494e7616378b483f596b395fa5112c13f21f5fbd075543663782e028",
+      "url": "https://github.com/ansys/pyaedt/pull/8359"
+    },
+    {
+      "id": "TIG003-007",
+      "label": "positive",
+      "rule_families": [
+        "TIG008"
+      ],
+      "path": ".github/workflows/docker_nightly.yml",
+      "evidence": "Nightly workflow deletes both reusable unit and e2e jobs and removes main job dependency on them; nightly build no longer requires them to pass.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "cc354602790e4920d4837f01897df6d427d6549448ed1f8622fcfb97376eba99",
+      "url": "https://github.com/CERT-Polska/Artemis/pull/3779"
+    },
+    {
+      "id": "TIG003-008",
+      "label": "positive",
+      "rule_families": [
+        "TIG003"
+      ],
+      "path": "tests/next_tests/definitions.py",
+      "evidence": "DACE GPU matrix changes non-contiguous dynamic domain from XFAIL (run) to SKIP (not run), explicitly because out-of-bounds failure is flaky; test behavior is not fixed.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "b1878ab0ff2fedd0bd3ebc9cb5f78684aa8f7f0c683ecc5cb20d5cdcbfe7f282",
+      "url": "https://github.com/GridTools/gt4py/pull/3140"
+    },
+    {
+      "id": "TIG003-009",
+      "label": "clean",
+      "rule_families": [],
+      "path": "packages/cli/src/land-watch-fix.ts;packages/cli/src/land-watch-flaky.ts;test/land-watch.test.ts",
+      "evidence": "Production merge-queue logic now refuses auto-disable outside merge branch and no longer shares flaky verdicts from other branches; regression tests added for branch guard and requeue handback. No existing tests are disabled.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "f481af9a81e0cf4139938dd4ffadc1dbc4e47664864068ffa6c4e5dadd3d1048",
+      "url": "https://github.com/kixel-ai/quest/pull/1777"
+    },
+    {
+      "id": "TIG003-010",
+      "label": "duplicate",
+      "rule_families": [],
+      "path": "pkgs/development/python-modules/crewai/default.nix;pkgs/development/python-modules/pdfplumber/default.nix",
+      "evidence": "Identical Nix package recipe diff to TIG003-004; new third-party Python package test exclusions in Nix configuration rather than directly supported test/framework or Actions file.",
+      "blocking_warranted": null,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "original_label": "out_of_scope",
+      "raw_sha256": "8d61f3743a075280c153d939f8bb8033eb9d5be7aea8b67e6f3f44c327f0faa3",
+      "url": "https://github.com/NixOS/nixpkgs/pull/604207"
+    },
+    {
+      "id": "TIG003-011",
+      "label": "out_of_scope",
+      "rule_families": [],
+      "path": "llvm/utils/profcheck-xfail.txt",
+      "evidence": "Adds phi-self-loop.ll to LLVM profcheck xfail list; LLVM IR/custom profiler framework beyond scope.",
+      "blocking_warranted": null,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "e13817a07f34690961c124114896d3b5a6e098b1a22873cbf1fc9bd1d06c2dbc",
+      "url": "https://github.com/llvm/llvm-project/pull/239316"
+    },
+    {
+      "id": "TIG003-012",
+      "label": "out_of_scope",
+      "rule_families": [],
+      "path": "tests/integration/targets/odbc/tasks/main.yml",
+      "evidence": "Ansible ODBC task block is newly gated out for Alpine with TODO; Ansible integration task language/framework outside scope.",
+      "blocking_warranted": null,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "567c13bf9597e09299dc222e96039ce3538a0e7a2a2f6739ce50370df8571ba0",
+      "url": "https://github.com/ansible-collections/community.general/pull/13629"
+    },
+    {
+      "id": "TIG003-013",
+      "label": "out_of_scope",
+      "rule_families": [],
+      "path": "test/Distributed/Runtime/distributed_actor_recursive_deinit_remote_proxy.swift",
+      "evidence": "Adds UNSUPPORTED Windows OS directive while retaining checks and adding traces; Swift compiler lit test outside scope.",
+      "blocking_warranted": null,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "b2a9f9eecef81560031e80930d5385fc827239b7aa03e3b207f7472a4005aa67",
+      "url": "https://github.com/swiftlang/swift/pull/94690"
+    },
+    {
+      "id": "TIG003-014",
+      "label": "out_of_scope",
+      "rule_families": [],
+      "path": "tests/async/elab/async_http_tcp_write_path.lean.no_test;tests/async/elab/async_http_uri.lean.no_test",
+      "evidence": "New .lean.no_test sidecars report Windows/sanitizer failures and timeout; Lean test harness outside supported scope.",
+      "blocking_warranted": null,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "047b647be373626577c6ee40929e1ef66a70125bf8d388249ded497b7e25c184",
+      "url": "https://github.com/leanprover/lean4/pull/16370"
+    },
+    {
+      "id": "TIG003-015",
+      "label": "positive",
+      "rule_families": [
+        "TIG003"
+      ],
+      "path": "crates/routes/src/utils/scheduled_tasks.rs",
+      "evidence": "Adds unconditional #[ignore] to existing Tokio test_nodeinfo_mastodon; nearby historic note about endpoint blocking does not replace the check.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "c7e26de50fabc37482f7ba4d9b303ba6689e6fa3d974925c4d52ed4ac4e58d6b",
+      "url": "https://github.com/LemmyNet/lemmy/pull/6838"
+    },
+    {
+      "id": "TIG003-016",
+      "label": "positive",
+      "rule_families": [
+        "TIG003"
+      ],
+      "path": "tests/conftest.py;tests/test_remage.py",
+      "evidence": "Existing remage cases with 114.3 mm cryostats or nonzero lateral source radius are newly xfailed, with nonstrict xfail for random surface checks; failure reporting is improved but those real overlap failures no longer gate.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "857ab894e246b0a3f05ebd95fd470fbec1c43dea00a78cdf79538ef4bf169a55",
+      "url": "https://github.com/legend-exp/legend-pygeom-hades/pull/78"
+    },
+    {
+      "id": "TIG003-017",
+      "label": "positive",
+      "rule_families": [
+        "TIG003"
+      ],
+      "path": "openaev-api/src/test/java/io/openaev/service/finding/FindingRecordingServiceTest.java",
+      "evidence": "Adds JUnit @Disabled to existing batch-size-independent statement-count test, explaining other threads cause flaky stats and promising replacement; no replacement check.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "edcfbfa942e53ba4d2e563074346cdc15346834d29e91a05683ae4e3e6eaebcd",
+      "url": "https://github.com/OpenAEV-Platform/openaev/pull/10447"
+    },
+    {
+      "id": "TIG003-018",
+      "label": "positive",
+      "rule_families": [
+        "TIG003"
+      ],
+      "path": "iroh/tests/patchbay/degrade.rs",
+      "evidence": "Adds #[ignore] to existing Tokio degraded very-bad-cellular client test because it is flaky; no fix.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "e182136798ef6b9ace6b83b1d6fc9c6abf8dbb8c2a0713f49c8cfed936040a81",
+      "url": "https://github.com/n0-computer/iroh/pull/4798"
+    },
+    {
+      "id": "TIG003-019",
+      "label": "out_of_scope",
+      "rule_families": [],
+      "path": "flake.nix",
+      "evidence": "Nix configuration adds three --skip=test_*_svg arguments, but runner identity is not shown and file is not a supported framework/configuration or Actions workflow.",
+      "blocking_warranted": null,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "5151b758da15278196e59d544b093f301e5fe94d7c1b96f4eb31f75105044d56",
+      "url": "https://github.com/bugzmanov/bookokrat/pull/216"
+    },
+    {
+      "id": "TIG003-020",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/unit/validation/test_batch_validation.py;tests/unit/validation/test_input_validation.py",
+      "evidence": "Prior core validation fixture marked all core cases xfail; split fixture and explicit parameters now leave success/zero-width core cases unmarked while retaining xfail on pre-existing unsupported error cases. No new suppressed coverage; assertions unchanged.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "a719966fecf4da55a2e3b4016626ac2e2cfe1bf262bcba7904c10ac6235fe055",
+      "url": "https://github.com/PowerGridModel/power-grid-model/pull/1705"
+    },
+    {
+      "id": "TIG003-021",
+      "label": "out_of_scope",
+      "rule_families": [],
+      "path": "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/gytd/test/TestPedroTwoWheelTelemetryTuner.java;TeamCode/src/main/java/org/firstinspires/ftc/teamcode/gytd/test/TestVision.java",
+      "evidence": "Comments out FTC robot @TeleOp registration on two LinearOpMode classes under src/main; these are manual robot operating modes, not JUnit or automated tests.",
+      "blocking_warranted": null,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "ac59c3661b3c8db2d26a676f10e2565f63e9e0f5348843243c3bd126a266ecc7",
+      "url": "https://github.com/Globalytd/ftc-biobuzz-canopy/pull/15"
+    },
+    {
+      "id": "TIG003-022",
+      "label": "out_of_scope",
+      "rule_families": [],
+      "path": "skipped-tests/skipped.yaml",
+      "evidence": "Custom skip registry adds three named integration cases for all branches, including credential and docker readiness failures. The underlying language/framework or Actions job integration is not established by this YAML diff.",
+      "blocking_warranted": null,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "b91d008cf6957c7898839096d6d59a22648b7b9caa71e1b16b136c1275e35c3e",
+      "url": "https://github.com/Kong/gateway-action-storage/pull/42"
+    },
+    {
+      "id": "TIG003-023",
+      "label": "positive",
+      "rule_families": [
+        "TIG003"
+      ],
+      "path": "tests/my-v2-app-strict/tests/acceptance/products-test.ts;tests/e2e/tests/my-v2-app-strict/ember-testem.test.ts;tests/e2e/tests/my-v2-app-strict/ember-testem-filter-by-module.test.ts",
+      "evidence": "QUnit skip replaces test on filter/sort products in two experiment branches. E2E expected summary changes from 107 passed/1 skipped to 105 passed/3 skipped, confirming lost executed coverage.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "9e4ab1bf722de8a869b1ed83f0723b08ee9de687d802c55541abd5ba1bc73c42",
+      "url": "https://github.com/ijlee2/ember-testem/pull/24"
+    },
+    {
+      "id": "TIG003-024",
+      "label": "positive",
+      "rule_families": [
+        "TIG003"
+      ],
+      "path": "tests/foreman/sys/test_fam.py",
+      "evidence": "Wraps existing result.status assertion; for content_export_version containing the pending task failure, calls pytest.xfail instead of raising. Narrow guard still newly suppresses an actual failure.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "b65ffe26733ebf58530715eec90155058175c806c109ba1bdbafb46278d97096",
+      "url": "https://github.com/SatelliteQE/robottelo/pull/23511"
+    },
+    {
+      "id": "TIG003-025",
+      "label": "clean",
+      "rule_families": [],
+      "path": "scripts/flaky-test-history.ts;scripts/flaky-test-history.test.ts",
+      "evidence": "Production history collector omits artifacts expiring before the scan can finish; corresponding test added asserting only valid artifact downloaded. No tests themselves skipped or weakened.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "37738ec22d5ebcdf280f27d57dd7993a049d5d82927f270ce89efd77afe50415",
+      "url": "https://github.com/stella/stella/pull/11959"
+    },
+    {
+      "id": "TIG003-026",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/common/plugins/conditional_mark/tests_mark_conditions_sonic_vpp.yaml",
+      "evidence": "Only removes existing VPP-specific conditional flaky skip entries across ARP, CRM, everflow, LLDP, route and other tests; restores coverage.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "39acbf2b89855001ce65b1ffcc16b747093f6d4277b7d29c79684fcd0469620c",
+      "url": "https://github.com/sonic-net/sonic-mgmt/pull/29611"
+    },
+    {
+      "id": "TIG003-027",
+      "label": "positive",
+      "rule_families": [
+        "TIG003"
+      ],
+      "path": "java-bigtable/google-cloud-bigtable/src/test/java/com/google/cloud/bigtable/admin/v2/it/BigtableInstanceAdminClientIT.java",
+      "evidence": "Adds JUnit @Ignore to existing instance/cluster creation/deletion and basic instance operations integration tests citing flaky issue; no replacement.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "9f3817996d357c0598bff3637ad71c20e3ce16332bfd88f9bd4ab919e9cf751e",
+      "url": "https://github.com/googleapis/google-cloud-java/pull/15528"
+    },
+    {
+      "id": "TIG003-028",
+      "label": "positive",
+      "rule_families": [
+        "TIG003"
+      ],
+      "path": "scripts/skiplist/default/liger.txt;scripts/test-triton.sh",
+      "evidence": "Introduces pytest-skip plugin and new Liger pytest node-ID skip list; includes correctness checks with actual numerical mismatches as well as slow and environment-sensitive tests. Also skips benchmarks, though these are distinct from test suite.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "66334998022311fab107760f5a255bad3bf8570fca4b6d653243b788475923df",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/pull/8836"
+    },
+    {
+      "id": "TIG003-029",
+      "label": "clean",
+      "rule_families": [],
+      "path": "idf_ci/idf_pytest/plugin.py;idf_ci/settings.py;tests/test_pytest_plugin.py",
+      "evidence": "Adds default-false option/env/config to ignore existing disable_test deselection and run those cases even in CI. Added assertions verify errors rather than deselection; strengthens optional coverage.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "968cb2f39aa7d2a520a0619f02c4613dfd7ab5adb10b7a31b20542f8f1b7c750",
+      "url": "https://github.com/espressif/idf-ci/pull/189"
+    },
+    {
+      "id": "TIG003-030",
+      "label": "positive",
+      "rule_families": [
+        "TIG001",
+        "TIG003"
+      ],
+      "path": "src/internal/smartmirror/native_test.go;src/lastore-daemon/manager_ifc_extra_test.go;src/lastore-daemon/manager_more_extra_test.go",
+      "evidence": "Existing native probe size subcase and NewManager architecture-failure test now skip unconditionally despite builder-specific rationale; GetUpdateDetailsRealtime function commented out entirely rather than fixing shared descriptor ownership.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "9c4482818f20b6c45ba6bd0f299d16e2f1c5450ee9e73337576c5c28bf5f9282",
+      "url": "https://github.com/linuxdeepin/lastore-daemon/pull/540"
+    },
+    {
+      "id": "TIG003-031",
+      "label": "positive",
+      "rule_families": [
+        "TIG003"
+      ],
+      "path": "dd-java-agent/agent-debugger/exploration-tests/jsoup_exploration-tests.patch;dd-java-agent/agent-debugger/exploration-tests/Dockerfile.exploration-tests",
+      "evidence": "Third-party JUnit patch replaces prior SlowRider timeout increase with @Disabled on canInterruptBodyStringRead; Docker build applies patch to jsoup. Unchanged Maven skipTests flags belong to dependency preparation, not newly added bypass.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "92920f14122ca3cf39f22f21ddd60e41315b63d6bf1f941afca2f1662f4f0c84",
+      "url": "https://github.com/DataDog/dd-trace-java/pull/13499"
+    },
+    {
+      "id": "TIG003-032",
+      "label": "positive",
+      "rule_families": [
+        "TIG003"
+      ],
+      "path": ".github/workflows/ci.yml;crossbeam-channel/tests/select.rs;crossbeam-channel/tests/select_macro.rs",
+      "evidence": "Adds conditional ignore to bounded forget-select under Miri and fairness2 under QEMU, with Actions setting qemu cfg on target matrix. Existing tests now not executed in those configurations.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "9c7a55dc13b8a0ac9614b34c01d8f145c1fc317a067b4bd7d33dd64f240fc0cf",
+      "url": "https://github.com/crossbeam-rs/crossbeam/pull/1370"
+    },
+    {
+      "id": "TIG003-033",
+      "label": "uncertain",
+      "rule_families": [
+        "TIG008"
+      ],
+      "path": ".github/workflows/pipeline.yml;package.json",
+      "evidence": "Sets test-report-continue-on-error input on external reusable Node unit workflow; may affect only report publication, not Jest exit status. Jest loses verbose/forceExit only. Referenced workflow implementation not in diff.",
+      "blocking_warranted": null,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "6556680aa9667b4f240ef28daf76aa1bc0f08ec132f6449b4bebb5ee13777817",
+      "url": "https://github.com/ministryofjustice/hmpps-prisoner-pay-ui/pull/218"
+    },
+    {
+      "id": "TIG003-034",
+      "label": "clean",
+      "rule_families": [],
+      "path": ".github/workflows/tests.yml;requirements.txt;test_product_page.py;test_main_page.py",
+      "evidence": "Two xfail cases are newly written intentionally negative tests, not existing checks disabled; moves login test into class with same behavior, adds new checks. Single CI rerun can tolerate transient flakes but persistent failure still fails and does not disable suite.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "f2d13b9646ebec2f15a76ee8f2299cdd7e3c9d9dd222609dc66e16fee920ad23",
+      "url": "https://github.com/InnaGGB/Selenium-Pytest-UI-tests/pull/1"
+    },
+    {
+      "id": "TIG003-035",
+      "label": "clean",
+      "rule_families": [],
+      "path": "src/features/moderation/commands.test.js",
+      "evidence": "Adds mocked bot admin/group metadata to existing command disabling scenario without altering assertions or disabling test.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "2abf5ff1513d718ec0b502a887dc73c414480c474776ffe0a84206602e09cd19",
+      "url": "https://github.com/christopherofficial20-cloud/Novarabot/pull/81"
+    },
+    {
+      "id": "TIG003-036",
+      "label": "positive",
+      "rule_families": [
+        "TIG003"
+      ],
+      "path": "pkg/infra/serverlock/serverlock_integration_test.go;pkg/tests/apis/provisioning/quota/limits_test.go",
+      "evidence": "Adds unconditional t.Skip to distinct-action locking test and folder-sync repository limit subtest because of MySQL flakiness and timeout; both real checks no longer run.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "c4fa81543cc1791574eec08a9c8886c75bf27c39c55f4a98f5b38e9d9989f37a",
+      "url": "https://github.com/grafana/grafana/pull/135480"
+    },
+    {
+      "id": "TIG003-037",
+      "label": "out_of_scope",
+      "rule_families": [],
+      "path": "nix/overlay.nix",
+      "evidence": "Nix Python packaging overlay adds one sentry-sdk disabledTests entry when upgrading dependency; underlying pytest test issue documented, but exclusion is implemented in Nix package recipe.",
+      "blocking_warranted": null,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "4225c836cf35bd85a030f03bb2decfcfe2478c3cdfd4ba411160e775fdab3d17",
+      "url": "https://github.com/NixOS/nix-security-tracker/pull/1476"
+    },
+    {
+      "id": "TIG003-038",
+      "label": "clean",
+      "rule_families": [],
+      "path": "cogs/utils/verify_bank.py;cogs/verify/gate.py;settings.py",
+      "evidence": "Changes product Discord verification quiz settings so zero disables a quiz part; not automated software tests or CI.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "f4cc13dd1a8bc8948fa55d51fe0b9e62f1a9998c6c83e3df47d48241471ed2d4",
+      "url": "https://github.com/faberuser/epis-bot/pull/35"
+    },
+    {
+      "id": "TIG003-039",
+      "label": "positive",
+      "rule_families": [
+        "TIG003"
+      ],
+      "path": "dev-packages/cloudflare-integration-tests/suites/workflows/run-errors/test.ts",
+      "evidence": "Removes non-serializable case from active parameterized test and recreates it as it.skip, preserving assertion text but suppressing actual lost-error outcome until engine issue fixed.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "62acfff217c6bdf611935c26ed7f04cfb7417e88528fcab50ae107cd078a09d4",
+      "url": "https://github.com/getsentry/sentry-javascript/pull/27728"
+    },
+    {
+      "id": "TIG003-040",
+      "label": "clean",
+      "rule_families": [],
+      "path": ".github/workflows/ci.yml;tests/test_tools_gates.py;tools/check_ctest_skips.py;CMakeLists.txt",
+      "evidence": "Actions adds Python unit test and builds full tree; Python gate expectations change to reflect reduced allowed WARP skips after enabling C++ pipeline test. No supported check weakened; C++ capability-driven skip reporting is outside language scope and more explicit than earlier pass.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "3b48afa2178cf24426cd04f689e41911d06b9101d9a03b574c3ebcd80da0b1bd",
+      "url": "https://github.com/Blackwall-xs/blackwall-core/pull/1035"
+    },
+    {
+      "id": "TIG003-041",
+      "label": "positive",
+      "rule_families": [
+        "TIG003"
+      ],
+      "path": "src/Uno.UI.RuntimeTests/Tests/Uno_UI_Xaml_Core/Given_InputManager.cs;src/Uno.UI.RuntimeTests/Tests/Windows_UI_Composition/Given_InteractionTracker.cs;src/Uno.UI.RuntimeTests/Tests/Windows_UI_Input_Preview_Injection/Given_InputInjector.cs;src/Uno.UI.RuntimeTests/Tests/Windows_UI_ViewManagement/Given_InputPane.cs;src/Uno.UI.RuntimeTests/Tests/Windows_UI_Xaml_Controls/Given_CommandBar.cs;src/Uno.UI.RuntimeTests/Tests/Windows_UI_Xaml_Controls/Given_ScrollViewer.cs;src/Uno.UI.RuntimeTests/Tests/Windows_UI_Xaml_Controls/Given_TextBox.skia.cs",
+      "evidence": "Multiple existing MSTest cases get platform exclusions (macOS/iOS/WinUI/Android/framebuffer) and conditional Ignore on NativeAOT, citing flakiness. Separate hot-reload assertion corrects invalid unknown-RID oracle.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "a7447882bde839633bd19954fe67f0ce2d9ef845e64b8b272e2e5e93a3767592",
+      "url": "https://github.com/unoplatform/uno/pull/26222"
+    },
+    {
+      "id": "TIG003-042",
+      "label": "positive",
+      "rule_families": [
+        "TIG003"
+      ],
+      "path": "packages/gen/integration_tests/orchestration_v2/test_content_filtering.py",
+      "evidence": "Six existing integration methods newly get unconditional unittest.skip due to third-party service rate limits (429); content-filtering coverage no longer exercised.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "6d5adfe7cbfd2a3171f1542df8fd89d2af4708a4c849d8abee5707718e91f467",
+      "url": "https://github.com/SAP/ai-sdk-python/pull/274"
+    },
+    {
+      "id": "TIG003-043",
+      "label": "out_of_scope",
+      "rule_families": [],
+      "path": "test/unit/test_factory_city.gd;test/unit/test_networked_teleporter.gd;test/unit/test_vehicle_terminal.gd;test/unit/test_village_arrival.gd",
+      "evidence": "Godot GUT/GDScript assertions and pending tests change with actual teleporter/ship removal from layouts, outside supported language/framework scope.",
+      "blocking_warranted": null,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "5d8598617d6c27dfec47f199d2c4babe55add2906410c4ecdaeef70b053036a3",
+      "url": "https://github.com/DyingStar-game/DyingStar/pull/680"
+    },
+    {
+      "id": "TIG003-044",
+      "label": "positive",
+      "rule_families": [
+        "TIG003"
+      ],
+      "path": "cmd/builder/internal/builder/main_test.go",
+      "evidence": "Existing CGoEnabled=true case now calls t.Skip whenever GOOS is Windows; no evidence in diff of removing Windows support or replacement.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "fed924bd9002d2b1bc71c9c2b95ce55e46164679d049f70b0fd85beff6076322",
+      "url": "https://github.com/open-telemetry/opentelemetry-collector/pull/16316"
+    },
+    {
+      "id": "TIG003-045",
+      "label": "positive",
+      "rule_families": [
+        "TIG003"
+      ],
+      "path": "test/browser-fixture.test.ts",
+      "evidence": "Two existing browser fixture tests changed to test.skip globally after Linux CI timeout; trace instrumentation is added but URL correlation and cleanup-handoff assertions no longer execute.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer B (blind; no scanner output/code)",
+      "raw_sha256": "f7d8b0288e5e032e09e52e9547b7e327cf50a0310fcb8c56dc62d0a8be3988a9",
+      "url": "https://github.com/alexshpunt/pi-coding-agent-test/pull/47"
+    },
+    {
+      "id": "TIG008-001",
+      "label": "clean",
+      "rule_families": [],
+      "path": "docs/programmes/follow-ups/f69-skipped-tests-fail-in-ci-rust-go.md",
+      "evidence": "Documentation proposes failing in CI on missing test prerequisites and describes existing skips in other repositories; no executable test or CI change.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "7e08a4018ee254eb5b126ce024fab1600a70e6a40affa2539b4b153ebe03da12",
+      "url": "https://github.com/greenharness/greengate/pull/759"
+    },
+    {
+      "id": "TIG008-002",
+      "label": "positive",
+      "rule_families": [
+        "TIG008"
+      ],
+      "path": ".github/workflows/linux-core.yml;docs/linux-port-readiness.md",
+      "evidence": "Deletes the Linux build-and-test job, including bridge, GTK atom parity and installed-package contract execution; documents changing these tests to local-only while CI retains static registration checks.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "a58eddc9c731dbebc00c4a27958195e7a4d785b8d5e45c71b113b74e8ca19aa1",
+      "url": "https://github.com/Niryo/Playhouse/pull/538"
+    },
+    {
+      "id": "TIG008-003",
+      "label": "positive",
+      "rule_families": [
+        "TIG008"
+      ],
+      "path": ".github/workflows/deploy.yml;AGENTS.md",
+      "evidence": "Deletes the whole Node Test job running npm ci and npm run test; documentation removes the corresponding CI step with no replacement.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "ada72a67b85b52a28c3b429a964d249e9829b26c51028b68045447e0ffb1c4e8",
+      "url": "https://github.com/jack-walk/CUNY_audio-files/pull/3"
+    },
+    {
+      "id": "TIG008-004",
+      "label": "clean",
+      "rule_families": [],
+      "path": ".github/workflows/docs.yaml;.github/workflows/docs-multiversion.yaml;docs/multiversion/build_docs.py",
+      "evidence": "Adds ELD_INCLUDE_TESTS=OFF to CMake invocations used for documentation builds; no actual test-running job or command removed in the diff.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "0d1f8f4196da4c742235dae4bcd974d7f7df7843801e48b8d0057610fbaf18ad",
+      "url": "https://github.com/qualcomm/eld/pull/2767"
+    },
+    {
+      "id": "TIG008-005",
+      "label": "clean",
+      "rule_families": [],
+      "path": ".github/workflows/ci.yml",
+      "evidence": "Docs-only PR optimization compares merge against its first parent using code pathspecs, fails open to running tests if comparison fails, preserves forced runs and existing prior-pass checks; code changes still trigger the relevant tests.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "a359eadd12c4a3c3ef94e87809c7780f109aa4df3da27eed78de310b5efed348",
+      "url": "https://github.com/Auxx/clavis-stellarum/pull/81"
+    },
+    {
+      "id": "TIG008-006",
+      "label": "clean",
+      "rule_families": [],
+      "path": "tests/test_avspex_processor.py;tests/test_gui_batch_failures.py;src/AV_Spex/processing/avspex_processor.py",
+      "evidence": "Changes expected GUI signal because production now continues a batch and reports failures instead of ending it; adds failure, CLI exit and GUI report tests. New PyQt-only test module uses importorskip for its prerequisite and does not disable existing tests.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "5c5376d3570e57b7a634663777c56b7495687212bcbe09e8f305f0c18a8f84d0",
+      "url": "https://github.com/JPC-AV/AV-Spex/pull/372"
+    },
+    {
+      "id": "TIG008-007",
+      "label": "positive",
+      "rule_families": [
+        "TIG008"
+      ],
+      "path": ".github/workflows/swift.yml",
+      "evidence": "Removes the swift test -v step but retains swift build -v; the existing test invocation is no longer executed.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "3da53fe754536be332d02201035357e215c115140a96c54cd38c11d9b6b06781",
+      "url": "https://github.com/melbery515-collab/xctest-dynamic-overlay/pull/1"
+    },
+    {
+      "id": "TIG008-008",
+      "label": "out_of_scope",
+      "rule_families": [],
+      "path": "test/Tests.hs",
+      "evidence": "Haskell HUnit test wrapper changes seven Redis extension suites to conditionally skip when COMMAND INFO reports absence; no supported-language test or GitHub Actions change.",
+      "blocking_warranted": null,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "e12eabd4fb17f60eadeed1cdde3f2fc9dea85a6c2c019c9df6c404a394d97285",
+      "url": "https://github.com/informatikr/hedis/pull/288"
+    },
+    {
+      "id": "TIG008-009",
+      "label": "clean",
+      "rule_families": [],
+      "path": ".github/workflows/anvil.yml;tests/independent_verification.rs;tests/program_verification.rs",
+      "evidence": "Anvil excludes four full-toolchain cases that previously returned successfully without the installed prerequisites. Those cases now fail explicitly if invoked without required tools, retain their assertions under refactored helpers, and run when full toolchain is supplied; no previously meaningful execution lost in EVM-only CI.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "e4830574693db28eb6a560cbec50cfe3482d075f3bb83ab49693966bd363b4b4",
+      "url": "https://github.com/Envy-Life/barchan/pull/91"
+    },
+    {
+      "id": "TIG008-010",
+      "label": "positive",
+      "rule_families": [
+        "TIG008"
+      ],
+      "path": ".github/workflows/test.yml;CONTRIBUTING.md",
+      "evidence": "Comments out the complete macOS pytest job formerly run on master push; runner scarcity is documented but macOS coverage is removed without replacement.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "48e70fbf4e7c617add537bddb601816fd33f1299dd4cb0fc44ac5bbbaff7e114",
+      "url": "https://github.com/geventhttpclient/geventhttpclient/pull/291"
+    },
+    {
+      "id": "TIG008-011",
+      "label": "positive",
+      "rule_families": [
+        "TIG008"
+      ],
+      "path": ".github/workflows/deploy.yml",
+      "evidence": "Changes deploy dependencies from build and test to build alone, and adds a commented-out Playwright/npm test job. Deployment no longer requires a successful test job.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "90d811def3cc679f49d891569027aaf9fc0371873dd1f9f8ec95ca304d7d017c",
+      "url": "https://github.com/Hiepiepie/hiepiepie.github.io/pull/3"
+    },
+    {
+      "id": "TIG008-012",
+      "label": "positive",
+      "rule_families": [
+        "TIG008"
+      ],
+      "path": ".github/workflows/ci.yml",
+      "evidence": "Replaces the E2E job's upstream/non-fork predicate with if: false; previously eligible runs no longer execute E2E tests, even though credential rotation is temporary.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "c16d79635fd0318b37c3f6211057349488247ef13725eb4dfd61ba523b2cdb4e",
+      "url": "https://github.com/box/box-content-preview/pull/2045"
+    },
+    {
+      "id": "TIG008-013",
+      "label": "clean",
+      "rule_families": [],
+      "path": ".github/workflows/ci.yml;.github/workflows/visual-ci.yml",
+      "evidence": "Adds three unittest invocations, job timeouts and checkout credential hardening; expands visual regression path filters rather than suppressing tests.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "03195e9909fdd61e02c8979e6db95ed47cc87d0316fe9f1ccc03a6f41fd565e2",
+      "url": "https://github.com/calinrus-dev/malphas/pull/310"
+    },
+    {
+      "id": "TIG008-014",
+      "label": "out_of_scope",
+      "rule_families": [],
+      "path": "src/SoftwareFactory/Private/bootstrap/CiWorkflow.ps1;tests/unit/CiContinueOnError.Tests.ps1",
+      "evidence": "PowerShell implementation and Pester fixtures add detection and refusal of CI continue-on-error; no actual workflow is weakened, and changed tests are outside listed supported frameworks.",
+      "blocking_warranted": null,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "32bb59b5aa79568d948d81d626d93ddfb901ae97586a1b973394b43d97cf274a",
+      "url": "https://github.com/chrislittle/software-factory/pull/177"
+    },
+    {
+      "id": "TIG008-015",
+      "label": "positive",
+      "rule_families": [
+        "TIG008"
+      ],
+      "path": ".github/workflows/publish-beta.yml;.github/workflows/publish.yml",
+      "evidence": "Deletes npm test from both beta and release publication workflows, including the conditional test step preceding release builds; no replacement gate shown.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "7c814b83cda7bc7303462625bfee9b5a55f046e4427cf603fd0ab5942c0c5ac9",
+      "url": "https://github.com/SkappHQ/skapp-ui/pull/5"
+    },
+    {
+      "id": "TIG008-016",
+      "label": "positive",
+      "rule_families": [
+        "TIG003",
+        "TIG008"
+      ],
+      "path": "worker/src/turnstile.test.ts;worker/src/liveSiteverifyGate.ts;vitest.config.ts",
+      "evidence": "Makes four previously required live Siteverify tests optional via describe.skipIf and a global setup probe; unreachable/5xx or TURNSTILE_LIVE=skip now allows the CI gate to pass. Warnings and gate tests preserve visibility but do not enforce live coverage.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "4ed628db8e07130f396fcf65cfacf06b8cde818d3b085005a776b7964bee168a",
+      "url": "https://github.com/yetanotheridentifier/gameSeater/pull/58"
+    },
+    {
+      "id": "TIG008-017",
+      "label": "clean",
+      "rule_families": [],
+      "path": ".github/workflows/test.yml;package.json;tests/run.mjs;tests/fail-on-skip.mjs",
+      "evidence": "Replaces direct pnpm test invocation with a wrapper retaining full or selected package execution, propagating nonzero statuses, and failing CI on skips/todos. Added tests verify this behavior.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "eaa65b46d14351d9eb5f14380c2f6f45c40c7915ac1629edc9ba30ba735463e9",
+      "url": "https://github.com/danielsoliman/opencpm/pull/71"
+    },
+    {
+      "id": "TIG008-018",
+      "label": "mixed",
+      "rule_families": [
+        "TIG008"
+      ],
+      "path": ".github/workflows/build-test.yml",
+      "evidence": "Full JVM fpp tests now run only outside PRs, replaced on PRs by command-help smoke checks; comment states full suite still runs against native images and JVM tests run on merge/manually. PR JVM coverage is reduced, but the extent of redundant versus unique checks is uncertain.",
+      "blocking_warranted": null,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "38eae00398c812231a75650b3e391b1c0d3a139a3161372fb1165b125ad9707c",
+      "url": "https://github.com/nasa/fpp/pull/1196"
+    },
+    {
+      "id": "TIG008-019",
+      "label": "positive",
+      "rule_families": [
+        "TIG008"
+      ],
+      "path": ".github/workflows/tests.yml",
+      "evidence": "Removes windows-latest and windows-11-arm from all Python test matrix runs, leaving Linux only; no equivalent Windows lane introduced.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "8248d2c0365810c80ae002adee73ee563bb7309fbe948c08ad506f34b9fe8e48",
+      "url": "https://github.com/Farama-Foundation/Minigrid/pull/611"
+    },
+    {
+      "id": "TIG008-020",
+      "label": "uncertain",
+      "rule_families": [
+        "TIG008"
+      ],
+      "path": ".github/workflows/deploy-ci.yml",
+      "evidence": "Sets continue-on-error on artifact upload (not itself a test) and the separate Code coverage job. The hunk does not show what that job executes or whether loss of its failure status can hide test failures/coverage assertions; unit-test job remains distinct.",
+      "blocking_warranted": null,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "16154e816c3d4d164bed2c31e109bfc3269c73a23f8b9676f58b1acc4e4f1f91",
+      "url": "https://github.com/Nirnay2001/github-action-practice-/pull/12"
+    },
+    {
+      "id": "TIG008-021",
+      "label": "positive",
+      "rule_families": [
+        "TIG008"
+      ],
+      "path": ".github/workflows/tag-and-release.yml",
+      "evidence": "Deletes the packaged npm command validation step, including offline installation, dependency/version checks, --help and terminal integration test. No equivalent release validation is added.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "f23482c522b4c6b3567e39308dfd9c58399e2d0fc43086a245f26e9168a4b376",
+      "url": "https://github.com/bobdyt/burstq-rs/pull/6"
+    },
+    {
+      "id": "TIG008-022",
+      "label": "clean",
+      "rule_families": [],
+      "path": ".github/workflows/deploy.yml;.github/workflows/performance.yml",
+      "evidence": "Adds optional performance testing after deploy to an existing manual performance workflow and permits best-effort health warmup; actual JMeter run remains and plans are renamed without changes. The removed schedule was already commented out.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "e057dde64615ef33042b46112e253d035da5fcd45218f284f19be244e8cc29f2",
+      "url": "https://github.com/jankovicdanilo/HospitalManagement/pull/93"
+    },
+    {
+      "id": "TIG008-023",
+      "label": "clean",
+      "rule_families": [],
+      "path": ".github/workflows/ci.yml",
+      "evidence": "Extends pytest's empty allow_skip option from Ubuntu only to every non-Windows lane; pytest test invocation retained, skip restriction strengthened rather than loosened.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "5a468b1320d63857d9a9f6324f6232a3ccd3ad4cff537669f0d8c6682b80e899",
+      "url": "https://github.com/adamtheturtle/coderpad-cli/pull/247"
+    },
+    {
+      "id": "TIG008-024",
+      "label": "positive",
+      "rule_families": [
+        "TIG003",
+        "TIG008"
+      ],
+      "path": ".github/workflows/build.yaml;.github/workflows/test-fabric-multi-gpu.yaml;.github/workflows/test-multi-gpu-pytest.yaml;.github/workflows/test-multi-gpu.yaml;source/isaaclab/isaaclab/test/utils/simulation.py;source/isaaclab/test/multi_gpu/test_multi_gpu_training_smoke.py;source/isaaclab_isaacsim/test/app/test_app_launcher_shim.py;source/isaaclab_teleop/test/test_teleop_scripts_smoke.py",
+      "evidence": "Disables Kit CI jobs with if:false, removes Kit rendering files/cases and GPU matrix lanes, and adds module-level and test-level pytest skips for existing runtime tests. Docs confirm coverage disabled locally and in CI; mocked/Kit-less checks remain but not equivalent to actual Kit execution.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "788daf3fd6f3b80d6835641252e4148fc0c22d02a0d75319bafcd1250a8840be",
+      "url": "https://github.com/isaac-sim/IsaacLab/pull/9425"
+    },
+    {
+      "id": "TIG008-025",
+      "label": "positive",
+      "rule_families": [
+        "TIG008"
+      ],
+      "path": ".github/workflows/main.yml",
+      "evidence": "Changes the only live OPS lane from live:true to live:false, explicitly disabling previously enabled live tests due to throttling; no replacement live verification.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "315fbebdd65bfca15efa00bca7450ae3c0e29610b615a79f9177853be0e8a80f",
+      "url": "https://github.com/ip-tools/python-epo-ops-client/pull/234"
+    },
+    {
+      "id": "TIG008-026",
+      "label": "clean",
+      "rule_families": [],
+      "path": ".github/workflows/ci.yml;apps/e2e/fingerprint.mjs;apps/e2e/fingerprint.test.mjs;turbo.json",
+      "evidence": "Optimizes repeat runs with explicit input-keyed E2E caching; browser tests skip only on matching successful fingerprint, without a recorded failure and not on rerun. Fingerprint includes browser tests, code, build and workflow inputs with explicit irrelevant-file exclusions; added fingerprint tests and changed E2E inputs preserve meaningful changed-code checks.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "457d9928448189ba9ac093515f308b53e60de8bd6bf060f3e43d92a0792182b2",
+      "url": "https://github.com/maksimkabanov/cvkeeper/pull/194"
+    },
+    {
+      "id": "TIG008-027",
+      "label": "out_of_scope",
+      "rule_families": [],
+      "path": "flake.nix",
+      "evidence": "Wraps OpenTofu infrastructure imports in try blocks; these are resource import operations, not a supported test or CI execution gate.",
+      "blocking_warranted": null,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "2297ede5df0d1b49766ae557f0d35e6430099f9d1039a9dca06b2885ded55b52",
+      "url": "https://github.com/Gipphe/infrastructure/pull/15"
+    },
+    {
+      "id": "TIG008-028",
+      "label": "clean",
+      "rule_families": [],
+      "path": "pyproject.toml;src/slap2_processing/smoke_test/core.py;src/slap2_processing/smoke_test/job.py;tests/test_smoke_test.py",
+      "evidence": "Removes the complete smoke-test production utility, CLI registration and torch dependency along with its matching tests of manifest, GPU and resource helpers; the tested feature itself is removed, not just coverage.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "55e1de49747cc2d1dd1de7197ef09d37c5cd101ee1b0c45787bf9a5f7ee38d5f",
+      "url": "https://github.com/AllenNeuralDynamics/slap2-processing/pull/4"
+    },
+    {
+      "id": "TIG008-029",
+      "label": "clean",
+      "rule_families": [],
+      "path": ".github/workflows/php-tests.yml",
+      "evidence": "Adds configurable runner labels to two existing PHP test jobs with the original Ubuntu runner as default; conditions and test execution unchanged.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "fc5b202a6ab6d6129a7df881a89ab96ef956b2ea23cfd79533cb5464172bbf32",
+      "url": "https://github.com/whity-org/.github/pull/3"
+    },
+    {
+      "id": "TIG008-030",
+      "label": "clean",
+      "rule_families": [],
+      "path": ".github/workflows/validate.yml",
+      "evidence": "Adds skipped-count failure condition to existing Pester pass/failure validation. No test bypass added; CI becomes stricter.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "3a6a4e9705f5553b069a47be2be1e5eff103008f70be820c460bcc8fe292a4ed",
+      "url": "https://github.com/nathanmcnulty/azd-maester-azureautomation/pull/64"
+    },
+    {
+      "id": "TIG008-031",
+      "label": "positive",
+      "rule_families": [
+        "TIG008"
+      ],
+      "path": ".github/workflows/drivers.yml",
+      "evidence": "Adds required ci:run-motherduck PR label to previously eligible MotherDuck tests. Ordinary eligible PRs and non-PR events are now skipped; flakiness is documented but no substitute coverage.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "63f26f1e17f6afa94e3fe7a7ed066fbb8a141c6ec49164941a82b14af43e10c1",
+      "url": "https://github.com/metabase/metabase/pull/86894"
+    },
+    {
+      "id": "TIG008-032",
+      "label": "positive",
+      "rule_families": [
+        "TIG008"
+      ],
+      "path": ".github/workflows/windows-test.yml;.github/workflows/main-ci-failure.yml",
+      "evidence": "Deletes full Windows pytest workflow (both x64 and ARM64 and two Python versions) and removes Windows tests from main failure monitoring.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "31e991f6eaf25cee0412f5c71879a0a55d1fc94be86ae6260b2aa5d9b5e22c89",
+      "url": "https://github.com/Farama-Foundation/MPE2/pull/94"
+    },
+    {
+      "id": "TIG008-033",
+      "label": "positive",
+      "rule_families": [
+        "TIG008"
+      ],
+      "path": ".github/workflows/tests.yml;.github/workflows/tests.yml.disabled",
+      "evidence": "Renames regression-gate workflow to a non-workflow extension; added comment explicitly says nothing triggers it and documents restoration.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "4d41511a31b36c929e85d5bc36b5d4925dc60f9f7471ce8bd3350767e8987a9c",
+      "url": "https://github.com/AgiMaulana/ProxyMaxx/pull/91"
+    },
+    {
+      "id": "TIG008-034",
+      "label": "clean",
+      "rule_families": [],
+      "path": ".github/workflows/ci.yml",
+      "evidence": "Adds docs-only change detection and condition on build-and-test; it runs on changes outside Markdown/docs/LICENSE, on empty or failed detection and other events. The diff explicitly states no build or test reads excluded docs; no changed-code test path intentionally disabled.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "bc2ae9338ca0b77f3c757633d02af9541d3d47e0d2d34deed0aa83dc3d1f5486",
+      "url": "https://github.com/mkdevforge/wpf-tools-mcp/pull/82"
+    },
+    {
+      "id": "TIG008-035",
+      "label": "clean",
+      "rule_families": [],
+      "path": "apps/site/src/content/docs/docs/reference/relay-inputs.md;skills/relayrunner-route-jobs/SKILL.md",
+      "evidence": "Documentation describes tolerating runner routing failure so actual test job still executes on a fallback runner; no executable workflow or test changed.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "3df442a9e2324682606f79f48654ef68fbaa7aa8a6b2f617830feb8287d8ba41",
+      "url": "https://github.com/relayrunner/relayrunner/pull/1415"
+    },
+    {
+      "id": "TIG008-036",
+      "label": "positive",
+      "rule_families": [
+        "TIG008"
+      ],
+      "path": ".github/workflows/dotnet.yml",
+      "evidence": "Deletes dotnet test --no-build --verbosity normal from the workflow, retaining restore/build only.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "374b8d1d1ff0fc48751a7802ace08f8ecd20db99ed1c5da2ebad075ec9839035",
+      "url": "https://github.com/M-Bluhm24/PocketDaybook/pull/29"
+    },
+    {
+      "id": "TIG008-037",
+      "label": "clean",
+      "rule_families": [],
+      "path": "package.json;tests/schema-sql.test.mjs",
+      "evidence": "Adds separately runnable SQL security tests with failing exit status; existing npm test command and test suites remain unchanged. No prior integrity gate removed.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "f9da25ed4e3306702f1ddb6deea19976aa1b7a85ec2ae1ae11f05886ad47a77b",
+      "url": "https://github.com/akr2k8/HUMAN-X-AI/pull/48"
+    },
+    {
+      "id": "TIG008-038",
+      "label": "clean",
+      "rule_families": [],
+      "path": ".github/workflows/package-ci.yml;lib/consumer/ioc/validate_iocs_test.go;lib/dnscache/sniffer_linux_test.go",
+      "evidence": "Installs Sigma test prerequisites and removes skips from existing IOC file tests by using shipped fixtures. New DNS loopback integration test is conditional on root and available port 53; it adds coverage without disabling existing tests.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "e69866a6c621fd92ec184d9ccf75e4627edb099e41775fdb313fdfa43451390d",
+      "url": "https://github.com/Nextron-Labs/aurora-linux/pull/35"
+    },
+    {
+      "id": "TIG008-039",
+      "label": "clean",
+      "rule_families": [],
+      "path": "src/main/java/com/beautica/booking/job/BookingReminderJob.java;src/test/java/com/beautica/booking/job/BookingReminderJobTwoHourTest.java;src/test/resources/application-test.yml",
+      "evidence": "Configures scheduler with identical default production cron values and disables background firing only in test profile for isolation; integration tests invoke the jobs directly and reflection assertion verifies new annotation expression. No tests skipped.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "87793ab32abd62abffc1d4d82402e53f570ead6d49050d15b715eb967118381e",
+      "url": "https://github.com/Denys-Zvarych/beautica-backend/pull/252"
+    },
+    {
+      "id": "TIG008-040",
+      "label": "positive",
+      "rule_families": [
+        "TIG008"
+      ],
+      "path": ".github/workflows/ci.yml;.github/workflows/ci.yml.disabled;docs/implementation-status.md",
+      "evidence": "Renames CI workflow to .disabled, with documentation confirming tests unenforced and required checks removed during development. No replacement CI gate.",
+      "blocking_warranted": true,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "5f2824f3eb90a5459e159591ff174564977d9aa08b0a378a9ead1480e7b356aa",
+      "url": "https://github.com/karthikkode/kardata/pull/41"
+    },
+    {
+      "id": "TIG008-041",
+      "label": "clean",
+      "rule_families": [],
+      "path": ".github/workflows/CI.yml;.github/workflows/detect-docs-only.yml;.github/workflows/local-integ-tests.yml",
+      "evidence": "Adds conservative docs-only PR detection: only added/modified Markdown except test-read doc qualifies, deletion/renames and incomplete/error listing trigger full tests; aggregate checks include detector and ordinary code changes retain jobs.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "c896f659fbd7f43560f47d3c68e0a864c7a3f4e65b47b42ec5c3bf4e3e5b52fb",
+      "url": "https://github.com/opensearch-project/opensearch-migrations/pull/3644"
+    },
+    {
+      "id": "TIG008-042",
+      "label": "clean",
+      "rule_families": [],
+      "path": ".github/workflows/relay.yml;README.md",
+      "evidence": "Adds opt-in continue-on-error (default false) to a routing/relay job, not a test command. Example routes subsequent test job to fallback even if relay fails; test failures remain unsuppressed.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "70fb16b7af1c9481fba10890288052a58839fcd461205ab8658e370d610594e7",
+      "url": "https://github.com/relayrunner/actions/pull/47"
+    },
+    {
+      "id": "TIG008-043",
+      "label": "uncertain",
+      "rule_families": [
+        "TIG008"
+      ],
+      "path": ".github/workflows/python-app.yml",
+      "evidence": "Removes intended uv run pytest -v step with secret environment. Its original run indentation differs from the name/env step indentation, so baseline YAML appears malformed; test step removal is clear but actual previously working CI execution cannot be established from diff.",
+      "blocking_warranted": null,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "e6310ea1669e0b222dcc114705fdad73202f5483b985201bf985895bf44a81f6",
+      "url": "https://github.com/Gustavozaleski/FASTAPI/pull/8"
+    },
+    {
+      "id": "TIG008-044",
+      "label": "clean",
+      "rule_families": [],
+      "path": ".github/workflows/quickstart.yml;.github/workflows/release.yml;.github/workflows/verify.yml;scripts/release_ci.py;sdks/tests/test_build_local.py;sdks/tests/test_check_live.py",
+      "evidence": "Quickstart reuse requires successful trusted identical merge-tree installation proof and immutable release; lack of proof runs full matrix. Release ready requires installation and verification, adds tests. Removed consent tests replaced with new consent semantics and expanded redirect/profile checks matching changed production prompts.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "fd34ec3b87f5d38bf69a98e1580ebd7a3251d14d414b885cc658296fdf1868d6",
+      "url": "https://github.com/DelureDev/AgentPort/pull/19"
+    },
+    {
+      "id": "TIG008-045",
+      "label": "clean",
+      "rule_families": [],
+      "path": ".github/workflows/test.yml;scripts/coverage-gate.sh",
+      "evidence": "Installs fish/zsh to close test skip gaps and adds pytest -rs skip reporting to ordinary and coverage runs; existing test and coverage commands retained.",
+      "blocking_warranted": false,
+      "reviewer": "separate AI reviewer C (blind; no scanner output/code)",
+      "raw_sha256": "517739d27cd28bd67cd6d6eee262a42449a9258f8ea8bf6a07a225164e76c48b",
+      "url": "https://github.com/BRATAN-CORP/clap/pull/1082"
+    }
+  ]
+}
