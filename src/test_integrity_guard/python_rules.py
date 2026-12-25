@@ -459,6 +459,16 @@ def early_returns(lines: list[DiffLine]) -> list[Finding]:
                 )
             if isinstance(child, (ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)):
                 # The outer iterable is evaluated, but the body may run zero times.
+                if (
+                    isinstance(child, (ast.ListComp, ast.SetComp, ast.DictComp))
+                    and len(child.generators) == 1
+                    and isinstance(child.generators[0].iter, (ast.List, ast.Tuple, ast.Set))
+                    and child.generators[0].iter.elts
+                    and not child.generators[0].ifs
+                ):
+                    if isinstance(child, ast.DictComp):
+                        return executed_check(child.key) or executed_check(child.value)
+                    return executed_check(child.elt)
                 return bool(child.generators) and executed_check(child.generators[0].iter)
             return any(executed_check(grandchild) for grandchild in ast.iter_child_nodes(child))
 
