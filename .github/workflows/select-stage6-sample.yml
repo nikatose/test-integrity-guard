@@ -1,4 +1,5 @@
 name: Commit frozen independent Stage 6 PR sample
+# Imports the previously successful, pre-scan selection artifact; it does not rescan PRs.
 
 on:
   pull_request:
