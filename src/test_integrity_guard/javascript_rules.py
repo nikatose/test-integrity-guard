@@ -20,6 +20,7 @@ def moved_javascript_test_lines(
     added: list[DiffLine],
     context: list[DiffLine],
     mask_line: Callable[[DiffLine, str], str],
+    *, exact_body: bool = False,
 ) -> set[DiffLine]:
     """Preserve renamed or moved JS/TS tests when their callback body survives.
 
@@ -51,12 +52,14 @@ def moved_javascript_test_lines(
                     continue
 
                 header_parts: list[str] = []
+                exact_header_parts: list[str] = []
                 callback_seen = False
                 open_index: int | None = None
                 open_column: int | None = None
                 for following in range(index, min(len(group), index + 40)):
                     code = mask_line(group[following], side)
                     header_parts.append(re.sub(r"\s+", " ", code.strip()))
+                    exact_header_parts.append(group[following].content)
 
                     marker = code.rfind("=>")
                     if marker >= 0:
@@ -110,7 +113,9 @@ def moved_javascript_test_lines(
 
                     normalized = re.sub(r"\s+", " ", raw_segment.strip())
                     if normalized and normalized not in {";", "});", "};"}:
-                        body_values.append((normalized, bool(code_segment.strip())))
+                        body_values.append((
+                            raw_segment if exact_body else normalized, bool(code_segment.strip()),
+                        ))
                         body_lines.append(item)
 
                     if depth == 0:
@@ -120,7 +125,16 @@ def moved_javascript_test_lines(
                 if not complete or not body_values:
                     continue
 
-                header = " ".join(part for part in header_parts if part)
+                if exact_body:
+                    header = "\n".join(exact_header_parts)
+                    # Ignore only a simple static title, not parameter data or
+                    # other literals in the callback signature.
+                    title = re.compile(
+                        r"""^(\s*(?:it|specify|test|describe|context|suite)\s*\()\s*(?:"[^"\n]*"|'[^'\n]*')"""
+                    )
+                    header = title.sub(lambda m: m.group(1) + "<title>", header, count=1)
+                else:
+                    header = " ".join(part for part in header_parts if part)
                 found.append((header, definition, tuple(body_values), tuple(body_lines)))
 
         return found
@@ -135,9 +149,14 @@ def moved_javascript_test_lines(
         for index, (new_header, _, new_body, _) in enumerate(new_blocks):
             if index in used_new or new_header != old_header:
                 continue
-            score = SequenceMatcher(None, old_body, new_body, autojunk=False).ratio()
-            if score >= 0.65:
-                candidates.append((score, index, new_body))
+            matcher = SequenceMatcher(None, old_body, new_body, autojunk=False)
+            score = matcher.ratio()
+            if exact_body:
+                if sum(size for _, _, size in matcher.get_matching_blocks()) != len(old_body):
+                    continue
+            elif score < 0.65:
+                continue
+            candidates.append((score, index, new_body))
 
         if not candidates:
             continue
