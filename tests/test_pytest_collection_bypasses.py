@@ -40,6 +40,21 @@ class PytestCollectionBypassTests(unittest.TestCase):
     def test_allows_explicit_test_function_collection_opt_in(self):
         self.assertEqual(self.analyze(["test_a.__test__ = True"]), [])
 
+    def test_reports_later_duplicate_top_level_test_definition(self):
+        diff = (
+            "diff --git a/tests/test_a.py b/tests/test_a.py\\n"
+            "--- a/tests/test_a.py\\n"
+            "+++ b/tests/test_a.py\\n"
+            "@@ -1,3 +1,5 @@\\n"
+            " def test_a():\\n"
+            "     x = f()\\n"
+            "     assert x == 5\\n"
+            "+def test_a():\\n"
+            "+    pass\\n"
+        )
+        findings = analyze_diff(parse_unified_diff(diff))
+        self.assertIn("TIG003", [item.rule_id for item in findings])
+
     def test_reports_same_scope_duplicate_definition_that_discards_assertion(self):
         diff = (
             "diff --git a/tests/test_a.py b/tests/test_a.py\n"
