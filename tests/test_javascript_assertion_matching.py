@@ -2,7 +2,7 @@ import unittest
 
 from test_integrity_guard.analyzers import analyze_diff
 from test_integrity_guard.diff_parser import parse_unified_diff
-from test_integrity_guard.javascript_rules import preserved_await_javascript_assertions
+from test_integrity_guard.javascript_rules import _EXPECT_START, preserved_await_javascript_assertions
 
 
 class AwaitExpectAssertionMatchingTests(unittest.TestCase):
@@ -88,8 +88,14 @@ class AwaitExpectAssertionMatchingTests(unittest.TestCase):
         lines = parse_unified_diff(diff)
         deleted = [item for item in lines if item.kind == "delete"]
         added = [item for item in lines if item.kind == "add"]
+        self.assertEqual(len(deleted), 1)
+        self.assertEqual(len(added), 3)
+        self.assertEqual(deleted[0].path, added[0].path)
+        self.assertEqual(deleted[0].hunk_id, added[0].hunk_id)
+        self.assertIsNotNone(_EXPECT_START.match(deleted[0].content))
+        self.assertIsNotNone(_EXPECT_START.match(added[0].content))
         kept = preserved_await_javascript_assertions(deleted, added, [], lambda item: item.content)
-        self.assertEqual(kept, {deleted[0]})
+        self.assertEqual(kept, {deleted[0]}, msg=f"deleted={deleted!r}; added={added!r}; kept={kept!r}")
 
 
 if __name__ == "__main__":
