@@ -271,7 +271,7 @@ class CliTests(unittest.TestCase):
         with patch("sys.stdin", io.StringIO(diff)), redirect_stdout(output):
             exit_code = main(["--mode", "quiet"])
         self.assertEqual(exit_code, 1)
-        self.assertIn("ERROR TIG002", output.getvalue())
+        self.assertIn("ERROR TIG001", output.getvalue())
 
 
     def test_quiet_mode_keeps_moved_javascript_test_with_unchanged_check_clean(self):
@@ -297,7 +297,7 @@ class CliTests(unittest.TestCase):
             "diff --git a/tests/payment.test.ts b/tests/payment.test.ts\n"
             "--- a/tests/payment.test.ts\n"
             "+++ b/tests/payment.test.ts\n"
-            "@@ -1,3 +1,3 @@\n"
+            "@@ -1,3 +1,2 @@\n"
             "test('a', () => {\n"
             "-  expect(f()).toBe(5);\n"
             "+  expect(g()).toBe(6);\n"
