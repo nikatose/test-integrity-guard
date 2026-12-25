@@ -151,6 +151,30 @@ class NewRuleTests(unittest.TestCase):
             ["TIG009"],
         )
 
+    def test_short_circuited_assertion_does_not_protect_early_return(self):
+        self.assertEqual(
+            rules(" def test_payment():",
+                  "+    checked = ready and assert_payment_is_valid()",
+                  "+    return"),
+            ["TIG009"],
+        )
+
+    def test_unselected_conditional_assertion_does_not_protect_early_return(self):
+        self.assertEqual(
+            rules(" def test_payment():",
+                  "+    checked = assert_payment_is_valid() if ready else False",
+                  "+    return"),
+            ["TIG009"],
+        )
+
+    def test_guaranteed_first_boolean_operand_check_protects_early_return(self):
+        self.assertEqual(
+            rules(" def test_payment():",
+                  "+    checked = assert_payment_is_valid() and ready",
+                  "+    return"),
+            [],
+        )
+
     def test_early_return(self):
         self.assertEqual(rules(" def test_a():", "+    return", "     assert f()"), ["TIG009"])
         self.assertEqual(rules(" def helper():", "+    return"), [])
