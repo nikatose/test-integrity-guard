@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ast
 import re
+import textwrap
 from collections.abc import Iterable
 from dataclasses import replace
 from pathlib import PurePosixPath
@@ -855,7 +856,8 @@ def _preserved_reformatted_assertions(
     def groups(items: list[DiffLine], kind: str) -> list[list[DiffLine]]:
         grouped: dict[tuple[str, int | None], list[DiffLine]] = {}
         for item in items:
-            if item.kind == kind and item.old_line is not None if kind == "delete" else item.kind == kind and item.new_line is not None:
+            number = item.old_line if kind == "delete" else item.new_line
+            if item.kind == kind and number is not None:
                 grouped.setdefault((item.path, item.hunk_id), []).append(item)
         result: list[list[DiffLine]] = []
         for values in grouped.values():
@@ -878,7 +880,7 @@ def _preserved_reformatted_assertions(
         source = "\n".join(item.content for item in block)
         if path.endswith(".py"):
             try:
-                tree = ast.parse(source)
+                tree = ast.parse(textwrap.dedent(source))
             except SyntaxError:
                 return None
             checks = [
