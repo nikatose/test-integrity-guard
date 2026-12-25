@@ -289,12 +289,10 @@ def preserved_await_javascript_assertions(
                                 suffix_depth -= 1
 
                     if expect_closed and matcher_call_seen and suffix_depth == 0:
-                        suffix_signature = _compact_javascript_suffix("\\n".join(suffix_parts))
-                        expression_signature = _compact_javascript_suffix("\\n".join(expression_parts))
+                        suffix_signature = _compact_javascript_suffix("\n".join(suffix_parts))
+                        expression_signature = _compact_javascript_suffix("\n".join(expression_parts))
                         break
 
-                if "payment.test.ts" in start.path:
-                    print("DEBUG_AWAIT_EXPECT", old, suffix_signature, expression_signature, suffix_depth, matcher_call_seen)
                 if suffix_signature is not None and expression_signature is not None:
                     found.append((suffix_signature, expression_signature, tuple(block_lines)))
 
