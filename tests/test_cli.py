@@ -187,7 +187,7 @@ class CliTests(unittest.TestCase):
         diff = (
             "diff --git a/tests/test_a.py b/tests/test_a.py\n"
             "--- a/tests/test_a.py\n+++ b/tests/test_a.py\n"
-            "@@ -1,6 +1,6 @@\n"
+            "@@ -1,4 +1,4 @@\n"
             " def test_a():\n"
             "-    assert f() == 5\n"
             "+    pass\n"
