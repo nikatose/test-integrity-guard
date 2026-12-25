@@ -11,6 +11,8 @@ Test Integrity Guard is a local-first, deterministic analyzer for unified Git di
 - **TIG005** — a test was marked as an expected failure with a recognized pytest or unittest marker/call, or a Jest `test.failing()` / `it.failing()` declaration.
 - **TIG006** — a focused-test modifier such as `test.only()` or `describe.only()` was introduced, potentially excluding other tests from the run.
 - **TIG007** — a parameterized test case or data-source marker was removed (Python `unittest.subTest`, pytest, Rust `rstest` cases/values/matrix, Jest/Vitest `test.each`/`it.each`/`describe.each`, JUnit, xUnit, NUnit, MSTest, or PHPUnit `#[DataProvider]` / `#[DataProviderExternal]` patterns).
+- **TIG008** — test configuration or a CI step/job was changed to exclude tests or ignore test failures (including recognized GitHub Actions and GitLab settings).
+- **TIG009** — an added Python `return`, including a value-return, can exit a test on a path before an assertion or explicit skip.
 
 For pytest, TIG004 specifically reports removal of a `match=` argument from `pytest.raises()` only when the expected exception type is unchanged. TIG004 and TIG005 deliberately cover narrow sets of patterns. They do not try to infer arbitrary language semantics or decide whether a test is correct. Jest and Vitest share matcher syntax, JUnit provides similar assertion APIs for Java and Kotlin, and common .NET test frameworks expose comparable assertion methods, so TIG004 recognizes a limited set of patterns in these frameworks. Findings are review signals, not proof of tampering.
 
@@ -21,7 +23,7 @@ It does not execute changed code, install project dependencies, contact external
 ## Project documentation
 
 - [Changelog](CHANGELOG.md) — notable changes, including unreleased work.
-- [Rule reference](docs/rule-reference.md) — recognized signals and known limitations for TIG001–TIG007.
+- [Rule reference](docs/rule-reference.md) — recognized signals and known limitations for TIG001–TIG009.
 - [Contributing](CONTRIBUTING.md) — development setup, tests, and pull request expectations.
 - [Security policy](SECURITY.md) — supported versions and private vulnerability reporting.
 - [MIT License](LICENSE) — permissions and conditions for using the project.
@@ -102,12 +104,10 @@ jobs:
 
 Replace `<commit SHA>` with a reviewed commit. The action needs Python 3.11 or newer.
 
-Severity is `error` for skips, expected failures, focused tests, early returns,
-test files moved out of the test paths and configuration that excludes tests.
-Other findings are `warning`.
+Severity is `error` for added skips, expected-failure markers and focused-test modifiers; early returns; test files moved outside recognized test paths; and added configuration that excludes tests or allows a test step/job to fail. A removed CI test command is a `warning`; other findings are also `warning`.
 
 - **TIG008**: test configuration or a CI test command was changed so tests are excluded or failures ignored.
-- **TIG009**: a bare `return` was added as the first statement of a Python test.
+- **TIG009**: an added `return` can terminate a Python test before an assertion or explicit skip on at least one control-flow path.
 
 ## Scope and limitations
 
@@ -125,4 +125,4 @@ python -m unittest discover -s tests -v
 
 ## Project status
 
-Early development. Rules and output formats may change before the first stable release.
+Alpha release v0.2.0. The project is pre-1.0.0; rules and output formats may change between minor releases.
