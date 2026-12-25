@@ -380,7 +380,9 @@ def early_returns(lines: list[DiffLine]) -> list[Finding]:
                                 item.content.strip(),
                             )
                         )
-                elif isinstance(statement, ast.Assert) or contains_check(statement):
+                elif isinstance(statement, ast.Assert):
+                    next_states.add(True)
+                elif isinstance(statement, (ast.Expr, ast.Assign, ast.AnnAssign, ast.AugAssign, ast.Raise)) and contains_check(statement):
                     next_states.add(True)
                 elif isinstance(statement, ast.If):
                     next_states.update(flow(statement.body, {checked}, line_map))
