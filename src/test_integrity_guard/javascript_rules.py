@@ -42,7 +42,7 @@ def moved_javascript_test_lines(
         found: list[tuple[str, DiffLine, tuple[str, ...], tuple[DiffLine, ...]]] = []
         line_number = (lambda item: item.old_line) if old else (lambda item: item.new_line)
 
-        for (path, _), unsorted_group in grouped.items():
+        for _, unsorted_group in grouped.items():
             group = sorted(unsorted_group, key=lambda item: line_number(item) or 0)
             for index, definition in enumerate(group):
                 if _TEST_CALL.match(mask_line(definition)) is None:
@@ -51,18 +51,34 @@ def moved_javascript_test_lines(
                 header_parts: list[str] = []
                 callback_seen = False
                 open_index: int | None = None
+                open_column: int | None = None
                 for following in range(index, min(len(group), index + 40)):
                     code = mask_line(group[following])
                     header_parts.append(re.sub(r"\s+", " ", code.strip()))
-                    if "=>" in code or re.search(r"\bfunction\b", code):
+
+                    marker = code.find("=>")
+                    if marker >= 0:
                         callback_seen = True
-                    if callback_seen and "{" in code:
-                        open_index = following
-                        break
+                        marker += 2
+                    else:
+                        function_match = re.search(r"\bfunction\b", code)
+                        if function_match:
+                            callback_seen = True
+                            marker = function_match.end()
+                        else:
+                            marker = 0
+
+                    if callback_seen:
+                        brace = code.find("{", marker)
+                        if brace >= 0:
+                            open_index = following
+                            open_column = brace
+                            break
+
                     if following > index and _TEST_CALL.match(code):
                         break
 
-                if open_index is None:
+                if open_index is None or open_column is None:
                     continue
 
                 depth = 0
@@ -73,14 +89,23 @@ def moved_javascript_test_lines(
                 for position in range(open_index, len(group)):
                     item = group[position]
                     code = mask_line(item)
-                    opens = code.count("{")
-                    closes = code.count("}")
+                    if position == open_index:
+                        code_segment = code[open_column + 1 :]
+                        raw_segment = item.content[open_column + 1 :]
+                        depth = 1
+                    else:
+                        code_segment = code
+                        raw_segment = item.content
+
+                    opens = code_segment.count("{")
+                    closes = code_segment.count("}")
                     depth += opens - closes
 
-                    start = code.find("{") + 1 if position == open_index else 0
-                    end = code.rfind("}") if depth == 0 and closes else len(item.content)
-                    segment = item.content[start:end].strip()
-                    normalized = re.sub(r"\s+", " ", segment)
+                    if depth == 0 and closes:
+                        close_column = code_segment.rfind("}")
+                        raw_segment = raw_segment[:close_column]
+
+                    normalized = re.sub(r"\s+", " ", raw_segment.strip())
                     if normalized and normalized not in {";", "});", "};"}:
                         body_values.append(normalized)
                         body_lines.append(item)
