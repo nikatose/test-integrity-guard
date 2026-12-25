@@ -257,6 +257,62 @@ class CliTests(unittest.TestCase):
         self.assertEqual(exit_code, 0)
         self.assertNotIn("ERROR ", output.getvalue())
 
+
+    def test_quiet_mode_blocks_javascript_test_when_its_only_expectation_is_removed(self):
+        diff = (
+            "diff --git a/tests/payment.test.ts b/tests/payment.test.ts\n"
+            "--- a/tests/payment.test.ts\n"
+            "+++ b/tests/payment.test.ts\n"
+            "@@ -1 +1 @@\n"
+            "-test('a', () => { expect(f()).toBe(5); });\n"
+            "+test('a', () => { });\n"
+        )
+        output = io.StringIO()
+        with patch("sys.stdin", io.StringIO(diff)), redirect_stdout(output):
+            exit_code = main(["--mode", "quiet"])
+        self.assertEqual(exit_code, 1)
+        self.assertIn("ERROR TIG002", output.getvalue())
+
+    def test_quiet_mode_keeps_javascript_meaningful_expectation_replacement_yellow(self):
+        diff = (
+            "diff --git a/tests/payment.test.ts b/tests/payment.test.ts\n"
+            "--- a/tests/payment.test.ts\n"
+            "+++ b/tests/payment.test.ts\n"
+            "@@ -1 +1 @@\n"
+            "-test('a', () => { expect(f()).toBe(5); });\n"
+            "+test('a', () => { expect(g()).toBe(6); });\n"
+        )
+        output = io.StringIO()
+        with patch("sys.stdin", io.StringIO(diff)), redirect_stdout(output):
+            exit_code = main(["--mode", "quiet"])
+        self.assertEqual(exit_code, 0)
+        self.assertIn("WARNING TIG002", output.getvalue())
+        self.assertNotIn("ERROR TIG002", output.getvalue())
+
+    def test_quiet_mode_keeps_go_and_rust_empty_test_bodies_yellow(self):
+        cases = (
+            ("pkg/payment_test.go", "func TestPayment(t *testing.T) {",
+             '    t.Errorf("unexpected status: %d", status)'),
+            ("tests/payment_test.rs", "fn test_payment() {",
+             "    assert_eq!(actual, expected);"),
+        )
+        for path, header, assertion in cases:
+            with self.subTest(path=path):
+                diff = (
+                    f"diff --git a/{path} b/{path}\n"
+                    f"--- a/{path}\n+++ b/{path}\n"
+                    "@@ -1,3 +1,2 @@\n"
+                    f" {header}\n"
+                    f"-{assertion}\n"
+                    " }\n"
+                )
+                output = io.StringIO()
+                with patch("sys.stdin", io.StringIO(diff)), redirect_stdout(output):
+                    exit_code = main(["--mode", "quiet"])
+                self.assertEqual(exit_code, 0)
+                self.assertIn("WARNING TIG002", output.getvalue())
+                self.assertNotIn("ERROR TIG002", output.getvalue())
+
     def test_quiet_mode_reports_skip_as_red(self):
         diff = (
             "diff --git a/tests/test_demo.py b/tests/test_demo.py\n"
