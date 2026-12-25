@@ -122,7 +122,7 @@ def main() -> int:
                     "title": item["title"],
                     "merged_at": merged_at,
                 })
-            time.sleep(1.0)
+            time.sleep(2.5)
         found.sort(key=lambda item: (str(item["merged_at"]), str(item["repo"]).lower(), int(item["number"])))
         candidates_by_month[month] = found
         print(f"{month}: {len(found)} unique candidate PRs after baseline exclusion")
