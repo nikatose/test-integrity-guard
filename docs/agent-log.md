@@ -182,3 +182,12 @@
 - All 583 tests pass (+52); unchanged main/external regression corpora 113/113 and 13/13 exact. Changed source and five new test files matched final PR Git blob hashes. No prior test/expectation, holdout manifest/label/result, tag, or pinned action SHA changed.
 - [Selected diagnostic replay](../evaluation/precision-followup-diagnostics-20261226.json): ten previously clear PRs now red in both modes, one former Quiet warning now red with TIG003, one prior false block now clear in both modes. Deliberately selected repaired cases, not new precision/recall; not used as release evidence.
 - Scope limits: test/CI filename and reusable workflow calls are heuristic, not proof of unseen commands. Complex matrix changes, computed gates, custom skip lists and ambiguous clean controls not resolved by this pass. Fresh untouched holdout and human adjudication are still required; retain v0.3.0 alpha.
+
+## v0.4.0 roadmap — stage 0: v0.3.1 release
+
+- Start `a220b216`, main Tests 51860988634 / Package 51860988640 green. Local 583 tests plus 113/113 and 13/13 frozen regression cases passed.
+- Release PR #341 merged `1c8f7431a0f8ede27e411f21c24ffb5ca5dcba2b`; package, CLI, README, changelog agree at v0.3.1 alpha. PR CI 51862994901/51862994900/51862994879; main CI 51863089616/51863089628 succeeded.
+- Tag v0.3.1 created after main green by run 51863157022; independently verified exact SHA via Git remote. Temporary #342 closed unmerged; branch preserved.
+- Separate pin PR #343 merged `e015f9d67a1898b82e0898ae5a9cc26048d06d6a`; PR CI 51863221066/51863221114/51863221009 green; main CI 51863280754/51863280753 green.
+- Prior holdout results describe earlier scanner; unchanged frozen data, labels, tests and CI. No PyPI/Marketplace publication or branch/tag deletion.
+- Next: stage 1, categorize all 18 missed and 8 false-blocked targeted development cases before fixes.
