@@ -199,3 +199,11 @@
 - 597 tests, 113/113 and 13/13 unchanged regression benchmarks; exact 178-diff development replay (not fresh holdout): Quiet clear positives 44/58 red, 9 yellow, 5 missed; false reds 7/76, no new clean blockers. Strict 53/58 red, 5 missed; 24/76 false reds. [Results](../evaluation/stage1-targeted-development-replay.json).
 - Remaining custom skip maps/plugins, nested patch files, custom matrix/constant semantics, xfail redistribution, feature retirement and environmental skip controls documented as limitations. Whole-file AST cannot safely resolve several such groups with diff-only input; existing complete-new-file AST and conservative tests preserved. No old expectation changed.
 - Next: stage 2, tested bilingual explanations for each rule, compatible JSON and no inferred intent.
+
+## v0.4.0 roadmap — stage 2: explanations
+
+- #348 merged `010a2e7d5180fbfc6d405f595674bdec26e80abe`: `--explain --lang ru|en` provides observed change, risk and suggested agent request for each of nine rule families. Static guidance never infers author intent or copies patch text into instructions.
+- Default formats and CLI exit thresholds unchanged. Opt-in JSON adds a parallel `explanations` array by finding index, leaving existing findings/summary intact; GitHub explanation annotations escape untrusted content.
+- 603 unit tests, including six new methods with real benchmark CLI inputs for all rules in both languages/modes, unchanged 113/113 and 13/13 benchmarks. No earlier test, label or expected result changed.
+- PR CI 51864519897/51864519967/51864519867 and main CI 51864636867/51864636886 green.
+- No empirical new accuracy claim; next stage is one bounded Claude Code hook using current official hook contract.
