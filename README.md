@@ -95,6 +95,10 @@ The command exits with:
 - `1` when at least one finding meets the selected threshold;
 - `2` when the input cannot be read.
 
+## Integration installer and PR summaries
+
+`tig-install` previews exact integration files; `--apply` creates only new files and refuses any existing target. The [installation guide](docs/install-integrations.md) describes the pinned CI summary (red first, yellow counts, a single bot comment, fork log-only) and local hook setup.
+
 ## Claude Code (local optional hook)
 
 The [Claude Code Stop hook](docs/claude-code-hook.md) gives one bounded correction attempt for a quiet red finding, then hands unresolved issues to the person. CI remains the independent second lock; this does not replace review.
