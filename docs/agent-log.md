@@ -191,3 +191,11 @@
 - Separate pin PR #343 merged `e015f9d67a1898b82e0898ae5a9cc26048d06d6a`; PR CI 51863221066/51863221114/51863221009 green; main CI 51863280754/51863280753 green.
 - Prior holdout results describe earlier scanner; unchanged frozen data, labels, tests and CI. No PyPI/Marketplace publication or branch/tag deletion.
 - Next: stage 1, categorize all 18 missed and 8 false-blocked targeted development cases before fixes.
+
+## v0.4.0 roadmap — stage 1: reliability
+
+- Audited all 18 original quiet misses and 8 false blocks with exact archived diff hashes. Prior v0.3.1 fixed ten misses and one false block; inventory and [AST proposal](stage1-reliability-ast-proposal.md) in #345, merged `443f314e`, PR CI 51863702181/51863702104/51863702140, main 51863885644/51863885496 green.
+- #346 generalized TIG008 to visible test-dependency loss, whole OS platform-family loss and additional required PR-label gate; 14 added positive/clean-control tests. No PR/repo/label-specific rule. Merged `65600986d1358ee28cfe7d9326c7414b55db8714`; PR CI 51864039720/51864039721/51864039722/51864039715, main 51864144933/51864144976 green.
+- 597 tests, 113/113 and 13/13 unchanged regression benchmarks; exact 178-diff development replay (not fresh holdout): Quiet clear positives 44/58 red, 9 yellow, 5 missed; false reds 7/76, no new clean blockers. Strict 53/58 red, 5 missed; 24/76 false reds. [Results](../evaluation/stage1-targeted-development-replay.json).
+- Remaining custom skip maps/plugins, nested patch files, custom matrix/constant semantics, xfail redistribution, feature retirement and environmental skip controls documented as limitations. Whole-file AST cannot safely resolve several such groups with diff-only input; existing complete-new-file AST and conservative tests preserved. No old expectation changed.
+- Next: stage 2, tested bilingual explanations for each rule, compatible JSON and no inferred intent.
