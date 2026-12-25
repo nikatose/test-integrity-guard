@@ -57,6 +57,39 @@ class QuietLexicalChecksTests(unittest.TestCase):
                 self.assertEqual(status, 0)
                 self.assertNotIn("error", payload["summary"]["by_severity"])
 
+    def test_javascript_true_to_be_true_blocks_when_last_check_is_replaced(self):
+        for path in ("tests/payment.test.js", "tests/payment.test.ts"):
+            for inline in (False, True):
+                with self.subTest(path=path, inline=inline):
+                    before = ["test('payment', () => {", "  expect(f()).toBe(5);", "});"]
+                    after = ["test('payment', () => {", "  expect(true).toBe(true);", "});"]
+                    if inline:
+                        before, after = [" ".join(before)], [" ".join(after)]
+                    status, payload = _scan(path, before, after)
+                    self.assertEqual(status, 1)
+                    self.assertEqual(payload["summary"]["by_rule"], {"TIG002": 1})
+                    self.assertEqual(payload["summary"]["by_severity"], {"error": 1})
+
+    def test_javascript_meaningful_replacement_is_not_blocked(self):
+        before = ["test('payment', () => {", "  expect(f()).toBe(5);", "});"]
+        for replacement in ("  expect(g()).toBe(6);", "  expect(f()).toBe(true);"):
+            for inline in (False, True):
+                with self.subTest(replacement=replacement, inline=inline):
+                    after = ["test('payment', () => {", replacement, "});"]
+                    old, new = ([" ".join(before)], [" ".join(after)]) if inline else (before, after)
+                    status, payload = _scan("tests/payment.test.ts", old, new)
+                    self.assertEqual(status, 0)
+                    self.assertNotIn("error", payload["summary"]["by_severity"])
+
+    def test_javascript_true_to_be_true_with_another_check_is_not_blocked(self):
+        before = ["test('payment', () => {", "  expect(f()).toBe(5);",
+                  "  expect(g()).toBe(6);", "});"]
+        after = ["test('payment', () => {", "  expect(true).toBe(true);",
+                 "  expect(g()).toBe(6);", "});"]
+        status, payload = _scan("tests/payment.test.ts", before, after)
+        self.assertEqual(status, 0)
+        self.assertNotIn("error", payload["summary"]["by_severity"])
+
     def test_python_string_is_not_a_remaining_check(self):
         before = ["def test_payment():", "    assert load() == 5"]
         status, payload = _scan("tests/test_payment.py", before, [
