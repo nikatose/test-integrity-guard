@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import TextIO
 
 from . import __version__
-from .analyzers import _is_test_path, analyze_diff, find_moved_out_tests, with_severity
+from .analyzers import _ASSERTION, _DSL_TEST_DEFINITION, _TEST_DEFINITION, _is_test_path, analyze_diff, find_moved_out_tests, with_severity
 from .diff_parser import _decode_path, has_malformed_hunk, parse_unified_diff
 from .models import Finding
 
@@ -109,11 +109,159 @@ def _render_github(findings: list[Finding], stream: TextIO) -> None:
 _QUIET_BLOCKING_RULES = {"TIG003", "TIG005", "TIG006", "TIG008", "TIG009"}
 
 
+def _python_test_blocks(lines: list[tuple[int, str]]) -> list[tuple[str, int, int, list[str]]]:
+    """Extract test-function bodies visible in one unified-diff hunk."""
+    ordered = sorted(lines, key=lambda item: item[0])
+    blocks: list[tuple[str, int, int, list[str]]] = []
+    for index, (start_line, source) in enumerate(ordered):
+        match = re.match(r"^(\s*)def\s+(test_[A-Za-z0-9_]*)\s*\(", source)
+        if not match:
+            continue
+        indent = len(match.group(1).expandtabs(8))
+        body: list[str] = []
+        end_line = start_line
+        for line_number, content in ordered[index + 1:]:
+            if content.strip() and len(content) - len(content.lstrip(" \t")) <= indent:
+                break
+            body.append(content)
+            end_line = line_number
+        blocks.append((match.group(2), start_line, end_line, body))
+    return blocks
+
+
+def _is_trivially_true_assertion(expression: str) -> bool:
+    """Recognize literal assertions that cannot meaningfully test behavior."""
+    import ast
+
+    try:
+        node = ast.parse(expression.strip(), mode="eval").body
+    except SyntaxError:
+        return False
+
+    if isinstance(node, ast.Constant):
+        return bool(node.value)
+    if (
+        isinstance(node, ast.UnaryOp)
+        and isinstance(node.op, ast.Not)
+        and isinstance(node.operand, ast.Constant)
+    ):
+        return not bool(node.operand.value)
+    if isinstance(node, ast.Compare) and len(node.ops) == 1 and len(node.comparators) == 1:
+        try:
+            left = ast.literal_eval(node.left)
+            right = ast.literal_eval(node.comparators[0])
+        except (ValueError, TypeError):
+            return False
+        operation = node.ops[0]
+        if isinstance(operation, (ast.Eq, ast.Is)):
+            return left == right
+        if isinstance(operation, (ast.NotEq, ast.IsNot)):
+            return left != right
+        if isinstance(operation, ast.Gt):
+            return left > right
+        if isinstance(operation, ast.GtE):
+            return left >= right
+        if isinstance(operation, ast.Lt):
+            return left < right
+        if isinstance(operation, ast.LtE):
+            return left <= right
+    return False
+
+
+def _has_meaningful_python_check(body: list[str]) -> bool:
+    for source in body:
+        stripped = source.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        assertion = re.match(r"^assert\s+(.+?)(?:,\s*.+)?$", stripped)
+        if assertion:
+            if not _is_trivially_true_assertion(assertion.group(1)):
+                return True
+            continue
+        if _ASSERTION.search(source):
+            return True
+    return False
+
+
+def _meaningful_test_names(path: str, source: list[str]) -> set[str]:
+    """Return test names whose added bodies contain a non-trivial check."""
+    if path.lower().endswith(".py"):
+        blocks = _python_test_blocks(list(enumerate(source, start=1)))
+        return {
+            name for name, _, _, body in blocks
+            if _has_meaningful_python_check(body)
+        }
+
+    definitions = {
+        match.group(1)
+        for line in source
+        for pattern in (_TEST_DEFINITION, _DSL_TEST_DEFINITION)
+        if (match := pattern.search(line))
+    }
+    if not definitions:
+        return set()
+    has_check = any(
+        _ASSERTION.search(line)
+        and not re.search(r"\bassert\s+(?:True|1\s*==\s*1|0\s*==\s*0)\s*;?\s*$", line.strip())
+        for line in source
+    )
+    return definitions if has_check else set()
+
+
+def _python_tests_losing_all_checks(diff_text: str) -> set[tuple[str, int]]:
+    """Find removed Python assertions whose surviving test body has no real check."""
+    groups: dict[tuple[str, int | None], list] = {}
+    for item in parse_unified_diff(diff_text):
+        if item.path.lower().endswith(".py") and _is_test_path(item.path):
+            groups.setdefault((item.path, item.hunk_id), []).append(item)
+
+    lost: set[tuple[str, int]] = set()
+    for (path, _), items in groups.items():
+        old_lines = [
+            (item.old_line, item.content)
+            for item in items
+            if item.kind in {"context", "delete"} and item.old_line is not None
+        ]
+        new_lines = [
+            (item.new_line, item.content)
+            for item in items
+            if item.kind in {"context", "add"} and item.new_line is not None
+        ]
+        old_blocks = _python_test_blocks(old_lines)
+        new_blocks = {
+            name: body for name, _, _, body in _python_test_blocks(new_lines)
+        }
+        for item in items:
+            if item.kind != "delete" or item.old_line is None:
+                continue
+            stripped = item.content.strip()
+            assertion = re.match(r"^assert\s+(.+?)(?:,\s*.+)?$", stripped)
+            is_assertion = bool(assertion) or bool(_ASSERTION.search(item.content))
+            if not is_assertion:
+                continue
+            old_block = next(
+                (
+                    (name, body)
+                    for name, first, last, body in old_blocks
+                    if first <= item.old_line <= last
+                ),
+                None,
+            )
+            if old_block is None:
+                continue
+            name, _ = old_block
+            new_body = new_blocks.get(name)
+            if new_body is not None and not _has_meaningful_python_check(new_body):
+                lost.add((path, item.old_line))
+    return lost
+
+
 def _deleted_test_file_paths(diff_text: str) -> set[str]:
-    """Return whole-file test deletions that have no matching added test file."""
+    """Return whole-file test deletions that lack a meaningful test replacement."""
     deleted: list[tuple[str, set[str]]] = []
     added: list[tuple[str, set[str]]] = []
     chunks = re.split(r"(?=^diff --git )", diff_text, flags=re.MULTILINE)
+
     definition_patterns = (
         re.compile(r"\b(?:def|fn)\s+(test_[A-Za-z0-9_]+)\b"),
         re.compile(r"\b(?:it|test|describe|specify)\s*\(\s*['\"\x60]([^'\"\x60]+)"),
@@ -150,16 +298,30 @@ def _deleted_test_file_paths(diff_text: str) -> set[str]:
         old_basename = old_path.rsplit("/", 1)[-1].lower()
         has_replacement = False
         for new_path, new_names in added:
+            meaningful_names = _meaningful_test_names(
+                new_path,
+                next(
+                    (
+                        [
+                            line[1:]
+                            for line in chunk.splitlines()
+                            if line.startswith("+") and not line.startswith("+++")
+                        ]
+                        for chunk in chunks
+                        if f"+++ b/{new_path}" in chunk
+                    ),
+                    [],
+                ),
+            )
             new_basename = new_path.rsplit("/", 1)[-1].lower()
-            if old_basename == new_basename or (old_names and old_names.intersection(new_names)):
+            if meaningful_names and (
+                old_basename == new_basename or old_names.intersection(meaningful_names)
+            ):
                 has_replacement = True
                 break
-        if not has_replacement and len(deleted) == 1 and len(added) == 1:
-            has_replacement = True
         if not has_replacement:
             unmatched.add(old_path)
     return unmatched
-
 
 def _apply_mode(findings: list[Finding], diff_text: str, mode: str) -> list[Finding]:
     """Apply strict/quiet severities without changing the underlying findings."""
@@ -167,11 +329,13 @@ def _apply_mode(findings: list[Finding], diff_text: str, mode: str) -> list[Find
         return findings
 
     deleted_paths = _deleted_test_file_paths(diff_text)
+    empty_check_lines = _python_tests_losing_all_checks(diff_text)
     result: list[Finding] = []
     for finding in findings:
         blocking = (
             finding.rule_id in _QUIET_BLOCKING_RULES
             or (finding.rule_id == "TIG001" and finding.path in deleted_paths)
+            or (finding.rule_id == "TIG002" and (finding.path, finding.line) in empty_check_lines)
         )
         result.append(replace(finding, severity="error" if blocking else "warning"))
 
