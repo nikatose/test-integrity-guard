@@ -101,5 +101,23 @@ class JavaScriptTestMoveMatchingTests(unittest.TestCase):
         self.assertNotIn("TIG002", [item.rule_id for item in findings])
 
 
+    def test_ignores_arrow_functions_inside_parameterized_data_when_finding_callback(self):
+        diff = (
+            "diff --git a/old/callback.test.ts b/old/callback.test.ts\\n"
+            "--- a/old/callback.test.ts\\n+++ /dev/null\\n"
+            "@@ -1,4 +0,0 @@\\n"
+            "-test.each([() => ({ value: 1 })])('runs callback data', () => {\\n"
+            "-  expect(1).toBe(1);\\n"
+            "-});\\n"
+            "diff --git a/new/callback.test.ts b/new/callback.test.ts\\n"
+            "--- /dev/null\\n+++ b/new/callback.test.ts\\n"
+            "@@ -0,0 +1,3 @@\\n"
+            "+test.each([() => ({ value: 1 })])('runs callback data after move', () => {\\n"
+            "+  expect(1).toBe(1);\\n"
+            "+});\\n"
+        )
+        self.assertNotIn("TIG001", [item.rule_id for item in self.analyze(diff)])
+
+
 if __name__ == "__main__":
     unittest.main()
