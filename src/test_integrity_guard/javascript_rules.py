@@ -149,3 +149,159 @@ def moved_javascript_test_lines(
                 kept.add(old_lines[old_start + offset])
 
     return kept
+
+
+_EXPECT_START = re.compile(r"^\\s*await\\s+expect\\s*\\(")
+_MATCHER_CALL = re.compile(r"\\.[A-Za-z_$][A-Za-z0-9_$]*\\s*\\(")
+
+
+def _compact_javascript_suffix(source: str) -> str | None:
+    """Remove formatting and comments while preserving quoted values.
+
+    Regex literals and template strings are intentionally left unmatched until
+    they can be tokenized without ambiguity.
+    """
+    result: list[str] = []
+    quote: str | None = None
+    escaped = False
+    index = 0
+
+    while index < len(source):
+        char = source[index]
+        following = source[index : index + 2]
+
+        if quote is not None:
+            result.append(char)
+            if escaped:
+                escaped = False
+            elif char == "\\\\":
+                escaped = True
+            elif char == quote:
+                quote = None
+            index += 1
+            continue
+
+        if following == "//":
+            newline = source.find("\\n", index + 2)
+            index = len(source) if newline < 0 else newline + 1
+            continue
+        if following == "/*":
+            close = source.find("*/", index + 2)
+            if close < 0:
+                return None
+            index = close + 2
+            continue
+        if char in {"'", '"'}:
+            quote = char
+            result.append(char)
+            index += 1
+            continue
+        if char in {"`", "/"}:
+            return None
+        if not char.isspace():
+            result.append(char)
+        index += 1
+
+    if quote is not None:
+        return None
+    return "".join(result).rstrip(";") or None
+
+
+def preserved_await_javascript_assertions(
+    deleted: list[DiffLine],
+    added: list[DiffLine],
+    context: list[DiffLine],
+    mask_line: Callable[[DiffLine], str],
+) -> set[DiffLine]:
+    """Keep reformatted await-expect assertions with the same matcher result.
+
+    The expression passed to expect() may be refactored, but the matcher chain
+    and its expected value must remain identical. Changed matchers or expected
+    values are deliberately left visible to TIG002.
+    """
+
+    def assertions(
+        items: list[DiffLine], *, old: bool
+    ) -> list[tuple[str, tuple[DiffLine, ...]]]:
+        grouped: dict[tuple[str, int | None], list[DiffLine]] = {}
+        for item in items:
+            grouped.setdefault((item.path, item.hunk_id), []).append(item)
+
+        found: list[tuple[str, tuple[DiffLine, ...]]] = []
+        line_number = (lambda item: item.old_line) if old else (lambda item: item.new_line)
+        changed_kind = "delete" if old else "add"
+
+        for unsorted_group in grouped.values():
+            group = sorted(unsorted_group, key=lambda item: line_number(item) or 0)
+            for index, start in enumerate(group):
+                if start.kind != changed_kind:
+                    continue
+                first_code = mask_line(start)
+                match = _EXPECT_START.match(first_code)
+                if match is None:
+                    continue
+
+                expect_depth = 0
+                expect_closed = False
+                suffix_depth = 0
+                matcher_call_seen = False
+                suffix_parts: list[str] = []
+                block_lines: list[DiffLine] = []
+                signature: str | None = None
+
+                for position in range(index, min(len(group), index + 30)):
+                    item = group[position]
+                    code = mask_line(item)
+                    raw = item.content
+                    block_lines.append(item)
+
+                    if not expect_closed:
+                        scan_from = first_code.find("(", match.start()) if position == index else 0
+                        for column in range(scan_from, len(code)):
+                            if code[column] == "(":
+                                expect_depth += 1
+                            elif code[column] == ")":
+                                expect_depth -= 1
+                                if expect_depth == 0:
+                                    expect_closed = True
+                                    suffix_parts.append(raw[column + 1 :])
+                                    suffix_code = code[column + 1 :]
+                                    matcher_call_seen |= bool(_MATCHER_CALL.search(suffix_code))
+                                    for char in suffix_code:
+                                        if char in "([{":
+                                            suffix_depth += 1
+                                        elif char in ")]}":
+                                            suffix_depth -= 1
+                                    break
+                    else:
+                        suffix_parts.append(raw)
+                        matcher_call_seen |= bool(_MATCHER_CALL.search(code))
+                        for char in code:
+                            if char in "([{":
+                                suffix_depth += 1
+                            elif char in ")]}":
+                                suffix_depth -= 1
+
+                    if expect_closed and matcher_call_seen and suffix_depth == 0:
+                        signature = _compact_javascript_suffix("\\n".join(suffix_parts))
+                        break
+
+                if signature is not None:
+                    found.append((signature, tuple(block_lines)))
+
+        return found
+
+    old_assertions = assertions(deleted + context, old=True)
+    new_assertions = assertions(added + context, old=False)
+    used_new: set[int] = set()
+    kept: set[DiffLine] = set()
+
+    for signature, old_lines in old_assertions:
+        for index, (new_signature, _) in enumerate(new_assertions):
+            if index in used_new or signature != new_signature:
+                continue
+            used_new.add(index)
+            kept.update(item for item in old_lines if item.kind == "delete")
+            break
+
+    return kept
