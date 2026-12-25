@@ -22,6 +22,7 @@ from .python_rules import (
     relaxed_xfail,
     stricter_assertions,
 )
+from .javascript_rules import moved_javascript_test_lines
 from .models import DiffLine, Finding
 
 _TEST_DEFINITION = re.compile(
@@ -821,6 +822,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
         if _SKIP.search(signal_text(item))
     }
     moved_tests = moved_test_lines(deleted, added, context)
+    moved_tests |= moved_javascript_test_lines(deleted, added, context, signal_text)
     moved_test_hunks = {
         (item.path, item.hunk_id)
         for item in moved_tests
