@@ -6,7 +6,8 @@ from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
-from test_integrity_guard.cli import main
+from test_integrity_guard.cli import _apply_mode, main
+from test_integrity_guard.models import Finding
 
 
 class CliTests(unittest.TestCase):
@@ -115,6 +116,80 @@ class CliTests(unittest.TestCase):
         self.assertEqual(exit_code, 1)
         self.assertEqual(payload["summary"]["total"], 2)
         self.assertEqual(len(payload["findings"]), 2)
+
+    def test_quiet_mode_keeps_warning_findings_but_does_not_fail(self):
+        diff = (
+            "diff --git a/tests/test_demo.py b/tests/test_demo.py\n"
+            "--- a/tests/test_demo.py\n+++ b/tests/test_demo.py\n"
+            "@@ -1 +0,0 @@\n"
+            "-    assert result == expected\n"
+        )
+        output = io.StringIO()
+        with patch("sys.stdin", io.StringIO(diff)), redirect_stdout(output):
+            exit_code = main(["--mode", "quiet"])
+        self.assertEqual(exit_code, 0)
+        self.assertIn("WARNING TIG002", output.getvalue())
+
+    def test_quiet_mode_blocks_all_high_risk_rule_ids(self):
+        findings = [
+            Finding(rule_id, "warning", "tests/test_demo.py", 1, "signal", "evidence")
+            for rule_id in ("TIG003", "TIG005", "TIG006", "TIG008", "TIG009")
+        ]
+        result = _apply_mode(findings, "", "quiet")
+        self.assertEqual([item.severity for item in result], ["error"] * 5)
+
+    def test_quiet_mode_keeps_other_rules_yellow(self):
+        findings = [
+            Finding(rule_id, "error", "tests/test_demo.py", 1, "signal", "evidence")
+            for rule_id in ("TIG001", "TIG002", "TIG004", "TIG007")
+        ]
+        result = _apply_mode(findings, "", "quiet")
+        self.assertEqual([item.severity for item in result], ["warning"] * 4)
+
+    def test_quiet_mode_blocks_whole_test_file_deletion_without_test_definitions(self):
+        diff = (
+            "diff --git a/tests/test_obsolete.py b/tests/test_obsolete.py\n"
+            "deleted file mode 100644\n"
+            "--- a/tests/test_obsolete.py\n"
+            "+++ /dev/null\n"
+            "@@ -1 +0,0 @@\n"
+            "-# obsolete test fixture\n"
+        )
+        output = io.StringIO()
+        with patch("sys.stdin", io.StringIO(diff)), redirect_stdout(output):
+            exit_code = main(["--mode", "quiet"])
+        self.assertEqual(exit_code, 1)
+        self.assertIn("ERROR TIG001 tests/test_obsolete.py", output.getvalue())
+        self.assertIn("deleted without a replacement", output.getvalue())
+
+    def test_quiet_mode_reports_skip_as_red(self):
+        diff = (
+            "diff --git a/tests/test_demo.py b/tests/test_demo.py\n"
+            "--- a/tests/test_demo.py\n+++ b/tests/test_demo.py\n"
+            "@@ -1,0 +2 @@\n"
+            "+pytest.skip('temporarily disabled')\n"
+        )
+        output = io.StringIO()
+        with patch("sys.stdin", io.StringIO(diff)), redirect_stdout(output):
+            exit_code = main(["--mode", "quiet"])
+        self.assertEqual(exit_code, 1)
+        self.assertIn("ERROR TIG003", output.getvalue())
+
+    def test_quiet_mode_does_not_change_json_finding_detail(self):
+        diff = (
+            "diff --git a/tests/test_demo.py b/tests/test_demo.py\n"
+            "--- a/tests/test_demo.py\n+++ b/tests/test_demo.py\n"
+            "@@ -1 +0,0 @@\n"
+            "-    assert result == expected\n"
+        )
+        output = io.StringIO()
+        with patch("sys.stdin", io.StringIO(diff)), redirect_stdout(output):
+            exit_code = main(["--mode", "quiet", "--format", "json"])
+        payload = json.loads(output.getvalue())
+        self.assertEqual(exit_code, 0)
+        self.assertEqual(payload["findings"][0]["rule_id"], "TIG002")
+        self.assertEqual(payload["findings"][0]["severity"], "warning")
+        self.assertEqual(payload["summary"]["total"], 1)
 
     def test_missing_file_returns_two(self):
         errors = io.StringIO()
