@@ -16,7 +16,7 @@ The project is pre-1.0.0. Current development changes are tracked under **Unrele
 
 ### Validation
 
-- 398 unit tests across Python 3.10–3.13.
+- 400 unit tests across Python 3.10–3.13.
 - Main benchmark: 113/113 exact matches, with no false positives or false negatives.
 - External evaluation v1: 13/13 exact matches.
 - No benchmark labels or cases were changed for this release.
