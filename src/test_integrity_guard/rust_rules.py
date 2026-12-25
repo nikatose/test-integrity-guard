@@ -48,10 +48,11 @@ def preserved_rust_parameterization_lines(
 
     for item in deleted:
         signatures = _rust_parameterization_signatures(item, old=True)
-        if not signatures or not all(available[signature] > 0 for signature in signatures):
+        needed = Counter(signatures)
+        if not signatures or any(available[signature] < count for signature, count in needed.items()):
             continue
-        for signature in signatures:
-            available[signature] -= 1
+        for signature, count in needed.items():
+            available[signature] -= count
         preserved.add(item)
 
     return preserved
