@@ -6,6 +6,8 @@ The project is pre-1.0.0. Current development changes are tracked under **Unrele
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-26
+
 ### Fixed
 
 - Quiet-mode last-check detection no longer treats inert assertion-looking strings/comments as remaining executable checks, and incomparable literal comparisons no longer crash the CLI.
@@ -19,6 +21,15 @@ The project is pre-1.0.0. Current development changes are tracked under **Unrele
 - Quiet whole-file replacement requires one-to-one exact source or complete supported test-body evidence, rather than a single matching name or basename. Proven moves into existing files, complete splits and simple JS/TS title renames remain non-blocking; moves outside recognized test paths block.
 - TIG008 compares directly replaced CI commands one-to-one within the same changed hunk, not across jobs. Simple YAML command formatting and non-executing metadata/echo/install references no longer create the same false signals.
 - TIG008 binds literal CI failure flags to locally visible direct steps/jobs, recognizes GitHub job-level flags, literal shell colon no-op and indentless GitLab script lists, and avoids interpreting quoted examples as executable test commands.
+
+- TIG008 detects test-named workflows moved outside active paths, literal-false conditions on existing test scopes, direct test runners and local test-named reusable jobs. Equivalent trailing pytest reporting-option edits remain nonblocking.
+- TIG003 recognizes attached Rust conditional ignores and direct QUnit test-to-skip changes; exact JS/TS test/spec basenames are recognized.
+- Quiet treats trivially true JS/TS expectations as inadequate replacements for the last real assertion.
+
+### Validation
+
+- 583 local unit tests; 113/113 main and 13/13 external regression cases match their frozen expectations.
+- The [general](evaluation/next-holdout-general-report.md) and [targeted](evaluation/next-holdout-targeted-report.md) holdouts measured the earlier frozen development scanner, not this release. Selected post-holdout development replays are not independent measurements. No claim of production-ready accuracy; remains alpha.
 
 ## [0.3.0] - 2026-12-25
 
