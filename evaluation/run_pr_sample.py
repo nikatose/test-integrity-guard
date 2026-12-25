@@ -80,6 +80,13 @@ def main():
  token=os.environ.get("GITHUB_TOKEN")
  if not token:parser.error("GITHUB_TOKEN is required")
  report=evaluate(token,args.workers);args.output.parent.mkdir(parents=True,exist_ok=True);args.output.write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
- cur=report["current"];print(f"Scanned: {report['scan_completed']}/{report['sample_count']}");print(f"Current findings: {cur['flagged_prs']} PRs / {cur['findings']} findings");print(f"Clear positives retained: {cur['clear_positive_prs_with_findings']}/6");print(f"Previously noisy PRs still flagged: {len(cur['clear_noise_prs_still_flagged'])}/18");print(f"Previously unflagged PRs newly flagged: {len(cur['previously_unflagged_prs_now_flagged'])}");print(f"Full report: {args.output}")
+ cur=report["current"];print(f"Scanned: {report['scan_completed']}/{report['sample_count']}");print(f"Current findings: {cur['flagged_prs']} PRs / {cur['findings']} findings");print(f"Clear positives retained: {cur['clear_positive_prs_with_findings']}/6");print(f"Previously noisy PRs still flagged: {len(cur['clear_noise_prs_still_flagged'])}/18");print(f"Previously unflagged PRs newly flagged: {len(cur['previously_unflagged_prs_now_flagged'])}");print("\\nDETAILED FLAGGED PRS")
+ for item in report["per_pr"]:
+  if item["finding_count"]:
+   print(f"\\n[{item['baseline_disposition']}] {item['repo']}#{item['number']} — {item['finding_count']} findings")
+   if item["baseline_reason"]:print(f"Manual disposition: {item['baseline_reason']}")
+   for finding in item["findings"]:
+    print(f"  {finding['rule_id']} {finding['path']}:{finding['line']} — {finding['message']} | {finding['evidence']}")
+ print(f"\\nFull report: {args.output}")
  return 1 if cur["clear_positive_misses"] else 0
 if __name__=="__main__":raise SystemExit(main())
