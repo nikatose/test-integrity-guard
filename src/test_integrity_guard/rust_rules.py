@@ -21,7 +21,7 @@ def _rust_parameterization_signatures(item: DiffLine, *, old: bool) -> tuple[tup
     for match in _RUST_PARAMETERIZATION.finditer(item.content):
         attribute = match.group(0)
         # Do not normalize string-valued attributes without a Rust-aware lexer.
-        if not attribute.endswith("]") or '"' in attribute or "'" in attribute or "(" not in attribute:
+        if not attribute.endswith(")]") or '"' in attribute or "'" in attribute:
             continue
         parameter = _RUST_PARAMETER_NAME.match(item.content[match.end() :])
         name = parameter.group(1) if parameter else None
