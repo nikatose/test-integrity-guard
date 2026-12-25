@@ -2,6 +2,7 @@ import unittest
 
 from test_integrity_guard.analyzers import analyze_diff
 from test_integrity_guard.diff_parser import parse_unified_diff
+from test_integrity_guard.rust_rules import preserved_rust_parameterization_lines
 
 
 class RustParameterizationMoveTests(unittest.TestCase):
@@ -88,6 +89,12 @@ class RustParameterizationMoveTests(unittest.TestCase):
             "+    #[values([1, 2], [3, 5])] pair: (Vec<i32>, Vec<i32>),\\n"
             " fn mixed_ops(pair: (Vec<i32>, Vec<i32>)) {\\n"
         )
+        lines = parse_unified_diff(diff)
+        deleted = [item for item in lines if item.kind == "delete"]
+        added = [item for item in lines if item.kind == "add"]
+        self.assertEqual(len(deleted), 1)
+        self.assertEqual(len(added), 1)
+        self.assertEqual(preserved_rust_parameterization_lines(deleted, added), set())
         self.assertIn("TIG007", [item.rule_id for item in self.analyze(diff)])
 
 
