@@ -125,4 +125,4 @@ python -m unittest discover -s tests -v
 
 ## Project status
 
-Alpha release v0.2.0. The project is pre-1.0.0; rules and output formats may change between minor releases.
+Alpha release v0.2.1. The project is pre-1.0.0; rules and output formats may change between minor releases.
