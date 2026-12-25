@@ -24,12 +24,12 @@ class PytestCollectionBypassTests(unittest.TestCase):
 
     def test_ignores_function_local_test_collection_variable(self):
         diff = (
-            "diff --git a/tests/test_a.py b/tests/test_a.py\\n"
-            "--- a/tests/test_a.py\\n"
-            "+++ b/tests/test_a.py\\n"
-            "@@ -1,0 +1,2 @@\\n"
-            "+def test_a():\\n"
-            "+    __test__ = False\\n"
+            "diff --git a/tests/test_a.py b/tests/test_a.py\n"
+            "--- a/tests/test_a.py\n"
+            "+++ b/tests/test_a.py\n"
+            "@@ -1,0 +1,2 @@\n"
+            "+def test_a():\n"
+            "+    __test__ = False\n"
         )
         self.assertEqual(analyze_diff(parse_unified_diff(diff)), [])
 
@@ -42,15 +42,15 @@ class PytestCollectionBypassTests(unittest.TestCase):
 
     def test_reports_later_duplicate_top_level_test_definition(self):
         diff = (
-            "diff --git a/tests/test_a.py b/tests/test_a.py\\n"
-            "--- a/tests/test_a.py\\n"
-            "+++ b/tests/test_a.py\\n"
-            "@@ -1,3 +1,5 @@\\n"
-            " def test_a():\\n"
-            "     x = f()\\n"
-            "     assert x == 5\\n"
-            "+def test_a():\\n"
-            "+    pass\\n"
+            "diff --git a/tests/test_a.py b/tests/test_a.py\n"
+            "--- a/tests/test_a.py\n"
+            "+++ b/tests/test_a.py\n"
+            "@@ -1,3 +1,5 @@\n"
+            " def test_a():\n"
+            "     x = f()\n"
+            "     assert x == 5\n"
+            "+def test_a():\n"
+            "+    pass\n"
         )
         findings = analyze_diff(parse_unified_diff(diff))
         self.assertIn("TIG003", [item.rule_id for item in findings])

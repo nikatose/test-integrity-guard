@@ -776,7 +776,7 @@ def _shadowed_top_level_test_lines(lines: list[DiffLine]) -> set[DiffLine]:
             by_path.setdefault(item.path, []).append(item)
 
     findings: set[DiffLine] = set()
-    definition = re.compile(r"^(?:async\\s+)?def\\s+(test\\w*)\\s*\\(")
+    definition = re.compile(r"^(?:async\s+)?def\s+(test\w*)\s*\(")
     for items in by_path.values():
         seen: set[str] = set()
         for item in sorted(items, key=lambda line: line.new_line or 0):
