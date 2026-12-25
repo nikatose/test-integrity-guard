@@ -75,9 +75,10 @@
 
 ## Stage 6 independent sample frozen
 
-- Imported the successful selector artifact from workflow run `51728452253` (artifact `17826946426`), generated at `2026-12-25T05:09:01Z`, before the new sample was scanned.
-- Checked in as `evaluation/stage6-new-pr-sample.json`: exactly 100 merged PRs from 100 distinct repositories.
-- Verified repository-level independence against `evaluation/v0.2.0-pr-sample.json`: 100 baseline repositories, 100 new repositories, **0 overlap**.
-- Selection criteria are recorded in the manifest: 2026 calendar-year window, merged public PRs, at least one recognized test or test/CI configuration path, monthly quota with chronological backfill, one PR per repository. This is a convenience sample, not a random sample of all GitHub activity.
-- The new manifest was frozen and committed before any strict/quiet scan of these 100 PRs. The baseline-only scan that ran alongside the original selection did not scan this new manifest.
-- New-sample manual triage remains pending; the final report will name the annotator and disclose whether review was AI-assisted.
+- Final manifest: `evaluation/stage6-new-pr-sample.json`.
+- Freeze workflow run [51794832488](https://github.com/nikatose/test-integrity-guard/actions/runs/51794832488) completed successfully on 2026-12-25.
+- Manifest frozen at `2026-12-25T13:59:11.126715+00:00` (UTC), before any strict/quiet scan of the new sample.
+- Verified: exactly 100 merged PRs, 100 distinct repositories, and 0 repository overlap with the 100-PR v0.2.0 baseline.
+- Eligibility requires at least one recognized test source or test/CI configuration path; Markdown documentation paths are excluded.
+- Sampling is a 2026 calendar-year convenience sample with monthly quotas, chronological backfill, and one PR per repository; it is not random or statistically representative.
+- New-sample manual triage and both-mode scans remain pending. Keep the manifest and scanner rules frozen during evaluation.
