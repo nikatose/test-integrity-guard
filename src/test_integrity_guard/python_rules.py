@@ -54,13 +54,18 @@ def moved_test_lines(deleted: list[DiffLine], added: list[DiffLine]) -> set[Diff
     Only the definition and exactly matching body lines are preserved, so a
     removed assertion remains visible to TIG002.
     """
-    function_start = re.compile(r"^(\s*)(?:(?:async\s+)?def\s+[A-Za-z_]\w*|class\s+[A-Za-z_]\w*)\b")
-    
-    def blocks(items: list[DiffLine], *, old: bool) -> list[tuple[str, str, tuple[str, ...], tuple[DiffLine, ...]]]:
+    function_start = re.compile(
+        r"^(\s*)(?:(?:async\s+)?def\s+[A-Za-z_]\w*|class\s+[A-Za-z_]\w*)\b"
+    )
+
+    def blocks(
+        items: list[DiffLine], *, old: bool
+    ) -> list[tuple[str, str, DiffLine, tuple[str, ...], tuple[DiffLine, ...]]]:
         grouped: dict[tuple[str, int | None], list[DiffLine]] = {}
         for item in items:
             path = (item.old_path or item.path) if old else item.path
             grouped.setdefault((path, item.hunk_id), []).append(item)
+
         found = []
         for (path, _), group in grouped.items():
             for index, item in enumerate(group):
@@ -74,43 +79,49 @@ def moved_test_lines(deleted: list[DiffLine], added: list[DiffLine]) -> set[Diff
                     if nested is not None and len(nested.group(1)) <= indent:
                         end = following
                         break
-                block = group[index:end]
+
                 body = [
                     (re.sub(r"\s+", " ", line.content.strip()), line)
-                    for line in block[1:]
+                    for line in group[index + 1:end]
                     if line.content.strip() and not line.content.lstrip().startswith("#")
                 ]
                 header = re.sub(r"\s+", " ", item.content.strip())
-                found.append((path, header, tuple(value for value, _ in body), tuple(line for _, line in body)))
+                found.append(
+                    (
+                        path,
+                        header,
+                        item,
+                        tuple(value for value, _ in body),
+                        tuple(line for _, line in body),
+                    )
+                )
         return found
 
     old_blocks = blocks(deleted, old=True)
     new_blocks = blocks(added, old=False)
     used_new: set[int] = set()
     kept: set[DiffLine] = set()
-    for old_path, old_header, old_body, old_lines in old_blocks:
+
+    for old_path, old_header, old_definition, old_body, old_lines in old_blocks:
         candidates = []
-        for index, (new_path, new_header, new_body, new_lines) in enumerate(new_blocks):
+        for index, (new_path, new_header, _, new_body, _) in enumerate(new_blocks):
             if index in used_new or new_path == old_path or new_header != old_header:
                 continue
             score = SequenceMatcher(None, old_body, new_body, autojunk=False).ratio()
             if score >= 0.5:
-                candidates.append((score, index, new_body, new_lines))
+                candidates.append((score, index, new_body))
+
         if not candidates:
             continue
-        _, selected, new_body, new_lines = max(candidates, key=lambda candidate: candidate[0])
+        _, selected, new_body = max(candidates, key=lambda candidate: candidate[0])
         used_new.add(selected)
-        # The test still exists in the destination file.
-        old_definition = next(
-            item for item in deleted
-            if (item.old_path or item.path) == old_path and _DEF.match(item.content)
-            and re.sub(r"\s+", " ", item.content.strip()) == old_header
-        )
         kept.add(old_definition)
+
         matcher = SequenceMatcher(None, old_body, new_body, autojunk=False)
-        for old_start, new_start, size in matcher.get_matching_blocks():
+        for old_start, _, size in matcher.get_matching_blocks():
             for offset in range(size):
                 kept.add(old_lines[old_start + offset])
+
     return kept
 
 
