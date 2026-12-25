@@ -793,6 +793,38 @@ def _shadowed_top_level_test_lines(lines: list[DiffLine]) -> set[DiffLine]:
     return findings
 
 
+def _preserved_javascript_test_title_renames(
+    deleted: list[DiffLine],
+    added: list[DiffLine],
+    mask_line,
+) -> set[DiffLine]:
+    """Preserve a JS/TS test whose only changed line is its description."""
+    kept: set[DiffLine] = set()
+    grouped_deleted: dict[tuple[str, int | None], list[DiffLine]] = {}
+    grouped_added: dict[tuple[str, int | None], list[DiffLine]] = {}
+    for item in deleted:
+        if PurePosixPath(item.path.lower()).suffix in _JS_TEST_EXTENSIONS:
+            grouped_deleted.setdefault((item.path, item.hunk_id), []).append(item)
+    for item in added:
+        if PurePosixPath(item.path.lower()).suffix in _JS_TEST_EXTENSIONS:
+            grouped_added.setdefault((item.path, item.hunk_id), []).append(item)
+
+    for key, old_lines in grouped_deleted.items():
+        new_lines = grouped_added.get(key, [])
+        if len(old_lines) != 1 or len(new_lines) != 1:
+            continue
+        old, new = old_lines[0], new_lines[0]
+        old_code = re.sub(r"\s+", " ", mask_line(old).strip())
+        new_code = re.sub(r"\s+", " ", mask_line(new).strip())
+        if (
+            _DSL_TEST_DEFINITION.match(old_code)
+            and _DSL_TEST_DEFINITION.match(new_code)
+            and old_code == new_code
+        ):
+            kept.add(old)
+    return kept
+
+
 def _pytest_collection_opt_out_lines(lines: list[DiffLine]) -> set[DiffLine]:
     """Find added module-, class-, or function-level pytest collection opt-outs."""
     by_path: dict[str, list[DiffLine]] = {}
@@ -1066,6 +1098,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
     preserved_exception_assertions = _preserved_exception_assertions(deleted, added)
     kept = _unchanged_apart_from_name_or_message(deleted, added)
     kept |= _preserved_reformatted_assertions(deleted, added)
+    kept |= _preserved_javascript_test_title_renames(deleted, added, signal_text)
     kept |= redefined_test_lines
     kept |= moved_tests
     kept |= messages_moved_to_match(deleted, added)
