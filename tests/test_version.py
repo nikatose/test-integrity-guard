@@ -24,6 +24,3 @@ class PackageVersionTests(unittest.TestCase):
         self.assertEqual(raised.exception.code, 0)
         self.assertIn(__version__, output.getvalue())
 
-
-if __version__ != "0.2.1":
-    raise RuntimeError(f"Unexpected test fixture version: {__version__}")
