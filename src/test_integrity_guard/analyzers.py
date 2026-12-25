@@ -5,6 +5,7 @@ from __future__ import annotations
 import ast
 import io
 import re
+import textwrap
 import tokenize
 from collections.abc import Iterable
 from dataclasses import replace
@@ -918,7 +919,7 @@ def _preserved_reformatted_assertions(
             try:
                 tokens = [
                     (token.type, token.string)
-                    for token in tokenize.generate_tokens(io.StringIO(source).readline)
+                    for token in tokenize.generate_tokens(io.StringIO(textwrap.dedent(source)).readline)
                     if token.type not in {
                         tokenize.NL, tokenize.NEWLINE, tokenize.INDENT,
                         tokenize.DEDENT, tokenize.ENDMARKER,
