@@ -130,14 +130,17 @@ def main() -> int:
     selected: list[dict[str, object]] = []
     selected_repos: set[str] = set()
     checked_prs: set[tuple[str, int]] = set()
+    attempts_by_repo: dict[str, int] = {}
 
     def inspect_candidate(item: dict[str, object]) -> bool:
         repo_name = str(item["repo"])
         number = int(item["number"])
         key = (repo_name.lower(), number)
-        if repo_name.lower() in selected_repos or key in checked_prs:
+        repo_key = repo_name.lower()
+        if repo_key in selected_repos or key in checked_prs or attempts_by_repo.get(repo_key, 0) >= 3:
             return False
         checked_prs.add(key)
+        attempts_by_repo[repo_key] = attempts_by_repo.get(repo_key, 0) + 1
         files_url = f"{API}/repos/{repo_name}/pulls/{number}/files?per_page=100"
         try:
             files = api_json(files_url, token)
@@ -146,7 +149,7 @@ def main() -> int:
             return False
         paths = [entry["filename"] for entry in files if "filename" in entry]
         matches = [path for path in paths if test_related_path(path)]
-        time.sleep(2.0)
+        time.sleep(1.5)
         if not matches:
             return False
         selected.append({**item, "test_paths": matches})
