@@ -14,7 +14,8 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-# The checked-in Stage 6 manifest is frozen before any paired-mode scan.\nROOT = Path(__file__).resolve().parents[1]
+# The checked-in Stage 6 manifest is frozen before any paired-mode scan.
+ROOT = Path(__file__).resolve().parents[1]
 BASELINE = ROOT / "evaluation" / "v0.2.0-pr-sample.json"
 OUTPUT = ROOT / "evaluation" / "stage6-new-pr-sample.json"
 API = "https://api.github.com"
