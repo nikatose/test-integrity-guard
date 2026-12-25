@@ -297,7 +297,7 @@ class CliTests(unittest.TestCase):
             "diff --git a/tests/payment.test.ts b/tests/payment.test.ts\n"
             "--- a/tests/payment.test.ts\n"
             "+++ b/tests/payment.test.ts\n"
-            "@@ -1,3 +1,2 @@\n"
+            "@@ -1,3 +1,3 @@\n"
             "test('a', () => {\n"
             "-  expect(f()).toBe(5);\n"
             "+  expect(g()).toBe(6);\n"
