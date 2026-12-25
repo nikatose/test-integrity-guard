@@ -23,6 +23,7 @@ from .analyzers import (
 )
 from .diff_parser import _decode_path, has_malformed_hunk, parse_unified_diff
 from .models import DiffLine, Finding
+from .quiet_skip_policy import new_conditional_skip_locations
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -526,6 +527,13 @@ def _apply_mode(findings: list[Finding], diff_text: str, mode: str) -> list[Find
     javascript_empty_check_lines = _javascript_tests_losing_all_checks(diff_text)
     empty_check_lines = _python_tests_losing_all_checks(diff_text)
     empty_check_lines |= javascript_empty_check_lines
+    # Keep all TIG003 findings. Quiet can warn for a provably new test
+    # location only when no other rule signals possible coverage loss.
+    opt_in_skips = (
+        new_conditional_skip_locations(diff_text)
+        if findings and all(finding.rule_id == "TIG003" for finding in findings)
+        else set()
+    )
     result: list[Finding] = []
     for finding in findings:
         if (
@@ -540,6 +548,9 @@ def _apply_mode(findings: list[Finding], diff_text: str, mode: str) -> list[Find
                     message="The last meaningful assertion in this JavaScript/TypeScript test was removed.",
                 )
             )
+            continue
+        if finding.rule_id == "TIG003" and (finding.path, finding.line) in opt_in_skips:
+            result.append(replace(finding, severity="warning"))
             continue
         blocking = (
             finding.rule_id in _QUIET_BLOCKING_RULES

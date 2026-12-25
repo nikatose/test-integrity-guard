@@ -70,7 +70,7 @@ git diff origin/main...HEAD | test-integrity-guard --mode quiet
 ```
 
 - `--mode strict` is the default and preserves existing behavior: findings retain their normal severities, and warnings fail the CLI by default.
-- `--mode quiet` keeps every finding visible, but only TIG003, TIG005, TIG006, TIG008, TIG009, deletion of an entire test file without a meaningful replacement, and removal of the last meaningful assertion from a supported Python or JS/TS test body are red/blocking. A replacement test file must contain a recognized test with a non-trivial assertion; a dummy test such as `def test_dummy(): assert True` does not count. Other findings are yellow warnings and do not fail the CLI. The full finding list remains available in JSON.
+- `--mode quiet` keeps every finding visible, but only high-risk TIG003, TIG005, TIG006, TIG008, TIG009, deletion of an entire test file without a meaningful replacement, and removal of the last meaningful assertion from a supported Python or JS/TS test body are red/blocking. A replacement test file must contain a recognized test with a non-trivial assertion; a dummy test such as `def test_dummy(): assert True` does not count. Other findings are yellow warnings and do not fail the CLI. The full finding list remains available in JSON.
 
 Choose which finding severity should make the command fail in strict mode:
 
@@ -144,6 +144,8 @@ Alpha release v0.3.0. The project is pre-1.0.0; rules and output formats may cha
 ### Quiet-mode coverage and limits
 
 Quiet mode blocks the high-risk rules TIG003, TIG005, TIG006, TIG008, and TIG009, plus whole-test-source-file deletion without a meaningful replacement. The synthetic whole-file TIG001 fallback is limited to recognized test paths with supported source extensions; deleting a non-code fixture (e.g. JSON or TOML) by itself does not trigger that fallback.
+
+A narrow TIG003 exception applies to newly added, standalone pytest files with an explicit complete Git new-file diff, a visibly non-literal conditional skip (a top-level test decorator, module `pytestmark`, or a direct conditional skip inside a new top-level test), and a visible non-trivial check. The signal remains a **warning** in quiet mode and an **error** in strict mode. Existing test/configuration edits, other integrity signals, global skip/importorskip, collection hooks, dummy tests, uncertain or unsupported scopes, and unconditional skips do not qualify. Conditions are checked syntactically; their runtime truth is not evaluated. Other languages' TIG003 findings remain blocking in quiet mode.
 
 For TIG002 (removed checks), quiet mode also blocks a test when the diff shows that its last meaningful check disappeared and the same test body is left without a check in:
 - **Python** test functions (def test_...).
