@@ -70,7 +70,7 @@ git diff origin/main...HEAD | test-integrity-guard --mode quiet
 ```
 
 - `--mode strict` is the default and preserves existing behavior: findings retain their normal severities, and warnings fail the CLI by default.
-- `--mode quiet` keeps every finding visible, but only TIG003, TIG005, TIG006, TIG008, TIG009, and deletion of an entire test file without a replacement are red/blocking. Other findings are yellow warnings and do not fail the CLI. The full finding list remains available in JSON.
+- `--mode quiet` keeps every finding visible, but only TIG003, TIG005, TIG006, TIG008, TIG009, deletion of an entire test file without a meaningful replacement, and removal of the last meaningful assertion from a Python test function are red/blocking. A replacement test file must contain a recognized test with a non-trivial assertion; a dummy test such as `def test_dummy(): assert True` does not count. Other findings are yellow warnings and do not fail the CLI. The full finding list remains available in JSON.
 
 Choose which finding severity should make the command fail in strict mode:
 

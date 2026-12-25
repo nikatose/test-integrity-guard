@@ -57,3 +57,12 @@
 - PR #300 checks passed on head `499f26d7b62d3b1a4b03497918339d38d6d33527`: Python 3.10–3.13, benchmark, package build/install, and pinned scanner workflow.
 - No TIG009 rules or edge cases were added or modified.
 - Post-merge main CI for `59ff75e50bf42556decb31e8c369ec09ae5e783b` is being verified separately.
+
+## Quiet-mode semantic-check fixes
+
+- Base: `4b2d4f94b979cb7488f1c119a5ff227a52008f46`.
+- A deleted test file is no longer considered replaced merely because one test file was added. The added file must contain a recognized test whose body includes a non-trivial assertion/check; a one-line dummy test with `assert True` is not a replacement.
+- In quiet mode, a removed Python assertion becomes blocking when the surviving test function body visible in the same diff hunk contains no meaningful assertion. Literal always-true assertions (including constant comparisons that evaluate true) do not count as meaningful checks.
+- Meaningful assertion replacements and moved tests retaining their original checks remain non-blocking.
+- Added four CLI regressions: two tests changed to `pass`, meaningful assertion replacement, deleted file replaced by an always-true dummy, and unchanged test moved to a new file.
+- No test, benchmark expectation, language support, or TIG009 behavior was removed or weakened. CI results will be appended after merge.
