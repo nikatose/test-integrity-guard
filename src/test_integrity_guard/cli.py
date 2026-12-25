@@ -312,6 +312,171 @@ def _deleted_test_file_paths(diff_text: str) -> set[str]:
             unmatched.add(old_path)
     return unmatched
 
+def _js_brace_delta(source: str, in_comment: bool = False) -> tuple[int, bool]:
+    """Count JavaScript braces outside quoted strings and comments."""
+    depth = 0
+    quote: str | None = None
+    escaped = False
+    index = 0
+    while index < len(source):
+        char = source[index]
+        pair = source[index:index + 2]
+        if in_comment:
+            if pair == "*/":
+                in_comment = False
+                index += 2
+                continue
+            index += 1
+            continue
+        if quote:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == quote:
+                quote = None
+            index += 1
+            continue
+        if pair == "//":
+            break
+        if pair == "/*":
+            in_comment = True
+            index += 2
+            continue
+        if char in {"'", '"'} or ord(char) == 96:
+            quote = char
+        elif char == "{":
+            depth += 1
+        elif char == "}":
+            depth -= 1
+        index += 1
+    return depth, in_comment
+
+
+def _js_find_brace(source: str, start: int) -> int | None:
+    """Find a JavaScript opening brace outside strings and comments."""
+    quote: str | None = None
+    escaped = False
+    in_comment = False
+    index = start
+    while index < len(source):
+        char = source[index]
+        pair = source[index:index + 2]
+        if in_comment:
+            if pair == "*/":
+                in_comment = False
+                index += 2
+                continue
+            index += 1
+            continue
+        if quote:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == quote:
+                quote = None
+            index += 1
+            continue
+        if pair == "//":
+            newline = source.find("\n", index)
+            if newline < 0:
+                return None
+            index = newline + 1
+            continue
+        if pair == "/*":
+            in_comment = True
+            index += 2
+            continue
+        if char in {"'", '"'} or ord(char) == 96:
+            quote = char
+        elif char == "{":
+            return index
+        index += 1
+    return None
+
+
+def _javascript_test_blocks(lines: list[tuple[int, str]]) -> list[tuple[str, int, int, str]]:
+    """Extract block-bodied Jest/Mocha test callbacks from one diff hunk."""
+    if not lines:
+        return []
+    source = "\n".join(content for _, content in lines)
+    offsets: list[int] = []
+    cursor = 0
+    for _, content in lines:
+        offsets.append(cursor)
+        cursor += len(content) + 1
+
+    declaration = re.compile(
+        r"\b(?:it|specify|test)\s*(?:\.[A-Za-z_$][A-Za-z0-9_$]*)*\s*"
+        r"\(\s*(['\"])([^'\"]*)['\"]"
+    )
+    blocks: list[tuple[str, int, int, str]] = []
+    for line_index, (line_number, _) in enumerate(lines):
+        start = offsets[line_index]
+        match = declaration.search(source, start)
+        if match is None or source.count("\n", start, match.start()):
+            continue
+        header_index = min(line_index + 40, len(lines) - 1)
+        header_end = offsets[header_index] + len(lines[header_index][1])
+        callback = re.search(r"=>|function\s*\(", source[match.end():header_end])
+        if callback is None:
+            continue
+        open_brace = _js_find_brace(source[:header_end], match.end() + callback.end())
+        if open_brace is None:
+            continue
+
+        depth = 0
+        in_comment = False
+        close_brace = None
+        scan = open_brace
+        while scan < len(source):
+            newline = source.find("\n", scan)
+            end = len(source) if newline < 0 else newline
+            change, in_comment = _js_brace_delta(source[scan:end], in_comment)
+            depth += change
+            if depth == 0:
+                close_brace = source.rfind("}", scan, end)
+                break
+            scan = end + 1
+        if close_brace is None:
+            continue
+        end_line = source.count("\n", 0, close_brace)
+        if end_line < len(lines):
+            blocks.append((match.group(2), line_number, lines[end_line][0], source[open_brace + 1:close_brace]))
+    return blocks
+
+
+def _javascript_tests_losing_all_checks(diff_text: str) -> set[tuple[str, int]]:
+    """Find removed JS/TS assertions whose matching test callback becomes empty."""
+    from .diff_parser import parse_unified_diff
+
+    groups: dict[tuple[str, int | None], list] = {}
+    extensions = {".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".mts", ".cts"}
+    for item in parse_unified_diff(diff_text):
+        if PurePosixPath(item.path.lower()).suffix in extensions and _is_test_path(item.path):
+            groups.setdefault((item.path, item.hunk_id), []).append(item)
+
+    lost: set[tuple[str, int]] = set()
+    for (path, _), items in groups.items():
+        old_lines = [(item.old_line, item.content) for item in items
+                     if item.kind in {"context", "delete"} and item.old_line is not None]
+        new_lines = [(item.new_line, item.content) for item in items
+                     if item.kind in {"context", "add"} and item.new_line is not None]
+        old_blocks = _javascript_test_blocks(old_lines)
+        new_blocks = _javascript_test_blocks(new_lines)
+        for item in items:
+            if item.kind != "delete" or item.old_line is None or not _ASSERTION.search(item.content):
+                continue
+            old_block = next((block for block in old_blocks if block[1] <= item.old_line <= block[2]), None)
+            if old_block is None:
+                continue
+            new_block = next((block for block in new_blocks if block[0] == old_block[0]), None)
+            if new_block is not None and not _ASSERTION.search(new_block[3]):
+                lost.add((path, item.old_line))
+    return lost
+
+
 def _apply_mode(findings: list[Finding], diff_text: str, mode: str) -> list[Finding]:
     """Apply strict/quiet severities without changing the underlying findings."""
     if mode == "strict":
@@ -319,6 +484,7 @@ def _apply_mode(findings: list[Finding], diff_text: str, mode: str) -> list[Find
 
     deleted_paths = _deleted_test_file_paths(diff_text)
     empty_check_lines = _python_tests_losing_all_checks(diff_text)
+    empty_check_lines |= _javascript_tests_losing_all_checks(diff_text)
     result: list[Finding] = []
     for finding in findings:
         blocking = (
