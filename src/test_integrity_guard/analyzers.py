@@ -1003,6 +1003,119 @@ def _pytest_module_skip_lines(lines: list[DiffLine]) -> set[DiffLine]:
     return findings
 
 
+
+def _preserved_python_skip_replacements(
+    lines: list[DiffLine],
+    masks: dict[tuple[DiffLine, str], str],
+) -> set[DiffLine]:
+    """Keep local skip refactors, never borrow a removed skip from another test.
+
+    Scope is proven by the same visible definition on both sides of a hunk.
+    For line-only decorator replacements without a visible definition, allow
+    only the same marker in the same contiguous edit block. Runtime refactors
+    require a visible enclosing definition.
+    """
+    groups: dict[tuple[str, int | None], list[DiffLine]] = {}
+    for item in lines:
+        if item.path.endswith(".py") and (item.old_path in (None, item.path)):
+            groups.setdefault((item.path, item.hunk_id), []).append(item)
+
+    def indentation(code: str) -> int:
+        return len(code.expandtabs(8)) - len(code.expandtabs(8).lstrip())
+
+    def marker(code: str) -> str | None:
+        match = re.match(r"^\s*@([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)\s*(?:\(|$)", code)
+        return match.group(1) if match else None
+
+    definition = re.compile(r"^\s*(?:(?:async\s+)?def|class)\s+[A-Za-z_]\w*\b")
+    kept: set[DiffLine] = set()
+    for group in groups.values():
+        def code(item: DiffLine, side: str) -> str:
+            return _without_quoted_strings(masks.get((item, side), item.content), item.path)
+
+        def scope(item: DiffLine, side: str, side_lines: list[DiffLine]) -> DiffLine | None:
+            index = side_lines.index(item)
+            source = code(item, side)
+            indent = indentation(source)
+            if marker(source):
+                # A decorator belongs to the next same-level definition.
+                for other in side_lines[index + 1:]:
+                    candidate = code(other, side)
+                    if not candidate.strip() or indentation(candidate) > indent:
+                        continue
+                    if indentation(candidate) != indent:
+                        return None
+                    if definition.match(candidate):
+                        return other
+                    if candidate.lstrip().startswith("@"):
+                        continue
+                    return None
+            elif source.strip().startswith("self.skipTest("):
+                # Find the nearest enclosing visible def, walking out of
+                # nested conditionals but not across another lexical scope.
+                for other in reversed(side_lines[:index]):
+                    candidate = code(other, side)
+                    if not candidate.strip() or indentation(candidate) >= indent:
+                        continue
+                    if definition.match(candidate):
+                        return other if re.match(r"^\s*(?:async\s+)?def\b", candidate) else None
+                    if indentation(candidate) == 0 and not candidate.rstrip().endswith(":"):
+                        return None
+            return None
+
+        old_side = [item for item in group if item.kind != "add"]
+        new_side = [item for item in group if item.kind != "delete"]
+        removed = [item for item in old_side
+                   if item.kind == "delete" and _SKIP.search(code(item, "delete"))]
+        added = [item for item in new_side
+                 if item.kind == "add" and _SKIP.search(code(item, "add"))]
+        if not removed or not added:
+            continue
+
+        edit_blocks: dict[DiffLine, int] = {}
+        block = 0
+        for item in group:
+            if item.kind == "context":
+                block += 1
+            else:
+                edit_blocks[item] = block
+
+        consumed: set[DiffLine] = set()
+        for new in added:
+            new_code = code(new, "add")
+            new_marker = marker(new_code)
+            new_scope = scope(new, "add", new_side)
+            if new_marker and not new_code.rstrip().endswith("("):
+                for old in removed:
+                    old_code = code(old, "delete")
+                    if old in consumed or marker(old_code) != new_marker:
+                        continue
+                    old_scope = scope(old, "delete", old_side)
+                    same_scope = old_scope is not None and old_scope == new_scope
+                    same_edit = (
+                        old_scope is None and new_scope is None
+                        and edit_blocks[old] == edit_blocks[new]
+                        and indentation(old_code) == indentation(new_code)
+                    )
+                    if same_scope or same_edit:
+                        kept.add(new)
+                        consumed.add(old)
+                        break
+            elif new_code.strip().startswith("self.skipTest(") and new_scope is not None:
+                # Keep same-test decorator-to-runtime guard refactors covered
+                # by the existing benchmark. This does not prove arbitrary
+                # guard conditions equivalent.
+                for old in removed:
+                    old_code = code(old, "delete")
+                    if (
+                        marker(old_code) in {"unittest.skipIf", "unittest.skipUnless"}
+                        or old_code.strip().startswith("self.skipTest(")
+                    ) and scope(old, "delete", old_side) == new_scope:
+                        kept.add(new)
+                        break
+    return kept
+
+
 def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
     """Return findings for changed lines in files recognized as test files."""
     all_lines = list(lines)
@@ -1060,6 +1173,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
         for item in deleted
         if _SKIP.search(signal_text(item))
     }
+    preserved_python_skips = _preserved_python_skip_replacements(all_lines, multiline_masks)
     moved_tests = moved_test_lines(deleted, added, context)
     preserved_parameterization_lines = preserved_rust_parameterization_lines(deleted, added)
     moved_tests |= moved_javascript_test_lines(deleted, added, context, signal_text)
@@ -1292,8 +1406,12 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
               or item in pytest_collection_opt_out_lines or item in pytest_module_skip_lines
               or item in shadowed_top_level_test_lines)
             and not (
-                (item.path, item.hunk_id) in removed_skip_hunks
-                and skip_addition_is_replacement(item)
+                item in preserved_python_skips
+                or (
+                    not item.path.lower().endswith(".py")
+                    and (item.path, item.hunk_id) in removed_skip_hunks
+                    and skip_addition_is_replacement(item)
+                )
             )
         ):
             findings.append(
