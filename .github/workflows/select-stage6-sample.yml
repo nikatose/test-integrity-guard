@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  contents: write
   pull-requests: read
 
 jobs:
@@ -29,6 +29,19 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python evaluation/select_stage6_sample.py
+      - name: Commit frozen manifest to the PR branch
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add evaluation/stage6-new-pr-sample.json
+          if git diff --cached --quiet; then
+            echo "Frozen manifest is unchanged."
+          else
+            git commit -m "Freeze independent Stage 6 PR sample"
+            git push origin "HEAD:${BRANCH}"
+          fi
       - name: Upload frozen sample manifest
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
