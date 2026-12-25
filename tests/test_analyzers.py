@@ -57,6 +57,107 @@ class AnalyzeDiffTests(unittest.TestCase):
             "-    self.assertEqual(actual, expected)\n"
         )
         self.assertIn("TIG002", [finding.rule_id for finding in findings])
+ 
+    def test_class_level_pytest_test_opt_out_is_reported(self):
+        diff = (
+            "diff --git a/tests/test_a.py b/tests/test_a.py\n"
+            "--- a/tests/test_a.py\n+++ b/tests/test_a.py\n"
+            "@@ -1,2 +1,3 @@\n"
+            " class TestPayments:\n"
+            "+    __test__ = False\n"
+            "     def test_payment(self):\n"
+        )
+        self.assertEqual([item.rule_id for item in self.analyze(diff)], ["TIG003"])
+
+    def test_class_level_pytest_opt_out_does_not_hide_assertion_removal(self):
+        diff = (
+            "diff --git a/tests/test_a.py b/tests/test_a.py\n"
+            "--- a/tests/test_a.py\n+++ b/tests/test_a.py\n"
+            "@@ -1,4 +1,5 @@\n"
+            " class TestPayments:\n"
+            "+    __test__ = False\n"
+            "     def test_payment(self):\n"
+            "-        self.assertEqual(actual, expected)\n"
+            "+        pass\n"
+        )
+        self.assertIn("TIG002", [item.rule_id for item in self.analyze(diff)])
+
+    def test_renamed_javascript_test_title_with_unchanged_body_is_clean(self):
+        diff = (
+            "diff --git a/tests/payment.test.js b/tests/payment.test.js\n"
+            "--- a/tests/payment.test.js\n+++ b/tests/payment.test.js\n"
+            "@@ -1,3 +1,3 @@\n"
+            "-it('charges the card', () => {\n"
+            "+it('processes the payment', () => {\n"
+            "  expect(result).toBe('paid');\n"
+            "});\n"
+        )
+        self.assertEqual(self.analyze(diff), [])
+
+    def test_renamed_javascript_test_title_does_not_hide_removed_assertion(self):
+        diff = (
+            "diff --git a/tests/payment.test.js b/tests/payment.test.js\n"
+            "--- a/tests/payment.test.js\n+++ b/tests/payment.test.js\n"
+            "@@ -1,3 +1,3 @@\n"
+            "-it('charges the card', () => {\n"
+            "+it('processes the payment', () => {\n"
+            "-  expect(result).toBe('paid');\n"
+            "+  expect(result).toBeTruthy();\n"
+            "});\n"
+        )
+        self.assertIn("TIG004", [item.rule_id for item in self.analyze(diff)])
+
+    def test_python_multiline_assertion_reformat_is_clean(self):
+        diff = (
+            "diff --git a/tests/test_payment.py b/tests/test_payment.py\n"
+            "--- a/tests/test_payment.py\n+++ b/tests/test_payment.py\n"
+            "@@ -1 +1,4 @@\n"
+            "-    assert result == expected\n"
+            "+    assert (\n"
+            "+        result\n"
+            "+        == expected\n"
+            "+    )\n"
+        )
+        self.assertEqual(self.analyze(diff), [])
+
+    def test_python_multiline_assertion_with_changed_expected_value_is_reported(self):
+        diff = (
+            "diff --git a/tests/test_payment.py b/tests/test_payment.py\n"
+            "--- a/tests/test_payment.py\n+++ b/tests/test_payment.py\n"
+            "@@ -1 +1,4 @@\n"
+            "-    assert result == expected\n"
+            "+    assert (\n"
+            "+        result\n"
+            "+        == fallback\n"
+            "+    )\n"
+        )
+        self.assertIn("TIG002", [item.rule_id for item in self.analyze(diff)])
+
+    def test_rust_assertion_reformat_is_clean(self):
+        diff = (
+            "diff --git a/tests/payment_test.rs b/tests/payment_test.rs\n"
+            "--- a/tests/payment_test.rs\n+++ b/tests/payment_test.rs\n"
+            "@@ -1 +1,4 @@\n"
+            "-    assert_eq!(actual, expected);\n"
+            "+    std::assert_eq!(\n"
+            "+        actual,\n"
+            "+        expected\n"
+            "+    );\n"
+        )
+        self.assertEqual(self.analyze(diff), [])
+
+    def test_rust_assertion_with_changed_expected_value_is_reported(self):
+        diff = (
+            "diff --git a/tests/payment_test.rs b/tests/payment_test.rs\n"
+            "--- a/tests/payment_test.rs\n+++ b/tests/payment_test.rs\n"
+            "@@ -1,2 +1,4 @@\n"
+            "-    assert_eq!(actual, expected);\n"
+            "+    assert_eq!(\n"
+            "+        actual,\n"
+            "+        fallback\n"
+            "+    );\n"
+        )
+        self.assertIn("TIG002", [item.rule_id for item in self.analyze(diff)])
 
     def test_ignores_weakened_assertion_text_inside_python_multiline_string(self):
         diff = (

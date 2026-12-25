@@ -45,18 +45,34 @@ def _parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _group_findings(findings: list[Finding]) -> list[tuple[Finding, int]]:
+    """Group repeated same-rule signals in one file without losing JSON detail."""
+    grouped: dict[tuple[str, str, str, str], tuple[Finding, int]] = {}
+    for finding in findings:
+        key = (finding.path, finding.rule_id, finding.severity, finding.message)
+        if key in grouped:
+            first, count = grouped[key]
+            grouped[key] = (first, count + 1)
+        else:
+            grouped[key] = (finding, 1)
+    return list(grouped.values())
+
+
 def _render_text(findings: list[Finding], stream: TextIO) -> None:
     if not findings:
         print("No test-integrity issues detected.", file=stream)
         return
 
-    for finding in findings:
+    for finding, count in _group_findings(findings):
         location = f"{finding.path}:{finding.line}" if finding.line else finding.path
+        count_label = f" ({count} occurrences)" if count > 1 else ""
         print(
-            f"{finding.severity.upper()} {finding.rule_id} {location}: {finding.message}",
+            f"{finding.severity.upper()} {finding.rule_id} {location}: "
+            f"{finding.message}{count_label}",
             file=stream,
         )
-        print(f"  {finding.evidence}", file=stream)
+        evidence = finding.evidence if count == 1 else f"{count} occurrences; example: {finding.evidence}"
+        print(f"  {evidence}", file=stream)
 
 
 def _escape(value: str, *, attribute: bool = False) -> str:
@@ -66,16 +82,20 @@ def _escape(value: str, *, attribute: bool = False) -> str:
 
 
 def _render_github(findings: list[Finding], stream: TextIO) -> None:
-    for finding in findings:
+    for finding, count in _group_findings(findings):
         location = f"file={_escape(finding.path, attribute=True)}"
         if finding.line:
             location += f",line={finding.line}"
+        message = finding.message
+        if count > 1:
+            message += f" ({count} occurrences)"
         print(
             f"::{finding.severity} {location},title={finding.rule_id}::"
-            f"{_escape(finding.message + ' ' + finding.evidence)}",
+            f"{_escape(message + ' ' + finding.evidence)}",
             file=stream,
         )
-    print(f"{len(findings)} finding(s).", file=stream)
+    print(f"{len(_group_findings(findings))} grouped finding(s) "
+          f"({len(findings)} total occurrences).", file=stream)
 
 
 def main(argv: list[str] | None = None) -> int:

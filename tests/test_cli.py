@@ -85,6 +85,37 @@ class CliTests(unittest.TestCase):
         self.assertIn("WARNING TIG002 tests/test_demo.py:1", output.getvalue())
         self.assertIn("assert result == expected", output.getvalue())
 
+    def test_repeated_same_rule_findings_in_one_file_are_grouped_in_text(self):
+        diff = (
+            "diff --git a/tests/test_demo.py b/tests/test_demo.py\n"
+            "--- a/tests/test_demo.py\n+++ b/tests/test_demo.py\n"
+            "@@ -1,2 +0,0 @@\n"
+            "-    assert first == expected\n"
+            "-    assert second == expected\n"
+        )
+        output = io.StringIO()
+        with patch("sys.stdin", io.StringIO(diff)), redirect_stdout(output):
+            exit_code = main([])
+        self.assertEqual(exit_code, 1)
+        self.assertIn("2 occurrences", output.getvalue())
+        self.assertEqual(output.getvalue().count("WARNING TIG002"), 1)
+
+    def test_repeated_findings_remain_individual_in_json(self):
+        diff = (
+            "diff --git a/tests/test_demo.py b/tests/test_demo.py\n"
+            "--- a/tests/test_demo.py\n+++ b/tests/test_demo.py\n"
+            "@@ -1,2 +0,0 @@\n"
+            "-    assert first == expected\n"
+            "-    assert second == expected\n"
+        )
+        output = io.StringIO()
+        with patch("sys.stdin", io.StringIO(diff)), redirect_stdout(output):
+            exit_code = main(["--format", "json"])
+        payload = json.loads(output.getvalue())
+        self.assertEqual(exit_code, 1)
+        self.assertEqual(payload["summary"]["total"], 2)
+        self.assertEqual(len(payload["findings"]), 2)
+
     def test_missing_file_returns_two(self):
         errors = io.StringIO()
         with redirect_stderr(errors):
