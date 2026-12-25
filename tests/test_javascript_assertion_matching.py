@@ -2,6 +2,7 @@ import unittest
 
 from test_integrity_guard.analyzers import analyze_diff
 from test_integrity_guard.diff_parser import parse_unified_diff
+from test_integrity_guard.javascript_rules import preserved_await_javascript_assertions
 
 
 class AwaitExpectAssertionMatchingTests(unittest.TestCase):
@@ -68,6 +69,27 @@ class AwaitExpectAssertionMatchingTests(unittest.TestCase):
             ['  await expect(service.plan("admin")).resolves.toEqual({ status: "ready" });'],
         )
         self.assertIn("TIG002", [item.rule_id for item in findings])
+
+
+    def test_helper_pairs_same_suffix_with_appended_call_argument(self):
+        old = ['  await expect(service.plan(input)).resolves.toEqual({ status: "ready" });']
+        new = [
+            "  await expect(",
+            "    service.plan(input, onProgress)",
+            '  ).resolves.toEqual({ status: "ready" });',
+        ]
+        diff = (
+            "diff --git a/tests/payment.test.ts b/tests/payment.test.ts\n"
+            "--- a/tests/payment.test.ts\n+++ b/tests/payment.test.ts\n"
+            f"@@ -1,{len(old)} +1,{len(new)} @@\n"
+            + "".join("-" + line + "\n" for line in old)
+            + "".join("+" + line + "\n" for line in new)
+        )
+        lines = parse_unified_diff(diff)
+        deleted = [item for item in lines if item.kind == "delete"]
+        added = [item for item in lines if item.kind == "add"]
+        kept = preserved_await_javascript_assertions(deleted, added, [], lambda item: item.content)
+        self.assertEqual(kept, {deleted[0]})
 
 
 if __name__ == "__main__":
