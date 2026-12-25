@@ -50,6 +50,7 @@ def redefined_tests(deleted: list[DiffLine], added: list[DiffLine]) -> set[DiffL
 def moved_test_lines(
     deleted: list[DiffLine], added: list[DiffLine], context: list[DiffLine],
     mask_line: Callable[[DiffLine, str], str],
+    *, exact_body: bool = False,
 ) -> set[DiffLine]:
     """Pair Python tests moved between files without hiding removed assertions.
 
@@ -58,6 +59,8 @@ def moved_test_lines(
     Only the definition and exactly matching body lines are preserved, so a
     removed assertion remains visible to TIG002. Both headers must be
     actual changes, not pre-existing definitions or text inside literals.
+    The whole-file policy can require all original body lines to survive
+    exactly, rather than rely on the general similarity threshold.
     """
     function_start = re.compile(
         r"^(\s*)(?:(?:async\s+)?def\s+[A-Za-z_]\w*|class\s+[A-Za-z_]\w*)\b"
@@ -84,18 +87,27 @@ def moved_test_lines(
                 indent = len(definition.group(1))
                 end = len(group)
                 for following in range(index + 1, len(group)):
-                    nested = function_start.match(mask_line(group[following], side))
+                    code = mask_line(group[following], side)
+                    nested = function_start.match(code)
+                    if exact_body and code.strip() and len(code) - len(code.lstrip()) <= indent:
+                        end = following
+                        break
                     if nested is not None and len(nested.group(1)) <= indent:
                         end = following
                         break
 
                 body = [
-                    ((re.sub(r"\s+", " ", line.content.strip()),
-                      bool(mask_line(line, side).strip())), line)
+                    (
+                        (
+                            line.content if exact_body else re.sub(r"\s+", " ", line.content.strip()),
+                            bool(mask_line(line, side).strip()),
+                        ),
+                        line,
+                    )
                     for line in group[index + 1:end]
                     if line.content.strip() and not line.content.lstrip().startswith("#")
                 ]
-                header = re.sub(r"\s+", " ", item.content.strip())
+                header = item.content if exact_body else re.sub(r"\s+", " ", item.content.strip())
                 found.append(
                     (
                         path,
@@ -117,9 +129,14 @@ def moved_test_lines(
         for index, (new_path, new_header, _, new_body, _) in enumerate(new_blocks):
             if index in used_new or new_path == old_path or new_header != old_header:
                 continue
-            score = SequenceMatcher(None, old_body, new_body, autojunk=False).ratio()
-            if score >= 0.5:
-                candidates.append((score, index, new_body))
+            matcher = SequenceMatcher(None, old_body, new_body, autojunk=False)
+            score = matcher.ratio()
+            if exact_body:
+                if sum(size for _, _, size in matcher.get_matching_blocks()) != len(old_body):
+                    continue
+            elif score < 0.5:
+                continue
+            candidates.append((score, index, new_body))
 
         if not candidates:
             continue
