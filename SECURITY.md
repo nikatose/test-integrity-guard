@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Security fixes are currently handled on the latest code in the default branch. The project has not published a stable release yet.
+Supported release: **v0.2.0** (pre-1.0.0). Security fixes are handled on the latest release and the default branch. Users should upgrade to the latest available release.
 
 ## Reporting a vulnerability
 
