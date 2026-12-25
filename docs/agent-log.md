@@ -17,14 +17,16 @@
 
 - Stage 2 measurement: 100/100 PRs scanned successfully against post-Stage-1 main `d3b76a2d8a9a616fb7bb93277030a4217c836756`; 24 flagged PRs / 325 findings versus v0.2.0's 25 / 345. All 6 clear positives retained findings; 17/18 clear-noise PRs still flagged; the one remaining noise PR (`Sibhimanyu/squeak#577`) became clean; zero of the 75 previously unflagged PRs gained findings. The mixed `jorgeluis594/yoyos#707` remains 241 findings (manual disposition: 172 non-actionable clusters / 69 mixed).
 - Current false-positive candidates and frozen reasons are recorded individually in `evaluation/v0.2.0-current-results.md`. Full per-finding evidence is retained as Actions artifact in run [51721644694](https://github.com/nikatose/test-integrity-guard/actions/runs/51721644694).
-- Validation: evaluation workflow scanned 100/100 and passed; final PR CI is pending after adding the written results.
+- Validation: PR #292 final checks passed on commit `5afd5a8ddf29f859012b83da41bf331be70b7116`: Python 3.10–3.13 matrix, labeled benchmark, external sample evaluation, scanner workflow, and package build/install.
 
 ## Stage 3 — release and CI maintenance
 
 - Stage 2 merge: PR #292, merge commit `b4c58b8da316a199760dc8f3978a155f691b2559`.
 - The external sample and manual triage now live under `evaluation/`; the reproducible runner and results summary are committed.
-- Separate pin-update PR prepared to replace the stale scanner SHA `79b1ed7` with the verified post-Stage-2 source commit `b4c58b8da316a199760dc8f3978a155f691b2559`.
-- Release tag `v0.2.1`: pending verification of the post-merge main CI for `b4c58b8da316a199760dc8f3978a155f691b2559`.
-- Cleanup workflow: pending a separate PR to retain only manual `workflow_dispatch` and remove the one-time `RETIRED_BRANCHES` list.
+- PR #293 merged as `6cd8fbb8946292808f659f089f6f0297f4f4293c`; `.github/workflows/test-integrity-guard.yml` now pins the scanner to full verified source SHA `b4c58b8da316a199760dc8f3978a155f691b2559`.
+- Release tag `v0.2.1`: still outstanding. The only existing tag is `v0.2.0`. The connected GitHub tools available in this session expose branch-ref updates but no tag-creation operation; I did not create a misleading branch in place of a tag. Intended target for `v0.2.1` is the checked Stage 2 merge commit `b4c58b8da316a199760dc8f3978a155f691b2559`.
+- PR #294 merged as `ef3c479509a84d8f31bc4234274d401408867863`; cleanup workflow now runs only on manual `workflow_dispatch`, and the one-time `RETIRED_BRANCHES` deletion loop is removed.
 
 - Cleanup workflow PR prepared separately: remove push-to-main and pull-request triggers, retain only `workflow_dispatch`, and remove the one-time `RETIRED_BRANCHES` deletion loop. The normal merged-PR cleanup logic remains manual-only.
+
+- Stage 3 PR CI: pin-update PR #293 and manual-cleanup PR #294 each passed Python 3.10–3.13, benchmark, scanner, and package checks before merge. Post-merge `main` checks for `ef3c479509a84d8f31bc4234274d401408867863` are being verified.
