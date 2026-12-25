@@ -22,6 +22,17 @@ class PytestCollectionBypassTests(unittest.TestCase):
     def test_allows_explicit_module_level_test_collection_opt_in(self):
         self.assertEqual(self.analyze(["__test__ = True"]), [])
 
+    def test_ignores_function_local_test_collection_variable(self):
+        diff = (
+            "diff --git a/tests/test_a.py b/tests/test_a.py\\n"
+            "--- a/tests/test_a.py\\n"
+            "+++ b/tests/test_a.py\\n"
+            "@@ -1,0 +1,2 @@\\n"
+            "+def test_a():\\n"
+            "+    __test__ = False\\n"
+        )
+        self.assertEqual(analyze_diff(parse_unified_diff(diff)), [])
+
     def test_reports_test_function_collection_opt_out(self):
         findings = self.analyze(["test_a.__test__ = False"])
         self.assertIn("TIG003", [item.rule_id for item in findings])
