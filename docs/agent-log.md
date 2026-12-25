@@ -82,3 +82,5 @@
 - Eligibility requires at least one recognized test source or test/CI configuration path; Markdown documentation paths are excluded.
 - Sampling is a 2026 calendar-year convenience sample with monthly quotas, chronological backfill, and one PR per repository; it is not random or statistically representative.
 - New-sample manual triage and both-mode scans remain pending. Keep the manifest and scanner rules frozen during evaluation.
+
+- Audit: a redundant freeze run replaced the manifest in commit `8173406` (timestamp 14:33:26 UTC, only 55 PRs in common). Restored the byte-identical original manifest from `a801399` in `1c4bc2b`; Git blob `b057ed96d2b1a47db2dd798a923564ad1a84a48a`, SHA-256 `f8259ef4031c6162156234d47849d2f257714d6a36d63b15ff159b257a7c6a47`. Confirmed 100 distinct repositories, zero overlap with baseline; no scan results were used to select or change PRs. The first frozen sample is the only new sample to evaluate.
