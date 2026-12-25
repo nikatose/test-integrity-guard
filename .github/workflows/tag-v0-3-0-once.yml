@@ -1,0 +1,33 @@
+name: Create verified v0.3.0 tag once
+on:
+  pull_request:
+    types: [opened]
+    branches: [main]
+    paths:
+      - .github/workflows/tag-v0-3-0-once.yml
+permissions:
+  contents: write
+jobs:
+  tag:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'release/tag-v0.3.0-once'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create exact release tag without force
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          TARGET_SHA: 80e6f966f416a0b0eb9b425a5960197b7a3ac4ea
+        shell: bash
+        run: |
+          set -euo pipefail
+          main_sha="$(gh api "repos/${REPOSITORY}/git/ref/heads/main" --jq '.object.sha')"
+          test "${main_sha}" = "${TARGET_SHA}"
+          # If the tag already exists, accept only the exact target; never move it.
+          if existing="$(gh api "repos/${REPOSITORY}/git/ref/tags/v0.3.0" --jq '.object.sha' 2>/dev/null)"; then
+            test "${existing}" = "${TARGET_SHA}"
+          else
+            gh api --method POST "repos/${REPOSITORY}/git/refs" -f ref=refs/tags/v0.3.0 -f sha="${TARGET_SHA}"
+          fi
+          verified="$(gh api "repos/${REPOSITORY}/git/ref/tags/v0.3.0" --jq '.object.sha')"
+          test "${verified}" = "${TARGET_SHA}"
+          echo "Verified v0.3.0 resolves to ${verified}"
