@@ -483,10 +483,24 @@ def _apply_mode(findings: list[Finding], diff_text: str, mode: str) -> list[Find
         return findings
 
     deleted_paths = _deleted_test_file_paths(diff_text)
+    javascript_empty_check_lines = _javascript_tests_losing_all_checks(diff_text)
     empty_check_lines = _python_tests_losing_all_checks(diff_text)
-    empty_check_lines |= _javascript_tests_losing_all_checks(diff_text)
+    empty_check_lines |= javascript_empty_check_lines
     result: list[Finding] = []
     for finding in findings:
+        if (
+            finding.rule_id == "TIG001"
+            and (finding.path, finding.line) in javascript_empty_check_lines
+        ):
+            result.append(
+                replace(
+                    finding,
+                    rule_id="TIG002",
+                    severity="error",
+                    message="The last meaningful assertion in this JavaScript/TypeScript test was removed.",
+                )
+            )
+            continue
         blocking = (
             finding.rule_id in _QUIET_BLOCKING_RULES
             or (
