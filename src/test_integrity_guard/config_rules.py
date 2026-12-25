@@ -6,6 +6,7 @@ import re
 import shlex
 from pathlib import PurePosixPath
 
+from .diff_parser import _DIFF_HEADER_RE, _decode_path
 from .models import DiffLine, Finding
 
 _PYTEST_FILES = {"conftest.py", "pytest.ini", "pyproject.toml", "setup.cfg", "tox.ini"}
@@ -22,6 +23,59 @@ _GITLAB_GLOBAL_KEYS = {
     "after_script", "before_script", "cache", "default", "image",
     "include", "pages", "services", "spec", "stages", "variables", "workflow",
 }
+
+
+def _github_workflow_path(path: str) -> bool:
+    """GitHub discovers only YAML files immediately inside this directory."""
+    parts = PurePosixPath(path).parts
+    return len(parts) == 3 and parts[:2] == (".github", "workflows") and (
+        PurePosixPath(path).suffix.lower() in {".yml", ".yaml"}
+    )
+
+
+def _test_named(value: str, *, include_ci: bool = False) -> bool:
+    tokens = set(re.findall(r"[a-z0-9]+", value.lower()))
+    names = {"test", "tests", "e2e", "unit", "integration", "regression", "pytest"}
+    return bool(tokens & (names | {"ci"} if include_ci else names))
+
+
+def find_disabled_workflows(diff_text: str) -> list[Finding]:
+    """Inspect real rename metadata, even when the patch has no body.
+
+    A test/CI-named workflow moved outside GitHub's discovery path is a
+    potential gate removal; a filename is not proof of the unseen commands.
+    """
+    findings: list[Finding] = []
+    header: tuple[str | None, str | None] = (None, None)
+    old: str | None = None
+    in_metadata = False
+    for line in diff_text.splitlines():
+        if line.startswith("diff --git "):
+            match = _DIFF_HEADER_RE.match(line)
+            header = (
+                (_decode_path(match.group(1), "a/"), _decode_path(match.group(2), "b/"))
+                if match else (None, None)
+            )
+            old = None
+            in_metadata = bool(match)
+        elif line.startswith(("--- ", "+++ ", "@@")):
+            in_metadata = False
+        elif in_metadata and line.startswith("rename from "):
+            old = _decode_path(line[len("rename from "):], "")
+        elif in_metadata and line.startswith("rename to "):
+            new = _decode_path(line[len("rename to "):], "")
+            if (
+                old and new and header == (old, new)
+                and _github_workflow_path(old) and not _github_workflow_path(new)
+                and _test_named(PurePosixPath(old).stem, include_ci=True)
+            ):
+                findings.append(Finding(
+                    "TIG008", "error", old, None,
+                    "A test/CI-named workflow was moved outside GitHub's active workflow paths.",
+                    f"{old} -> {new}",
+                ))
+            old = None
+    return findings
 
 
 def _command(content: str) -> str:
