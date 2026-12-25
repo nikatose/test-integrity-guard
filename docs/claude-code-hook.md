@@ -27,7 +27,7 @@ TIG can be a local review checkpoint for **Claude Code**. It is not a sandbox or
 }
 ```
 
-Use Claude Code's project-local settings (e.g. `.claude/settings.local.json`) and inspect the configuration in `/hooks`. Choose `en` for English. The upcoming installer will avoid replacing existing files.
+Use Claude Code's project-local settings (e.g. `.claude/settings.local.json`) and inspect the configuration in `/hooks`. Choose `en` for English. The [installer](install-integrations.md) previews the new file and refuses to replace existing settings.
 
 ## Decisions
 
