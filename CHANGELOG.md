@@ -6,6 +6,21 @@ The project is pre-1.0.0. Current development changes are tracked under **Unrele
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-25
+
+### Fixed
+
+- TIG008 recognizes case-insensitive YAML `true` booleans and the literal GitHub Actions expression `${{ true }}`.
+- TIG009 counts only checks guaranteed to execute on the current path, including deferred expressions, short-circuiting, and known non-empty literal comprehensions.
+- The package and CLI version now agree with the published project version.
+
+### Validation
+
+- 398 unit tests across Python 3.10–3.13.
+- Main benchmark: 113/113 exact matches, with no false positives or false negatives.
+- External evaluation v1: 13/13 exact matches.
+- No benchmark labels or cases were changed for this release.
+
 ## [0.2.0] - 2026-12-25
 
 ### Added
