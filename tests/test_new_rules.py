@@ -75,6 +75,62 @@ class NewRuleTests(unittest.TestCase):
         )
         self.assertNotIn("TIG008", {f.rule_id for f in analyze_diff(parse_unified_diff(diff))})
 
+
+    def test_python_test_moved_between_files_is_clean(self):
+        diff = (
+            "diff --git a/tests/test_user.py b/tests/test_user.py\n"
+            "--- a/tests/test_user.py\n+++ /dev/null\n"
+            "@@ -1,3 +0,0 @@\n"
+            "-def test_user_lookup():\n"
+            "-    user = fetch_user()\n"
+            "-    assert user.active\n"
+            "diff --git a/tests/test_accounts.py b/tests/test_accounts.py\n"
+            "--- /dev/null\n+++ b/tests/test_accounts.py\n"
+            "@@ -0,0 +1,3 @@\n"
+            "+def test_user_lookup():\n"
+            "+    user = fetch_user()\n"
+            "+    assert user.active\n"
+        )
+        self.assertEqual(analyze_diff(parse_unified_diff(diff)), [])
+
+    def test_moved_python_test_keeps_real_assertion_removal_visible(self):
+        diff = (
+            "diff --git a/tests/test_user.py b/tests/test_user.py\n"
+            "--- a/tests/test_user.py\n+++ /dev/null\n"
+            "@@ -1,3 +0,0 @@\n"
+            "-def test_user_lookup():\n"
+            "-    user = fetch_user()\n"
+            "-    assert user.active\n"
+            "diff --git a/tests/test_accounts.py b/tests/test_accounts.py\n"
+            "--- /dev/null\n+++ b/tests/test_accounts.py\n"
+            "@@ -0,0 +1,3 @@\n"
+            "+def test_user_lookup():\n"
+            "+    user = fetch_user()\n"
+            "+    assert user.is_active\n"
+        )
+        findings = analyze_diff(parse_unified_diff(diff))
+        self.assertNotIn("TIG001", {item.rule_id for item in findings})
+        self.assertIn("TIG002", {item.rule_id for item in findings})
+
+    def test_same_named_unrelated_test_does_not_mask_cross_file_removal(self):
+        diff = (
+            "diff --git a/tests/test_user.py b/tests/test_user.py\n"
+            "--- a/tests/test_user.py\n+++ /dev/null\n"
+            "@@ -1,3 +0,0 @@\n"
+            "-def test_user_lookup():\n"
+            "-    user = fetch_user()\n"
+            "-    assert user.active\n"
+            "diff --git a/tests/test_accounts.py b/tests/test_accounts.py\n"
+            "--- /dev/null\n+++ b/tests/test_accounts.py\n"
+            "@@ -0,0 +1,3 @@\n"
+            "+def test_user_lookup():\n"
+            "+    account = load_account()\n"
+            "+    assert account.enabled\n"
+        )
+        findings = analyze_diff(parse_unified_diff(diff))
+        self.assertIn("TIG001", {item.rule_id for item in findings})
+        self.assertNotIn("TIG002", {item.rule_id for item in findings})
+
     def test_ordinary_config_is_clean(self):
         self.assertEqual(rules("+addopts = -q", path="pytest.ini"), [])
         self.assertEqual(rules("-      - pytest", "+      run: pytest", path=".github/workflows/ci.yml"), [])

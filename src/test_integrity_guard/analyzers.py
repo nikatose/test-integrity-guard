@@ -16,6 +16,7 @@ from .python_rules import (
     early_returns,
     loosened_tolerance_assignments,
     messages_moved_to_match,
+    moved_test_lines,
     preserved_pytest_raises_contexts,
     redefined_tests,
     relaxed_xfail,
@@ -819,9 +820,18 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
         for item in deleted
         if _SKIP.search(signal_text(item))
     }
+    moved_tests = moved_test_lines(deleted, added, context)
+    moved_test_hunks = {
+        (item.path, item.hunk_id)
+        for item in moved_tests
+        if _TEST_DEFINITION.search(definition_text(item))
+    }
+    # A matched cross-file move means the test definition survives; allow
+    # unmatched deleted assertions in that hunk to reach TIG002.
+    removed_test_hunks -= moved_test_hunks
     redefined_test_hunks = {
         (item.path, item.hunk_id) for item in redefined_tests(deleted, added)
-    }
+    } | moved_test_hunks
     parameterization_skip_hunks = removed_skip_hunks & redefined_test_hunks
 
     # Assertion pairing must not inspect source-looking text inside multiline
@@ -849,6 +859,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
     preserved_exception_assertions = _preserved_exception_assertions(deleted, added)
     kept = _unchanged_apart_from_name_or_message(deleted, added)
     kept |= redefined_tests(deleted, added)
+    kept |= moved_tests
     kept |= messages_moved_to_match(deleted, added)
     kept |= preserved_pytest_raises_contexts(deleted, added)
     kept |= stricter_assertions(deleted, added)
