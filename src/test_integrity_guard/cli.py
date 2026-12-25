@@ -680,6 +680,16 @@ def _apply_mode(findings: list[Finding], diff_text: str, mode: str) -> list[Find
     return result
 
 
+def scan_diff(diff_text: str, mode: str) -> list[Finding]:
+    """Shared scanner entry point for CLI and local integrations."""
+    if has_malformed_hunk(diff_text):
+        raise ValueError("malformed diff: hunk length does not match its header")
+    findings = with_severity(analyze_diff(parse_unified_diff(diff_text)))
+    findings += find_moved_out_tests(diff_text)
+    findings += find_disabled_workflows(diff_text)
+    return _apply_mode(findings, diff_text, mode)
+
+
 def main(argv: list[str] | None = None) -> int:
     """Run the CLI. Return 1 when findings exist, 0 when clean, 2 on input errors."""
     args = _parser().parse_args(argv)
@@ -693,14 +703,11 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: cannot read diff: {exc}", file=sys.stderr)
         return 2
 
-    if has_malformed_hunk(diff_text):
-        print("error: malformed diff: hunk length does not match its header", file=sys.stderr)
+    try:
+        findings = scan_diff(diff_text, args.mode)
+    except ValueError as exc:
+        print(f"error: {exc}", file=sys.stderr)
         return 2
-
-    findings = with_severity(analyze_diff(parse_unified_diff(diff_text)))
-    findings += find_moved_out_tests(diff_text)
-    findings += find_disabled_workflows(diff_text)
-    findings = _apply_mode(findings, diff_text, args.mode)
 
     if args.format == "json":
         by_rule: dict[str, int] = {}
