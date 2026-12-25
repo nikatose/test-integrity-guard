@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import ast
+import io
 import re
-import textwrap
+import tokenize
 from collections.abc import Iterable
 from dataclasses import replace
 from pathlib import PurePosixPath
@@ -796,7 +797,6 @@ def _shadowed_top_level_test_lines(lines: list[DiffLine]) -> set[DiffLine]:
 def _preserved_javascript_test_title_renames(
     deleted: list[DiffLine],
     added: list[DiffLine],
-    mask_line,
 ) -> set[DiffLine]:
     """Preserve a JS/TS test whose only changed line is its description."""
     kept: set[DiffLine] = set()
@@ -809,20 +809,24 @@ def _preserved_javascript_test_title_renames(
         if PurePosixPath(item.path.lower()).suffix in _JS_TEST_EXTENSIONS:
             grouped_added.setdefault((item.path, item.hunk_id), []).append(item)
 
+    title_pattern = re.compile(
+        r"""^(\s*(?:it|specify|test|describe|context|suite)(?:\.(?:only|skip))?\s*\()\s*(?:'(?:\\.|[^'])*'|"(?:\\.|[^"])*"|\x60(?:\\.|[^\x60])*\x60)"""
+    )
     for key, old_lines in grouped_deleted.items():
         new_lines = grouped_added.get(key, [])
         if len(old_lines) != 1 or len(new_lines) != 1:
             continue
         old, new = old_lines[0], new_lines[0]
-        old_code = re.sub(r"\s+", " ", mask_line(old).strip())
-        new_code = re.sub(r"\s+", " ", mask_line(new).strip())
-        if (
-            _DSL_TEST_DEFINITION.match(old_code)
-            and _DSL_TEST_DEFINITION.match(new_code)
-            and old_code == new_code
-        ):
+        old_match = title_pattern.match(old.content)
+        new_match = title_pattern.match(new.content)
+        if old_match is None or new_match is None:
+            continue
+        old_code = re.sub(r"\s+", " ", old_match.group(1) + "<title>" + old.content[old_match.end():].strip())
+        new_code = re.sub(r"\s+", " ", new_match.group(1) + "<title>" + new.content[new_match.end():].strip())
+        if old_code == new_code:
             kept.add(old)
     return kept
+
 
 
 def _pytest_collection_opt_out_lines(lines: list[DiffLine]) -> set[DiffLine]:
@@ -912,22 +916,26 @@ def _preserved_reformatted_assertions(
         source = "\n".join(item.content for item in block)
         if path.endswith(".py"):
             try:
-                tree = ast.parse(textwrap.dedent(source))
-            except SyntaxError:
+                tokens = [
+                    (token.type, token.string)
+                    for token in tokenize.generate_tokens(io.StringIO(source).readline)
+                    if token.type not in {
+                        tokenize.NL, tokenize.NEWLINE, tokenize.INDENT,
+                        tokenize.DEDENT, tokenize.ENDMARKER,
+                    }
+                ]
+            except (tokenize.TokenError, IndentationError):
                 return None
-            checks = [
-                node for node in ast.walk(tree)
-                if isinstance(node, ast.Assert)
-                or (
-                    isinstance(node, ast.Expr)
-                    and isinstance(node.value, ast.Call)
-                    and isinstance(node.value.func, ast.Attribute)
-                    and node.value.func.attr.startswith("assert")
-                )
-            ]
-            if len(checks) != 1:
+            if not any(kind == tokenize.NAME and value in {"assert", "self"} for kind, value in tokens):
                 return None
-            return ("python", ast.dump(checks[0], include_attributes=False))
+            if (
+                len(tokens) >= 3
+                and tokens[0] == (tokenize.NAME, "assert")
+                and tokens[1] == (tokenize.OP, "(")
+                and tokens[-1] == (tokenize.OP, ")")
+            ):
+                tokens = [tokens[0], *tokens[2:-1]]
+            return ("python", tuple(tokens))
         if path.endswith(".rs"):
             source = re.sub(r"\b(?:std|core)::(?=assert_(?:eq|ne)!)", "", source)
             tokens = re.findall(
@@ -1098,7 +1106,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
     preserved_exception_assertions = _preserved_exception_assertions(deleted, added)
     kept = _unchanged_apart_from_name_or_message(deleted, added)
     kept |= _preserved_reformatted_assertions(deleted, added)
-    kept |= _preserved_javascript_test_title_renames(deleted, added, signal_text)
+    kept |= _preserved_javascript_test_title_renames(deleted, added)
     kept |= redefined_test_lines
     kept |= moved_tests
     kept |= messages_moved_to_match(deleted, added)
