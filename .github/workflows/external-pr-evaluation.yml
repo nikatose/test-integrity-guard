@@ -1,6 +1,11 @@
 name: Frozen external PR evaluation
 
 on:
+  push:
+    branches: ["evaluation/v020-pr-sample"]
+    paths:
+      - "evaluation/**"
+      - ".github/workflows/external-pr-evaluation.yml"
   pull_request:
     paths:
       - "evaluation/**"
