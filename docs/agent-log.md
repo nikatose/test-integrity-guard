@@ -57,3 +57,17 @@
 - PR #300 checks passed on head `499f26d7b62d3b1a4b03497918339d38d6d33527`: Python 3.10–3.13, benchmark, package build/install, and pinned scanner workflow.
 - No TIG009 rules or edge cases were added or modified.
 - Post-merge main CI for `59ff75e50bf42556decb31e8c369ec09ae5e783b` is being verified separately.
+
+## Stage 5 follow-up — replacement-aware whole-file deletion
+
+- PR #303 merged as `4b2d4f94b979cb7488f1c119a5ff227a52008f46`.
+- Quiet mode now treats a deleted test file as blocking only when no added test file appears to replace it. Matching uses the same basename or shared test-definition names; a single delete plus a single add is treated as an unambiguous replacement.
+- Added a regression for a test file moved to a replacement file. The no-replacement whole-file deletion remains blocking.
+- Suite size after this follow-up: 427 tests. PR #303 CI passed across the Python matrix, benchmark, package build/install, and scanner workflow.
+
+## Stage 6 — baseline recheck before strict/quiet comparison
+
+- Re-ran the frozen v0.2.0 sample against the Stage 4 analyzer changes using the existing external-evaluation workflow.
+- Result: 22/100 PRs still produced findings, with 323 findings total. All 6 previously confirmed positive PRs retained findings. 15/18 previously classified noisy PRs still produced findings; 3 became clean: `GrochowskiMichal/Moduo#1057`, `PodioTickets/backend#204`, and `Sibhimanyu/squeak#577`. The previously identified mixed PR remains flagged.
+- This is a finding-presence recheck only; it is not the requested red/yellow split. The final strict-versus-quiet severity breakdown will be recorded after the new evaluator completes both modes.
+- Independent sample selection is being run separately. Its manifest will be frozen and committed before the strict/quiet scan; the sample excludes all baseline repositories and uses one PR per repository.
