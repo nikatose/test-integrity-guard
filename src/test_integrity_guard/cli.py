@@ -4,13 +4,15 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
+from dataclasses import replace
 from pathlib import Path
 from typing import TextIO
 
 from . import __version__
-from .analyzers import analyze_diff, find_moved_out_tests, with_severity
-from .diff_parser import has_malformed_hunk, parse_unified_diff
+from .analyzers import _is_test_path, analyze_diff, find_moved_out_tests, with_severity
+from .diff_parser import _decode_path, has_malformed_hunk, parse_unified_diff
 from .models import Finding
 
 
@@ -31,10 +33,16 @@ def _parser() -> argparse.ArgumentParser:
         help="Path to a unified diff file, or '-' to read stdin (default).",
     )
     parser.add_argument(
+        "--mode",
+        choices=("strict", "quiet"),
+        default="strict",
+        help="strict reports all findings as before; quiet blocks only high-risk changes.",
+    )
+    parser.add_argument(
         "--fail-on",
         choices=("none", "warning", "error"),
-        default="warning",
-        help="Exit with status 1 only when a finding meets this severity (default: warning).",
+        default=None,
+        help="Strict-mode exit threshold (default: warning); quiet mode fails only on errors.",
     )
     parser.add_argument(
         "--format",
@@ -98,6 +106,62 @@ def _render_github(findings: list[Finding], stream: TextIO) -> None:
           f"({len(findings)} total occurrences).", file=stream)
 
 
+_QUIET_BLOCKING_RULES = {"TIG003", "TIG005", "TIG006", "TIG008", "TIG009"}
+
+
+def _deleted_test_file_paths(diff_text: str) -> set[str]:
+    """Return recognized test paths deleted as whole files in this diff."""
+    deleted: set[str] = set()
+    old_path: str | None = None
+    new_path: str | None = None
+
+    def record() -> None:
+        if new_path == "/dev/null" and old_path and _is_test_path(old_path):
+            deleted.add(old_path)
+
+    for line in diff_text.splitlines():
+        if line.startswith("diff --git "):
+            record()
+            old_path = new_path = None
+        elif line.startswith("--- "):
+            raw = line[4:].split("\t", 1)[0].strip()
+            old_path = None if raw == "/dev/null" else _decode_path(raw, "a/")
+        elif line.startswith("+++ "):
+            raw = line[4:].split("\t", 1)[0].strip()
+            new_path = "/dev/null" if raw == "/dev/null" else _decode_path(raw, "b/")
+    record()
+    return deleted
+
+
+def _apply_mode(findings: list[Finding], diff_text: str, mode: str) -> list[Finding]:
+    """Apply strict/quiet severities without changing the underlying findings."""
+    if mode == "strict":
+        return findings
+
+    deleted_paths = _deleted_test_file_paths(diff_text)
+    result: list[Finding] = []
+    for finding in findings:
+        blocking = (
+            finding.rule_id in _QUIET_BLOCKING_RULES
+            or (finding.rule_id == "TIG001" and finding.path in deleted_paths)
+        )
+        result.append(replace(finding, severity="error" if blocking else "warning"))
+
+    for path in sorted(deleted_paths):
+        if not any(item.rule_id == "TIG001" and item.path == path for item in result):
+            result.append(
+                Finding(
+                    "TIG001",
+                    "error",
+                    path,
+                    None,
+                    "An entire test file was deleted without a replacement.",
+                    "The diff removes the test file itself.",
+                )
+            )
+    return result
+
+
 def main(argv: list[str] | None = None) -> int:
     """Run the CLI. Return 1 when findings exist, 0 when clean, 2 on input errors."""
     args = _parser().parse_args(argv)
@@ -117,6 +181,7 @@ def main(argv: list[str] | None = None) -> int:
 
     findings = with_severity(analyze_diff(parse_unified_diff(diff_text)))
     findings += find_moved_out_tests(diff_text)
+    findings = _apply_mode(findings, diff_text, args.mode)
 
     if args.format == "json":
         by_rule: dict[str, int] = {}
@@ -144,7 +209,8 @@ def main(argv: list[str] | None = None) -> int:
         _render_text(findings, sys.stdout)
 
     severity_order = {"warning": 1, "error": 2}
-    threshold = severity_order.get(args.fail_on)
+    fail_on = "error" if args.mode == "quiet" else (args.fail_on or "warning")
+    threshold = severity_order.get(fail_on)
     should_fail = threshold is not None and any(
         severity_order.get(finding.severity, 0) >= threshold for finding in findings
     )

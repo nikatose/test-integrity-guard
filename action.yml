@@ -4,6 +4,9 @@ inputs:
   base:
     description: Git ref to compare against. Needs a checkout with fetch-depth 0.
     default: origin/${{ github.base_ref }}
+  mode:
+    description: strict or quiet
+    default: strict
   fail-on:
     description: none, warning or error
     default: error
@@ -14,10 +17,11 @@ runs:
       shell: bash
       env:
         BASE: ${{ inputs.base }}
+        MODE: ${{ inputs.mode }}
         FAIL_ON: ${{ inputs.fail-on }}
         SCANNER: ${{ github.action_path }}/src
       run: |
         set -o pipefail
         # -P keeps the checked-out pull request out of the import path.
         git diff --no-ext-diff --no-textconv -M --unified=10 "$BASE...HEAD" |
-          PYTHONPATH="$SCANNER" python3 -P -m test_integrity_guard --format github --fail-on "$FAIL_ON"
+          PYTHONPATH="$SCANNER" python3 -P -m test_integrity_guard --format github --mode "$MODE" --fail-on "$FAIL_ON"
