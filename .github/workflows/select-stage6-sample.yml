@@ -42,6 +42,8 @@ jobs:
             echo "Frozen manifest is unchanged."
           else
             git commit -m "Freeze independent Stage 6 PR sample"
+            git fetch origin "+refs/heads/${BRANCH}:refs/remotes/origin/${BRANCH}"
+            git rebase "refs/remotes/origin/${BRANCH}"
             git push origin "HEAD:${BRANCH}"
           fi
       - name: Upload frozen sample manifest
