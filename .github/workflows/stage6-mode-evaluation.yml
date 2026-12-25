@@ -1,0 +1,49 @@
+name: Stage 6 strict and quiet evaluation
+
+on:
+  pull_request:
+    paths:
+      - "evaluation/run_stage6_modes.py"
+      - ".github/workflows/stage6-mode-evaluation.yml"
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.13"
+      - name: Run strict and quiet against the same frozen diffs
+        env:
+          GITHUB_TOKEN: \${{ github.token }}
+        run: python evaluation/run_stage6_modes.py --sample both
+      - name: Commit reproducible result JSON to the PR branch
+        if: success()
+        env:
+          BRANCH: \${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add evaluation/stage6-results/*-mode-results.json
+          if git diff --cached --quiet; then
+            echo "Evaluation reports are unchanged."
+          else
+            git commit -m "Record paired Stage 6 mode evaluation"
+            git push origin "HEAD:\${BRANCH}"
+          fi
+      - name: Upload full evaluation reports and downloaded diffs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: stage6-paired-mode-evaluation
+          path: evaluation/stage6-results/
+          if-no-files-found: warn
+          retention-days: 30
