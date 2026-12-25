@@ -69,7 +69,7 @@ def fetch_diff(pr: dict[str, object], token: str) -> str:
     raise RuntimeError(f"{repo}#{number}: {error}")
 
 
-def evaluate(sample_path: Path, token: str, workers: int) -> dict[str, object]:
+def evaluate(sample_path: Path, token: str, workers: int, diff_dir: Path) -> dict[str, object]:
     manifest = json.loads(sample_path.read_text(encoding="utf-8"))
     prs = manifest["prs"]
     if len(prs) != 100 or len({item["repo"].lower() for item in prs}) != 100:
@@ -85,6 +85,9 @@ def evaluate(sample_path: Path, token: str, workers: int) -> dict[str, object]:
                 diff = future.result()
                 if not diff or has_malformed_hunk(diff):
                     raise ValueError('empty or malformed PR diff')
+                diff_dir.mkdir(parents=True, exist_ok=True)
+                diff_file = diff_dir / (str(pr["repo"]).replace("/", "__") + f"__{pr['number']}.diff")
+                diff_file.write_text(diff, encoding="utf-8")
                 base_findings = with_severity(analyze_diff(parse_unified_diff(diff)))
                 base_findings += find_moved_out_tests(diff)
                 strict = _apply_mode(base_findings, diff, "strict")
@@ -96,6 +99,7 @@ def evaluate(sample_path: Path, token: str, workers: int) -> dict[str, object]:
                     "title": pr["title"],
                     "merged_at": pr.get("merged_at"),
                     "diff_bytes": len(diff.encode("utf-8")),
+                    "diff_file": str(diff_file.relative_to(ROOT)),
                     "strict_findings": [item.to_dict() for item in strict],
                     "quiet_findings": [item.to_dict() for item in quiet],
                 })
@@ -167,8 +171,9 @@ def main() -> int:
     token = os.environ.get("GITHUB_TOKEN")
     if not token:
         parser.error("GITHUB_TOKEN is required")
-    report = evaluate(args.sample, token, args.workers)
     args.output.parent.mkdir(parents=True, exist_ok=True)
+    diff_dir = args.output.parent / (args.output.stem + "-diffs")
+    report = evaluate(args.sample, token, args.workers, diff_dir)
     args.output.write_text(
         json.dumps(report, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
