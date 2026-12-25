@@ -494,9 +494,214 @@ def _removed_reusable_test_job(group: list[DiffLine], item: DiffLine) -> bool:
     return True
 
 
+def _visible_existing_job(side: list[DiffLine], index: int) -> list[DiffLine]:
+    """Find a direct job attribute within one hunk, never across a gap."""
+    block = _github_job(side, index)
+    if not block:
+        start = _previous_parent(side, index)
+        if start is None or _previous_parent(side, start) is not None:
+            return []
+        header = _YAML_KEY.match(side[start].content)
+        if header is None or header.group(3).strip():
+            return []
+        block = side[start:_block_end(side, start)]
+    if not block or block[0].kind != "context":
+        return []
+    indent = _indent(side[index].content)
+    fields = _direct_fields(block[1:], indent)
+    if not ({"runs-on", "steps", "uses"} & fields.keys()):
+        return []
+    return block
+
+
+def _visible_test_job(block: list[DiffLine], indent: int) -> bool:
+    """A test-like ID is partial evidence only when direct job fields agree."""
+    if not block:
+        return False
+    fields = _direct_fields(block[1:], indent)
+    if _github_job_has_tests(block, indent):
+        return True
+    if _local_test_workflow_reference(fields.get("uses", "")):
+        return True
+    header = _YAML_KEY.match(block[0].content)
+    return bool(header and _test_named(header.group(2))
+                and "runs-on" in fields
+                and not any(_STEP_START.match(line.content) for line in block[1:]))
+
+
+def _literal_items(value: str, *, scalar: bool = False) -> set[str] | None:
+    """Parse only simple flat literal YAML values, not expressions or aliases."""
+    value = value.split(" #", 1)[0].strip()
+    if value.startswith("[") and value.endswith("]"):
+        interior = value[1:-1].strip()
+        if not interior:
+            return set()
+        parts = interior.split(",")
+    elif scalar:
+        parts = [value]
+    else:
+        return None
+    items = set()
+    for item in parts:
+        item = item.strip()
+        if len(item) >= 2 and item[0] in {"'", '"'} and item[-1] == item[0]:
+            item = item[1:-1]
+        if not re.fullmatch(r"[A-Za-z0-9_.-]+", item):
+            return None
+        items.add(item)
+    return items
+
+
+def _direct_attribute(block: list[DiffLine], name: str, indent: int) -> DiffLine | None:
+    matches = [line for line in block[1:]
+               if (key := _YAML_KEY.match(line.content))
+               and key.start(2) == indent and key.group(2) == name]
+    return matches[0] if len(matches) == 1 else None
+
+
+def _job_after(side: list[DiffLine], owner: DiffLine) -> list[DiffLine]:
+    start = side.index(owner)
+    return side[start:_block_end(side, start)]
+
+
+def _platforms(items: set[str] | None) -> set[str] | None:
+    if items is None:
+        return None
+    result = set()
+    for value in items:
+        match = re.fullmatch(r"(ubuntu|windows|macos)(?:-[A-Za-z0-9_.-]+)?", value, re.I)
+        if match is None:
+            return None
+        result.add(match.group(1).lower())
+    return result
+
+
+def _condition_value(block: list[DiffLine], item: DiffLine) -> str | None:
+    key = _YAML_KEY.match(item.content)
+    if key is None:
+        return None
+    value = key.group(3).strip()
+    if value in {">", ">-", "|", "|-"}:
+        body = []
+        for following in block[block.index(item) + 1:]:
+            if not following.content.strip() or following.content.lstrip().startswith("#"):
+                continue
+            if _indent(following.content) <= key.start(2):
+                break
+            body.append(following.content.strip())
+        value = " ".join(body)
+    value = value.strip()
+    if value.startswith("${{") and value.endswith("}}"):
+        value = value[3:-2].strip()
+    return value or None
+
+
+def _adds_required_pr_label(old: str | None, new: str | None) -> bool:
+    # Restrict to a retained simple predicate and one newly mandatory literal
+    # label. Do not infer precedence, truth, or arbitrary changed expressions.
+    if not old or not new or "||" in old or "&&" in old:
+        return False
+    return bool(re.fullmatch(
+        re.escape(old) + r"\s*&&\s*contains\s*\(\s*github\.event\.pull_request\.labels\.\*\.name\s*,\s*'[^'\n]+'\s*\)",
+        new,
+    ))
+
+
+def _github_gate_narrowing(lines: list[DiffLine]) -> list[Finding]:
+    """Report only locally provable changes to narrow CI gate structures."""
+    groups: dict[tuple[str, int | None], list[DiffLine]] = {}
+    for line in lines:
+        if _github_workflow_path(line.path):
+            groups.setdefault((line.path, line.hunk_id), []).append(line)
+    findings: list[Finding] = []
+    for group in groups.values():
+        old = [line for line in group if line.kind != "add"]
+        new = [line for line in group if line.kind != "delete"]
+        for index, item in enumerate(old):
+            if item.kind != "delete" or not (key := _YAML_KEY.match(item.content)):
+                continue
+            name, indent = key.group(2), key.start(2)
+            if name not in {"needs", "if", "os"} or item.content.lstrip().startswith("- "):
+                continue
+            if name == "os":
+                matrix_index = _previous_parent(old, index)
+                if matrix_index is None:
+                    continue
+                matrix = old[matrix_index]
+                matrix_key = _YAML_KEY.match(matrix.content)
+                strategy_index = _previous_parent(old, matrix_index)
+                if matrix_key is None or matrix_key.group(2) != "matrix" or strategy_index is None:
+                    continue
+                strategy = old[strategy_index]
+                strategy_key = _YAML_KEY.match(strategy.content)
+                if strategy_key is None or strategy_key.group(2) != "strategy":
+                    continue
+                block = _visible_existing_job(old, strategy_index)
+                if not block or not _visible_test_job(block, strategy_key.start(2)):
+                    continue
+                if matrix.kind != "context" or strategy.kind != "context":
+                    continue
+                after = _job_after(new, block[0])
+                if matrix not in after or strategy not in after:
+                    continue
+                mstart = new.index(matrix)
+                mblock = new[mstart:_block_end(new, mstart)]
+                replacement = _direct_attribute(mblock, "os", indent)
+                if replacement is None or replacement.kind != "add":
+                    continue
+                before_families = _platforms(_literal_items(key.group(3)))
+                new_key = _YAML_KEY.match(replacement.content)
+                after_families = _platforms(_literal_items(new_key.group(3))) if new_key else None
+                if before_families is None or after_families is None or not before_families - after_families:
+                    continue
+                message = "An existing CI test matrix lost a visible operating-system platform family."
+            else:
+                block = _visible_existing_job(old, index)
+                if not block or _direct_attribute(block, name, indent) != item:
+                    continue
+                after = _job_after(new, block[0])
+                replacement = _direct_attribute(after, name, indent)
+                if replacement is not None and replacement.kind != "add":
+                    continue
+                if name == "needs":
+                    before = _literal_items(key.group(3), scalar=True)
+                    if replacement is None:
+                        # Require visible corroborating attributes on both sides,
+                        # and reject ambiguous duplicate direct keys.
+                        if any((k := _YAML_KEY.match(line.content)) and k.group(2) == "needs"
+                               and k.start(2) == indent for line in after[1:]):
+                            continue
+                        if not ({"runs-on", "steps", "uses"} & _direct_fields(after[1:], indent).keys()):
+                            continue
+                        after_items: set[str] | None = set()
+                    else:
+                        new_key = _YAML_KEY.match(replacement.content)
+                        after_items = _literal_items(new_key.group(3), scalar=True) if new_key else None
+                    if before is None or after_items is None:
+                        continue
+                    if not any(_test_named(x) for x in before - after_items):
+                        continue
+                    if any(_test_named(x) for x in after_items - before):
+                        continue
+                    message = "A surviving CI job no longer depends on a test-named job."
+                else:
+                    if (replacement is None or not _visible_test_job(block, indent)
+                            or not _adds_required_pr_label(_condition_value(block, item),
+                                                          _condition_value(after, replacement))):
+                        continue
+                    message = "An existing CI test job now requires an additional pull request label."
+            evidence = item.content.strip() + " -> " + (replacement.content.strip() if replacement else "(removed)")
+            if name == "if" and replacement is not None:
+                evidence = "if: " + str(_condition_value(block, item)) + " -> " + str(_condition_value(after, replacement))
+            findings.append(Finding("TIG008", "error", item.path,
+                                    (replacement.new_line if replacement else item.old_line),
+                                    message, evidence))
+    return findings
+
+
 def find_config_tampering(lines: list[DiffLine]) -> list[Finding]:
     """Return findings for test configuration and CI changes that hide tests."""
-    findings: list[Finding] = []
+    findings: list[Finding] = _github_gate_narrowing(lines)
     commands, preserved_commands = _workflow_command_changes(lines)
     for item in lines:
         if item.kind == "context" or item.content.lstrip().startswith(("#", "//")):
