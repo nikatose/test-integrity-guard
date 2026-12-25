@@ -135,6 +135,22 @@ class NewRuleTests(unittest.TestCase):
         self.assertEqual(rules("+addopts = -q", path="pytest.ini"), [])
         self.assertEqual(rules("-      - pytest", "+      run: pytest", path=".github/workflows/ci.yml"), [])
 
+    def test_assertion_inside_uninvoked_lambda_does_not_protect_early_return(self):
+        self.assertEqual(
+            rules(" def test_payment():",
+                  "+    deferred = lambda: assert_payment_is_valid()",
+                  "+    return"),
+            ["TIG009"],
+        )
+
+    def test_assertion_inside_unexecuted_comprehension_does_not_protect_early_return(self):
+        self.assertEqual(
+            rules(" def test_payment():",
+                  "+    deferred = [assert_payment_is_valid() for _ in ()]",
+                  "+    return"),
+            ["TIG009"],
+        )
+
     def test_early_return(self):
         self.assertEqual(rules(" def test_a():", "+    return", "     assert f()"), ["TIG009"])
         self.assertEqual(rules(" def helper():", "+    return"), [])
