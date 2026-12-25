@@ -1,10 +1,10 @@
 {
   "sample_id": "stage6-independent-100-prs",
   "selection": {
-    "frozen_at": "2026-12-25T05:09:01.539308+00:00",
+    "frozen_at": "2026-12-25T13:59:11.126715+00:00",
     "date_range": "2026-01-01 through 2026-12-25",
     "source": "GitHub merged pull-request search API; monthly windows; query terms test/tests",
-    "eligibility": "at least one changed recognized test file or test/CI configuration path",
+    "eligibility": "at least one changed recognized test source file or test/CI configuration path; Markdown documentation is excluded",
     "independence": "all 100 repositories are excluded from evaluation/v0.2.0-pr-sample.json",
     "sampling": "deterministic monthly quota of up to 8 PRs, then chronological backfill; one PR per repository",
     "scan_status": "not scanned at selection time; frozen manifest is committed before evaluation"
@@ -38,6 +38,16 @@
       ]
     },
     {
+      "repo": "alongor666/chexianduoweifenxi",
+      "number": 29,
+      "url": "https://github.com/alongor666/chexianduoweifenxi/pull/29",
+      "title": "chore: 加固治理索引与校验",
+      "merged_at": "2026-01-02T15:36:27Z",
+      "test_paths": [
+        ".github/workflows/governance-check.yml"
+      ]
+    },
+    {
       "repo": "evansenter/agent-event-bus",
       "number": 60,
       "url": "https://github.com/evansenter/agent-event-bus/pull/60",
@@ -57,7 +67,6 @@
       "test_paths": [
         ".github/workflows/ci.yml",
         "pytest.ini",
-        "tests/README.md",
         "tests/__init__.py",
         "tests/application/__init__.py",
         "tests/application/test_process_result.py",
@@ -112,20 +121,6 @@
       ]
     },
     {
-      "repo": "kdlbs/kandev",
-      "number": 3,
-      "url": "https://github.com/kdlbs/kandev/pull/3",
-      "title": "feat: add bidirectional comment system and agent input request flow",
-      "merged_at": "2026-01-11T19:38:55Z",
-      "test_paths": [
-        "apps/backend/internal/integration/orchestrator_test.go",
-        "apps/backend/internal/orchestrator/scheduler/scheduler_test.go",
-        "apps/backend/internal/task/repository/memory_test.go",
-        "apps/backend/internal/task/repository/sqlite_test.go",
-        "apps/backend/internal/task/service/service_test.go"
-      ]
-    },
-    {
       "repo": "Loctree/loctree",
       "number": 49,
       "url": "https://github.com/Loctree/loctree/pull/49",
@@ -137,6 +132,16 @@
       ]
     },
     {
+      "repo": "kdlbs/kandev",
+      "number": 11,
+      "url": "https://github.com/kdlbs/kandev/pull/11",
+      "title": "feat(worktree): semantic naming and branch cleanup on task deletion",
+      "merged_at": "2026-01-13T02:19:35Z",
+      "test_paths": [
+        "apps/backend/internal/agent/worktree/manager_test.go"
+      ]
+    },
+    {
       "repo": "boostorg/url",
       "number": 953,
       "url": "https://github.com/boostorg/url/pull/953",
@@ -145,16 +150,6 @@
       "test_paths": [
         "test/unit/params_base.cpp",
         "test/unit/params_encoded_base.cpp"
-      ]
-    },
-    {
-      "repo": "stackitcloud/stackit-cli",
-      "number": 1244,
-      "url": "https://github.com/stackitcloud/stackit-cli/pull/1244",
-      "title": "Encrypt cache used by `ske kubeconfig login`",
-      "merged_at": "2026-01-22T13:47:04Z",
-      "test_paths": [
-        "internal/pkg/cache/cache_test.go"
       ]
     },
     {
@@ -206,16 +201,6 @@
       ]
     },
     {
-      "repo": "gigio1023/dream-of-one",
-      "number": 5,
-      "url": "https://github.com/gigio1023/dream-of-one/pull/5",
-      "title": "DRE-25 docs: add org + NPC spec baseline for MCSS",
-      "merged_at": "2026-01-24T09:57:22Z",
-      "test_paths": [
-        "docs/spec/org-npc-v1.md"
-      ]
-    },
-    {
       "repo": "matplotlib/matplotlib",
       "number": 30752,
       "url": "https://github.com/matplotlib/matplotlib/pull/30752",
@@ -233,16 +218,6 @@
       "merged_at": "2026-01-26T21:40:05Z",
       "test_paths": [
         "src/qqq/utils/PathUtils.test.ts"
-      ]
-    },
-    {
-      "repo": "PyAV-Org/PyAV",
-      "number": 2136,
-      "url": "https://github.com/PyAV-Org/PyAV/pull/2136",
-      "title": "Expose AVIndexEntry",
-      "merged_at": "2026-01-27T23:32:59Z",
-      "test_paths": [
-        "tests/test_indexentries.py"
       ]
     },
     {
@@ -289,16 +264,6 @@
       ]
     },
     {
-      "repo": "dtcenter/MET",
-      "number": 3325,
-      "url": "https://github.com/dtcenter/MET/pull/3325",
-      "title": "Feature #3322 mode_graphics",
-      "merged_at": "2026-02-03T13:24:08Z",
-      "test_paths": [
-        ".github/workflows/testing.yml"
-      ]
-    },
-    {
       "repo": "dtcenter/METplus",
       "number": 3201,
       "url": "https://github.com/dtcenter/METplus/pull/3201",
@@ -308,6 +273,25 @@
         "internal/tests/pytests/wrappers/grid_diag/test_grid_diag.py",
         "internal/tests/pytests/wrappers/ioda2nc/test_ioda2nc_wrapper.py",
         "internal/tests/pytests/wrappers/pb2nc/test_pb2nc_wrapper.py"
+      ]
+    },
+    {
+      "repo": "apache/dolphinscheduler",
+      "number": 17918,
+      "url": "https://github.com/apache/dolphinscheduler/pull/17918",
+      "title": "[Chore] Fix max disk usage cannot replace by env at e2e",
+      "merged_at": "2026-02-05T05:39:11Z",
+      "test_paths": [
+        "dolphinscheduler-e2e/dolphinscheduler-e2e-case/src/test/resources/docker/basic/docker-compose.yaml",
+        "dolphinscheduler-e2e/dolphinscheduler-e2e-case/src/test/resources/docker/datasource-clickhouse/docker-compose.yaml",
+        "dolphinscheduler-e2e/dolphinscheduler-e2e-case/src/test/resources/docker/datasource-dolphindb/docker-compose.yaml",
+        "dolphinscheduler-e2e/dolphinscheduler-e2e-case/src/test/resources/docker/datasource-hive/docker-compose.yaml",
+        "dolphinscheduler-e2e/dolphinscheduler-e2e-case/src/test/resources/docker/datasource-mysql/docker-compose.yaml",
+        "dolphinscheduler-e2e/dolphinscheduler-e2e-case/src/test/resources/docker/datasource-postgresql/docker-compose.yaml",
+        "dolphinscheduler-e2e/dolphinscheduler-e2e-case/src/test/resources/docker/datasource-sqlserver/docker-compose.yaml",
+        "dolphinscheduler-e2e/dolphinscheduler-e2e-case/src/test/resources/docker/file-manage/docker-compose.yaml",
+        "dolphinscheduler-e2e/dolphinscheduler-e2e-case/src/test/resources/docker/python-task/docker-compose.yaml",
+        "dolphinscheduler-e2e/dolphinscheduler-e2e-case/src/test/resources/docker/workflow-http/docker-compose.yaml"
       ]
     },
     {
@@ -365,6 +349,16 @@
       ]
     },
     {
+      "repo": "abey79/vsketch",
+      "number": 518,
+      "url": "https://github.com/abey79/vsketch/pull/518",
+      "title": "Fix `vsk.text()` throwing `TypeError` with NumPy >= 2.4.0",
+      "merged_at": "2026-02-09T09:52:10Z",
+      "test_paths": [
+        "tests/test_sketch.py"
+      ]
+    },
+    {
       "repo": "getsentry/sentry-kafka-management",
       "number": 60,
       "url": "https://github.com/getsentry/sentry-kafka-management/pull/60",
@@ -385,6 +379,40 @@
         ".github/workflows/tests.yml",
         "tests/unit/tools/test_empty_latent_batch.py",
         "tests/unit/tools/test_seed_history.py"
+      ]
+    },
+    {
+      "repo": "wso2/vscode-extensions",
+      "number": 1396,
+      "url": "https://github.com/wso2/vscode-extensions/pull/1396",
+      "title": "Merge \"micro-integrator-3.1.3\" into \"release-mi\"",
+      "merged_at": "2026-02-10T04:22:40Z",
+      "test_paths": [
+        "workspaces/bi/bi-extension/src/test/e2e-playwright-tests/test-function/test-function.spec.ts",
+        "workspaces/bi/bi-extension/src/test/e2e-playwright-tests/test.list.ts",
+        "workspaces/bi/bi-extension/src/test/e2e-playwright-tests/utils/data/new-project/testProject/sample/Ballerina.toml",
+        "workspaces/bi/bi-extension/src/test/e2e-playwright-tests/utils/data/new-project/testProject/sample/main.bal"
+      ]
+    },
+    {
+      "repo": "atakanatali/contextify",
+      "number": 19,
+      "url": "https://github.com/atakanatali/contextify/pull/19",
+      "title": "feat: smart store dedup, memory consolidation & VCS-agnostic project normalization",
+      "merged_at": "2026-02-12T08:49:36Z",
+      "test_paths": [
+        "internal/memory/projectid_test.go",
+        "tests/e2e/consolidation_test.go"
+      ]
+    },
+    {
+      "repo": "PipeLaneLabs/ordo-ai",
+      "number": 35,
+      "url": "https://github.com/PipeLaneLabs/ordo-ai/pull/35",
+      "title": "ci: enforce tiered branch promotion and unify semantic release + dynamic versioning",
+      "merged_at": "2026-02-13T07:05:14Z",
+      "test_paths": [
+        ".github/workflows/full-pipelane-ci.yml"
       ]
     },
     {
@@ -420,97 +448,6 @@
       ]
     },
     {
-      "repo": "divijg19/Myosotis",
-      "number": 4,
-      "url": "https://github.com/divijg19/Myosotis/pull/4",
-      "title": "v0.2.1:  deterministic commit hashing and log integrity verification",
-      "merged_at": "2026-02-16T18:55:07Z",
-      "test_paths": [
-        "tests/hash_integrity_tests.rs",
-        "tests/mutation_log_tests.rs"
-      ]
-    },
-    {
-      "repo": "project-ocre/ocre-runtime",
-      "number": 177,
-      "url": "https://github.com/project-ocre/ocre-runtime/pull/177",
-      "title": "Add license banner checker for .c/.h files",
-      "merged_at": "2026-02-20T16:40:32Z",
-      "test_paths": [
-        ".github/workflows/formatting-checks.yml"
-      ]
-    },
-    {
-      "repo": "openfga/openfga",
-      "number": 2816,
-      "url": "https://github.com/openfga/openfga/pull/2816",
-      "title": "refactor: check using weighted graph",
-      "merged_at": "2026-02-24T17:56:31Z",
-      "test_paths": [
-        "assets/tests/consolidated_1_1_tests.yaml",
-        "internal/check/bottom_up_test.go",
-        "internal/check/check_test.go",
-        "internal/check/default_test.go",
-        "internal/check/recursive_test.go",
-        "internal/check/request_test.go",
-        "internal/check/weight2_test.go",
-        "internal/graph/cached_resolver_test.go",
-        "internal/graph/resolve_check_request_test.go",
-        "internal/graph/weight_two_resolver_test.go",
-        "internal/iterator/channel_test.go",
-        "internal/iterator/concat_test.go",
-        "internal/iterator/filter_test.go",
-        "internal/iterator/merge_test.go",
-        "internal/iterator/skip_test.go",
-        "internal/iterator/stream_test.go",
-        "internal/modelgraph/model_test.go",
-        "internal/modelgraph/resolver_test.go",
-        "pkg/storage/cache_test.go",
-        "tests/check/check.go",
-        "tests/check/check_test.go",
-        "tests/check/check_userset.go"
-      ]
-    },
-    {
-      "repo": "Naruki-Ichihara/feax",
-      "number": 12,
-      "url": "https://github.com/Naruki-Ichihara/feax/pull/12",
-      "title": "Changed solver API",
-      "merged_at": "2026-02-25T10:26:20Z",
-      "test_paths": [
-        "test_upper_adjoint.py",
-        "tests/conftest.py",
-        "tests/test_cudss.py",
-        "tests/test_grad.py",
-        "tests/test_jit.py",
-        "tests/test_newton_jit_vmap.py",
-        "tests/test_vmap.py"
-      ]
-    },
-    {
-      "repo": "DGEN-Technologies/dgen-server",
-      "number": 10,
-      "url": "https://github.com/DGEN-Technologies/dgen-server/pull/10",
-      "title": "chore: reviews + lints + minor issues",
-      "merged_at": "2026-02-26T04:57:02Z",
-      "test_paths": [
-        ".github/workflows/ci.yml"
-      ]
-    },
-    {
-      "repo": "jafreck/CADRE",
-      "number": 286,
-      "url": "https://github.com/jafreck/CADRE/pull/286",
-      "title": "fix: align kata provider to canonical IsolationProvider interface (#280)",
-      "merged_at": "2026-03-01T20:26:26Z",
-      "test_paths": [
-        "packages/agent-runtime-provider-kata/src/kata-provider.test.ts",
-        "packages/agent-runtime-provider-kata/src/policy-translator.test.ts",
-        "tests/packages/agent-runtime-provider-kata/index.test.ts",
-        "tests/packages/agent-runtime-provider-kata/registry.test.ts"
-      ]
-    },
-    {
       "repo": "ethereum/consensus-specs",
       "number": 4952,
       "url": "https://github.com/ethereum/consensus-specs/pull/4952",
@@ -533,16 +470,6 @@
         "src/components/__tests__/api-key-form.test.tsx",
         "src/context/__tests__/OpenRouterApiKeyContext.test.tsx",
         "src/lib/__tests__/openrouter-client.test.ts"
-      ]
-    },
-    {
-      "repo": "gastownhall/gastown",
-      "number": 2285,
-      "url": "https://github.com/gastownhall/gastown/pull/2285",
-      "title": "fix(patrol): cap stale cleanup and break early on active patrol found (gt-18dzn6p)",
-      "merged_at": "2026-03-04T01:14:54Z",
-      "test_paths": [
-        "internal/cmd/patrol_helpers_test.go"
       ]
     },
     {
@@ -586,6 +513,57 @@
       ]
     },
     {
+      "repo": "Threagile/threagile",
+      "number": 158,
+      "url": "https://github.com/Threagile/threagile/pull/158",
+      "title": "Add comprehensive unit tests for the risk script engine",
+      "merged_at": "2026-03-12T07:53:26Z",
+      "test_paths": [
+        ".github/workflows/golangci-lint-action.yml",
+        "pkg/risks/script/common/any-value_test.go",
+        "pkg/risks/script/common/array-value_test.go",
+        "pkg/risks/script/common/bool-value_test.go",
+        "pkg/risks/script/common/built-in_test.go",
+        "pkg/risks/script/common/cast_test.go",
+        "pkg/risks/script/common/compare_test.go",
+        "pkg/risks/script/common/decimal-value_test.go",
+        "pkg/risks/script/common/event_test.go",
+        "pkg/risks/script/common/history_test.go",
+        "pkg/risks/script/common/literal_test.go",
+        "pkg/risks/script/common/path_test.go",
+        "pkg/risks/script/common/property_test.go",
+        "pkg/risks/script/common/scope_test.go",
+        "pkg/risks/script/common/string-value_test.go",
+        "pkg/risks/script/common/values_test.go",
+        "pkg/risks/script/expressions/and-expression_test.go",
+        "pkg/risks/script/expressions/any-expression_test.go",
+        "pkg/risks/script/expressions/contains-expression_test.go",
+        "pkg/risks/script/expressions/equal-expression_test.go",
+        "pkg/risks/script/expressions/equal-or-greater-expression_test.go",
+        "pkg/risks/script/expressions/equal-or-less-expression_test.go",
+        "pkg/risks/script/expressions/expression-list_test.go",
+        "pkg/risks/script/expressions/false-expression_test.go",
+        "pkg/risks/script/expressions/greater-expression_test.go",
+        "pkg/risks/script/expressions/less-expression_test.go",
+        "pkg/risks/script/expressions/not-equal-expression_test.go",
+        "pkg/risks/script/expressions/or-expression_test.go",
+        "pkg/risks/script/expressions/true-expression_test.go",
+        "pkg/risks/script/expressions/value-expression_test.go",
+        "pkg/risks/script/property/property_test.go",
+        "pkg/risks/script/risk-rule_test.go",
+        "pkg/risks/script/script_test.go",
+        "pkg/risks/script/statements/assign-statement_test.go",
+        "pkg/risks/script/statements/defer-statement_test.go",
+        "pkg/risks/script/statements/explain-statement_test.go",
+        "pkg/risks/script/statements/if-statement_test.go",
+        "pkg/risks/script/statements/loop-statement_test.go",
+        "pkg/risks/script/statements/method-statement_test.go",
+        "pkg/risks/script/statements/return-statement_test.go",
+        "pkg/risks/script/statements/statement-list_test.go",
+        "pkg/risks/script/statements/statement_test.go"
+      ]
+    },
+    {
       "repo": "davidlbowman/kavita-to-obsidian",
       "number": 32,
       "url": "https://github.com/davidlbowman/kavita-to-obsidian/pull/32",
@@ -616,6 +594,24 @@
       ]
     },
     {
+      "repo": "tprei/dividimos",
+      "number": 3,
+      "url": "https://github.com/tprei/dividimos/pull/3",
+      "title": "test: add Vitest unit and component test suite",
+      "merged_at": "2026-03-24T08:04:22Z",
+      "test_paths": [
+        "src/components/bill/add-item-form.test.tsx",
+        "src/components/bill/bill-summary.test.tsx",
+        "src/components/bill/bill-type-selector.test.tsx",
+        "src/components/bill/item-card.test.tsx",
+        "src/components/settlement/simplification-toggle.test.tsx",
+        "src/components/shared/empty-state.test.tsx",
+        "src/components/shared/user-avatar.test.tsx",
+        "src/test/setup.ts",
+        "vitest.config.mts"
+      ]
+    },
+    {
       "repo": "borrowd/borrowd",
       "number": 408,
       "url": "https://github.com/borrowd/borrowd/pull/408",
@@ -627,95 +623,61 @@
       ]
     },
     {
-      "repo": "tprei/dividimos",
-      "number": 220,
-      "url": "https://github.com/tprei/dividimos/pull/220",
-      "title": "feat(groups): membership balance guards with confirmation dialogs",
-      "merged_at": "2026-04-01T18:47:30Z",
+      "repo": "friofry/sound-synthesis",
+      "number": 1,
+      "url": "https://github.com/friofry/sound-synthesis/pull/1",
+      "title": "chore: fix linter",
+      "merged_at": "2026-04-06T07:50:48Z",
       "test_paths": [
-        "src/app/app/groups/[id]/page.test.tsx",
-        "src/lib/supabase/group-membership.integration.test.ts",
-        "src/lib/supabase/invite-link-guards.integration.test.ts",
-        "src/lib/supabase/leave-group.integration.test.ts",
-        "src/lib/supabase/membership-balance-guards.integration.test.ts",
-        "src/lib/supabase/record-and-settle.integration.test.ts"
+        "e2e/status-bar.spec.ts"
       ]
     },
     {
-      "repo": "bknd-io/bknd",
-      "number": 387,
-      "url": "https://github.com/bknd-io/bknd/pull/387",
-      "title": "fix(tests): resolve prepublishOnly failures in AppAuth and postgres tests",
-      "merged_at": "2026-04-03T13:34:34Z",
+      "repo": "baking-bad/pysignalr",
+      "number": 40,
+      "url": "https://github.com/baking-bad/pysignalr/pull/40",
+      "title": "Fix several bugs, improve test coverage",
+      "merged_at": "2026-04-08T08:21:46Z",
       "test_paths": [
-        "app/__test__/data/postgres.test.ts",
-        "app/__test__/modules/AppAuth.spec.ts"
+        ".github/workflows/test.yml",
+        "tests/test_pysignalr/test_backoff.py",
+        "tests/test_pysignalr/test_client.py",
+        "tests/test_pysignalr/test_messagepack.py",
+        "tests/test_pysignalr/test_pysignalr.py",
+        "tests/test_pysignalr/test_transport.py",
+        "tests/test_pysignalr/test_utils.py"
       ]
     },
     {
-      "repo": "OriginTrail/dkg",
-      "number": 70,
-      "url": "https://github.com/OriginTrail/dkg/pull/70",
-      "title": "feat(v10): live publish with ACK collection and KnowledgeAssetsV10 contract",
-      "merged_at": "2026-04-06T13:16:48Z",
+      "repo": "Abilityai/trinity",
+      "number": 316,
+      "url": "https://github.com/Abilityai/trinity/pull/316",
+      "title": "feat(backlog): persistent async task backlog (BACKLOG-001, #260)",
+      "merged_at": "2026-04-14T13:21:10Z",
       "test_paths": [
-        "packages/adapter-autoresearch/test/ontology.test.ts",
-        "packages/adapter-autoresearch/test/tools.test.ts",
-        "packages/adapter-openclaw/test/dkg-client.test.ts",
-        "packages/adapter-openclaw/test/dkg-game.test.ts",
-        "packages/adapter-openclaw/test/dkg-memory.test.ts",
-        "packages/adapter-openclaw/test/list-paranets.test.ts",
-        "packages/adapter-openclaw/test/plugin.test.ts",
-        "packages/adapter-openclaw/test/setup.test.ts",
-        "packages/agent/test/agent.test.ts",
-        "packages/agent/test/e2e-agents.test.ts",
-        "packages/agent/test/e2e-chain.test.ts",
-        "packages/agent/test/e2e-context-graph.test.ts",
-        "packages/agent/test/e2e-finalization.test.ts",
-        "packages/agent/test/e2e-flows.test.ts",
-        "packages/agent/test/e2e-network.test.ts",
-        "packages/agent/test/e2e-privacy.test.ts",
-        "packages/agent/test/e2e-publish-protocol.test.ts",
-        "packages/agent/test/e2e-security.test.ts",
-        "packages/agent/test/e2e-workspace-sync.test.ts",
-        "packages/agent/test/e2e-workspace.test.ts",
-        "packages/agent/test/finalization-handler.test.ts",
-        "packages/agent/test/gossip-publish-handler.test.ts",
-        "packages/agent/test/gossip-validation.test.ts",
-        "packages/agent/test/paranet-discovery.test.ts",
-        "packages/agent/test/phase-sequences.test.ts",
-        "packages/agent/test/publish-jsonld.test.ts",
-        "packages/agent/test/workspace-consistency.test.ts",
-        "packages/agent/test/workspace-ttl.test.ts",
-        "packages/attested-assets/test/canonical.test.ts",
-        "packages/attested-assets/test/gossip-handler.test.ts",
-        "packages/attested-assets/test/proto.test.ts",
-        "packages/attested-assets/test/session-manager.test.ts",
-        "packages/attested-assets/test/session-validator.test.ts",
-        "packages/chain/test/mock-adapter.test.ts",
-        "packages/chain/test/no-chain-adapter.test.ts",
-        "packages/cli/test/api-client.test.ts",
-        "packages/core/test/constants.test.ts",
-        "packages/core/test/genesis.test.ts",
-        "packages/core/test/memory-model.test.ts",
-        "packages/core/test/proto.test.ts",
-        "packages/core/test/v10-constants.test.ts",
-        "packages/core/test/v10-proto-e2e.test.ts",
-        "packages/core/test/v10-proto.test.ts",
-        "packages/epcis/test/epcis-api.e2e.test.ts",
-        "packages/epcis/test/events-query.test.ts",
-        "packages/epcis/test/handlers.test.ts",
-        "packages/epcis/test/query-builder.test.ts"
+        "tests/registry.json",
+        "tests/unit/conftest.py",
+        "tests/unit/test_backlog.py"
       ]
     },
     {
-      "repo": "causalNLP/causal-agent",
-      "number": 24,
-      "url": "https://github.com/causalNLP/causal-agent/pull/24",
-      "title": "Optional IV-LLM + readme explanation",
-      "merged_at": "2026-04-07T09:07:35Z",
+      "repo": "ELjayMedia/newsonafrica",
+      "number": 1447,
+      "url": "https://github.com/ELjayMedia/newsonafrica/pull/1447",
+      "title": "Migrate auth forms from server actions to client-side with UserContext",
+      "merged_at": "2026-04-17T23:16:34Z",
       "test_paths": [
-        "tests/cais/test_e2e_iv_new.py"
+        "app/(public)/auth/actions.test.ts"
+      ]
+    },
+    {
+      "repo": "latentwill/dsci-comfyui",
+      "number": 1,
+      "url": "https://github.com/latentwill/dsci-comfyui/pull/1",
+      "title": "fix(cfg-tri): MMDiT correctness + Exp 30 findings",
+      "merged_at": "2026-04-22T11:03:13Z",
+      "test_paths": [
+        "tests/test_cfg_tri.py"
       ]
     },
     {
@@ -729,694 +691,788 @@
       ]
     },
     {
-      "repo": "yasuflatland-lf/flamingo-armond",
-      "number": 24,
-      "url": "https://github.com/yasuflatland-lf/flamingo-armond/pull/24",
-      "title": "feat: observability + Automatic Persisted Queries — OTel tracing, APQ link chain",
-      "merged_at": "2026-04-25T06:18:32Z",
+      "repo": "BerriAI/litellm",
+      "number": 26605,
+      "url": "https://github.com/BerriAI/litellm/pull/26605",
+      "title": "fix noma v2 deepcopy crashing in build scan payload - new PR",
+      "merged_at": "2026-04-27T15:51:27Z",
       "test_paths": [
-        "backend/cmd/server/main_test.go",
-        "backend/internal/repository/profile_test.go",
-        "backend/internal/telemetry/otel_test.go",
-        "frontend/src/lib/apollo/apq-link.test.ts",
-        "frontend/src/lib/apollo/client.test.ts",
-        "frontend/src/lib/apollo/sha256.test.ts"
+        "tests/test_litellm/proxy/guardrails/guardrail_hooks/test_noma_v2.py"
       ]
     },
     {
-      "repo": "colinrozzi/theater",
-      "number": 18,
-      "url": "https://github.com/colinrozzi/theater/pull/18",
-      "title": "Fix publish pipeline: CI dry-run, remove cross-handler dev-deps",
-      "merged_at": "2026-04-29T03:11:44Z",
+      "repo": "nexu-io/open-design",
+      "number": 225,
+      "url": "https://github.com/nexu-io/open-design/pull/225",
+      "title": "feat(craft): add brand-agnostic craft references + Refero-derived lint rules",
+      "merged_at": "2026-05-02T03:00:34Z",
+      "test_paths": [
+        "apps/daemon/tests/craft.test.ts",
+        "apps/daemon/tests/lint-artifact.test.ts"
+      ]
+    },
+    {
+      "repo": "neogenz/pulpe",
+      "number": 419,
+      "url": "https://github.com/neogenz/pulpe/pull/419",
+      "title": "release: preview → main (50 commits)",
+      "merged_at": "2026-05-05T16:54:01Z",
       "test_paths": [
         ".github/workflows/ci.yml",
-        "crates/theater-handler-rpc/tests/rpc_integration.rs",
-        "crates/theater-handler-tcp/tests/tcp_echo_integration.rs"
+        "backend-nest/src/common/utils/business-calendar-date.spec.ts",
+        "backend-nest/src/common/utils/currency-metadata.mapper.spec.ts",
+        "backend-nest/src/modules/budget-line/budget-line.mappers.spec.ts",
+        "backend-nest/src/modules/budget-line/budget-line.service.spec.ts",
+        "backend-nest/src/modules/budget-template/budget-template.mappers.spec.ts",
+        "backend-nest/src/modules/budget-template/budget-template.service.deletion.spec.ts",
+        "backend-nest/src/modules/budget-template/budget-template.service.spec.ts",
+        "backend-nest/src/modules/budget-template/schemas/rpc-payload.schemas.spec.ts",
+        "backend-nest/src/modules/budget/budget.service.spec.ts",
+        "backend-nest/src/modules/currency/__tests__/currency.service.test.ts",
+        "backend-nest/src/modules/currency/__tests__/currency.service.transitions.spec.ts",
+        "backend-nest/src/modules/currency/currency.service.spec.ts",
+        "backend-nest/src/modules/encryption/encryption.service.spec.ts",
+        "backend-nest/src/modules/encryption/schemas/rpc-payload.schemas.spec.ts",
+        "backend-nest/src/modules/transaction/transaction.service.spec.ts",
+        "backend-nest/src/modules/user/user.controller.spec.ts",
+        "frontend/e2e/tests/budget-line-edit-mobile.spec.ts",
+        "frontend/e2e/tests/critical-path/session.spec.ts",
+        "frontend/e2e/tests/essential-workflows.spec.ts",
+        "frontend/e2e/tests/features/allocated-transaction-lifecycle.spec.ts",
+        "frontend/e2e/tests/features/authentication.spec.ts",
+        "frontend/e2e/tests/features/budget-line-creation.spec.ts",
+        "frontend/e2e/tests/features/budget-line-currency-conversion.spec.ts",
+        "frontend/e2e/tests/features/budget-line-deletion.spec.ts",
+        "frontend/e2e/tests/features/budget-line-editing.spec.ts"
       ]
     },
     {
-      "repo": "sk-ruban/notchi",
-      "number": 65,
-      "url": "https://github.com/sk-ruban/notchi/pull/65",
-      "title": "Wiggle reply hint for Codex display-only prompts",
-      "merged_at": "2026-05-21T16:49:39Z",
+      "repo": "Samrudh2006/orchids-curecoders",
+      "number": 1,
+      "url": "https://github.com/Samrudh2006/orchids-curecoders/pull/1",
+      "title": "Increase test coverage for core UI state and shortcuts",
+      "merged_at": "2026-05-09T17:13:04Z",
       "test_paths": [
-        "notchi/Tests/ExpandedPanelViewTests.swift",
-        "notchi/Tests/SessionStoreTests.swift"
+        "components/__tests__/SearchModal.test.tsx",
+        "context/__tests__/QueryLimitContext.test.tsx",
+        "context/__tests__/ThemeContext.test.tsx",
+        "hooks/__tests__/useKeyboardShortcuts.test.tsx"
       ]
     },
     {
-      "repo": "starrygao/AI_Sub_Pro",
-      "number": 6,
-      "url": "https://github.com/starrygao/AI_Sub_Pro/pull/6",
-      "title": "release: prepare v1.2.0",
-      "merged_at": "2026-06-04T10:50:39Z",
+      "repo": "joshsmithxrm/power-platform-developer-suite",
+      "number": 1022,
+      "url": "https://github.com/joshsmithxrm/power-platform-developer-suite/pull/1022",
+      "title": "fix(metadata): send fresh AttributeMetadata for column update (#1009)",
+      "merged_at": "2026-05-13T18:57:30Z",
       "test_paths": [
-        "tests/test_packaging_scripts.py"
+        "tests/PPDS.Cli.Tests/Services/Metadata/Authoring/MetadataAuthoringServiceTests.cs"
+      ]
+    },
+    {
+      "repo": "Mezzy0710/KAIKATA",
+      "number": 48,
+      "url": "https://github.com/Mezzy0710/KAIKATA/pull/48",
+      "title": "fix: support Shopping Wizard format, clean up unresolved-seller UI",
+      "merged_at": "2026-05-15T21:21:34Z",
+      "test_paths": [
+        "tests/correctness-parser.mjs"
+      ]
+    },
+    {
+      "repo": "mkhairi/nodedb-ruby",
+      "number": 11,
+      "url": "https://github.com/mkhairi/nodedb-ruby/pull/11",
+      "title": "feat(native): libpq-free native MessagePack transport",
+      "merged_at": "2026-05-16T06:05:35Z",
+      "test_paths": [
+        "spec/connection_spec.rb",
+        "spec/native/connection_spec.rb",
+        "spec/native/frame_spec.rb",
+        "spec/native/protocol_spec.rb",
+        "spec/native/result_spec.rb",
+        "spec/spec_helper.rb"
+      ]
+    },
+    {
+      "repo": "mkhairi/activerecord-nodedb-adapter",
+      "number": 44,
+      "url": "https://github.com/mkhairi/activerecord-nodedb-adapter/pull/44",
+      "title": "feat(transport): opt-in native binary transport (no libpq)",
+      "merged_at": "2026-05-16T07:27:31Z",
+      "test_paths": [
+        "spec/native_pg_compat_spec.rb",
+        "spec/native_transport_spec.rb"
+      ]
+    },
+    {
+      "repo": "nfeuer/donna",
+      "number": 100,
+      "url": "https://github.com/nfeuer/donna/pull/100",
+      "title": "feat(browser): stealth mode and Chrome fallback for browser sidecar",
+      "merged_at": "2026-05-19T00:40:56Z",
+      "test_paths": [
+        "tests/skills/test_executor_conditions.py"
+      ]
+    },
+    {
+      "repo": "dearlordylord/5e-quint",
+      "number": 2,
+      "url": "https://github.com/dearlordylord/5e-quint/pull/2",
+      "title": "Retire forever-prone QNT proof monolith; de-fixture attack shell (O1 1-2)",
+      "merged_at": "2026-06-01T14:29:11Z",
+      "test_paths": [
+        "packages/battle-runtime/src/battle-runtime-qnt-proofs.test.ts",
+        "packages/battle-runtime/src/battle-runtime-qnt-self-test.test.ts",
+        "packages/battle-runtime/vitest.config.ts"
+      ]
+    },
+    {
+      "repo": "ktrubilo9/tryout",
+      "number": 1,
+      "url": "https://github.com/ktrubilo9/tryout/pull/1",
+      "title": "Harden admin and operational endpoints",
+      "merged_at": "2026-06-11T16:47:23Z",
+      "test_paths": [
+        "internal/admin/auth_test.go",
+        "internal/admin/grpc/server_test.go",
+        "internal/admin/grpc_auth_test.go",
+        "internal/middleware/clientip_test.go",
+        "internal/proxy/handler/health_test.go"
+      ]
+    },
+    {
+      "repo": "Schneewolf-Labs/Witchgrid",
+      "number": 3,
+      "url": "https://github.com/Schneewolf-Labs/Witchgrid/pull/3",
+      "title": "cp: add MCP server (Streamable HTTP) over the control plane",
+      "merged_at": "2026-06-12T09:54:50Z",
+      "test_paths": [
+        "tests/mcp_test.hml",
+        "tests/run.hml"
+      ]
+    },
+    {
+      "repo": "sukie234/wavydanceai-solayer",
+      "number": 10,
+      "url": "https://github.com/sukie234/wavydanceai-solayer/pull/10",
+      "title": "fix(pricing): accept negative ratio sentinels from the backend",
+      "merged_at": "2026-06-14T13:50:37Z",
+      "test_paths": [
+        "web/wavy/src/components/console/pricing/PricingEditor.test.tsx",
+        "web/wavy/src/lib/pricing.test.ts"
+      ]
+    },
+    {
+      "repo": "frappe/payments",
+      "number": 225,
+      "url": "https://github.com/frappe/payments/pull/225",
+      "title": "chore: sync ci config and tests for version-15 (backport #221)",
+      "merged_at": "2026-06-15T13:36:45Z",
+      "test_paths": [
+        ".github/workflows/ci.yml",
+        "payments/payment_gateways/doctype/mpesa_settings/test_mpesa_settings.py"
       ]
     },
     {
       "repo": "danielxxomg/bak-cli",
-      "number": 13,
-      "url": "https://github.com/danielxxomg/bak-cli/pull/13",
-      "title": "feat(tui): PR1 — Rose Pine theme, shared components, logo",
-      "merged_at": "2026-06-10T01:37:21Z",
+      "number": 18,
+      "url": "https://github.com/danielxxomg/bak-cli/pull/18",
+      "title": "feat(tui): wire toast, search, menu items, wizard cleanup, action dispatch",
+      "merged_at": "2026-06-16T06:53:11Z",
       "test_paths": [
-        "cmd/pick_test.go",
-        "cmd/wizard_test.go",
-        "internal/tui/components/components_test.go",
-        "internal/tui/styles/logo_test.go",
-        "internal/tui/styles/styles_test.go"
+        "internal/tui/dispatch_test.go",
+        "internal/tui/model_test.go",
+        "internal/tui/screens/dashboard_test.go"
       ]
     },
     {
-      "repo": "eumemic/aios",
-      "number": 1318,
-      "url": "https://github.com/eumemic/aios/pull/1318",
-      "title": "feat(dev-pipeline): deterministic CI watch via Checks + combined-status API (#1316)",
-      "merged_at": "2026-06-19T04:00:34Z",
+      "repo": "pretoronix/Stangelispass",
+      "number": 4,
+      "url": "https://github.com/pretoronix/Stangelispass/pull/4",
+      "title": "fix: close redemption/retry/scan bugs and add regression tests",
+      "merged_at": "2026-06-17T09:05:55Z",
       "test_paths": [
-        "tests/integration/test_wf_dev_pipeline_fixture.py",
-        "tests/unit/test_dev_pipeline_ci_watch.py",
-        "tests/unit/test_dev_pipeline_rebase.py"
+        "app/src/__tests__/notificationProcessor.spec.ts",
+        "app/src/hooks/home/__tests__/useScanHandler.spec.ts",
+        "app/src/services/__tests__/promoCodes.spec.ts"
       ]
     },
     {
-      "repo": "apache/doris",
-      "number": 64593,
-      "url": "https://github.com/apache/doris/pull/64593",
-      "title": "[Opt](reservoir-sampler) Optimize percentile_reservoir batch aggregation",
-      "merged_at": "2026-06-23T06:15:01Z",
+      "repo": "Hexpy-Games/butler",
+      "number": 19,
+      "url": "https://github.com/Hexpy-Games/butler/pull/19",
+      "title": "Implement persistent app menu bar helper",
+      "merged_at": "2026-06-17T16:37:04Z",
       "test_paths": [
-        "be/test/exprs/aggregate/agg_percentile_reservoir_test.cpp"
+        "tests/unit/app-agent-tray-menu.test.ts",
+        "tests/unit/app-client-design.test.ts",
+        "tests/unit/app-menu-bar-helper-lifecycle.test.ts",
+        "tests/unit/release-packaging.test.ts",
+        "tests/unit/release-workflow.test.ts"
       ]
     },
     {
-      "repo": "EliteaAI/elitea-testing-public",
-      "number": 5,
-      "url": "https://github.com/EliteaAI/elitea-testing-public/pull/5",
-      "title": "feat(tests): add @allure.issue TMS back-links to all automated tests",
-      "merged_at": "2026-06-25T12:19:41Z",
+      "repo": "Gallevy/hermex",
+      "number": 30,
+      "url": "https://github.com/Gallevy/hermex/pull/30",
+      "title": "fix: comply gate on minor/patch release-age breaches, preserve worstLevel on fallback",
+      "merged_at": "2026-07-22T10:27:16Z",
       "test_paths": [
-        "automation/tests/api/export_import/test_export_import_pipelines.py",
-        "automation/tests/api/export_import/test_export_import_prompts.py",
-        "automation/tests/api/test_api_health.py",
-        "automation/tests/ui/agents/test_agent_character_limits.py",
-        "automation/tests/ui/agents/test_agent_management.py",
-        "automation/tests/ui/agents/test_agent_with_github_toolkit.py",
-        "automation/tests/ui/chat/test_agent_with_toolkit_chat.py",
-        "automation/tests/ui/chat/test_chat_interface.py",
-        "automation/tests/ui/chat/test_context_management.py",
-        "automation/tests/ui/chat/test_conversation_management.py",
-        "automation/tests/ui/chat/test_image_creation.py",
-        "automation/tests/ui/pipelines/test_pipeline_advanced.py",
-        "automation/tests/ui/pipelines/test_pipeline_execution.py",
-        "automation/tests/ui/pipelines/test_pipeline_management.py",
-        "automation/tests/ui/pipelines/test_pipeline_nodes.py",
-        "automation/tests/ui/smoke/test_ui_smoke.py",
-        "automation/tests/ui/support_assistant/test_support_assistant_smoke.py",
-        "automation/tests/ui/toolkits/test_github_toolkit.py",
-        "automation/tests/ui/toolkits/test_toolkit_indicators_for_credentials.py",
-        "automation/tests/ui/toolkits/test_toolkit_parameterized.py",
-        "automation/tests/ui/voice/test_voice_configuration.py"
+        "tests/helpers/mock-reports.test.ts",
+        "tests/npm-registry/enricher.test.ts",
+        "tests/utils/compliance.test.ts",
+        "tests/utils/print-utils.test.ts"
       ]
     },
     {
-      "repo": "CherryHQ/cherry-studio-app",
-      "number": 422,
-      "url": "https://github.com/CherryHQ/cherry-studio-app/pull/422",
-      "title": "feat(ai): sync desktop AI backend + reasoning UI polish",
-      "merged_at": "2026-07-01T11:37:47Z",
+      "repo": "uFawkes/prei",
+      "number": 332,
+      "url": "https://github.com/uFawkes/prei/pull/332",
+      "title": "feat(sources): wire tarrant county source and fix hud fmr token selection",
+      "merged_at": "2026-08-01T12:52:34Z",
       "test_paths": [
-        "jest.config.js",
-        "src/ai/__tests__/AiService.test.ts",
-        "src/ai/messages/__tests__/messageCapabilities.test.ts",
-        "src/ai/messages/__tests__/messageRules.test.ts",
-        "src/ai/runtime/aiSdk/__tests__/usageMetadata.test.ts",
-        "src/ai/runtime/aiSdk/__tests__/withReasoningTimingMetadata.test.ts",
-        "src/ai/runtime/aiSdk/plugins/__tests__/anthropicCache.test.ts",
-        "src/ai/runtime/aiSdk/plugins/__tests__/gatewayUsageNormalize.test.ts",
-        "src/ai/runtime/aiSdk/plugins/__tests__/openrouterReasoning.test.ts",
-        "src/ai/runtime/aiSdk/plugins/__tests__/reasoningExtraction.test.ts",
-        "src/ai/runtime/aiSdk/plugins/__tests__/simulateStreaming.test.ts",
-        "src/ai/utils/__tests__/anthropicHeaders.test.ts",
-        "src/ai/utils/__tests__/modelParameters.test.ts",
-        "src/ai/utils/__tests__/promptVariables.test.ts",
-        "src/ai/utils/__tests__/serializeError.test.ts",
-        "src/ai/utils/__tests__/websearch.test.ts",
-        "src/components/prismSweep/utils/__tests__/diagonalSweepOrder.test.ts",
-        "src/data/bootstrap/__tests__/appRuntime.test.ts",
-        "src/data/services/__tests__/MessageService.test.ts",
-        "src/data/types/__tests__/uiParts.test.ts",
-        "src/screens/ChatScreen/runtime/__tests__/ChatRuntime.test.ts",
-        "src/screens/ChatScreen/runtime/__tests__/chatRuntimeMessages.test.ts",
-        "src/screens/ChatScreen/runtime/__tests__/normalizeCitations.test.ts",
-        "src/screens/ChatScreen/runtime/__tests__/topicNaming.test.ts"
+        ".coveragerc",
+        ".github/workflows/ci-quality.yml",
+        "core/tests/test_live_sources.py",
+        "core/tests/test_pipeline_bridge.py",
+        "core/tests/test_validators.py",
+        "prei/pipeline/tests/test_api.py",
+        "prei/pipeline/tests/test_batch_screening.py",
+        "prei/pipeline/tests/test_county.py",
+        "prei/pipeline/tests/test_discovery.py",
+        "prei/pipeline/tests/test_discovery_processor.py",
+        "prei/pipeline/tests/test_engine.py",
+        "prei/pipeline/tests/test_offer.py",
+        "prei/pipeline/tests/test_orchestrator.py",
+        "prei/pipeline/tests/test_reo_sources.py",
+        "prei/pipeline/tests/test_repository.py",
+        "prei/pipeline/tests/test_screening.py",
+        "prei/pipeline/tests/test_sources.py",
+        "prei/pipeline/tests/test_underwriting.py",
+        "pytest.ini",
+        "tests/test_brrrr.py",
+        "tests/test_discovery.py",
+        "tests/test_discovery_e2e.py",
+        "tests/test_discovery_integration.py",
+        "tests/test_hold_period.py",
+        "tests/test_makefile.py",
+        "tests/test_offer_integration.py",
+        "tests/test_pipeline.py",
+        "tests/test_pipeline_e2e.py",
+        "tests/test_production_settings.py",
+        "tests/test_screening_integration.py",
+        "tests/test_tax_analysis.py",
+        "tests/test_underwriting_integration.py",
+        "tests/test_underwriting_score.py"
       ]
     },
     {
-      "repo": "wiredmonash/monstar",
-      "number": 245,
-      "url": "https://github.com/wiredmonash/monstar/pull/245",
-      "title": "Match Google users by googleID in v2 auth lookup",
-      "merged_at": "2026-07-07T07:30:43Z",
+      "repo": "friofry/git-memory",
+      "number": 9,
+      "url": "https://github.com/friofry/git-memory/pull/9",
+      "title": "v2.1: the scripts get their own directory, and a README that fits",
+      "merged_at": "2026-08-01T18:20:55Z",
       "test_paths": [
-        "backend/src/domains/identity/users/user.service.test.ts"
+        "scaffold/.git-memory-scripts/test/run-tests.sh"
       ]
     },
     {
-      "repo": "ruitest2/action-gh-release-test",
-      "number": 16,
-      "url": "https://github.com/ruitest2/action-gh-release-test/pull/16",
-      "title": "test: bump harness baseline to v3.0.2",
-      "merged_at": "2026-07-13T14:53:03Z",
+      "repo": "nbx-liz/pycatdap",
+      "number": 174,
+      "url": "https://github.com/nbx-liz/pycatdap/pull/174",
+      "title": "feat(policy): install managed Git safeguards",
+      "merged_at": "2026-08-01T22:42:19Z",
       "test_paths": [
-        ".github/workflows/repro-make-latest.yml"
+        "tests/artifact-language-probe.py",
+        "tests/test-artifact-language.sh"
       ]
     },
     {
-      "repo": "usegremorie/gremorie",
-      "number": 55,
-      "url": "https://github.com/usegremorie/gremorie/pull/55",
-      "title": "comp: consistent, themed scrollbars across both editions",
-      "merged_at": "2026-07-18T13:30:13Z",
-      "test_paths": [
-        "packages/contracts/src/lint/naming-parity.spec.ts"
-      ]
-    },
-    {
-      "repo": "VB-CORE/hatayi_yasat",
-      "number": 388,
-      "url": "https://github.com/VB-CORE/hatayi_yasat/pull/388",
-      "title": "Refactor authentication and user model structure",
-      "merged_at": "2026-07-21T14:17:44Z",
-      "test_paths": [
-        "test/auth_redirect_refresh_test.dart"
-      ]
-    },
-    {
-      "repo": "scotej/studyvis",
-      "number": 146,
-      "url": "https://github.com/scotej/studyvis/pull/146",
-      "title": "fix(ai): say when on-device AI can't take a reading (I82)",
-      "merged_at": "2026-07-28T10:25:40Z",
-      "test_paths": [
-        "tests/unit/ai-sample-loop.test.ts"
-      ]
-    },
-    {
-      "repo": "syswonder/robonix",
-      "number": 188,
-      "url": "https://github.com/syswonder/robonix/pull/188",
-      "title": "fix(api): allow loopback MCP host headers",
-      "merged_at": "2026-08-05T09:19:28Z",
-      "test_paths": [
-        "pylib/robonix-api/tests/test_provider_bind_host.py"
-      ]
-    },
-    {
-      "repo": "mynameisyou-cmyk/chillspace-commons",
-      "number": 23,
-      "url": "https://github.com/mynameisyou-cmyk/chillspace-commons/pull/23",
-      "title": "wave: 異術二式 — 反憶簿 + 附身筆記 (SCP anomaly mechanisms → kingdom practices)",
-      "merged_at": "2026-08-19T03:59:59Z",
-      "test_paths": [
-        "kingdom/practices/antimemetics-ledger/test_fanyikbou.py",
-        "kingdom/practices/possession-notes/test_fusan.py"
-      ]
-    },
-    {
-      "repo": "mynameisyou-cmyk/witness-foundation",
-      "number": 2,
-      "url": "https://github.com/mynameisyou-cmyk/witness-foundation/pull/2",
-      "title": "055議定書 — the Hollow Stele Protocol (wing)",
-      "merged_at": "2026-08-19T04:54:21Z",
-      "test_paths": [
-        "build/pages.test.ts"
-      ]
-    },
-    {
-      "repo": "mynameisyou-cmyk/see-care-party",
-      "number": 1,
-      "url": "https://github.com/mynameisyou-cmyk/see-care-party/pull/1",
-      "title": "fix: greeter hardening — lenient at the door, loud about problems",
-      "merged_at": "2026-08-19T09:40:40Z",
-      "test_paths": [
-        "build/build.test.ts",
-        "build/parse.test.ts",
-        "build/render.test.ts",
-        "build/validate.test.ts"
-      ]
-    },
-    {
-      "repo": "percona/pmm",
-      "number": 5728,
-      "url": "https://github.com/percona/pmm/pull/5728",
-      "title": "PMM-15288 Migrate UI toolchain to pnpm + oxlint/oxfmt",
-      "merged_at": "2026-08-20T10:46:55Z",
-      "test_paths": [
-        "ui/apps/pmm-compat/src/compat.test.ts",
-        "ui/apps/pmm-compat/src/lib/utils/document.test.ts",
-        "ui/apps/pmm-compat/src/lib/utils/variables.test.ts",
-        "ui/apps/pmm/src/hooks/utils/useKioskMode.test.ts",
-        "ui/apps/pmm/src/hooks/utils/useTableUrlState.test.ts",
-        "ui/apps/pmm/src/utils/dom.utils.test.ts",
-        "ui/apps/pmm/vitest.config.ts",
-        "ui/packages/shared/jest.config.js"
-      ]
-    },
-    {
-      "repo": "umputun/agterm",
-      "number": 473,
-      "url": "https://github.com/umputun/agterm/pull/473",
-      "title": "fix: fall back to PATH when the baked agtermctl path is gone",
-      "merged_at": "2026-08-21T04:17:55Z",
-      "test_paths": [
-        "agtermCore/Tests/agtermCoreTests/AgentHooksInstallTests.swift",
-        "agtermCore/Tests/agtermCoreTests/AgentStatusWrapperTests.swift"
-      ]
-    },
-    {
-      "repo": "JoelMHarvey/vibecheck",
-      "number": 14,
-      "url": "https://github.com/JoelMHarvey/vibecheck/pull/14",
-      "title": "Let mark_reported ask for confirmation when --from - has spent stdin",
-      "merged_at": "2026-08-21T13:52:12Z",
-      "test_paths": [
-        "tests/test_mark_reported.py"
-      ]
-    },
-    {
-      "repo": "fgna/pocketdev",
-      "number": 14,
-      "url": "https://github.com/fgna/pocketdev/pull/14",
-      "title": "Status, Test and Build with one tap",
-      "merged_at": "2026-08-23T18:31:14Z",
-      "test_paths": [
-        "app/src/test/java/de/fgna/pocketdev/project/ProjectCommandBuilderTest.kt"
-      ]
-    },
-    {
-      "repo": "cambridgetcg/KINGDOM-OS",
-      "number": 97,
-      "url": "https://github.com/cambridgetcg/KINGDOM-OS/pull/97",
-      "title": "feat(workshop): 燈下作品工房 MVP",
-      "merged_at": "2026-09-08T11:16:21Z",
-      "test_paths": [
-        "tests/advertised-assets.test.ts",
-        "tests/aesthetic-plurality-making-atlas-scaffold.test.ts",
-        "tests/civic-integration.test.ts",
-        "tests/civilisation-flow-atlas-publication.test.ts",
-        "tests/civilisation-reality-projection-publication.test.ts",
-        "tests/contact-under-uncertainty.test.ts",
-        "tests/cultural-attention-feedback-publication.test.ts",
-        "tests/evaluation-covenant-publication.test.ts",
-        "tests/explore-phenomena-deep-publication.test.ts",
-        "tests/freedom-loop-lock-key-atlas-publication.test.ts",
-        "tests/guard-information-flow-publication.test.ts",
-        "tests/immutable-publications.test.ts",
-        "tests/is-sustainability-direction-atlas-publication.test.ts",
-        "tests/j-space-publication.test.ts",
-        "tests/loops-locks-freedom-relations-atlas-scaffold.test.ts",
-        "tests/math-usefulness-publication.test.ts",
-        "tests/mirror-information-control-publication.test.ts",
-        "tests/non-exhaustive-understanding-atlas-publication.test.ts",
-        "tests/polyphonic-claim-atlas-publication.test.ts",
-        "tests/rare-pathway-publication.test.ts",
-        "tests/reality-influence-publication.test.ts",
-        "tests/reconstructive-build-publication.test.ts",
-        "tests/research-observatory-publication.test.ts",
-        "tests/shape-resonance-publication.test.ts",
-        "tests/stage-hub.test.ts",
-        "tests/strand-descent-lab-publication.test.ts",
-        "tests/strand-observation-membrane-publication.test.ts",
-        "tests/string-crawl-frequency-form-lab-publication.test.ts",
-        "tests/string-crawl-strand-lab-publication.test.ts",
-        "tests/string-crawl-trace-sheet-lab-publication.test.ts",
-        "tests/string-crawl-trace-sheet-publication.test.ts",
-        "tests/uk-government-engine-publication.test.ts",
-        "tests/uk-government-transformation-engine-publication.test.ts",
-        "tests/wayfinder.test.ts",
-        "tests/workshop-worker.test.ts",
-        "tests/workshop.test.ts",
-        "tests/zero-empty-seat-publication.test.ts"
-      ]
-    },
-    {
-      "repo": "docsifyjs/docsify",
-      "number": 2751,
-      "url": "https://github.com/docsifyjs/docsify/pull/2751",
-      "title": "feat: add ESM configuration for Docsify",
-      "merged_at": "2026-09-09T02:50:29Z",
-      "test_paths": [
-        "test/e2e/module.test.js"
-      ]
-    },
-    {
-      "repo": "bassemZohdy/open-workflow-agent",
-      "number": 29,
-      "url": "https://github.com/bassemZohdy/open-workflow-agent/pull/29",
-      "title": "fix: remove unused compose plugin from controller image",
-      "merged_at": "2026-09-11T12:01:04Z",
-      "test_paths": [
-        "tests/ci/test_release_workflow.py"
-      ]
-    },
-    {
-      "repo": "omdaniel/bedrock-surface-map",
-      "number": 7,
-      "url": "https://github.com/omdaniel/bedrock-surface-map/pull/7",
-      "title": "Delegate installation settings to operator configuration",
-      "merged_at": "2026-09-13T23:41:51Z",
+      "repo": "kashroman/bitrix-expo-app",
+      "number": 12,
+      "url": "https://github.com/kashroman/bitrix-expo-app/pull/12",
+      "title": "Календарь: фильтры, read-only режим и деплой только в Yandex",
+      "merged_at": "2026-08-07T13:31:39Z",
       "test_paths": [
         ".github/workflows/ci.yml",
-        "playwright.config.ts",
-        "scripts/map-proxy.test.mjs",
-        "scripts/private-origin.test.mjs",
-        "scripts/proxy-integration.test.mjs",
-        "scripts/tracker-proxy.test.mjs",
-        "scripts/verification-config.test.mjs",
-        "terrain/test/config.test.ts",
-        "tests/players.spec.ts",
-        "tracking/pack/test/config.test.ts",
-        "tracking/pack/test/core.test.ts"
+        "scripts/fill-source-urls/lib.test.ts",
+        "tests/lib/calendar-filters.test.ts",
+        "tests/parsers/expocentr.test.ts",
+        "tests/server/adminAuth.test.ts",
+        "tests/server/fillSourceUrls.test.ts",
+        "tests/server/fillSourceUrlsJobs.test.ts",
+        "tests/utils/calculateDates.test.ts"
       ]
     },
     {
-      "repo": "ruby/ruby",
-      "number": 18902,
-      "url": "https://github.com/ruby/ruby/pull/18902",
-      "title": "Do not flush the write buffer on close in sync mode.",
-      "merged_at": "2026-09-18T06:56:44Z",
+      "repo": "open-AIMS/bayesnec",
+      "number": 168,
+      "url": "https://github.com/open-AIMS/bayesnec/pull/168",
+      "title": "Fix `beta_binomial(link = \"identity\")` init failure",
+      "merged_at": "2026-08-10T04:05:43Z",
       "test_paths": [
-        "test/ruby/test_io.rb"
+        ".github/workflows/test-coverage.yaml",
+        "tests/testthat/test-inits_functions.R"
       ]
     },
     {
-      "repo": "NguyenNgoCongPhap/gids",
+      "repo": "apache/hertzbeat",
+      "number": 4314,
+      "url": "https://github.com/apache/hertzbeat/pull/4314",
+      "title": "test(web): make web-app unit tests runnable",
+      "merged_at": "2026-08-12T15:26:39Z",
+      "test_paths": [
+        ".github/workflows/frontend-build-test.yml",
+        "web-app/src/app/core/i18n/i18n.service.spec.ts",
+        "web-app/src/app/layout/basic/directives/setting-drawer-i18n.directive.spec.ts",
+        "web-app/src/app/routes/alert/alert-center/alert-center.component.spec.ts",
+        "web-app/src/app/routes/alert/alert-group/alert-group-converge.component.spec.ts",
+        "web-app/src/app/routes/alert/alert-inhibit/alert-inhibit.component.spec.ts",
+        "web-app/src/app/routes/alert/alert-integration/alert-integration.component.spec.ts",
+        "web-app/src/app/routes/alert/alert-notice/alert-notice-receiver/alert-notice-receiver.component.spec.ts",
+        "web-app/src/app/routes/alert/alert-notice/alert-notice-rule/alert-notice-rule.component.spec.ts",
+        "web-app/src/app/routes/alert/alert-notice/alert-notice-template/alert-notice-template.component.spec.ts",
+        "web-app/src/app/routes/alert/alert-notice/alert-notice.component.spec.ts",
+        "web-app/src/app/routes/alert/alert-setting/alert-setting.component.spec.ts",
+        "web-app/src/app/routes/alert/alert-silence/alert-silence.component.spec.ts",
+        "web-app/src/app/routes/bulletin/bulletin.component.spec.ts",
+        "web-app/src/app/routes/monitor/monitor-data-chart/monitor-data-chart.component.spec.ts",
+        "web-app/src/app/routes/monitor/monitor-data-table/monitor-data-table.component.spec.ts",
+        "web-app/src/app/routes/monitor/monitor-detail/monitor-detail.component.spec.ts",
+        "web-app/src/app/routes/monitor/monitor-edit/monitor-edit.component.spec.ts",
+        "web-app/src/app/routes/monitor/monitor-form/monitor-form.component.spec.ts",
+        "web-app/src/app/routes/monitor/monitor-list/monitor-list.component.spec.ts",
+        "web-app/src/app/routes/monitor/monitor-new/monitor-new.component.spec.ts",
+        "web-app/src/app/routes/setting/collector/collector.component.spec.ts",
+        "web-app/src/app/routes/setting/define/define.component.spec.ts",
+        "web-app/src/app/routes/setting/label/label.component.spec.ts",
+        "web-app/src/app/routes/setting/plugins/plugin.component.spec.ts",
+        "web-app/src/app/routes/setting/settings/message-server/message-server.component.spec.ts",
+        "web-app/src/app/routes/setting/settings/object-store/object-store.component.spec.ts",
+        "web-app/src/app/routes/setting/settings/settings.component.spec.ts",
+        "web-app/src/app/routes/setting/settings/system-config/system-config.component.spec.ts",
+        "web-app/src/app/routes/setting/status/status.component.spec.ts",
+        "web-app/src/app/routes/status-public/status-public.component.spec.ts",
+        "web-app/src/app/service/alert-define.service.spec.ts",
+        "web-app/src/app/service/alert-group.service.spec.ts",
+        "web-app/src/app/service/alert-inhibit.service.spec.ts",
+        "web-app/src/app/service/alert-silence.service.spec.ts",
+        "web-app/src/app/service/alert.service.spec.ts",
+        "web-app/src/app/service/app-define.service.spec.ts",
+        "web-app/src/app/service/auth.service.spec.ts",
+        "web-app/src/app/service/collector.service.spec.ts",
+        "web-app/src/app/service/label.service.spec.ts",
+        "web-app/src/app/service/monitor.service.spec.ts",
+        "web-app/src/app/service/notice-receiver.service.spec.ts",
+        "web-app/src/app/service/notice-rule.service.spec.ts",
+        "web-app/src/app/service/notice-template.service.spec.ts",
+        "web-app/src/app/service/plugin.service.spec.ts",
+        "web-app/src/app/service/status-page-public.service.spec.ts",
+        "web-app/src/app/service/status-page.service.spec.ts",
+        "web-app/src/app/shared/components/configurable-field/configurable-field.component.spec.ts",
+        "web-app/src/app/shared/components/form-field/form-field.component.spec.ts",
+        "web-app/src/app/shared/components/help-message-show/help-message-show.component.spec.ts",
+        "web-app/src/app/shared/components/label-selector/label-selector.component.spec.ts",
+        "web-app/src/app/shared/components/monitor-select-list/monitor-select-list.component.spec.ts",
+        "web-app/src/app/shared/components/monitor-select-menu/monitor-select-menu.component.spec.ts",
+        "web-app/src/app/shared/components/multi-func-input/multi-func-input.component.spec.ts",
+        "web-app/src/app/shared/components/toolbar/toolbar.component.spec.ts"
+      ]
+    },
+    {
+      "repo": "davidmosiah/delx-plugins",
       "number": 1,
-      "url": "https://github.com/NguyenNgoCongPhap/gids/pull/1",
-      "title": "feat(ids): selection record wire brand",
-      "merged_at": "2026-10-10T08:46:47Z",
+      "url": "https://github.com/davidmosiah/delx-plugins/pull/1",
+      "title": "test: add local unittest suite for plugin invariants",
+      "merged_at": "2026-08-13T11:19:04Z",
       "test_paths": [
-        "test/gids_test.gleam"
+        "tests/__init__.py",
+        "tests/fixtures/continuity-capsule-v1.json",
+        "tests/helpers.py",
+        "tests/run.sh",
+        "tests/test_continuity_capsule.py",
+        "tests/test_hooks.py",
+        "tests/test_manifests.py",
+        "tests/test_no_secrets.py",
+        "tests/test_tool_names.py"
       ]
     },
     {
-      "repo": "wahidyankf/ose-rules",
-      "number": 105,
-      "url": "https://github.com/wahidyankf/ose-rules/pull/105",
-      "title": "fix(security): replace key-generating safety canaries",
-      "merged_at": "2026-10-12T18:10:43Z",
+      "repo": "wilsonguenther-dev/wilson-voice",
+      "number": 115,
+      "url": "https://github.com/wilsonguenther-dev/wilson-voice/pull/115",
+      "title": "feat(yap): YV98 crash-report button — bundle + redact + compose, network-free guarantee intact",
+      "merged_at": "2026-08-14T16:06:13Z",
       "test_paths": [
-        "scripts/public-safety/tests/cases/060-non-disclosing-output.sh",
-        "scripts/public-safety/tests/cases/100-credential-finding-names-its-input.sh",
-        "scripts/public-safety/tests/cases/170-canary-fails-closed.sh",
-        "scripts/public-safety/tests/run.sh"
+        "desktop/src-tauri/tests/fixtures/support/dirty-yap.log",
+        "desktop/src-tauri/tests/support_bundle_contents.rs",
+        "desktop/src-tauri/tests/support_bundle_redaction.rs",
+        "desktop/src-tauri/tests/vocab_corpus_is_literals_only.rs",
+        "desktop/src/support/bundle.test.ts"
       ]
     },
     {
-      "repo": "bassemZohdy/open-workflow-agentic",
+      "repo": "mickmetalholic/CthuTool",
+      "number": 72,
+      "url": "https://github.com/mickmetalholic/CthuTool/pull/72",
+      "title": "Commit shared OpenSpec skills and remove checkout setup",
+      "merged_at": "2026-09-12T05:09:27Z",
+      "test_paths": [
+        "tests/contract/ai-tooling-bootstrap.test.ts",
+        "tests/contract/ci-affected-workflow.test.ts",
+        "tests/contract/git-hooks.test.ts"
+      ]
+    },
+    {
+      "repo": "michaelkage/campus-plug67",
+      "number": 5,
+      "url": "https://github.com/michaelkage/campus-plug67/pull/5",
+      "title": "feat: platform integrity and production hardening v1",
+      "merged_at": "2026-09-27T12:54:21Z",
+      "test_paths": [
+        "src/lib/transactionStateMachine.test.ts"
+      ]
+    },
+    {
+      "repo": "discohaus/discopanel",
+      "number": 143,
+      "url": "https://github.com/discohaus/discopanel/pull/143",
+      "title": "[Feat] Command Completion",
+      "merged_at": "2026-10-04T21:24:58Z",
+      "test_paths": [
+        "internal/command/completion_test.go",
+        "pkg/mcconsole/completion_paper_test.go",
+        "pkg/mcconsole/completion_test.go",
+        "pkg/mcconsole/completion_vanilla_test.go",
+        "pkg/mcconsole/console_test.go"
+      ]
+    },
+    {
+      "repo": "LedFx/ledfx-tools",
+      "number": 8,
+      "url": "https://github.com/LedFx/ledfx-tools/pull/8",
+      "title": "feat: add reusable LedFx application performance tools",
+      "merged_at": "2026-10-05T09:21:32Z",
+      "test_paths": [
+        "tests/test_integrity.py",
+        "tests/test_migration.py"
+      ]
+    },
+    {
+      "repo": "vedika-io/vedika-sdk-javascript",
+      "number": 3,
+      "url": "https://github.com/vedika-io/vedika-sdk-javascript/pull/3",
+      "title": "test(sdk): make the canonical Vastu corpus portable",
+      "merged_at": "2026-10-07T09:46:55Z",
+      "test_paths": [
+        "tests/axios-compatibility.test.js",
+        "tests/credential-routing.test.js",
+        "tests/error-and-idempotency-policy.test.js",
+        "tests/fixtures/vastu-sandbox-demos.json",
+        "tests/redirect-refusal.test.js",
+        "tests/retry-and-idempotency.test.js",
+        "tests/type-fixtures/vastu-batch-report.ts",
+        "tests/type-fixtures/vastu-jobs.ts",
+        "tests/vastu-cad.test.js",
+        "tests/vastu-drawing-workspace.test.js",
+        "tests/vastu-jobs.test.js",
+        "tests/vastu-rules.test.js",
+        "tests/vastu-transport.test.js"
+      ]
+    },
+    {
+      "repo": "vedika-io/vedika-sdk-python",
       "number": 1,
-      "url": "https://github.com/bassemZohdy/open-workflow-agentic/pull/1",
-      "title": "Add repository foundations and acceptance test harness",
-      "merged_at": "2026-10-18T15:21:06Z",
+      "url": "https://github.com/vedika-io/vedika-sdk-python/pull/1",
+      "title": "Sync to the current SDK and fix retry, idempotency and error handling (3.1.1)",
+      "merged_at": "2026-10-07T09:47:05Z",
       "test_paths": [
-        "app-runtime/src/test/java/io/github/bassemzohdy/openworkflow/agentic/AgenticAppTest.java",
-        "app-runtime/src/test/java/io/github/bassemzohdy/openworkflow/agentic/BoomResource.java",
-        "app-runtime/src/test/java/io/github/bassemzohdy/openworkflow/agentic/ProblemDetailsRestTest.java",
-        "app-runtime/src/test/java/io/github/bassemzohdy/openworkflow/agentic/ProcessRestartIT.java",
-        "app-runtime/src/test/java/io/github/bassemzohdy/openworkflow/agentic/StubLlm.java",
-        "oa-contracts/src/test/java/io/github/bassemzohdy/openworkflow/agentic/contracts/ArchitectureTest.java",
-        "oa-contracts/src/test/java/io/github/bassemzohdy/openworkflow/agentic/contracts/api/CorrelationIdTest.java",
-        "oa-contracts/src/test/java/io/github/bassemzohdy/openworkflow/agentic/contracts/api/PageRequestTest.java",
-        "oa-contracts/src/test/java/io/github/bassemzohdy/openworkflow/agentic/contracts/api/ProblemDetailTest.java",
-        "oa-contracts/src/test/java/io/github/bassemzohdy/openworkflow/agentic/contracts/fixture/ContractLeak.java",
-        "oa-contracts/src/test/java/io/github/bassemzohdy/openworkflow/agentic/contracts/id/UlidTest.java",
-        "oa-runtime/src/test/java/io/github/bassemzohdy/openworkflow/agentic/control/fixture/ControlFixture.java",
-        "oa-runtime/src/test/java/io/github/bassemzohdy/openworkflow/agentic/runtime/ArchitectureTest.java",
-        "oa-runtime/src/test/java/io/github/bassemzohdy/openworkflow/agentic/runtime/api/problem/ProblemDetailMapperTest.java",
-        "oa-runtime/src/test/java/io/github/bassemzohdy/openworkflow/agentic/runtime/fixture/RuntimeLeak.java",
-        "oa-testkit/src/test/java/io/github/bassemzohdy/openworkflow/agentic/testkit/acceptance/AcceptanceCatalogTest.java",
-        "oa-testkit/src/test/java/io/github/bassemzohdy/openworkflow/agentic/testkit/acceptance/AcceptanceExtensionTest.java",
-        "oa-testkit/src/test/java/io/github/bassemzohdy/openworkflow/agentic/testkit/acceptance/AcceptanceMarkersTest.java",
-        "oa-testkit/src/test/java/io/github/bassemzohdy/openworkflow/agentic/testkit/acceptance/AcceptanceStatusTest.java",
-        "oa-testkit/src/test/java/io/github/bassemzohdy/openworkflow/agentic/testkit/acceptance/AcceptanceStatusUpdaterTest.java",
-        "oa-testkit/src/test/java/io/github/bassemzohdy/openworkflow/agentic/testkit/acceptance/StatusVocabularyTest.java",
-        "oa-testkit/src/test/java/io/github/bassemzohdy/openworkflow/agentic/testkit/acceptance/SurefireResultsTest.java",
-        "oa-testkit/src/test/java/io/github/bassemzohdy/openworkflow/agentic/testkit/acceptance/fixtures/ClassLevelFixture.java",
-        "oa-testkit/src/test/java/io/github/bassemzohdy/openworkflow/agentic/testkit/acceptance/fixtures/ParameterizedFixture.java",
-        "oa-testkit/src/test/java/io/github/bassemzohdy/openworkflow/agentic/testkit/acceptance/fixtures/UnknownIdFixture.java",
-        "oa-testkit/src/test/java/io/github/bassemzohdy/openworkflow/agentic/testkit/acceptance/fixtures/UnknownRequirementFixture.java",
-        "oa-testkit/src/test/java/io/github/bassemzohdy/openworkflow/agentic/testkit/acceptance/fixtures/UnverifiedRequirementFixture.java",
-        "oa-testkit/src/test/java/io/github/bassemzohdy/openworkflow/agentic/testkit/acceptance/fixtures/ValidFixture.java",
-        "oa-testkit/src/test/java/io/github/bassemzohdy/openworkflow/agentic/testkit/fault/FaultProxyPostgresTest.java",
-        "oa-testkit/src/test/java/io/github/bassemzohdy/openworkflow/agentic/testkit/fault/FaultProxyTest.java",
-        "oa-testkit/src/test/java/io/github/bassemzohdy/openworkflow/agentic/testkit/idp/FakeIdentityProviderTest.java",
-        "oa-testkit/src/test/java/io/github/bassemzohdy/openworkflow/agentic/testkit/model/ScriptedLlmClientTest.java",
-        "oa-testkit/src/test/java/io/github/bassemzohdy/openworkflow/agentic/testkit/policy/FakePolicyServiceTest.java",
-        "oa-testkit/src/test/java/io/github/bassemzohdy/openworkflow/agentic/testkit/process/FixtureHealthMain.java",
-        "oa-testkit/src/test/java/io/github/bassemzohdy/openworkflow/agentic/testkit/process/ManagedProcessTest.java",
-        "oa-testkit/src/test/java/io/github/bassemzohdy/openworkflow/agentic/testkit/time/ControllableClockTest.java",
-        "src/test/java/io/github/bassemzohdy/openworkflow/agentic/StubLlm.java",
-        "tools/test_check_dependency_policy.py"
+        "tests/conftest.py",
+        "tests/test_error_and_retry_policy.py",
+        "tests/test_models.py",
+        "tests/test_redirect_refusal.py",
+        "tests/test_retry_and_idempotency.py",
+        "tests/test_vastu_batch.py",
+        "tests/test_vastu_cad.py",
+        "tests/test_vastu_drawing_workspace.py",
+        "tests/test_vastu_jobs.py",
+        "tests/test_vastu_rules.py",
+        "tests/test_vastu_transport.py"
       ]
     },
     {
-      "repo": "Redandan/agora-trading-api",
-      "number": 32,
-      "url": "https://github.com/Redandan/agora-trading-api/pull/32",
-      "title": "fix(deploy): reject removed root in the effective Java truststore",
-      "merged_at": "2026-10-23T08:06:18Z",
+      "repo": "vedika-io/vedika-mcp-server",
+      "number": 3,
+      "url": "https://github.com/vedika-io/vedika-mcp-server/pull/3",
+      "title": "Sync to 2.0.6 lineage; fix idempotency, retries, errors and two tool routes",
+      "merged_at": "2026-10-07T09:47:20Z",
       "test_paths": [
-        "scripts/test-java-tls-preflight.py"
+        "test/client-contract.test.ts",
+        "test/error-safety.test.ts",
+        "test/pagination-contracts.test.ts",
+        "test/query-parser-security.test.ts",
+        "test/release-artifact.test.ts",
+        "test/route-contracts.test.ts",
+        "test/vastu-contracts.test.ts",
+        "test/vastu-idempotency.test.ts",
+        "test/vastu-jobs.test.ts",
+        "test/vastu-operation-count.test.ts"
       ]
     },
     {
-      "repo": "jordansmalls/sway",
-      "number": 22,
-      "url": "https://github.com/jordansmalls/sway/pull/22",
-      "title": "fix(ops): finish hardening 3.3/3.5, one-tap queue from recommendations",
-      "merged_at": "2026-10-26T02:56:20Z",
+      "repo": "vedika-io/vedika-sdk-swift",
+      "number": 3,
+      "url": "https://github.com/vedika-io/vedika-sdk-swift/pull/3",
+      "title": "Release 1.3.2: pin Vastu zones to the floor",
+      "merged_at": "2026-10-12T20:59:22Z",
       "test_paths": [
-        "server/tests/guest-votes.test.ts",
-        "server/tests/guest-write-limits.test.ts",
-        "server/tests/logging.test.ts",
-        "server/tests/setup.ts",
-        "server/tests/spotify-limits.test.ts",
-        "server/tests/spotify-logging.test.ts",
-        "server/tests/spotify-resilience.test.ts"
+        "Tests/VedikaRoomCaptureTests/RelocalizationTests.swift",
+        "Tests/VedikaSDKTests/CredentialRoutingTests.swift",
+        "Tests/VedikaSDKTests/ErrorHandlingTests.swift",
+        "Tests/VedikaSDKTests/PortfolioTests.swift",
+        "Tests/VedikaSDKTests/Resources/vastu-sandbox-demos.json",
+        "Tests/VedikaSDKTests/VastuCadBudgetTests.swift",
+        "Tests/VedikaSDKTests/VastuJobsTests.swift",
+        "Tests/VedikaSDKTests/VastuResponseFixtureTests.swift",
+        "Tests/VedikaSDKTests/VastuRuntimeBundleTests.swift"
       ]
     },
     {
-      "repo": "iouattarabalde/resolve-assistant",
+      "repo": "vedika-io/vedika-sdk-android-ar",
       "number": 1,
-      "url": "https://github.com/iouattarabalde/resolve-assistant/pull/1",
-      "title": "shot_match.py: first-pass shot match to a hero, preview and apply",
-      "merged_at": "2026-10-27T19:38:15Z",
+      "url": "https://github.com/vedika-io/vedika-sdk-android-ar/pull/1",
+      "title": "Prepare Android AR 1.1.0 capture API and floor remedies",
+      "merged_at": "2026-10-13T10:32:08Z",
       "test_paths": [
-        "tests/test_shot_match.py",
-        "tests/test_shot_match_resolve.py"
+        "scripts/test_verify_artifacts.py",
+        "src/test/kotlin/io/vedika/sdk/ar/CaptureOutboxTest.kt",
+        "src/test/kotlin/io/vedika/sdk/ar/FloorRemedyTest.kt",
+        "src/test/kotlin/io/vedika/sdk/ar/OverlayRelocalizationTest.kt",
+        "src/test/kotlin/io/vedika/sdk/ar/PublicApiTest.kt",
+        "src/test/kotlin/io/vedika/sdk/ar/RoomCaptureFixtures.kt",
+        "src/test/kotlin/io/vedika/sdk/ar/RoomCaptureReplayProvenanceTest.kt",
+        "src/test/resources/vastu-room-capture/l-shape-traced.json",
+        "src/test/resources/vastu-room-capture/magnetic-frame.json",
+        "src/test/resources/vastu-room-capture/outline-gap.json",
+        "src/test/resources/vastu-room-capture/room-3x4-yaw0.json",
+        "src/test/resources/vastu-room-capture/room-3x4-yaw233.json",
+        "src/test/resources/vastu-room-capture/room-3x4-yaw90.json",
+        "src/test/resources/vastu-room-capture/twenty-rooms.json"
       ]
     },
     {
-      "repo": "tugure-git-intern/Autore",
-      "number": 2,
-      "url": "https://github.com/tugure-git-intern/Autore/pull/2",
-      "title": "fix(services): parse full certificate alias from keytool -list -v in …",
-      "merged_at": "2026-10-29T06:49:31Z",
+      "repo": "vedika-io/vedika-sdk-flutter",
+      "number": 4,
+      "url": "https://github.com/vedika-io/vedika-sdk-flutter/pull/4",
+      "title": "Release 1.0.5: call documented routes",
+      "merged_at": "2026-10-15T09:48:10Z",
       "test_paths": [
-        "sandbox/dummy-app/test_security_check.py"
+        "test/endpoint_paths_test.dart",
+        "test/openapi_paths_test.dart"
       ]
     },
     {
-      "repo": "Cinephage/Cinephage",
-      "number": 655,
-      "url": "https://github.com/Cinephage/Cinephage/pull/655",
-      "title": "chore: add admin password reset script to the docker image, add manual Docker build trigger",
-      "merged_at": "2026-11-03T02:14:39Z",
-      "test_paths": [
-        "src/lib/logging/logging-redaction.test.ts",
-        "src/lib/server/auth/auth-instance.test.ts",
-        "src/lib/server/cinephage/modules/library-streaming/LibraryStreamingModule.test.ts",
-        "src/lib/server/cinephage/settings/CinephageSettingsService.test.ts",
-        "src/lib/server/crypto/credentialsCrypto.test.ts"
-      ]
-    },
-    {
-      "repo": "WFCD/warframe-status",
-      "number": 2329,
-      "url": "https://github.com/WFCD/warframe-status/pull/2329",
-      "title": "feat: make it easier to get full mod images",
-      "merged_at": "2026-11-07T04:39:22Z",
-      "test_paths": [
-        "src/test/chai.d.ts",
-        "src/test/tsconfig.json"
-      ]
-    },
-    {
-      "repo": "sakon779-lab/qa-automation-repo",
-      "number": 258,
-      "url": "https://github.com/sakon779-lab/qa-automation-repo/pull/258",
-      "title": "ONODE-29 — automate txn_id binding + reconciliation masking (amends ONODE-12 TC-018, ONODE-16 TC-014/TC-016)",
-      "merged_at": "2026-11-07T09:40:08Z",
-      "test_paths": [
-        "tests/node_demo/ONODE-12.spec.ts",
-        "tests/node_demo/ONODE-16.spec.ts",
-        "tests/node_demo/ONODE-29.spec.ts"
-      ]
-    },
-    {
-      "repo": "chrisriv10/RecurSpec",
-      "number": 21,
-      "url": "https://github.com/chrisriv10/RecurSpec/pull/21",
-      "title": "fix: make workspace containment segment-aware and git fixture deterministic",
-      "merged_at": "2026-11-09T02:04:00Z",
-      "test_paths": [
-        "tests/integration/operations.test.ts",
-        "tests/unit/safety.test.ts"
-      ]
-    },
-    {
-      "repo": "ericmmartin/youtube-transcript-plus",
-      "number": 57,
-      "url": "https://github.com/ericmmartin/youtube-transcript-plus/pull/57",
-      "title": "fix(utils): limit video ID/URL input length before regex match",
-      "merged_at": "2026-11-14T17:18:35Z",
-      "test_paths": [
-        "src/__tests__/utils.test.ts"
-      ]
-    },
-    {
-      "repo": "NguyenNgoCongPhap/gunit",
-      "number": 2,
-      "url": "https://github.com/NguyenNgoCongPhap/gunit/pull/2",
-      "title": "Install gleam 1.19.2 in CI",
-      "merged_at": "2026-11-16T04:24:18Z",
+      "repo": "StewartScottRogers/Curl",
+      "number": 265,
+      "url": "https://github.com/StewartScottRogers/Curl/pull/265",
+      "title": "ci: keep work/dark-factory's CI under 15 minutes (BL-3512)",
+      "merged_at": "2026-11-01T02:57:03Z",
       "test_paths": [
         ".github/workflows/ci.yml"
       ]
     },
     {
-      "repo": "stevenke1981/givros-anime-3d-worlds",
-      "number": 3,
-      "url": "https://github.com/stevenke1981/givros-anime-3d-worlds/pull/3",
-      "title": "feat: 十景步道植栽與 Gaussian 地貌細節",
-      "merged_at": "2026-11-18T08:33:19Z",
+      "repo": "bruno-frederic/dctelnet",
+      "number": 68,
+      "url": "https://github.com/bruno-frederic/dctelnet/pull/68",
+      "title": "Build and ship ssh.library in the CI package",
+      "merged_at": "2026-11-05T14:50:47Z",
       "test_paths": [
-        "test/explorer.spec.js",
-        "test/regions.test.mjs",
-        "test/scene-menu.spec.js",
-        "test/scene-resources.test.mjs"
+        "src/sshlib/test/ssh_lib_test.c",
+        "src/sshlib/test/sshconn_test.c",
+        "tests/Makefile",
+        "tests/bignum_vectors.h",
+        "tests/crypto_vectors.h",
+        "tests/shim/clib/compiler-specific.h",
+        "tests/shim/exec/types.h",
+        "tests/ssh_sessions/curve25519_password_rekey.bin",
+        "tests/ssh_sessions/group14_keyboard_interactive.bin",
+        "tests/test_booklist.c",
+        "tests/test_crypto.c",
+        "tests/test_knownhosts.c",
+        "tests/test_prefs_file.c",
+        "tests/test_site_prefs.c",
+        "tests/test_ssh.c",
+        "tests/test_textedit.c"
       ]
     },
     {
-      "repo": "Itaru372/FoLog",
-      "number": 4,
-      "url": "https://github.com/Itaru372/FoLog/pull/4",
-      "title": "Don't add friends to a group without their consent",
-      "merged_at": "2026-11-20T13:05:00Z",
+      "repo": "Myxogastria0808/coast-sample",
+      "number": 5,
+      "url": "https://github.com/Myxogastria0808/coast-sample/pull/5",
+      "title": "ci: remove test cron and run submodule update monthly",
+      "merged_at": "2026-11-11T19:33:03Z",
       "test_paths": [
-        "supabase/tests/group_consent.sql",
-        "supabase/tests/group_limits.cjs",
-        "supabase/tests/groups.sql"
+        ".github/workflows/test.yaml"
       ]
     },
     {
-      "repo": "Emekalim/FroYoflix_v2",
-      "number": 11,
-      "url": "https://github.com/Emekalim/FroYoflix_v2/pull/11",
-      "title": "Merge library improvements and harden Cast and Windows releases",
-      "merged_at": "2026-12-25T02:20:15Z",
+      "repo": "walkthru-earth/opensensor-space-mobile",
+      "number": 321,
+      "url": "https://github.com/walkthru-earth/opensensor-space-mobile/pull/321",
+      "title": "Bound device replies, refuse bad Wi-Fi values and bundle the CrowPanel template",
+      "merged_at": "2026-11-18T00:29:05Z",
       "test_paths": [
-        "common/modules/__tests__/audioGain.test.mjs",
-        "common/modules/__tests__/discordActivity.test.mjs",
-        "common/modules/__tests__/playbackChapters.test.mjs",
-        "common/modules/__tests__/playbackProgress.test.mjs",
-        "common/modules/__tests__/playbackSession.test.mjs",
-        "common/modules/__tests__/playbackSource.test.mjs",
-        "common/modules/__tests__/torrentState.test.mjs",
-        "common/modules/__tests__/updater.test.mjs",
-        "common/modules/search-engine/__tests__/query-builder.test.mjs",
-        "common/modules/search-engine/__tests__/registry.test.mjs",
-        "common/modules/search-engine/__tests__/run-all.mjs"
+        "app/src/test/java/space/opensensor/AppStartupTest.kt",
+        "app/src/test/java/space/opensensor/data/DeviceFacadeTest.kt"
       ]
     },
     {
-      "repo": "boykopovar/AnyPS5",
-      "number": 29410,
-      "url": "https://github.com/boykopovar/AnyPS5/pull/29410",
-      "title": "perf(agc): add wildcard image-read run access and narrow compute dispatch barriers",
-      "merged_at": "2026-12-25T03:27:59Z",
+      "repo": "sqzw-x/amane",
+      "number": 787,
+      "url": "https://github.com/sqzw-x/amane/pull/787",
+      "title": "fix(parsing): 帧率与位深标记不再被识别为番号",
+      "merged_at": "2026-11-20T00:46:06Z",
       "test_paths": [
-        "core/libs/prx/libSceAgcDriver/tests/BarrierBatch.cpp",
-        "core/libs/prx/libSceAgcDriver/tests/BindlessTable.cpp",
-        "core/libs/prx/libSceAgcDriver/tests/Recorder.cpp",
-        "core/libs/prx/libSceAgcDriver/tests/cmake/agc_driver_dispatch_overlap_tests.cmake",
-        "core/libs/prx/libSceAgcDriver/tests/execution/BindlessImages.cpp",
-        "core/libs/prx/libSceAgcDriver/tests/execution/DispatchOverlap.cpp"
+        "tests/parsing/test_file_info.py"
       ]
     },
     {
-      "repo": "TinyComms/tinyclient",
-      "number": 1153,
-      "url": "https://github.com/TinyComms/tinyclient/pull/1153",
-      "title": "Send a file from a hidden folder, and say why a refused one is refused",
-      "merged_at": "2026-12-25T03:35:11Z",
+      "repo": "nrsandoval1231-oss/apex-3.0",
+      "number": 46,
+      "url": "https://github.com/nrsandoval1231-oss/apex-3.0/pull/46",
+      "title": "Fix public-site launch blockers: loading text, staff link, process CTA division",
+      "merged_at": "2026-11-23T23:05:14Z",
       "test_paths": [
-        "crates/chatd/tests/polish.rs"
+        "apps/web/tests/application.spec.ts",
+        "apps/web/tests/marketing/website.spec.ts"
       ]
     },
     {
-      "repo": "stanfordnlp/dspy",
-      "number": 11240,
-      "url": "https://github.com/stanfordnlp/dspy/pull/11240",
-      "title": "fix(dspy): Return the declared Literal type for native JSON values",
-      "merged_at": "2026-12-25T03:50:17Z",
+      "repo": "RocketChat/Rocket.Chat.ReactNative",
+      "number": 7891,
+      "url": "https://github.com/RocketChat/Rocket.Chat.ReactNative/pull/7891",
+      "title": "fix(android): push notifications show a letter instead of the real avatar",
+      "merged_at": "2026-11-25T13:48:53Z",
       "test_paths": [
-        "tests/adapters/test_adapter_utils.py"
+        "android/app/src/test/java/chat/rocket/reactnative/notification/NotificationHelperTest.kt"
       ]
     },
     {
-      "repo": "ChurchCRM/CRM",
-      "number": 14332,
-      "url": "https://github.com/ChurchCRM/CRM/pull/14332",
-      "title": "Count open deposits through today on the finance dashboard",
-      "merged_at": "2026-12-25T04:58:16Z",
+      "repo": "soroushdeimi/sushTun",
+      "number": 9,
+      "url": "https://github.com/soroushdeimi/sushTun/pull/9",
+      "title": "fix(ui): live protection state on the Security page and reconnect prompt",
+      "merged_at": "2026-11-25T18:29:32Z",
       "test_paths": [
-        "cypress/e2e/ui/finance/giving-statements-year-to-date.spec.js"
+        "tests/test_security_page.py",
+        "tests/test_ui.py"
       ]
     },
     {
-      "repo": "memexgarden/memex-v2-preview",
-      "number": 352,
-      "url": "https://github.com/memexgarden/memex-v2-preview/pull/352",
-      "title": "End the transcript wait of the reader sidebar without Realtime",
-      "merged_at": "2026-12-25T05:00:27Z",
+      "repo": "Marvin-Mueller/DAOlicious",
+      "number": 285,
+      "url": "https://github.com/Marvin-Mueller/DAOlicious/pull/285",
+      "title": "Shopping cost per recipe and week from paid prices (wish 27b, stage 1)",
+      "merged_at": "2026-12-08T10:07:37Z",
       "test_paths": [
-        "client/src/features/reader-sidebar/ui/transcription-job-watch.unit.test.ts"
+        "ingest/tests/test_basics.py",
+        "tests/DAOlicious.Web.Tests/ShoppingCostTests.cs",
+        "tests/DAOlicious.Web.Tests/ShoppingTests.cs",
+        "tests/DAOlicious.Web.Tests/VerdictEndpointsTests.cs"
       ]
     },
     {
-      "repo": "yhzion/velody-android",
-      "number": 256,
-      "url": "https://github.com/yhzion/velody-android/pull/256",
-      "title": "Conversation support: a card is confirmed in 6 seconds instead of 10 (1.2.12)",
-      "merged_at": "2026-12-25T05:00:28Z",
+      "repo": "1222-takeshi/autonomy-agent-bench",
+      "number": 35,
+      "url": "https://github.com/1222-takeshi/autonomy-agent-bench/pull/35",
+      "title": "fix(bench): verify saved grader input identity",
+      "merged_at": "2026-12-10T09:12:51Z",
       "test_paths": [
-        "backend/tests/test_stage_cards.py",
-        "backend/tests/test_stage_lookup.py"
+        "tests/test_saved_evidence_grader_identity.py"
       ]
     },
     {
-      "repo": "tvolodi-org/letflow",
-      "number": 6087,
-      "url": "https://github.com/tvolodi-org/letflow/pull/6087",
-      "title": "feat(stock): GET /documents takes a `number` filter (a part of the document number), same permission and scope (GUI audit F9, part 2 of 3)",
-      "merged_at": "2026-12-25T05:00:56Z",
+      "repo": "servo/servo",
+      "number": 51129,
+      "url": "https://github.com/servo/servo/pull/51129",
+      "title": "xpath: Keep substring()'s start and length as f64 instead of isize",
+      "merged_at": "2026-12-25T12:10:36Z",
       "test_paths": [
-        "test/letflow/modules/stock/documents_router_test.exs"
+        "tests/wpt/tests/domxpath/fn-substring.html"
+      ]
+    },
+    {
+      "repo": "hunchulchoi/hdir",
+      "number": 351,
+      "url": "https://github.com/hunchulchoi/hdir/pull/351",
+      "title": "HDIR-383: vim 프리셋의 리더 메뉴가 패널의 vim 글자를 씀",
+      "merged_at": "2026-12-25T13:47:45Z",
+      "test_paths": [
+        "src/app/tests/cleanup_tests.rs",
+        "src/app/tests/help_reload_tests.rs",
+        "src/app/tests/leader_tests.rs",
+        "src/app/tests/server_tests.rs",
+        "src/app/tests/toolwin_tests.rs"
+      ]
+    },
+    {
+      "repo": "Zummit-Africa-Inc/datarango",
+      "number": 179,
+      "url": "https://github.com/Zummit-Africa-Inc/datarango/pull/179",
+      "title": "fix(ui): links from the zummitafrica web domain go to the hosted apps",
+      "merged_at": "2026-12-25T13:49:15Z",
+      "test_paths": [
+        "packages/ui/src/lib/app-url.test.ts"
+      ]
+    },
+    {
+      "repo": "vasilistotskas/grooveshop-storefront-ui-node-nuxt",
+      "number": 862,
+      "url": "https://github.com/vasilistotskas/grooveshop-storefront-ui-node-nuxt/pull/862",
+      "title": "feat(reviews): show the store's answer under a review",
+      "merged_at": "2026-12-25T13:49:18Z",
+      "test_paths": [
+        "test/browser/ownReviews.spec.ts",
+        "test/browser/productStore.ts",
+        "test/browser/reviewAnswer.spec.ts",
+        "test/fixtures/product.ts",
+        "test/nuxt/components/Product/Review.spec.ts",
+        "test/nuxt/components/Product/Reviews/Answer.spec.ts",
+        "test/nuxt/components/Product/Reviews/Item.spec.ts",
+        "test/nuxt/components/Product/Reviews/Section.spec.ts",
+        "test/nuxt/components/Storefront/Account/Reviews.spec.ts",
+        "test/unit/app/utils/productSchemaOrg.spec.ts",
+        "test/unit/fixtures/product.spec.ts",
+        "test/unit/server/api/store-feature-gates.spec.ts",
+        "test/unit/shared/constants/lockedTexts.spec.ts"
+      ]
+    },
+    {
+      "repo": "almihrab/mihrab",
+      "number": 329,
+      "url": "https://github.com/almihrab/mihrab/pull/329",
+      "title": "[THM-01f] تطابقُ القوس إطارٌ وحده: التعبئةُ شفّافة فلا يبدو القوسُ محدَّدًا ولا تكرارًا، والإطارُ يُقاس فوق السطر والتحديد",
+      "merged_at": "2026-12-25T13:49:31Z",
+      "test_paths": [
+        "extensions/mihrab-welcome/accent-color.test.js",
+        "tests/apply/snapshot/src/vs/editor/contrib/bracketMatching/browser/bracketMatching.css",
+        "tests/apply/snapshot/src/vs/editor/contrib/bracketMatching/browser/bracketMatching.ts",
+        "tests/apply/snapshot/vscodium/INDEX.json",
+        "tests/meta/mutants/extensions/mihrab-welcome/accent-color.test.js.json",
+        "tests/meta/mutants/tests/static/lint_checks/extensions/mihrab_themes/gen_themes.py.json",
+        "tests/static/lint_checks/extensions/mihrab_themes/gen_themes.py"
+      ]
+    },
+    {
+      "repo": "ashlrai/ashlr-ao",
+      "number": 25,
+      "url": "https://github.com/ashlrai/ashlr-ao/pull/25",
+      "title": "test: make cost burn rate fixture independent of runner uptime",
+      "merged_at": "2026-12-25T13:50:09Z",
+      "test_paths": [
+        "tests/test_agent_features.py"
       ]
     }
   ]
