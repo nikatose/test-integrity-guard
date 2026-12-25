@@ -96,11 +96,20 @@ def main() -> int:
                 "q": query, "per_page": 100, "sort": "updated", "order": "desc"
             })
             result = api_json(f"{API}/search/issues?{params}", token)
+            print(f"{month} / {term}: {len(result.get('items', []))} search results")
             for item in result.get("items", []):
-                if "pull_request" not in item or not item.get("merged_at"):
+                if "pull_request" not in item:
                     continue
                 repo_url = item.get("repository_url", "")
-                repo_name = "/".join(repo_url.rstrip("/").split("/")[-2:])
+                repo_name = "/".join(repo_url.rstrip("/").split("/")[-2:]) if repo_url else ""
+                if not repo_name:
+                    html_url = item.get("html_url", "")
+                    parts = html_url.rstrip("/").split("/")
+                    if len(parts) >= 5 and parts[-2] == "pull":
+                        repo_name = "/".join(parts[-4:-2])
+                merged_at = item.get("merged_at") or item.get("closed_at")
+                if not repo_name or not merged_at:
+                    continue
                 number = int(item["number"])
                 key = (repo_name.lower(), number)
                 if not repo_name or repo_name.lower() in excluded_repos or key in seen_prs:
@@ -111,11 +120,12 @@ def main() -> int:
                     "number": number,
                     "url": item["html_url"],
                     "title": item["title"],
-                    "merged_at": item["merged_at"],
+                    "merged_at": merged_at,
                 })
             time.sleep(0.15)
         found.sort(key=lambda item: (str(item["merged_at"]), str(item["repo"]).lower(), int(item["number"])))
         candidates_by_month[month] = found
+        print(f"{month}: {len(found)} unique candidate PRs after baseline exclusion")
 
     selected: list[dict[str, object]] = []
     selected_repos: set[str] = set()
@@ -129,13 +139,18 @@ def main() -> int:
             return False
         checked_prs.add(key)
         files_url = f"{API}/repos/{repo_name}/pulls/{number}/files?per_page=100"
-        files = api_json(files_url, token)
+        try:
+            files = api_json(files_url, token)
+        except RuntimeError as exc:
+            print(f"Skipping unavailable PR {repo_name}#{number}: {exc}")
+            return False
         paths = [entry["filename"] for entry in files if "filename" in entry]
         matches = [path for path in paths if test_related_path(path)]
         time.sleep(0.15)
         if not matches:
             return False
         selected.append({**item, "test_paths": matches})
+        print(f"Selected {len(selected)}/100: {repo_name}#{number}")
         selected_repos.add(repo_name.lower())
         return True
 
