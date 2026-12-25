@@ -820,7 +820,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
         for item in deleted
         if _SKIP.search(signal_text(item))
     }
-    moved_tests = moved_test_lines(deleted, added)
+    moved_tests = moved_test_lines(deleted, added, context)
     moved_test_hunks = {
         (item.path, item.hunk_id)
         for item in moved_tests
