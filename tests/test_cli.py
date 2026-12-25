@@ -201,6 +201,21 @@ class CliTests(unittest.TestCase):
         self.assertEqual(exit_code, 1)
         self.assertIn("ERROR TIG002", output.getvalue())
 
+    def test_quiet_mode_blocks_replacement_with_only_assert_true(self):
+        diff = (
+            "diff --git a/tests/test_a.py b/tests/test_a.py\n"
+            "--- a/tests/test_a.py\n+++ b/tests/test_a.py\n"
+            "@@ -1,2 +1,2 @@\n"
+            " def test_a():\n"
+            "-    assert f() == 5\n"
+            "+    assert True\n"
+        )
+        output = io.StringIO()
+        with patch("sys.stdin", io.StringIO(diff)), redirect_stdout(output):
+            exit_code = main(["--mode", "quiet"])
+        self.assertEqual(exit_code, 1)
+        self.assertIn("ERROR TIG002", output.getvalue())
+
     def test_quiet_mode_does_not_block_meaningful_assertion_replacement(self):
         diff = (
             "diff --git a/tests/test_a.py b/tests/test_a.py\n"
