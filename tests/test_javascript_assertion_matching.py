@@ -55,5 +55,20 @@ class AwaitExpectAssertionMatchingTests(unittest.TestCase):
         self.assertIn("TIG002", [item.rule_id for item in findings])
 
 
+    def test_changed_received_expression_to_constant_is_not_preserved(self):
+        findings = self.analyze(
+            ['  await expect(service.plan(input)).resolves.toEqual({ status: "ready" });'],
+            ['  await expect(true).resolves.toEqual({ status: "ready" });'],
+        )
+        self.assertIn("TIG002", [item.rule_id for item in findings])
+
+    def test_changed_existing_string_argument_is_not_preserved(self):
+        findings = self.analyze(
+            ['  await expect(service.plan("user")).resolves.toEqual({ status: "ready" });'],
+            ['  await expect(service.plan("admin")).resolves.toEqual({ status: "ready" });'],
+        )
+        self.assertIn("TIG002", [item.rule_id for item in findings])
+
+
 if __name__ == "__main__":
     unittest.main()
