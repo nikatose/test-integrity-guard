@@ -57,3 +57,12 @@
 - PR #300 checks passed on head `499f26d7b62d3b1a4b03497918339d38d6d33527`: Python 3.10–3.13, benchmark, package build/install, and pinned scanner workflow.
 - No TIG009 rules or edge cases were added or modified.
 - Post-merge main CI for `59ff75e50bf42556decb31e8c369ec09ae5e783b` is being verified separately.
+
+## Stage 6 independent sample frozen
+
+- Imported the successful selector artifact from workflow run `51728452253` (artifact `17826946426`), generated at `2026-12-25T05:09:01Z`, before the new sample was scanned.
+- Checked in as `evaluation/stage6-new-pr-sample.json`: exactly 100 merged PRs from 100 distinct repositories.
+- Verified repository-level independence against `evaluation/v0.2.0-pr-sample.json`: 100 baseline repositories, 100 new repositories, **0 overlap**.
+- Selection criteria are recorded in the manifest: 2026 calendar-year window, merged public PRs, at least one recognized test or test/CI configuration path, monthly quota with chronological backfill, one PR per repository. This is a convenience sample, not a random sample of all GitHub activity.
+- The new manifest was frozen and committed before any strict/quiet scan of these 100 PRs. The baseline-only scan that ran alongside the original selection did not scan this new manifest.
+- New-sample manual triage remains pending; the final report will name the annotator and disclose whether review was AI-assisted.
