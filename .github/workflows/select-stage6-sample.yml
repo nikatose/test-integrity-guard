@@ -74,7 +74,7 @@ jobs:
               raise RuntimeError("Manifest does not record pre-scan freeze status")
           target = Path("evaluation/stage6-new-pr-sample.json")
           target.write_text(
-              json.dumps(manifest, indent=2, ensure_ascii=False) + "\\n",
+              json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
               encoding="utf-8",
           )
           print(
