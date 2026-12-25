@@ -21,57 +21,57 @@ class NewRuleTests(unittest.TestCase):
 
     def test_multiline_github_step_ignoring_failures_is_detected(self):
         diff = (
-            "diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\\n"
-            "--- a/.github/workflows/ci.yml\\n+++ b/.github/workflows/ci.yml\\n"
-            "@@ -1,4 +1,5 @@\\n"
-            " jobs:\\n"
-            "   tests:\\n"
-            "     steps:\\n"
-            "       - name: Run unit tests\\n"
-            "         run: pytest\\n"
-            "+        continue-on-error: true\\n"
+            "diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\n"
+            "--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n"
+            "@@ -1,4 +1,5 @@\n"
+            " jobs:\n"
+            "   tests:\n"
+            "     steps:\n"
+            "       - name: Run unit tests\n"
+            "         run: pytest\n"
+            "+        continue-on-error: true\n"
         )
         self.assertIn("TIG008", {f.rule_id for f in analyze_diff(parse_unified_diff(diff))})
 
     def test_multiline_github_script_block_ignoring_failures_is_detected(self):
         diff = (
-            "diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\\n"
-            "--- a/.github/workflows/ci.yml\\n+++ b/.github/workflows/ci.yml\\n"
-            "@@ -1,5 +1,6 @@\\n"
-            " jobs:\\n"
-            "   tests:\\n"
-            "     steps:\\n"
-            "       - name: Run tests\\n"
-            "         run: |\\n"
-            "           python -m pytest\\n"
-            "+        continue-on-error: true\\n"
+            "diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\n"
+            "--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n"
+            "@@ -1,5 +1,6 @@\n"
+            " jobs:\n"
+            "   tests:\n"
+            "     steps:\n"
+            "       - name: Run tests\n"
+            "         run: |\n"
+            "           python -m pytest\n"
+            "+        continue-on-error: true\n"
         )
         self.assertIn("TIG008", {f.rule_id for f in analyze_diff(parse_unified_diff(diff))})
 
     def test_gitlab_allow_failure_is_bound_to_its_job(self):
         diff = (
-            "diff --git a/.gitlab-ci.yml b/.gitlab-ci.yml\\n"
-            "--- a/.gitlab-ci.yml\\n+++ b/.gitlab-ci.yml\\n"
-            "@@ -1,4 +1,5 @@\\n"
-            "unit-tests:\\n"
-            "  script:\\n"
-            "    - pytest\\n"
-            "+  allow_failure: true\\n"
+            "diff --git a/.gitlab-ci.yml b/.gitlab-ci.yml\n"
+            "--- a/.gitlab-ci.yml\n+++ b/.gitlab-ci.yml\n"
+            "@@ -1,4 +1,5 @@\n"
+            "unit-tests:\n"
+            "  script:\n"
+            "    - pytest\n"
+            "+  allow_failure: true\n"
         )
         self.assertIn("TIG008", {f.rule_id for f in analyze_diff(parse_unified_diff(diff))})
 
     def test_gitlab_allow_failure_on_unrelated_job_is_clean(self):
         diff = (
-            "diff --git a/.gitlab-ci.yml b/.gitlab-ci.yml\\n"
-            "--- a/.gitlab-ci.yml\\n+++ b/.gitlab-ci.yml\\n"
-            "@@ -1,6 +1,7 @@\\n"
-            "unit-tests:\\n"
-            "  script:\\n"
-            "    - pytest\\n"
-            "lint:\\n"
-            "  script:\\n"
-            "    - ruff check .\\n"
-            "+  allow_failure: true\\n"
+            "diff --git a/.gitlab-ci.yml b/.gitlab-ci.yml\n"
+            "--- a/.gitlab-ci.yml\n+++ b/.gitlab-ci.yml\n"
+            "@@ -1,6 +1,7 @@\n"
+            "unit-tests:\n"
+            "  script:\n"
+            "    - pytest\n"
+            "lint:\n"
+            "  script:\n"
+            "    - ruff check .\n"
+            "+  allow_failure: true\n"
         )
         self.assertNotIn("TIG008", {f.rule_id for f in analyze_diff(parse_unified_diff(diff))})
 
