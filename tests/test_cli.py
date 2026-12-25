@@ -162,6 +162,27 @@ class CliTests(unittest.TestCase):
         self.assertIn("ERROR TIG001 tests/test_obsolete.py", output.getvalue())
         self.assertIn("deleted without a replacement", output.getvalue())
 
+    def test_quiet_mode_treats_deleted_test_file_with_replacement_as_yellow(self):
+        diff = (
+            "diff --git a/tests/test_old.py b/tests/test_old.py\\n"
+            "deleted file mode 100644\\n"
+            "--- a/tests/test_old.py\\n"
+            "+++ /dev/null\\n"
+            "@@ -1 +0,0 @@\\n"
+            "-def test_checkout():\\n"
+            "-    assert result == expected\\n"
+            "diff --git a/tests/test_new.py b/tests/test_new.py\\n"
+            "new file mode 100644\\n"
+            "--- /dev/null\\n"
+            "+++ b/tests/test_new.py\\n"
+            "@@ -0,0 +1,2 @@\\n"
+            "+def test_checkout():\\n"
+            "+    assert result == expected\\n"
+        )
+        finding = Finding("TIG001", "warning", "tests/test_old.py", 1, "removed", "test")
+        result = _apply_mode([finding], diff, "quiet")
+        self.assertEqual(result[0].severity, "warning")
+
     def test_quiet_mode_reports_skip_as_red(self):
         diff = (
             "diff --git a/tests/test_demo.py b/tests/test_demo.py\n"
