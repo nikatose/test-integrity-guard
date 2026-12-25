@@ -2,9 +2,29 @@
 
 All notable changes to this project are documented in this file.
 
-The project has not published its first release yet. Until then, current development changes are tracked under **Unreleased**.
+The project is pre-1.0.0. Current development changes are tracked under **Unreleased**.
 
 ## [Unreleased]
+
+## [0.2.0] - 2026-12-25
+
+### Added
+
+- **TIG008** — detect selected test-exclusion and failure-tolerant configuration changes, including GitHub Actions step-level `continue-on-error` and GitLab job-level `allow_failure`.
+- **TIG009** — detect Python early returns using path-aware AST analysis, including value returns and branch-specific control flow.
+- A reusable composite GitHub Action with GitHub-formatted annotations.
+- Conservative cross-file matching for moved Python tests, preserving real assertion-removal findings.
+
+### Changed
+
+- TIG009 no longer relies on one global “assertion seen” flag; a check in a different branch cannot mask an early return.
+- CI configuration checks associate failure flags with the relevant test step or job instead of matching unrelated lines in the same file.
+- Documentation now describes actual rule coverage, severity behavior, and known limitations.
+
+### Validation
+
+- Full unit suite and package build/install checks on Python 3.10–3.13.
+- Main benchmark and external evaluation v1 run without changing benchmark labels or adding cases.
 
 ### Added
 
