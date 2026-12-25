@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "test-integrity-guard"
-version = "0.1.0"
+version = "0.2.0"
 description = "Detect weakened tests in unified diffs."
 readme = "README.md"
 requires-python = ">=3.10"
