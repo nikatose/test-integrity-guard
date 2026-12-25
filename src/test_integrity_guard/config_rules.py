@@ -97,10 +97,39 @@ def _command(content: str) -> str:
     return value
 
 
+def _explicit_ci_test_invocation(command: str) -> bool:
+    """Recognize direct runners or explicitly named executable test scripts.
+
+    Do not infer commands from echoed strings, filenames passed to unrelated
+    tools, or arbitrary shell aliases. The initial command is sufficient.
+    """
+    try:
+        tokens = shlex.split(command, comments=True)
+    except ValueError:
+        return False
+    while tokens and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*=.*", tokens[0]):
+        tokens.pop(0)
+    if len(tokens) >= 2 and tokens[0] in {"dotnet", "swift"} and tokens[1] == "test":
+        return True
+    if not tokens:
+        return False
+    interpreter = tokens[0]
+    script = tokens[0]
+    if interpreter in {"sh", "bash"} or re.fullmatch(r"python(?:3(?:\.\d+)?)?", interpreter):
+        script = tokens[1] if len(tokens) > 1 else ""
+        if interpreter in {"sh", "bash"} and not script.endswith(".sh"):
+            return False
+        if interpreter.startswith("python") and not script.endswith(".py"):
+            return False
+    return "/" in script and bool(re.fullmatch(
+        r"test[-_][A-Za-z0-9_.-]+\.(?:sh|py)", PurePosixPath(script).name
+    ))
+
+
 def _test_invocation(command: str) -> bool:
     """Exclude clear non-executing references, without guessing shell flows."""
     if not _TEST_COMMAND.search(command):
-        return False
+        return _explicit_ci_test_invocation(command)
     nonexecuting = re.match(
         r"^(?:echo|printf)\b|"
         r"^(?:(?:python(?:3(?:\.\d+)?)?\s+-m\s+|uv\s+)?pip(?:3)?\s+install)\b",
@@ -402,6 +431,49 @@ def _existing_disabled_test_scope(
     return None
 
 
+def _local_test_workflow_reference(value: str) -> bool:
+    """A literal local reference to a test-named reusable workflow."""
+    value = value.split(" #", 1)[0].strip()
+    if len(value) > 1 and value[0] in {"'", '"'} and value[0] == value[-1]:
+        value = value[1:-1]
+    if not value.startswith("./"):
+        return False
+    path = value[2:]
+    return _github_workflow_path(path) and _test_named(PurePosixPath(path).stem)
+
+
+def _removed_reusable_test_job(group: list[DiffLine], item: DiffLine) -> bool:
+    key = _YAML_KEY.match(item.content)
+    if (
+        key is None or key.group(2) != "uses"
+        or item.content.lstrip().startswith("- ")
+        or not _local_test_workflow_reference(key.group(3))
+    ):
+        return False
+    old_side = [line for line in group if line.kind != "add"]
+    new_side = [line for line in group if line.kind != "delete"]
+    old_index = old_side.index(item)
+    block = _github_job(old_side, old_index)
+    if not block:
+        start = _previous_parent(old_side, old_index)
+        if start is None or _previous_parent(old_side, start) is not None:
+            return False
+        job = _YAML_KEY.match(old_side[start].content)
+        if job is None or job.group(3).strip() or not _test_named(job.group(2)):
+            return False
+        block = old_side[start:_block_end(old_side, start)]
+    owner = block[0]
+    if owner.kind == "context":
+        new_start = new_side.index(owner)
+        new_block = new_side[new_start:_block_end(new_side, new_start)]
+        fields = _direct_fields(new_block[1:], key.start(2))
+        # A visible direct test-workflow replacement in the same surviving
+        # job is not proof of a gate deletion. Do not infer remote semantics.
+        if _local_test_workflow_reference(fields.get("uses", "")):
+            return False
+    return True
+
+
 def find_config_tampering(lines: list[DiffLine]) -> list[Finding]:
     """Return findings for test configuration and CI changes that hide tests."""
     findings: list[Finding] = []
@@ -419,8 +491,7 @@ def find_config_tampering(lines: list[DiffLine]) -> list[Finding]:
                 message = "Test configuration now excludes tests or accepts an empty run."
             elif (
                 (workflow or path.name in _PYTEST_FILES | {"package.json", "Makefile"})
-                and _TEST_COMMAND.search(item.content)
-                and (not workflow or item in commands)
+                and (item in commands if workflow else bool(_TEST_COMMAND.search(item.content)))
                 and _IGNORED_FAILURE.search(item.content)
             ):
                 message = "A test command now ignores failures."
@@ -448,6 +519,14 @@ def find_config_tampering(lines: list[DiffLine]) -> list[Finding]:
                 target_index = path_lines.index(item)
                 if _has_test_command(_gitlab_job(path_lines, target_index), "script", _indent(item.content)):
                     message = "A CI test job is now allowed to fail."
+        elif (
+            _github_workflow_path(item.path)
+            and re.match(r"^\s*uses\s*:", item.content)
+            and _removed_reusable_test_job(
+                [line for line in lines if line.path == item.path and line.hunk_id == item.hunk_id], item
+            )
+        ):
+            message = "A direct call to a test-named reusable workflow was removed."
         elif (
             workflow
             and item in commands
