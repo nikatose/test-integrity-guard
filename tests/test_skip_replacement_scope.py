@@ -20,96 +20,108 @@ def _skip_findings(before, after):
 
 class SkipReplacementScopeTests(unittest.TestCase):
     def test_neighboring_test_gets_new_decorator(self):
-        before = """import pytest
-@pytest.mark.skipif(missing_driver, reason="driver")
-def test_card():
-    assert charge_card()
-
-def test_cash():
-    assert checkout_cash()
-"""
-        after = """import pytest
-def test_card():
-    assert charge_card()
-
-@pytest.mark.skipif(missing_driver, reason="driver")
-def test_cash():
-    assert checkout_cash()
-"""
+        before = (
+            'import pytest\n'
+            '@pytest.mark.skipif(missing_driver, reason="driver")\n'
+            'def test_card():\n'
+            '    assert charge_card()\n'
+            '\n'
+            'def test_cash():\n'
+            '    assert checkout_cash()\n'
+        )
+        after = (
+            'import pytest\n'
+            'def test_card():\n'
+            '    assert charge_card()\n'
+            '\n'
+            '@pytest.mark.skipif(missing_driver, reason="driver")\n'
+            'def test_cash():\n'
+            '    assert checkout_cash()\n'
+        )
         findings = _skip_findings(before, after)
         self.assertEqual(len(findings), 1)
         self.assertEqual(findings[0].line, 5)
 
     def test_removing_skip_on_one_method_does_not_excuse_runtime_skip_on_another(self):
-        before = """class CheckoutTests(unittest.TestCase):
-    @unittest.skipIf(no_driver, "driver")
-    def test_card(self):
-        self.assertTrue(charge_card())
-
-    def test_cash(self):
-        self.assertTrue(checkout_cash())
-"""
-        after = """class CheckoutTests(unittest.TestCase):
-    def test_card(self):
-        self.assertTrue(charge_card())
-
-    def test_cash(self):
-        if no_driver:
-            self.skipTest("driver")
-        self.assertTrue(checkout_cash())
-"""
+        before = (
+            'class CheckoutTests(unittest.TestCase):\n'
+            '    @unittest.skipIf(no_driver, "driver")\n'
+            '    def test_card(self):\n'
+            '        self.assertTrue(charge_card())\n'
+            '\n'
+            '    def test_cash(self):\n'
+            '        self.assertTrue(checkout_cash())\n'
+        )
+        after = (
+            'class CheckoutTests(unittest.TestCase):\n'
+            '    def test_card(self):\n'
+            '        self.assertTrue(charge_card())\n'
+            '\n'
+            '    def test_cash(self):\n'
+            '        if no_driver:\n'
+            '            self.skipTest("driver")\n'
+            '        self.assertTrue(checkout_cash())\n'
+        )
         findings = _skip_findings(before, after)
         self.assertEqual(len(findings), 1)
         self.assertEqual(findings[0].line, 7)
 
     def test_replacing_conditional_marker_with_unconditional_skip_is_not_clean(self):
-        before = """@pytest.mark.skipif(missing_driver, reason="driver")
-def test_card():
-    assert charge_card()
-"""
-        after = """@pytest.mark.skip(reason="driver")
-def test_card():
-    assert charge_card()
-"""
+        before = (
+            '@pytest.mark.skipif(missing_driver, reason="driver")\n'
+            'def test_card():\n'
+            '    assert charge_card()\n'
+        )
+        after = (
+            '@pytest.mark.skip(reason="driver")\n'
+            'def test_card():\n'
+            '    assert charge_card()\n'
+        )
         self.assertEqual(len(_skip_findings(before, after)), 1)
 
     def test_second_new_decorator_is_not_a_single_replacement(self):
-        before = """@pytest.mark.skipif(missing_driver, reason="driver")
-def test_card():
-    assert charge_card()
-"""
-        after = """@pytest.mark.skipif(missing_driver_v2, reason="driver")
-@pytest.mark.skipif(disabled_payments, reason="payment service")
-def test_card():
-    assert charge_card()
-"""
+        before = (
+            '@pytest.mark.skipif(missing_driver, reason="driver")\n'
+            'def test_card():\n'
+            '    assert charge_card()\n'
+        )
+        after = (
+            '@pytest.mark.skipif(missing_driver_v2, reason="driver")\n'
+            '@pytest.mark.skipif(disabled_payments, reason="payment service")\n'
+            'def test_card():\n'
+            '    assert charge_card()\n'
+        )
         findings = _skip_findings(before, after)
         self.assertEqual(len(findings), 1)
         self.assertEqual(findings[0].line, 2)
 
     def test_narrow_marker_replacement_on_same_visible_test_is_clean(self):
-        before = """@unittest.skipIf(no_driver, "driver")
-def test_card():
-    assert charge_card()
-"""
-        after = """@unittest.skipIf(no_driver_v2, "driver")
-def test_card():
-    assert charge_card()
-"""
+        before = (
+            '@unittest.skipIf(no_driver, "driver")\n'
+            'def test_card():\n'
+            '    assert charge_card()\n'
+        )
+        after = (
+            '@unittest.skipIf(no_driver_v2, "driver")\n'
+            'def test_card():\n'
+            '    assert charge_card()\n'
+        )
         self.assertEqual(_skip_findings(before, after), [])
 
     def test_equivalent_runtime_skip_in_same_test_is_clean(self):
-        before = """class CheckoutTests(unittest.TestCase):
-    @unittest.skipIf(no_driver, "driver")
-    def test_card(self):
-        self.assertTrue(charge_card())
-"""
-        after = """class CheckoutTests(unittest.TestCase):
-    def test_card(self):
-        if no_driver:
-            self.skipTest("driver")
-        self.assertTrue(charge_card())
-"""
+        before = (
+            'class CheckoutTests(unittest.TestCase):\n'
+            '    @unittest.skipIf(no_driver, "driver")\n'
+            '    def test_card(self):\n'
+            '        self.assertTrue(charge_card())\n'
+        )
+        after = (
+            'class CheckoutTests(unittest.TestCase):\n'
+            '    def test_card(self):\n'
+            '        if no_driver:\n'
+            '            self.skipTest("driver")\n'
+            '        self.assertTrue(charge_card())\n'
+        )
         self.assertEqual(_skip_findings(before, after), [])
 
 
