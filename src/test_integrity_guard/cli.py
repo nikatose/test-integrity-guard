@@ -110,27 +110,55 @@ _QUIET_BLOCKING_RULES = {"TIG003", "TIG005", "TIG006", "TIG008", "TIG009"}
 
 
 def _deleted_test_file_paths(diff_text: str) -> set[str]:
-    """Return recognized test paths deleted as whole files in this diff."""
-    deleted: set[str] = set()
-    old_path: str | None = None
-    new_path: str | None = None
+    """Return whole-file test deletions that have no matching added test file."""
+    deleted: list[tuple[str, set[str]]] = []
+    added: list[tuple[str, set[str]]] = []
+    chunks = re.split(r"(?=^diff --git )", diff_text, flags=re.MULTILINE)
+    definition_patterns = (
+        re.compile(r"\b(?:def|fn)\s+(test_[A-Za-z0-9_]+)\b"),
+        re.compile(r"\b(?:it|test|describe|specify)\s*\(\s*['\"\x60]([^'\"\x60]+)"),
+    )
 
-    def record() -> None:
+    for chunk in chunks:
+        old_path: str | None = None
+        new_path: str | None = None
+        removed_source: list[str] = []
+        added_source: list[str] = []
+        for line in chunk.splitlines():
+            if line.startswith("--- "):
+                raw = line[4:].split("\t", 1)[0].strip()
+                old_path = None if raw == "/dev/null" else _decode_path(raw, "a/")
+            elif line.startswith("+++ "):
+                raw = line[4:].split("\t", 1)[0].strip()
+                new_path = "/dev/null" if raw == "/dev/null" else _decode_path(raw, "b/")
+            elif line.startswith("-") and not line.startswith("---"):
+                removed_source.append(line[1:])
+            elif line.startswith("+") and not line.startswith("+++"):
+                added_source.append(line[1:])
+
         if new_path == "/dev/null" and old_path and _is_test_path(old_path):
-            deleted.add(old_path)
+            source = "\n".join(removed_source)
+            names = {match.group(1) for pattern in definition_patterns for match in pattern.finditer(source)}
+            deleted.append((old_path, names))
+        elif old_path is None and new_path and _is_test_path(new_path):
+            source = "\n".join(added_source)
+            names = {match.group(1) for pattern in definition_patterns for match in pattern.finditer(source)}
+            added.append((new_path, names))
 
-    for line in diff_text.splitlines():
-        if line.startswith("diff --git "):
-            record()
-            old_path = new_path = None
-        elif line.startswith("--- "):
-            raw = line[4:].split("\t", 1)[0].strip()
-            old_path = None if raw == "/dev/null" else _decode_path(raw, "a/")
-        elif line.startswith("+++ "):
-            raw = line[4:].split("\t", 1)[0].strip()
-            new_path = "/dev/null" if raw == "/dev/null" else _decode_path(raw, "b/")
-    record()
-    return deleted
+    unmatched: set[str] = set()
+    for old_path, old_names in deleted:
+        old_basename = old_path.rsplit("/", 1)[-1].lower()
+        has_replacement = False
+        for new_path, new_names in added:
+            new_basename = new_path.rsplit("/", 1)[-1].lower()
+            if old_basename == new_basename or (old_names and old_names.intersection(new_names)):
+                has_replacement = True
+                break
+        if not has_replacement and len(deleted) == 1 and len(added) == 1:
+            has_replacement = True
+        if not has_replacement:
+            unmatched.add(old_path)
+    return unmatched
 
 
 def _apply_mode(findings: list[Finding], diff_text: str, mode: str) -> list[Finding]:
