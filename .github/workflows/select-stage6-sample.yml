@@ -2,6 +2,7 @@ name: Freeze independent Stage 6 PR sample
 
 on:
   pull_request:
+    types: [opened]
     paths:
       - "evaluation/select_stage6_sample.py"
       - ".github/workflows/select-stage6-sample.yml"
