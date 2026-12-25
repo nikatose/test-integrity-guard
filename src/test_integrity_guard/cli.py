@@ -29,6 +29,7 @@ from .analyzers import (
 from .config_rules import find_disabled_workflows
 from .diff_parser import _decode_path, has_malformed_hunk, parse_unified_diff
 from .models import DiffLine, Finding
+from .explanations import explanation_for, explanation_lines
 from .python_rules import moved_test_lines
 from .javascript_rules import moved_javascript_test_lines
 from .quiet_skip_policy import new_conditional_skip_locations
@@ -68,6 +69,14 @@ def _parser() -> argparse.ArgumentParser:
         default="text",
         help="Output format (default: text).",
     )
+    parser.add_argument(
+        "--explain", action="store_true",
+        help="Add plain-language review guidance (does not change findings or exit status).",
+    )
+    parser.add_argument(
+        "--lang", choices=("ru", "en"), default="en",
+        help="Language for --explain (default: en).",
+    )
     return parser
 
 
@@ -84,12 +93,13 @@ def _group_findings(findings: list[Finding]) -> list[tuple[Finding, int]]:
     return list(grouped.values())
 
 
-def _render_text(findings: list[Finding], stream: TextIO) -> None:
+def _render_text(findings: list[Finding], stream: TextIO, explain: bool = False, lang: str = "en") -> None:
     if not findings:
         print("No test-integrity issues detected.", file=stream)
         return
 
-    for finding, count in _group_findings(findings):
+    groups = [(finding, 1) for finding in findings] if explain else _group_findings(findings)
+    for finding, count in groups:
         location = f"{finding.path}:{finding.line}" if finding.line else finding.path
         count_label = f" ({count} occurrences)" if count > 1 else ""
         print(
@@ -99,6 +109,9 @@ def _render_text(findings: list[Finding], stream: TextIO) -> None:
         )
         evidence = finding.evidence if count == 1 else f"{count} occurrences; example: {finding.evidence}"
         print(f"  {evidence}", file=stream)
+        if explain:
+            for line in explanation_lines(finding, lang):
+                print(f"  {line}", file=stream)
 
 
 def _escape(value: str, *, attribute: bool = False) -> str:
@@ -107,20 +120,24 @@ def _escape(value: str, *, attribute: bool = False) -> str:
     return value.replace(":", "%3A").replace(",", "%2C") if attribute else value
 
 
-def _render_github(findings: list[Finding], stream: TextIO) -> None:
-    for finding, count in _group_findings(findings):
+def _render_github(findings: list[Finding], stream: TextIO, explain: bool = False, lang: str = "en") -> None:
+    groups = [(finding, 1) for finding in findings] if explain else _group_findings(findings)
+    for finding, count in groups:
         location = f"file={_escape(finding.path, attribute=True)}"
         if finding.line:
             location += f",line={finding.line}"
         message = finding.message
         if count > 1:
             message += f" ({count} occurrences)"
+        detail = message + " " + finding.evidence
+        if explain:
+            detail += "\n" + "\n".join(explanation_lines(finding, lang))
         print(
             f"::{finding.severity} {location},title={finding.rule_id}::"
-            f"{_escape(message + ' ' + finding.evidence)}",
+            f"{_escape(detail)}",
             file=stream,
         )
-    print(f"{len(_group_findings(findings))} grouped finding(s) "
+    print(f"{len(groups)} grouped finding(s) "
           f"({len(findings)} total occurrences).", file=stream)
 
 
@@ -692,23 +709,26 @@ def main(argv: list[str] | None = None) -> int:
             by_rule[finding.rule_id] = by_rule.get(finding.rule_id, 0) + 1
             by_severity[finding.severity] = by_severity.get(finding.severity, 0) + 1
 
-        print(
-            json.dumps(
-                {
-                    "findings": [finding.to_dict() for finding in findings],
-                    "summary": {
-                        "total": len(findings),
-                        "by_rule": dict(sorted(by_rule.items())),
-                        "by_severity": dict(sorted(by_severity.items())),
-                    },
-                },
-                indent=2,
-            )
-        )
+        report = {
+            "findings": [finding.to_dict() for finding in findings],
+            "summary": {
+                "total": len(findings),
+                "by_rule": dict(sorted(by_rule.items())),
+                "by_severity": dict(sorted(by_severity.items())),
+            },
+        }
+        if args.explain:
+            # Parallel array indexed by finding order; original fields remain
+            # byte-compatible when the opt-in flag isn't passed.
+            report["explanations"] = [
+                {"finding_index": index, **explanation_for(finding, args.lang)}
+                for index, finding in enumerate(findings)
+            ]
+        print(json.dumps(report, indent=2, ensure_ascii=not args.explain))
     elif args.format == "github":
-        _render_github(findings, sys.stdout)
+        _render_github(findings, sys.stdout, args.explain, args.lang)
     else:
-        _render_text(findings, sys.stdout)
+        _render_text(findings, sys.stdout, args.explain, args.lang)
 
     severity_order = {"warning": 1, "error": 2}
     fail_on = "error" if args.mode == "quiet" else (args.fail_on or "warning")
