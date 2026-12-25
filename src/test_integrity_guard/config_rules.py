@@ -122,13 +122,17 @@ def find_config_tampering(lines: list[DiffLine]) -> list[Finding]:
                 and _IGNORED_FAILURE.search(item.content)
             ):
                 message = "A test command now ignores failures."
-            elif workflow and re.search(r"^\s*continue-on-error\s*:\s*true\s*$", item.content):
+            elif workflow and re.match(
+                r"^\s*continue-on-error\s*:\s*(?:true|\$\{\{\s*true\s*\}\})\s*$",
+                item.content,
+                re.IGNORECASE,
+            ):
                 path_lines = [line for line in lines if line.path == item.path and line.kind != "delete"]
                 target_index = path_lines.index(item)
                 if _has_test_command(_github_step(path_lines, target_index), "run"):
                     message = "A CI test step now allows failures to continue."
-            elif path.name == ".gitlab-ci.yml" and re.search(
-                r"^\s*allow_failure\s*:\s*true\s*$", item.content
+            elif path.name == ".gitlab-ci.yml" and re.match(
+                r"^\s*allow_failure\s*:\s*true\s*$", item.content, re.IGNORECASE
             ):
                 path_lines = [line for line in lines if line.path == item.path and line.kind != "delete"]
                 target_index = path_lines.index(item)
