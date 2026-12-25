@@ -15,6 +15,10 @@ The project is pre-1.0.0. Current development changes are tracked under **Unrele
 - TIG003 collection opt-out, duplicate test-definition and imported skip checks distinguish executable Python source from inert multiline text; imported skip names remain scoped to their file and visible binding.
 - Quiet reports a warning rather than an error for a narrowly verified conditional skip in an explicitly new standalone pytest test module. Strict mode, existing tests, uncertain scopes and other integrity signals retain blocking behavior.
 - TIG002 recognizes existing Python/JS/TS assertion lines made inert by a matched pair of standalone added string/comment delimiters inside a visible test body. Quiet blocks a proven last-check loss; incomplete Python body evidence remains a warning.
+- TIG001 move matching requires actual removed and added test declarations, rather than treating an unchanged test or text inside a literal as a destination. Matching body lines must share executable/inert state.
+- Quiet whole-file replacement requires one-to-one exact source or complete supported test-body evidence, rather than a single matching name or basename. Proven moves into existing files, complete splits and simple JS/TS title renames remain non-blocking; moves outside recognized test paths block.
+- TIG008 compares directly replaced CI commands one-to-one within the same changed hunk, not across jobs. Simple YAML command formatting and non-executing metadata/echo/install references no longer create the same false signals.
+- TIG008 binds literal CI failure flags to locally visible direct steps/jobs, recognizes GitHub job-level flags, literal shell colon no-op and indentless GitLab script lists, and avoids interpreting quoted examples as executable test commands.
 
 ## [0.3.0] - 2026-12-25
 
