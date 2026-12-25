@@ -15,11 +15,88 @@ _TEST_COMMAND = re.compile(
     r"\b(?:pytest|unittest|tox|nox|jest|vitest|go test|cargo test|(?:npm|pnpm|yarn)(?: run)? test)\b"
 )
 _IGNORED_FAILURE = re.compile(r"\|\|\s*(?:true|:|exit 0)\b")
+_YAML_KEY = re.compile(r"^(\s*)(?:-\s*)?([A-Za-z0-9_-]+)\s*:\s*(.*)$")
+_STEP_START = re.compile(r"^(\s*)-\s*(?:name|run|uses)\s*:")
+_GITLAB_GLOBAL_KEYS = {
+    "after_script", "before_script", "cache", "default", "image",
+    "include", "pages", "services", "spec", "stages", "variables", "workflow",
+}
 
 
 def _command(content: str) -> str:
     """Drop YAML list and `run:` prefixes so reformatted steps compare equal."""
     return content.strip().removeprefix("- ").removeprefix("run:").strip()
+
+
+def _indent(content: str) -> int:
+    return len(content) - len(content.lstrip(" "))
+
+
+def _github_step(lines: list[DiffLine], target_index: int) -> list[DiffLine]:
+    """Return the nearest GitHub Actions step containing a failure flag."""
+    target_indent = _indent(lines[target_index].content)
+    start = None
+    step_indent = -1
+    for index in range(target_index - 1, -1, -1):
+        match = _STEP_START.match(lines[index].content)
+        if match is None:
+            continue
+        indent = len(match.group(1))
+        if indent < target_indent:
+            start = index
+            step_indent = indent
+            break
+    if start is None:
+        return []
+    end = len(lines)
+    for index in range(target_index + 1, len(lines)):
+        match = _STEP_START.match(lines[index].content)
+        if match and len(match.group(1)) == step_indent:
+            end = index
+            break
+    return lines[start:end]
+
+
+def _gitlab_job(lines: list[DiffLine], target_index: int) -> list[DiffLine]:
+    """Return the top-level GitLab job containing an allow_failure flag."""
+    start = None
+    job_name = None
+    for index in range(target_index - 1, -1, -1):
+        match = _YAML_KEY.match(lines[index].content)
+        if match and len(match.group(1)) == 0:
+            key = match.group(2)
+            if key not in _GITLAB_GLOBAL_KEYS:
+                start = index
+                job_name = key
+                break
+    if start is None or job_name is None:
+        return []
+    end = len(lines)
+    for index in range(target_index + 1, len(lines)):
+        match = _YAML_KEY.match(lines[index].content)
+        if match and len(match.group(1)) == 0:
+            end = index
+            break
+    return lines[start:end]
+
+
+def _has_test_command(block: list[DiffLine], command_key: str) -> bool:
+    """Inspect only the selected run/script value, including YAML block scalars."""
+    commands: list[str] = []
+    for index, item in enumerate(block):
+        match = _YAML_KEY.match(item.content)
+        if match is None or match.group(2) != command_key:
+            continue
+        indent = len(match.group(1))
+        value = match.group(3).strip()
+        if value and value not in {"|", ">", "|-", ">-", "|+", ">+"}:
+            commands.append(value)
+        if value in {"|", ">", "|-", ">-", "|+", ">+"} or not value:
+            for following in block[index + 1:]:
+                if following.content.strip() and _indent(following.content) <= indent:
+                    break
+                commands.append(following.content.strip())
+    return bool(_TEST_COMMAND.search("\n".join(commands)))
 
 
 def find_config_tampering(lines: list[DiffLine]) -> list[Finding]:
@@ -45,6 +122,18 @@ def find_config_tampering(lines: list[DiffLine]) -> list[Finding]:
                 and _IGNORED_FAILURE.search(item.content)
             ):
                 message = "A test command now ignores failures."
+            elif workflow and re.search(r"^\s*continue-on-error\s*:\s*true\s*$", item.content):
+                path_lines = [line for line in lines if line.path == item.path and line.kind != "delete"]
+                target_index = path_lines.index(item)
+                if _has_test_command(_github_step(path_lines, target_index), "run"):
+                    message = "A CI test step now allows failures to continue."
+            elif path.name == ".gitlab-ci.yml" and re.search(
+                r"^\s*allow_failure\s*:\s*true\s*$", item.content
+            ):
+                path_lines = [line for line in lines if line.path == item.path and line.kind != "delete"]
+                target_index = path_lines.index(item)
+                if _has_test_command(_gitlab_job(path_lines, target_index), "script"):
+                    message = "A CI test job is now allowed to fail."
         elif (
             workflow
             and _TEST_COMMAND.search(item.content)
