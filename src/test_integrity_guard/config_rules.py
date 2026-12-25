@@ -323,6 +323,85 @@ def _github_job_has_tests(block: list[DiffLine], direct_indent: int) -> bool:
     return False
 
 
+_LITERAL_FALSE_IF = re.compile(
+    r"^\s*(?:-\s+)?if\s*:\s*(?:false|\$\{\{\s*false\s*\}\})\s*(?:#.*)?$",
+    re.IGNORECASE,
+)
+
+
+def _direct_fields(block: list[DiffLine], indent: int) -> dict[str, str]:
+    return {
+        key.group(2): key.group(3).strip()
+        for item in block
+        if (key := _YAML_KEY.match(item.content)) and key.start(2) == indent
+    }
+
+
+def _named_partial_test_job(block: list[DiffLine], indent: int) -> bool:
+    """A partial hunk can expose a test job's ID/name but omit its steps."""
+    if not block or not (job := _YAML_KEY.match(block[0].content)):
+        return False
+    fields = _direct_fields(block[1:], indent)
+    # Require corroborating direct job fields and two test-like names. If
+    # steps are visible but none is a test invocation, do not guess.
+    return (
+        _test_named(job.group(2))
+        and _test_named(fields.get("name", ""))
+        and bool({"runs-on", "steps", "uses"} & fields.keys())
+        and not any(_STEP_START.match(item.content) for item in block[1:])
+    )
+
+
+def _existing_disabled_test_scope(
+    group: list[DiffLine], item: DiffLine,
+) -> str | None:
+    """Bind a new literal-false condition to a previously visible test scope.
+
+    Never infer ownership across hunk gaps, from a sibling step, or from a
+    newly added job/step. Existing literal-false conditions are not new loss.
+    """
+    old_side = [line for line in group if line.kind != "add"]
+    new_side = [line for line in group if line.kind != "delete"]
+    target = new_side.index(item)
+    step = _github_step(new_side, target)
+    if step:
+        block, kind = step, "step"
+    else:
+        block, kind = _github_job(new_side, target), "job"
+        if not block:
+            # The jobs: mapping may be outside this hunk, but a locally
+            # visible job header with no visible parent can still establish
+            # scope when its direct job attributes corroborate its identity.
+            start = _previous_parent(new_side, target)
+            if start is None or _previous_parent(new_side, start) is not None:
+                return None
+            key = _YAML_KEY.match(new_side[start].content)
+            if key is None or key.group(3).strip() or not _test_named(key.group(2)):
+                return None
+            block = new_side[start:_block_end(new_side, start)]
+
+    owner = block[0]
+    if owner.kind != "context":
+        return None
+    old_start = old_side.index(owner)
+    old_block = old_side[old_start:_block_end(old_side, old_start)]
+    attribute = _YAML_KEY.match(item.content)
+    if attribute is None:
+        return None
+    indent = attribute.start(2)
+    if any(
+        (key := _YAML_KEY.match(line.content)) and key.start(2) == indent
+        and _LITERAL_FALSE_IF.match(line.content)
+        for line in old_block
+    ):
+        return None
+    if kind == "step":
+        return kind if _github_step_has_tests(old_block) else None
+    if _github_job_has_tests(old_block, indent) or _named_partial_test_job(old_block, indent):
+        return kind
+    return None
+
+
 def find_config_tampering(lines: list[DiffLine]) -> list[Finding]:
     """Return findings for test configuration and CI changes that hide tests."""
     findings: list[Finding] = []
@@ -345,6 +424,10 @@ def find_config_tampering(lines: list[DiffLine]) -> list[Finding]:
                 and _IGNORED_FAILURE.search(item.content)
             ):
                 message = "A test command now ignores failures."
+            elif _github_workflow_path(item.path) and _LITERAL_FALSE_IF.match(item.content):
+                group = [line for line in lines if line.path == item.path and line.hunk_id == item.hunk_id]
+                if kind := _existing_disabled_test_scope(group, item):
+                    message = f"An existing CI test {kind} now has an unconditional false condition."
             elif workflow and re.match(
                 r"^\s*(?:-\s+)?continue-on-error\s*:\s*(?:true|\$\{\{\s*true\s*\}\})\s*(?:#.*)?$",
                 item.content,
