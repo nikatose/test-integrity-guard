@@ -215,3 +215,11 @@
 - 614 unit tests, 11 new protocol/adapter/marker/control tests, 113/113 and 13/13 regression corpora. Actual existing TIG Git checkout exercised with untracked handoff; no other repo created/changed, no Claude session run (host not installed/authenticated). Live Claude integration remains an explicitly unverified condition, not claimed tested.
 - PR CI 51865186133/51865186087/51865186155; main 51865273250/51865273300 green.
 - Next: stage 4, one updatable PR summary and non-overwriting installer; keep fork read-only/log fallback and least privilege.
+
+## v0.4.0 roadmap — stage 4: PR summary and installer
+
+- #352 merged `3059fd275deac0d2d09f592ded4447a60729a5fd`: `tig-install` preview-only by default, explicit exclusive creation, rejects existing targets/symlinks. Generated workflow pins scanner SHA, uses pull_request and only contents:read/pull-requests:write; immutable object diff, no project code run, forks/restricted bots log-only.
+- `tig-pr-review` red first, concise yellow counts; static guidance and sanitized paths, one owned marked comment; no human comment changes, stale head check. [Install guide](install-integrations.md).
+- 636 unit tests (22 new), 113/113 and 13/13 regression corpora. PR CI 51865832412/51865832454/51865832420; main 51865925413/51865925412 green.
+- Live verification within TIG only: temporary PR #353 run 51865988524 created [bot comment 8079314103](https://github.com/nikatose/test-integrity-guard/pull/353#issuecomment-8079314103); second run 51866071712 updated the same ID for head `bf4283cb`, exactly one comment. Both CI sets green. Closed unmerged, branch preserved. Fork behavior tested with mocked event, no external test repository or changes to settings.
+- Next: stage 5, freeze scanner and genuinely new disjoint samples/labels before running, publish outcomes without tuning; remain alpha.
