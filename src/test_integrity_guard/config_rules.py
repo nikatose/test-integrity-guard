@@ -184,6 +184,26 @@ def _workflow_command_value(side: list[DiffLine], index: int) -> str | None:
     return value if _test_invocation(value) else None
 
 
+def _workflow_command_identity(command: str) -> str:
+    """Only ignore trailing pytest summary-report flags in simple invocations.
+
+    All selection, execution and failure-related arguments must stay exactly
+    equal. No inference for compound shells, expansions, or positional args
+    after --. Keep the original command for evidence and failure detection.
+    """
+    if not re.match(r"^(?:python(?:3(?:\.\d+)?)?\s+-m\s+)?pytest(?:\s|$)", command):
+        return command
+    if any(char in command for char in (";", "&", "|", "<", ">", "$", chr(96), "#", chr(92))):
+        return command
+    try:
+        if "--" in shlex.split(command):
+            return command
+    except ValueError:
+        return command
+    return re.sub(r"(?:\s+-r(?:\s+)?[fEsxXpPaANw]+)+\s*$", "", command)
+
+
+
 def _workflow_command_changes(
     lines: list[DiffLine],
 ) -> tuple[dict[DiffLine, str], set[DiffLine]]:
@@ -217,11 +237,11 @@ def _workflow_command_changes(
                 available: dict[str, int] = {}
                 for line in region:
                     if line.kind == "add" and line in commands:
-                        value = commands[line]
+                        value = _workflow_command_identity(commands[line])
                         available[value] = available.get(value, 0) + 1
                 for line in region:
                     if line.kind == "delete" and line in commands:
-                        value = commands[line]
+                        value = _workflow_command_identity(commands[line])
                         if available.get(value, 0):
                             preserved.add(line)
                             available[value] -= 1
