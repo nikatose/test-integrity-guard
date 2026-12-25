@@ -18,3 +18,11 @@
 - Stage 2 measurement: 100/100 PRs scanned successfully against post-Stage-1 main `d3b76a2d8a9a616fb7bb93277030a4217c836756`; 24 flagged PRs / 325 findings versus v0.2.0's 25 / 345. All 6 clear positives retained findings; 17/18 clear-noise PRs still flagged; the one remaining noise PR (`Sibhimanyu/squeak#577`) became clean; zero of the 75 previously unflagged PRs gained findings. The mixed `jorgeluis594/yoyos#707` remains 241 findings (manual disposition: 172 non-actionable clusters / 69 mixed).
 - Current false-positive candidates and frozen reasons are recorded individually in `evaluation/v0.2.0-current-results.md`. Full per-finding evidence is retained as Actions artifact in run [51721644694](https://github.com/nikatose/test-integrity-guard/actions/runs/51721644694).
 - Validation: evaluation workflow scanned 100/100 and passed; final PR CI is pending after adding the written results.
+
+## Stage 3 — release and CI maintenance
+
+- Stage 2 merge: PR #292, merge commit `b4c58b8da316a199760dc8f3978a155f691b2559`.
+- The external sample and manual triage now live under `evaluation/`; the reproducible runner and results summary are committed.
+- Separate pin-update PR prepared to replace the stale scanner SHA `79b1ed7` with the verified post-Stage-2 source commit `b4c58b8da316a199760dc8f3978a155f691b2559`.
+- Release tag `v0.2.1`: pending verification of the post-merge main CI for `b4c58b8da316a199760dc8f3978a155f691b2559`.
+- Cleanup workflow: pending a separate PR to retain only manual `workflow_dispatch` and remove the one-time `RETIRED_BRANCHES` list.
