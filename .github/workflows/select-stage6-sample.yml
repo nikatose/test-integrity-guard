@@ -1,0 +1,91 @@
+name: Commit frozen independent Stage 6 PR sample
+# Imports the previously successful, pre-scan selection artifact; it does not rescan PRs.
+# The validation job confirms the committed manifest still matches that artifact.
+
+on:
+  pull_request:
+    paths:
+      - "evaluation/select_stage6_sample.py"
+      - ".github/workflows/select-stage6-sample.yml"
+
+concurrency:
+  group: stage6-sample-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  freeze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out PR branch
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.head_ref }}
+      - name: Import the successful pre-scan selection artifact
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          curl --fail --location --silent --show-error \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -o /tmp/stage6-sample.zip \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17826946426/zip"
+          python - <<'PY'
+          import json
+          import zipfile
+          from pathlib import Path
+
+          with zipfile.ZipFile("/tmp/stage6-sample.zip") as archive:
+              matches = [
+                  name for name in archive.namelist()
+                  if name.rsplit("/", 1)[-1] == "stage6-new-pr-sample.json"
+              ]
+              if len(matches) != 1:
+                  raise RuntimeError(f"Expected one manifest in artifact, got {matches}")
+              manifest = json.loads(archive.read(matches[0]).decode("utf-8"))
+
+          baseline_path = Path("evaluation/v0.2.0-pr-sample.json")
+          baseline = json.loads(baseline_path.read_text(encoding="utf-8"))
+          baseline_repos = {item["repo"].lower() for item in baseline["prs"]}
+          prs = manifest.get("prs", [])
+          repos = {item["repo"].lower() for item in prs}
+          overlap = sorted(repos & baseline_repos)
+          if len(prs) != 100 or len(repos) != 100 or overlap:
+              raise RuntimeError(
+                  f"Frozen manifest invalid: prs={len(prs)}, repos={len(repos)}, overlap={overlap}"
+              )
+          if manifest.get("selection", {}).get("scan_status") != (
+              "not scanned at selection time; frozen manifest is committed before evaluation"
+          ):
+              raise RuntimeError("Manifest does not record pre-scan freeze status")
+          target = Path("evaluation/stage6-new-pr-sample.json")
+          target.write_text(
+              json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
+              encoding="utf-8",
+          )
+          print(
+              f"Imported frozen 100-PR sample from selector run 51728452253; "
+              f"frozen_at={manifest['selection']['frozen_at']}"
+          )
+          PY
+      - name: Commit frozen manifest to the PR branch
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add evaluation/stage6-new-pr-sample.json
+          git commit -m "Freeze independent Stage 6 PR sample"
+          git push origin "HEAD:${BRANCH}"
+      - name: Upload committed frozen manifest
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: stage6-independent-pr-sample
+          path: evaluation/stage6-new-pr-sample.json
+          if-no-files-found: error
+          retention-days: 30
