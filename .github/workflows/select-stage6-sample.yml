@@ -1,5 +1,6 @@
 name: Commit frozen independent Stage 6 PR sample
 # Imports the previously successful, pre-scan selection artifact; it does not rescan PRs.
+# The validation job confirms the committed manifest still matches that artifact.
 
 on:
   pull_request:
