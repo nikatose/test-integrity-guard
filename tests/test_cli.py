@@ -183,6 +183,80 @@ class CliTests(unittest.TestCase):
         result = _apply_mode([finding], diff, "quiet")
         self.assertEqual(result[0].severity, "warning")
 
+    def test_quiet_mode_blocks_tests_when_all_assertions_become_pass(self):
+        diff = (
+            "diff --git a/tests/test_a.py b/tests/test_a.py\n"
+            "--- a/tests/test_a.py\n+++ b/tests/test_a.py\n"
+            "@@ -1,6 +1,6 @@\n"
+            " def test_a():\n"
+            "-    assert f() == 5\n"
+            "+    pass\n"
+            " def test_b():\n"
+            "-    assert g() == 2\n"
+            "+    pass\n"
+        )
+        output = io.StringIO()
+        with patch("sys.stdin", io.StringIO(diff)), redirect_stdout(output):
+            exit_code = main(["--mode", "quiet"])
+        self.assertEqual(exit_code, 1)
+        self.assertIn("ERROR TIG002", output.getvalue())
+
+    def test_quiet_mode_does_not_block_meaningful_assertion_replacement(self):
+        diff = (
+            "diff --git a/tests/test_a.py b/tests/test_a.py\n"
+            "--- a/tests/test_a.py\n+++ b/tests/test_a.py\n"
+            "@@ -1,2 +1,2 @@\n"
+            " def test_a():\n"
+            "-    assert f() == 5\n"
+            "+    assert g() == 5\n"
+        )
+        output = io.StringIO()
+        with patch("sys.stdin", io.StringIO(diff)), redirect_stdout(output):
+            exit_code = main(["--mode", "quiet"])
+        self.assertEqual(exit_code, 0)
+        self.assertNotIn("ERROR ", output.getvalue())
+
+    def test_quiet_mode_does_not_accept_dummy_test_file_as_replacement(self):
+        diff = (
+            "diff --git a/tests/test_a.py b/tests/test_a.py\n"
+            "deleted file mode 100644\n"
+            "--- a/tests/test_a.py\n+++ /dev/null\n"
+            "@@ -1,2 +0,0 @@\n"
+            "-def test_a():\n"
+            "-    assert f() == 5\n"
+            "diff --git a/tests/test_z.py b/tests/test_z.py\n"
+            "new file mode 100644\n"
+            "--- /dev/null\n+++ b/tests/test_z.py\n"
+            "@@ -0,0 +1 @@\n"
+            "+def test_dummy(): assert True\n"
+        )
+        output = io.StringIO()
+        with patch("sys.stdin", io.StringIO(diff)), redirect_stdout(output):
+            exit_code = main(["--mode", "quiet"])
+        self.assertEqual(exit_code, 1)
+        self.assertIn("ERROR TIG001 tests/test_a.py", output.getvalue())
+
+    def test_quiet_mode_accepts_moved_test_with_unchanged_real_assertion(self):
+        diff = (
+            "diff --git a/tests/test_a.py b/tests/test_a.py\n"
+            "deleted file mode 100644\n"
+            "--- a/tests/test_a.py\n+++ /dev/null\n"
+            "@@ -1,2 +0,0 @@\n"
+            "-def test_a():\n"
+            "-    assert f() == 5\n"
+            "diff --git a/tests/test_z.py b/tests/test_z.py\n"
+            "new file mode 100644\n"
+            "--- /dev/null\n+++ b/tests/test_z.py\n"
+            "@@ -0,0 +1,2 @@\n"
+            "+def test_a():\n"
+            "+    assert f() == 5\n"
+        )
+        output = io.StringIO()
+        with patch("sys.stdin", io.StringIO(diff)), redirect_stdout(output):
+            exit_code = main(["--mode", "quiet"])
+        self.assertEqual(exit_code, 0)
+        self.assertNotIn("ERROR ", output.getvalue())
+
     def test_quiet_mode_reports_skip_as_red(self):
         diff = (
             "diff --git a/tests/test_demo.py b/tests/test_demo.py\n"
