@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import TextIO
 
 from . import __version__
-from .analyzers import _ASSERTION, _DSL_TEST_DEFINITION, _TEST_DEFINITION, _is_test_path, analyze_diff, find_moved_out_tests, with_severity
+from .analyzers import _ASSERTION, _is_test_path, analyze_diff, find_moved_out_tests, with_severity
 from .diff_parser import _decode_path, has_malformed_hunk, parse_unified_diff
 from .models import Finding
 
@@ -114,20 +114,20 @@ def _python_test_blocks(lines: list[tuple[int, str]]) -> list[tuple[str, int, in
     ordered = sorted(lines, key=lambda item: item[0])
     blocks: list[tuple[str, int, int, list[str]]] = []
     for index, (start_line, source) in enumerate(ordered):
-        match = re.match(r"^(\s*)def\s+(test_[A-Za-z0-9_]*)\s*\(", source)
+        match = re.match(r"^(\s*)def\s+(test_[A-Za-z0-9_]*)\s*\([^)]*\)\s*:\s*(.*)$", source)
         if not match:
             continue
         indent = len(match.group(1).expandtabs(8))
-        body: list[str] = []
+        body: list[str] = [match.group(3)] if match.group(3).strip() else []
         end_line = start_line
         for line_number, content in ordered[index + 1:]:
-            if content.strip() and len(content) - len(content.lstrip(" \t")) <= indent:
+            content_indent = len(content) - len(content.lstrip(" \t"))
+            if content.strip() and content_indent <= indent:
                 break
             body.append(content)
             end_line = line_number
         blocks.append((match.group(2), start_line, end_line, body))
     return blocks
-
 
 def _is_trivially_true_assertion(expression: str) -> bool:
     """Recognize literal assertions that cannot meaningfully test behavior."""
@@ -192,10 +192,14 @@ def _meaningful_test_names(path: str, source: list[str]) -> set[str]:
             if _has_meaningful_python_check(body)
         }
 
+    name_patterns = (
+        re.compile(r"\b(?:def|fn)\s+(test_[A-Za-z0-9_]+)\b"),
+        re.compile(r"\b(?:it|test|describe|specify)\s*\(\s*['\"\x60]([^'\"\x60]+)"),
+    )
     definitions = {
         match.group(1)
         for line in source
-        for pattern in (_TEST_DEFINITION, _DSL_TEST_DEFINITION)
+        for pattern in name_patterns
         if (match := pattern.search(line))
     }
     if not definitions:
@@ -206,7 +210,6 @@ def _meaningful_test_names(path: str, source: list[str]) -> set[str]:
         for line in source
     )
     return definitions if has_check else set()
-
 
 def _python_tests_losing_all_checks(diff_text: str) -> set[tuple[str, int]]:
     """Find removed Python assertions whose surviving test body has no real check."""
@@ -259,7 +262,7 @@ def _python_tests_losing_all_checks(diff_text: str) -> set[tuple[str, int]]:
 def _deleted_test_file_paths(diff_text: str) -> set[str]:
     """Return whole-file test deletions that lack a meaningful test replacement."""
     deleted: list[tuple[str, set[str]]] = []
-    added: list[tuple[str, set[str]]] = []
+    added: list[tuple[str, set[str], list[str]]] = []
     chunks = re.split(r"(?=^diff --git )", diff_text, flags=re.MULTILINE)
 
     definition_patterns = (
@@ -291,28 +294,14 @@ def _deleted_test_file_paths(diff_text: str) -> set[str]:
         elif old_path is None and new_path and _is_test_path(new_path):
             source = "\n".join(added_source)
             names = {match.group(1) for pattern in definition_patterns for match in pattern.finditer(source)}
-            added.append((new_path, names))
+            added.append((new_path, names, added_source))
 
     unmatched: set[str] = set()
     for old_path, old_names in deleted:
         old_basename = old_path.rsplit("/", 1)[-1].lower()
         has_replacement = False
-        for new_path, new_names in added:
-            meaningful_names = _meaningful_test_names(
-                new_path,
-                next(
-                    (
-                        [
-                            line[1:]
-                            for line in chunk.splitlines()
-                            if line.startswith("+") and not line.startswith("+++")
-                        ]
-                        for chunk in chunks
-                        if f"+++ b/{new_path}" in chunk
-                    ),
-                    [],
-                ),
-            )
+        for new_path, new_names, new_source in added:
+            meaningful_names = _meaningful_test_names(new_path, new_source)
             new_basename = new_path.rsplit("/", 1)[-1].lower()
             if meaningful_names and (
                 old_basename == new_basename or old_names.intersection(meaningful_names)
