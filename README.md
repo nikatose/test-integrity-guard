@@ -95,6 +95,10 @@ The command exits with:
 - `1` when at least one finding meets the selected threshold;
 - `2` when the input cannot be read.
 
+## Claude Code (local optional hook)
+
+The [Claude Code Stop hook](docs/claude-code-hook.md) gives one bounded correction attempt for a quiet red finding, then hands unresolved issues to the person. CI remains the independent second lock; this does not replace review.
+
 ## GitHub Actions
 
 The repository includes a workflow that scans pull requests targeting `main` with a pinned scanner version. It checks out the full Git history, compares the pull request with `origin/main`, and fails the job when the scanner reports findings. The workflow uses read-only repository permissions and does not upload source code.
