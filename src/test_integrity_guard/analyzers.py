@@ -769,7 +769,7 @@ def _preserved_javascript_assertions(
 
 
 def _pytest_collection_opt_out_lines(lines: list[DiffLine]) -> set[DiffLine]:
-    """Find added module-level pytest collection opt-outs."""
+    """Find added top-level pytest collection opt-outs."""
     findings: set[DiffLine] = set()
     for item in lines:
         if item.kind != "add" or not item.path.endswith(".py") or item.content[:1].isspace():
