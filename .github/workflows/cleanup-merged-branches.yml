@@ -1,11 +1,6 @@
 name: Clean up merged branches
 
 on:
-  push:
-    branches: [main]
-  pull_request:
-    paths:
-      - .github/workflows/cleanup-merged-branches.yml
   workflow_dispatch:
 
 permissions:
@@ -58,29 +53,3 @@ jobs:
                   echo "Preserving branch with post-merge changes or missing ref: ${branch}"
                 fi
               done
-
-          # Remove only these exact heads from closed PRs confirmed as superseded.
-          while read -r branch expected_sha; do
-            [ -n "${branch}" ] || continue
-
-            if grep -Fxq "${branch}" <<< "${open_branches}"; then
-              echo "Preserving superseded branch with an open PR: ${branch}"
-              continue
-            fi
-
-            current_sha="$(gh api "repos/${REPOSITORY}/branches/${branch}" --jq '.commit.sha' 2>/dev/null || true)"
-            if [ -n "${current_sha}" ] && [ "${current_sha}" = "${expected_sha}" ]; then
-              gh api --method DELETE "repos/${REPOSITORY}/git/refs/heads/${branch}"
-              echo "Deleted superseded branch: ${branch}"
-            else
-              echo "Preserving superseded branch with a different head: ${branch}"
-            fi
-          done <<'RETIRED_BRANCHES'
-          fix/tig009-ignore-deferred-checks 67ad4b28bdc4173a55be51624d0997f2bf13f779
-          fix/tig009-only-count-guaranteed-expression-checks 7ab66842abaab7c1d284ac829bec31a1c9dad2c7
-          fix/tig008-recognize-true-boolean-expressions cdc9b944b4f0cd47b6f6d03704a2bce3a46fda81
-          chore/safe-merged-branch-cleanup 6491965947cceeaa99cb313d5564ad7fd5838d09
-          fix/merged-branch-cleanup-jq-args b32b267a15606232588e77a2eb97c23949085ad9
-          tig-stage2-js-template-interpolation ed13989c9dad0efc468d43badc19fb64278ba169
-          tig-stage2-javascript-regex-literals fd836af491ae5339afc07d888d04e2c41124bd33
-          RETIRED_BRANCHES

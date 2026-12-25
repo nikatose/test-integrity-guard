@@ -26,3 +26,5 @@
 - Separate pin-update PR prepared to replace the stale scanner SHA `79b1ed7` with the verified post-Stage-2 source commit `b4c58b8da316a199760dc8f3978a155f691b2559`.
 - Release tag `v0.2.1`: pending verification of the post-merge main CI for `b4c58b8da316a199760dc8f3978a155f691b2559`.
 - Cleanup workflow: pending a separate PR to retain only manual `workflow_dispatch` and remove the one-time `RETIRED_BRANCHES` list.
+
+- Cleanup workflow PR prepared separately: remove push-to-main and pull-request triggers, retain only `workflow_dispatch`, and remove the one-time `RETIRED_BRANCHES` deletion loop. The normal merged-PR cleanup logic remains manual-only.
