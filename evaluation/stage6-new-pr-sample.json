@@ -1,0 +1,1479 @@
+{
+  "sample_id": "stage6-independent-100-prs",
+  "selection": {
+    "frozen_at": "2026-12-25T13:59:11.126715+00:00",
+    "date_range": "2026-01-01 through 2026-12-25",
+    "source": "GitHub merged pull-request search API; monthly windows; query terms test/tests",
+    "eligibility": "at least one changed recognized test source file or test/CI configuration path; Markdown documentation is excluded",
+    "independence": "all 100 repositories are excluded from evaluation/v0.2.0-pr-sample.json",
+    "sampling": "deterministic monthly quota of up to 8 PRs, then chronological backfill; one PR per repository",
+    "scan_status": "not scanned at selection time; frozen manifest is committed before evaluation"
+  },
+  "prs": [
+    {
+      "repo": "evansenter/agent-session-analytics",
+      "number": 23,
+      "url": "https://github.com/evansenter/agent-session-analytics/pull/23",
+      "title": "Add search_messages MCP tool and CLI command",
+      "merged_at": "2026-01-01T16:24:23Z",
+      "test_paths": [
+        "tests/test_cli.py",
+        "tests/test_server.py"
+      ]
+    },
+    {
+      "repo": "itercharles/MedHarness",
+      "number": 12,
+      "url": "https://github.com/itercharles/MedHarness/pull/12",
+      "title": "Feature/cr 011 unified lifecycle",
+      "merged_at": "2026-01-01T20:29:08Z",
+      "test_paths": [
+        "pytest.ini",
+        "tests/crs/test_crs_001.py",
+        "tests/fixtures/browser_conftest.py",
+        "tests/fixtures/test_data.py",
+        "tests/srs/test_srs_006_workflow.py",
+        "tests/srs/test_srs_008_workflow.py",
+        "tests/srs/test_srs_015_lifecycle.py"
+      ]
+    },
+    {
+      "repo": "alongor666/chexianduoweifenxi",
+      "number": 29,
+      "url": "https://github.com/alongor666/chexianduoweifenxi/pull/29",
+      "title": "chore: 加固治理索引与校验",
+      "merged_at": "2026-01-02T15:36:27Z",
+      "test_paths": [
+        ".github/workflows/governance-check.yml"
+      ]
+    },
+    {
+      "repo": "evansenter/agent-event-bus",
+      "number": 60,
+      "url": "https://github.com/evansenter/agent-event-bus/pull/60",
+      "title": "feat: Add resume parameter for incremental polling",
+      "merged_at": "2026-01-04T01:47:04Z",
+      "test_paths": [
+        "tests/test_cli.py",
+        "tests/test_server.py"
+      ]
+    },
+    {
+      "repo": "cibrandocampo/synology-photos-video-enhancer",
+      "number": 17,
+      "url": "https://github.com/cibrandocampo/synology-photos-video-enhancer/pull/17",
+      "title": "refactor: full refactor using hexagonal architecture",
+      "merged_at": "2026-01-04T21:58:37Z",
+      "test_paths": [
+        ".github/workflows/ci.yml",
+        "pytest.ini",
+        "tests/__init__.py",
+        "tests/application/__init__.py",
+        "tests/application/test_process_result.py",
+        "tests/application/test_process_videos_use_case.py",
+        "tests/conftest.py",
+        "tests/controllers/__init__.py",
+        "tests/controllers/test_main_controller.py",
+        "tests/domain/__init__.py",
+        "tests/domain/test_constants_audio.py",
+        "tests/domain/test_constants_container.py",
+        "tests/domain/test_constants_framerate.py",
+        "tests/domain/test_constants_hardware.py",
+        "tests/domain/test_constants_resolution.py",
+        "tests/domain/test_constants_video.py",
+        "tests/domain/test_models_app_config.py",
+        "tests/domain/test_models_transcoding.py",
+        "tests/domain/test_models_video.py",
+        "tests/infrastructure/__init__.py",
+        "tests/infrastructure/test_config.py",
+        "tests/infrastructure/test_db_connection.py",
+        "tests/infrastructure/test_ffmpeg_codecs.py",
+        "tests/infrastructure/test_filesystem.py",
+        "tests/infrastructure/test_hardware_info.py",
+        "tests/infrastructure/test_logger.py"
+      ]
+    },
+    {
+      "repo": "romnn/bumpversion",
+      "number": 3,
+      "url": "https://github.com/romnn/bumpversion/pull/3",
+      "title": "Consistency tests",
+      "merged_at": "2026-01-06T00:33:21Z",
+      "test_paths": [
+        "crates/bumpversion-cli/tests/test_cli.rs",
+        "crates/bumpversion/tests/test_component.rs",
+        "crates/bumpversion/tests/test_serialization.rs"
+      ]
+    },
+    {
+      "repo": "openagents-org/openagents",
+      "number": 233,
+      "url": "https://github.com/openagents-org/openagents/pull/233",
+      "title": "feat(models): introduce native models for OpenAgents with A2A compati…",
+      "merged_at": "2026-01-09T04:48:40Z",
+      "test_paths": [
+        "demos/08_alternative_service_project/test_workflow.py",
+        "tests/models/__init__.py",
+        "tests/models/test_native_models.py",
+        "tests/mods/test_agent_discovery.py",
+        "tests/mods/test_capability_routing.py",
+        "tests/mods/test_task_delegation.py"
+      ]
+    },
+    {
+      "repo": "Loctree/loctree",
+      "number": 49,
+      "url": "https://github.com/Loctree/loctree/pull/49",
+      "title": "Release v0.8.4",
+      "merged_at": "2026-01-12T02:11:26Z",
+      "test_paths": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/loctree-ci.yml"
+      ]
+    },
+    {
+      "repo": "kdlbs/kandev",
+      "number": 11,
+      "url": "https://github.com/kdlbs/kandev/pull/11",
+      "title": "feat(worktree): semantic naming and branch cleanup on task deletion",
+      "merged_at": "2026-01-13T02:19:35Z",
+      "test_paths": [
+        "apps/backend/internal/agent/worktree/manager_test.go"
+      ]
+    },
+    {
+      "repo": "boostorg/url",
+      "number": 953,
+      "url": "https://github.com/boostorg/url/pull/953",
+      "title": "feat: get_or for query containers",
+      "merged_at": "2026-01-19T18:59:57Z",
+      "test_paths": [
+        "test/unit/params_base.cpp",
+        "test/unit/params_encoded_base.cpp"
+      ]
+    },
+    {
+      "repo": "kenn-io/roborev",
+      "number": 77,
+      "url": "https://github.com/kenn-io/roborev/pull/77",
+      "title": "Windows support: PowerShell installer, codex stdin fix, ARM64 builds",
+      "merged_at": "2026-01-23T17:13:45Z",
+      "test_paths": [
+        "cmd/roborev/main_test.go",
+        "cmd/roborev/tui_test.go",
+        "internal/agent/codex_test.go",
+        "internal/daemon/config_watcher_test.go",
+        "internal/update/update_test.go"
+      ]
+    },
+    {
+      "repo": "valkey-io/valkey-glide-php",
+      "number": 131,
+      "url": "https://github.com/valkey-io/valkey-glide-php/pull/131",
+      "title": "PHP: Add connect method for ValkeyGlide client",
+      "merged_at": "2026-01-23T20:36:00Z",
+      "test_paths": [
+        "tests/PHPRedisStyleConnectionTest.php",
+        "tests/TestValkeyGlide.php",
+        "tests/UpdateConnectionPasswordTest.php",
+        "tests/ValkeyGlideBaseTest.php",
+        "tests/ValkeyGlideClusterBaseTest.php",
+        "tests/ValkeyGlideClusterBatchTest.php",
+        "tests/ValkeyGlideClusterFeaturesTest.php",
+        "tests/ValkeyGlideClusterTest.php",
+        "tests/ValkeyGlideFeaturesTest.php",
+        "tests/ValkeyGlidePubSubTest.php",
+        "tests/ValkeyGlideTest.php",
+        "tests/iam_auth_test.php",
+        "tests/pubsub_publisher.php",
+        "tests/pubsub_subscriber.php",
+        "tests/scripts/subscriber_message_delivery.php",
+        "tests/scripts/subscriber_message_delivery_cluster.php",
+        "tests/scripts/subscriber_modal_subscribe_test.php",
+        "tests/scripts/subscriber_modal_test.php",
+        "tests/scripts/subscriber_partial_unsubscribe.php",
+        "tests/scripts/subscriber_psubscribe.php",
+        "tests/scripts/subscriber_psubscribe_cluster.php",
+        "tests/scripts/subscriber_selective_unsubscribe.php",
+        "tests/scripts/subscriber_unsubscribe.php",
+        "tests/scripts/subscriber_unsubscribe_cluster.php",
+        "tests/scripts/subscriber_unsubscribe_nonexistent.php"
+      ]
+    },
+    {
+      "repo": "matplotlib/matplotlib",
+      "number": 30752,
+      "url": "https://github.com/matplotlib/matplotlib/pull/30752",
+      "title": " Improving error message for width and position type mismatch in violinplot",
+      "merged_at": "2026-01-25T17:40:16Z",
+      "test_paths": [
+        "lib/matplotlib/tests/test_axes.py"
+      ]
+    },
+    {
+      "repo": "QRun-IO/qqq-frontend-material-dashboard",
+      "number": 136,
+      "url": "https://github.com/QRun-IO/qqq-frontend-material-dashboard/pull/136",
+      "title": "fix(PathUtils): correct base path detection for root deployments",
+      "merged_at": "2026-01-26T21:40:05Z",
+      "test_paths": [
+        "src/qqq/utils/PathUtils.test.ts"
+      ]
+    },
+    {
+      "repo": "frequenz-floss/frequenz-sdk-python",
+      "number": 1340,
+      "url": "https://github.com/frequenz-floss/frequenz-sdk-python/pull/1340",
+      "title": "Validate component IDs when creating component pools",
+      "merged_at": "2026-01-29T09:17:59Z",
+      "test_paths": [
+        "tests/microgrid/test_datapipeline.py"
+      ]
+    },
+    {
+      "repo": "manaflow-ai/cmux",
+      "number": 5,
+      "url": "https://github.com/manaflow-ai/cmux/pull/5",
+      "title": "Align render loop with Ghostty",
+      "merged_at": "2026-01-31T04:39:21Z",
+      "test_paths": [
+        "tests/test_ctrl_socket.py"
+      ]
+    },
+    {
+      "repo": "kubernetes/autoscaler",
+      "number": 8784,
+      "url": "https://github.com/kubernetes/autoscaler/pull/8784",
+      "title": "CA: Update Azure SDK to v2",
+      "merged_at": "2026-02-03T00:14:28Z",
+      "test_paths": [
+        "cluster-autoscaler/cloudprovider/azure/azure_agent_pool_test.go",
+        "cluster-autoscaler/cloudprovider/azure/azure_client_test.go",
+        "cluster-autoscaler/cloudprovider/azure/azure_cloud_provider_test.go",
+        "cluster-autoscaler/cloudprovider/azure/azure_config_test.go",
+        "cluster-autoscaler/cloudprovider/azure/azure_force_delete_scale_set_test.go",
+        "cluster-autoscaler/cloudprovider/azure/azure_manager_test.go",
+        "cluster-autoscaler/cloudprovider/azure/azure_mock_storageaccount_client_test.go",
+        "cluster-autoscaler/cloudprovider/azure/azure_mock_virtualmachine_client_test.go",
+        "cluster-autoscaler/cloudprovider/azure/azure_mock_vmss_delete_client_test.go",
+        "cluster-autoscaler/cloudprovider/azure/azure_scale_set_instance_cache_test.go",
+        "cluster-autoscaler/cloudprovider/azure/azure_scale_set_test.go",
+        "cluster-autoscaler/cloudprovider/azure/azure_template_test.go",
+        "cluster-autoscaler/cloudprovider/azure/azure_util_test.go",
+        "cluster-autoscaler/cloudprovider/azure/azure_vms_pool_test.go"
+      ]
+    },
+    {
+      "repo": "dtcenter/METplus",
+      "number": 3201,
+      "url": "https://github.com/dtcenter/METplus/pull/3201",
+      "title": "Feature #3189 and #3194 - pb2nc quality mark thresh and grid_diag mask and output_flag",
+      "merged_at": "2026-02-03T16:28:16Z",
+      "test_paths": [
+        "internal/tests/pytests/wrappers/grid_diag/test_grid_diag.py",
+        "internal/tests/pytests/wrappers/ioda2nc/test_ioda2nc_wrapper.py",
+        "internal/tests/pytests/wrappers/pb2nc/test_pb2nc_wrapper.py"
+      ]
+    },
+    {
+      "repo": "apache/dolphinscheduler",
+      "number": 17918,
+      "url": "https://github.com/apache/dolphinscheduler/pull/17918",
+      "title": "[Chore] Fix max disk usage cannot replace by env at e2e",
+      "merged_at": "2026-02-05T05:39:11Z",
+      "test_paths": [
+        "dolphinscheduler-e2e/dolphinscheduler-e2e-case/src/test/resources/docker/basic/docker-compose.yaml",
+        "dolphinscheduler-e2e/dolphinscheduler-e2e-case/src/test/resources/docker/datasource-clickhouse/docker-compose.yaml",
+        "dolphinscheduler-e2e/dolphinscheduler-e2e-case/src/test/resources/docker/datasource-dolphindb/docker-compose.yaml",
+        "dolphinscheduler-e2e/dolphinscheduler-e2e-case/src/test/resources/docker/datasource-hive/docker-compose.yaml",
+        "dolphinscheduler-e2e/dolphinscheduler-e2e-case/src/test/resources/docker/datasource-mysql/docker-compose.yaml",
+        "dolphinscheduler-e2e/dolphinscheduler-e2e-case/src/test/resources/docker/datasource-postgresql/docker-compose.yaml",
+        "dolphinscheduler-e2e/dolphinscheduler-e2e-case/src/test/resources/docker/datasource-sqlserver/docker-compose.yaml",
+        "dolphinscheduler-e2e/dolphinscheduler-e2e-case/src/test/resources/docker/file-manage/docker-compose.yaml",
+        "dolphinscheduler-e2e/dolphinscheduler-e2e-case/src/test/resources/docker/python-task/docker-compose.yaml",
+        "dolphinscheduler-e2e/dolphinscheduler-e2e-case/src/test/resources/docker/workflow-http/docker-compose.yaml"
+      ]
+    },
+    {
+      "repo": "OWASP/Nest",
+      "number": 3678,
+      "url": "https://github.com/OWASP/Nest/pull/3678",
+      "title": "refactor(ci): standardize security scans via Makefile targets",
+      "merged_at": "2026-02-05T06:47:45Z",
+      "test_paths": [
+        ".github/workflows/run-ci-cd.yaml"
+      ]
+    },
+    {
+      "repo": "mikenekoz/nekode",
+      "number": 3,
+      "url": "https://github.com/mikenekoz/nekode/pull/3",
+      "title": "fix: indent guides rendering correctness",
+      "merged_at": "2026-02-05T13:41:03Z",
+      "test_paths": [
+        "tests/unit/views/editor/render.rs"
+      ]
+    },
+    {
+      "repo": "github/gh-aw",
+      "number": 14313,
+      "url": "https://github.com/github/gh-aw/pull/14313",
+      "title": "Fix non-deterministic engine validation error message",
+      "merged_at": "2026-02-07T13:13:32Z",
+      "test_paths": [
+        "cmd/gh-aw/format_list_test.go",
+        "cmd/gh-aw/main_entry_test.go"
+      ]
+    },
+    {
+      "repo": "zkorum/agora",
+      "number": 492,
+      "url": "https://github.com/zkorum/agora/pull/492",
+      "title": "fix(app): redesign landing page with design system and improve math-updater",
+      "merged_at": "2026-02-08T17:18:42Z",
+      "test_paths": [
+        "services/app/src/lib/logic/shared/greeting.test.ts",
+        "services/app/src/lib/logic/shared/scroll-visibility.test.ts"
+      ]
+    },
+    {
+      "repo": "BasedHardware/omi",
+      "number": 4677,
+      "url": "https://github.com/BasedHardware/omi/pull/4677",
+      "title": "fix: optimize agentic chat prompt caching — 62% cost reduction (#4676)",
+      "merged_at": "2026-02-09T02:40:40Z",
+      "test_paths": [
+        "backend/tests/integration/test_live_chat_service.py",
+        "backend/tests/unit/test_prompt_cache_integration.py",
+        "backend/tests/unit/test_prompt_cache_optimization.py"
+      ]
+    },
+    {
+      "repo": "abey79/vsketch",
+      "number": 518,
+      "url": "https://github.com/abey79/vsketch/pull/518",
+      "title": "Fix `vsk.text()` throwing `TypeError` with NumPy >= 2.4.0",
+      "merged_at": "2026-02-09T09:52:10Z",
+      "test_paths": [
+        "tests/test_sketch.py"
+      ]
+    },
+    {
+      "repo": "getsentry/sentry-kafka-management",
+      "number": 60,
+      "url": "https://github.com/getsentry/sentry-kafka-management/pull/60",
+      "title": "feat(topics): add describe_topic_partitions script/action",
+      "merged_at": "2026-02-09T20:03:37Z",
+      "test_paths": [
+        "tests/actions/test_topics.py",
+        "tests/scripts/test_topics.py"
+      ]
+    },
+    {
+      "repo": "ComfyAssets/ComfyUI-KikoTools",
+      "number": 53,
+      "url": "https://github.com/ComfyAssets/ComfyUI-KikoTools/pull/53",
+      "title": "fix: 32-bit seed range, latent batch_size output",
+      "merged_at": "2026-02-10T00:32:17Z",
+      "test_paths": [
+        ".github/workflows/tests.yml",
+        "tests/unit/tools/test_empty_latent_batch.py",
+        "tests/unit/tools/test_seed_history.py"
+      ]
+    },
+    {
+      "repo": "wso2/vscode-extensions",
+      "number": 1396,
+      "url": "https://github.com/wso2/vscode-extensions/pull/1396",
+      "title": "Merge \"micro-integrator-3.1.3\" into \"release-mi\"",
+      "merged_at": "2026-02-10T04:22:40Z",
+      "test_paths": [
+        "workspaces/bi/bi-extension/src/test/e2e-playwright-tests/test-function/test-function.spec.ts",
+        "workspaces/bi/bi-extension/src/test/e2e-playwright-tests/test.list.ts",
+        "workspaces/bi/bi-extension/src/test/e2e-playwright-tests/utils/data/new-project/testProject/sample/Ballerina.toml",
+        "workspaces/bi/bi-extension/src/test/e2e-playwright-tests/utils/data/new-project/testProject/sample/main.bal"
+      ]
+    },
+    {
+      "repo": "atakanatali/contextify",
+      "number": 19,
+      "url": "https://github.com/atakanatali/contextify/pull/19",
+      "title": "feat: smart store dedup, memory consolidation & VCS-agnostic project normalization",
+      "merged_at": "2026-02-12T08:49:36Z",
+      "test_paths": [
+        "internal/memory/projectid_test.go",
+        "tests/e2e/consolidation_test.go"
+      ]
+    },
+    {
+      "repo": "PipeLaneLabs/ordo-ai",
+      "number": 35,
+      "url": "https://github.com/PipeLaneLabs/ordo-ai/pull/35",
+      "title": "ci: enforce tiered branch promotion and unify semantic release + dynamic versioning",
+      "merged_at": "2026-02-13T07:05:14Z",
+      "test_paths": [
+        ".github/workflows/full-pipelane-ci.yml"
+      ]
+    },
+    {
+      "repo": "meros/web-greengrappler",
+      "number": 1,
+      "url": "https://github.com/meros/web-greengrappler/pull/1",
+      "title": "Add mobile virtual controls with touch support, help text, and vibration",
+      "merged_at": "2026-02-13T17:00:26Z",
+      "test_paths": [
+        "web/test/touch.test.mjs"
+      ]
+    },
+    {
+      "repo": "zaherkarp/ecds-shock-index",
+      "number": 1,
+      "url": "https://github.com/zaherkarp/ecds-shock-index/pull/1",
+      "title": "Initialize ECDS Shock Index project scaffold",
+      "merged_at": "2026-02-14T06:19:47Z",
+      "test_paths": [
+        ".github/workflows/ci.yml",
+        "tests/test_core.py"
+      ]
+    },
+    {
+      "repo": "diegoxdc99/MedSchedule",
+      "number": 1,
+      "url": "https://github.com/diegoxdc99/MedSchedule/pull/1",
+      "title": "feat: enhance PDF design with html2canvas and multi-page support",
+      "merged_at": "2026-02-15T05:03:26Z",
+      "test_paths": [
+        "src/__tests__/ScheduleTable.test.tsx",
+        "src/__tests__/usePdfExport.test.ts"
+      ]
+    },
+    {
+      "repo": "ethereum/consensus-specs",
+      "number": 4952,
+      "url": "https://github.com/ethereum/consensus-specs/pull/4952",
+      "title": "Use seeded rng in tests",
+      "merged_at": "2026-03-02T15:43:52Z",
+      "test_paths": [
+        "tests/core/pyspec/eth_consensus_specs/test/deneb/sanity/test_blocks.py",
+        "tests/core/pyspec/eth_consensus_specs/test/gloas/block_processing/test_process_proposer_slashing.py"
+      ]
+    },
+    {
+      "repo": "mariepop13/mivoa",
+      "number": 47,
+      "url": "https://github.com/mariepop13/mivoa/pull/47",
+      "title": "✨ feat(auth): require authentication before app access",
+      "merged_at": "2026-03-03T02:51:49Z",
+      "test_paths": [
+        ".github/workflows/test.yml",
+        "src/app/api/validate-openrouter/__tests__/route.test.ts",
+        "src/components/__tests__/api-key-form.test.tsx",
+        "src/context/__tests__/OpenRouterApiKeyContext.test.tsx",
+        "src/lib/__tests__/openrouter-client.test.ts"
+      ]
+    },
+    {
+      "repo": "cvxpy/cvxpy",
+      "number": 3108,
+      "url": "https://github.com/cvxpy/cvxpy/pull/3108",
+      "title": "Disciplined nonlinear programming (DNLP)",
+      "merged_at": "2026-03-07T21:14:13Z",
+      "test_paths": [
+        ".github/workflows/test_nlp_solvers.yml",
+        "cvxpy/tests/nlp_tests/__init__.py",
+        "cvxpy/tests/nlp_tests/derivative_checker.py",
+        "cvxpy/tests/nlp_tests/stress_tests_diff_engine/__init__.py",
+        "cvxpy/tests/nlp_tests/stress_tests_diff_engine/test_affine_matrix_atoms.py",
+        "cvxpy/tests/nlp_tests/stress_tests_diff_engine/test_affine_vector_atoms.py",
+        "cvxpy/tests/nlp_tests/stress_tests_diff_engine/test_matmul_sparse.py",
+        "cvxpy/tests/nlp_tests/stress_tests_diff_engine/test_multiply_sparse.py",
+        "cvxpy/tests/nlp_tests/stress_tests_diff_engine/test_quad_form.py",
+        "cvxpy/tests/nlp_tests/test_ML_Gaussian_stress.py",
+        "cvxpy/tests/nlp_tests/test_Sharpe_ratio.py",
+        "cvxpy/tests/nlp_tests/test_abs.py",
+        "cvxpy/tests/nlp_tests/test_best_of.py",
+        "cvxpy/tests/nlp_tests/test_broadcast.py",
+        "cvxpy/tests/nlp_tests/test_dnlp.py",
+        "cvxpy/tests/nlp_tests/test_entropy_related.py",
+        "cvxpy/tests/nlp_tests/test_huber_sum_largest.py",
+        "cvxpy/tests/nlp_tests/test_hyperbolic.py",
+        "cvxpy/tests/nlp_tests/test_initialization.py",
+        "cvxpy/tests/nlp_tests/test_interfaces.py",
+        "cvxpy/tests/nlp_tests/test_log_sum_exp.py",
+        "cvxpy/tests/nlp_tests/test_matmul.py",
+        "cvxpy/tests/nlp_tests/test_nlp_solvers.py",
+        "cvxpy/tests/nlp_tests/test_power_flow.py",
+        "cvxpy/tests/nlp_tests/test_problem.py",
+        "cvxpy/tests/nlp_tests/test_prod.py",
+        "cvxpy/tests/nlp_tests/test_quasi_newton.py",
+        "cvxpy/tests/nlp_tests/test_risk_parity.py",
+        "cvxpy/tests/nlp_tests/test_scalar_and_matrix_problems.py",
+        "cvxpy/tests/nlp_tests/test_sum.py",
+        "cvxpy/tests/test_conic_solvers.py"
+      ]
+    },
+    {
+      "repo": "Threagile/threagile",
+      "number": 158,
+      "url": "https://github.com/Threagile/threagile/pull/158",
+      "title": "Add comprehensive unit tests for the risk script engine",
+      "merged_at": "2026-03-12T07:53:26Z",
+      "test_paths": [
+        ".github/workflows/golangci-lint-action.yml",
+        "pkg/risks/script/common/any-value_test.go",
+        "pkg/risks/script/common/array-value_test.go",
+        "pkg/risks/script/common/bool-value_test.go",
+        "pkg/risks/script/common/built-in_test.go",
+        "pkg/risks/script/common/cast_test.go",
+        "pkg/risks/script/common/compare_test.go",
+        "pkg/risks/script/common/decimal-value_test.go",
+        "pkg/risks/script/common/event_test.go",
+        "pkg/risks/script/common/history_test.go",
+        "pkg/risks/script/common/literal_test.go",
+        "pkg/risks/script/common/path_test.go",
+        "pkg/risks/script/common/property_test.go",
+        "pkg/risks/script/common/scope_test.go",
+        "pkg/risks/script/common/string-value_test.go",
+        "pkg/risks/script/common/values_test.go",
+        "pkg/risks/script/expressions/and-expression_test.go",
+        "pkg/risks/script/expressions/any-expression_test.go",
+        "pkg/risks/script/expressions/contains-expression_test.go",
+        "pkg/risks/script/expressions/equal-expression_test.go",
+        "pkg/risks/script/expressions/equal-or-greater-expression_test.go",
+        "pkg/risks/script/expressions/equal-or-less-expression_test.go",
+        "pkg/risks/script/expressions/expression-list_test.go",
+        "pkg/risks/script/expressions/false-expression_test.go",
+        "pkg/risks/script/expressions/greater-expression_test.go",
+        "pkg/risks/script/expressions/less-expression_test.go",
+        "pkg/risks/script/expressions/not-equal-expression_test.go",
+        "pkg/risks/script/expressions/or-expression_test.go",
+        "pkg/risks/script/expressions/true-expression_test.go",
+        "pkg/risks/script/expressions/value-expression_test.go",
+        "pkg/risks/script/property/property_test.go",
+        "pkg/risks/script/risk-rule_test.go",
+        "pkg/risks/script/script_test.go",
+        "pkg/risks/script/statements/assign-statement_test.go",
+        "pkg/risks/script/statements/defer-statement_test.go",
+        "pkg/risks/script/statements/explain-statement_test.go",
+        "pkg/risks/script/statements/if-statement_test.go",
+        "pkg/risks/script/statements/loop-statement_test.go",
+        "pkg/risks/script/statements/method-statement_test.go",
+        "pkg/risks/script/statements/return-statement_test.go",
+        "pkg/risks/script/statements/statement-list_test.go",
+        "pkg/risks/script/statements/statement_test.go"
+      ]
+    },
+    {
+      "repo": "davidlbowman/kavita-to-obsidian",
+      "number": 32,
+      "url": "https://github.com/davidlbowman/kavita-to-obsidian/pull/32",
+      "title": "feat: make hierarchical mode the default export mode",
+      "merged_at": "2026-03-12T14:06:00Z",
+      "test_paths": [
+        "src/services/PluginConfig.test.ts"
+      ]
+    },
+    {
+      "repo": "whyun-pages/iptv-sources",
+      "number": 1,
+      "url": "https://github.com/whyun-pages/iptv-sources/pull/1",
+      "title": "fix: lowercase CCTV in m3u logo filename",
+      "merged_at": "2026-03-18T12:50:48Z",
+      "test_paths": [
+        "test/sources/utils.test.ts"
+      ]
+    },
+    {
+      "repo": "HappyHackingSpace/dit",
+      "number": 36,
+      "url": "https://github.com/HappyHackingSpace/dit/pull/36",
+      "title": "Add Used By section to README",
+      "merged_at": "2026-03-23T19:00:55Z",
+      "test_paths": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "repo": "tprei/dividimos",
+      "number": 3,
+      "url": "https://github.com/tprei/dividimos/pull/3",
+      "title": "test: add Vitest unit and component test suite",
+      "merged_at": "2026-03-24T08:04:22Z",
+      "test_paths": [
+        "src/components/bill/add-item-form.test.tsx",
+        "src/components/bill/bill-summary.test.tsx",
+        "src/components/bill/bill-type-selector.test.tsx",
+        "src/components/bill/item-card.test.tsx",
+        "src/components/settlement/simplification-toggle.test.tsx",
+        "src/components/shared/empty-state.test.tsx",
+        "src/components/shared/user-avatar.test.tsx",
+        "src/test/setup.ts",
+        "vitest.config.mts"
+      ]
+    },
+    {
+      "repo": "borrowd/borrowd",
+      "number": 408,
+      "url": "https://github.com/borrowd/borrowd/pull/408",
+      "title": "MERGE 407 FIRST. this branches off of it. Restore legacy group creator moderator access + other things",
+      "merged_at": "2026-04-01T17:47:02Z",
+      "test_paths": [
+        "borrowd_groups/tests/test_membership_approval_flow.py",
+        "tests/test_group_based_item_permissions.py"
+      ]
+    },
+    {
+      "repo": "friofry/sound-synthesis",
+      "number": 1,
+      "url": "https://github.com/friofry/sound-synthesis/pull/1",
+      "title": "chore: fix linter",
+      "merged_at": "2026-04-06T07:50:48Z",
+      "test_paths": [
+        "e2e/status-bar.spec.ts"
+      ]
+    },
+    {
+      "repo": "baking-bad/pysignalr",
+      "number": 40,
+      "url": "https://github.com/baking-bad/pysignalr/pull/40",
+      "title": "Fix several bugs, improve test coverage",
+      "merged_at": "2026-04-08T08:21:46Z",
+      "test_paths": [
+        ".github/workflows/test.yml",
+        "tests/test_pysignalr/test_backoff.py",
+        "tests/test_pysignalr/test_client.py",
+        "tests/test_pysignalr/test_messagepack.py",
+        "tests/test_pysignalr/test_pysignalr.py",
+        "tests/test_pysignalr/test_transport.py",
+        "tests/test_pysignalr/test_utils.py"
+      ]
+    },
+    {
+      "repo": "Abilityai/trinity",
+      "number": 316,
+      "url": "https://github.com/Abilityai/trinity/pull/316",
+      "title": "feat(backlog): persistent async task backlog (BACKLOG-001, #260)",
+      "merged_at": "2026-04-14T13:21:10Z",
+      "test_paths": [
+        "tests/registry.json",
+        "tests/unit/conftest.py",
+        "tests/unit/test_backlog.py"
+      ]
+    },
+    {
+      "repo": "ELjayMedia/newsonafrica",
+      "number": 1447,
+      "url": "https://github.com/ELjayMedia/newsonafrica/pull/1447",
+      "title": "Migrate auth forms from server actions to client-side with UserContext",
+      "merged_at": "2026-04-17T23:16:34Z",
+      "test_paths": [
+        "app/(public)/auth/actions.test.ts"
+      ]
+    },
+    {
+      "repo": "latentwill/dsci-comfyui",
+      "number": 1,
+      "url": "https://github.com/latentwill/dsci-comfyui/pull/1",
+      "title": "fix(cfg-tri): MMDiT correctness + Exp 30 findings",
+      "merged_at": "2026-04-22T11:03:13Z",
+      "test_paths": [
+        "tests/test_cfg_tri.py"
+      ]
+    },
+    {
+      "repo": "SDautovic-GH/RSSReader",
+      "number": 3,
+      "url": "https://github.com/SDautovic-GH/RSSReader/pull/3",
+      "title": "🔒 Fix XSS in localList.innerHTML and other vulnerable interpolations",
+      "merged_at": "2026-04-22T20:27:20Z",
+      "test_paths": [
+        "tests/security.test.js"
+      ]
+    },
+    {
+      "repo": "BerriAI/litellm",
+      "number": 26605,
+      "url": "https://github.com/BerriAI/litellm/pull/26605",
+      "title": "fix noma v2 deepcopy crashing in build scan payload - new PR",
+      "merged_at": "2026-04-27T15:51:27Z",
+      "test_paths": [
+        "tests/test_litellm/proxy/guardrails/guardrail_hooks/test_noma_v2.py"
+      ]
+    },
+    {
+      "repo": "nexu-io/open-design",
+      "number": 225,
+      "url": "https://github.com/nexu-io/open-design/pull/225",
+      "title": "feat(craft): add brand-agnostic craft references + Refero-derived lint rules",
+      "merged_at": "2026-05-02T03:00:34Z",
+      "test_paths": [
+        "apps/daemon/tests/craft.test.ts",
+        "apps/daemon/tests/lint-artifact.test.ts"
+      ]
+    },
+    {
+      "repo": "neogenz/pulpe",
+      "number": 419,
+      "url": "https://github.com/neogenz/pulpe/pull/419",
+      "title": "release: preview → main (50 commits)",
+      "merged_at": "2026-05-05T16:54:01Z",
+      "test_paths": [
+        ".github/workflows/ci.yml",
+        "backend-nest/src/common/utils/business-calendar-date.spec.ts",
+        "backend-nest/src/common/utils/currency-metadata.mapper.spec.ts",
+        "backend-nest/src/modules/budget-line/budget-line.mappers.spec.ts",
+        "backend-nest/src/modules/budget-line/budget-line.service.spec.ts",
+        "backend-nest/src/modules/budget-template/budget-template.mappers.spec.ts",
+        "backend-nest/src/modules/budget-template/budget-template.service.deletion.spec.ts",
+        "backend-nest/src/modules/budget-template/budget-template.service.spec.ts",
+        "backend-nest/src/modules/budget-template/schemas/rpc-payload.schemas.spec.ts",
+        "backend-nest/src/modules/budget/budget.service.spec.ts",
+        "backend-nest/src/modules/currency/__tests__/currency.service.test.ts",
+        "backend-nest/src/modules/currency/__tests__/currency.service.transitions.spec.ts",
+        "backend-nest/src/modules/currency/currency.service.spec.ts",
+        "backend-nest/src/modules/encryption/encryption.service.spec.ts",
+        "backend-nest/src/modules/encryption/schemas/rpc-payload.schemas.spec.ts",
+        "backend-nest/src/modules/transaction/transaction.service.spec.ts",
+        "backend-nest/src/modules/user/user.controller.spec.ts",
+        "frontend/e2e/tests/budget-line-edit-mobile.spec.ts",
+        "frontend/e2e/tests/critical-path/session.spec.ts",
+        "frontend/e2e/tests/essential-workflows.spec.ts",
+        "frontend/e2e/tests/features/allocated-transaction-lifecycle.spec.ts",
+        "frontend/e2e/tests/features/authentication.spec.ts",
+        "frontend/e2e/tests/features/budget-line-creation.spec.ts",
+        "frontend/e2e/tests/features/budget-line-currency-conversion.spec.ts",
+        "frontend/e2e/tests/features/budget-line-deletion.spec.ts",
+        "frontend/e2e/tests/features/budget-line-editing.spec.ts"
+      ]
+    },
+    {
+      "repo": "Samrudh2006/orchids-curecoders",
+      "number": 1,
+      "url": "https://github.com/Samrudh2006/orchids-curecoders/pull/1",
+      "title": "Increase test coverage for core UI state and shortcuts",
+      "merged_at": "2026-05-09T17:13:04Z",
+      "test_paths": [
+        "components/__tests__/SearchModal.test.tsx",
+        "context/__tests__/QueryLimitContext.test.tsx",
+        "context/__tests__/ThemeContext.test.tsx",
+        "hooks/__tests__/useKeyboardShortcuts.test.tsx"
+      ]
+    },
+    {
+      "repo": "joshsmithxrm/power-platform-developer-suite",
+      "number": 1022,
+      "url": "https://github.com/joshsmithxrm/power-platform-developer-suite/pull/1022",
+      "title": "fix(metadata): send fresh AttributeMetadata for column update (#1009)",
+      "merged_at": "2026-05-13T18:57:30Z",
+      "test_paths": [
+        "tests/PPDS.Cli.Tests/Services/Metadata/Authoring/MetadataAuthoringServiceTests.cs"
+      ]
+    },
+    {
+      "repo": "Mezzy0710/KAIKATA",
+      "number": 48,
+      "url": "https://github.com/Mezzy0710/KAIKATA/pull/48",
+      "title": "fix: support Shopping Wizard format, clean up unresolved-seller UI",
+      "merged_at": "2026-05-15T21:21:34Z",
+      "test_paths": [
+        "tests/correctness-parser.mjs"
+      ]
+    },
+    {
+      "repo": "mkhairi/nodedb-ruby",
+      "number": 11,
+      "url": "https://github.com/mkhairi/nodedb-ruby/pull/11",
+      "title": "feat(native): libpq-free native MessagePack transport",
+      "merged_at": "2026-05-16T06:05:35Z",
+      "test_paths": [
+        "spec/connection_spec.rb",
+        "spec/native/connection_spec.rb",
+        "spec/native/frame_spec.rb",
+        "spec/native/protocol_spec.rb",
+        "spec/native/result_spec.rb",
+        "spec/spec_helper.rb"
+      ]
+    },
+    {
+      "repo": "mkhairi/activerecord-nodedb-adapter",
+      "number": 44,
+      "url": "https://github.com/mkhairi/activerecord-nodedb-adapter/pull/44",
+      "title": "feat(transport): opt-in native binary transport (no libpq)",
+      "merged_at": "2026-05-16T07:27:31Z",
+      "test_paths": [
+        "spec/native_pg_compat_spec.rb",
+        "spec/native_transport_spec.rb"
+      ]
+    },
+    {
+      "repo": "nfeuer/donna",
+      "number": 100,
+      "url": "https://github.com/nfeuer/donna/pull/100",
+      "title": "feat(browser): stealth mode and Chrome fallback for browser sidecar",
+      "merged_at": "2026-05-19T00:40:56Z",
+      "test_paths": [
+        "tests/skills/test_executor_conditions.py"
+      ]
+    },
+    {
+      "repo": "dearlordylord/5e-quint",
+      "number": 2,
+      "url": "https://github.com/dearlordylord/5e-quint/pull/2",
+      "title": "Retire forever-prone QNT proof monolith; de-fixture attack shell (O1 1-2)",
+      "merged_at": "2026-06-01T14:29:11Z",
+      "test_paths": [
+        "packages/battle-runtime/src/battle-runtime-qnt-proofs.test.ts",
+        "packages/battle-runtime/src/battle-runtime-qnt-self-test.test.ts",
+        "packages/battle-runtime/vitest.config.ts"
+      ]
+    },
+    {
+      "repo": "ktrubilo9/tryout",
+      "number": 1,
+      "url": "https://github.com/ktrubilo9/tryout/pull/1",
+      "title": "Harden admin and operational endpoints",
+      "merged_at": "2026-06-11T16:47:23Z",
+      "test_paths": [
+        "internal/admin/auth_test.go",
+        "internal/admin/grpc/server_test.go",
+        "internal/admin/grpc_auth_test.go",
+        "internal/middleware/clientip_test.go",
+        "internal/proxy/handler/health_test.go"
+      ]
+    },
+    {
+      "repo": "Schneewolf-Labs/Witchgrid",
+      "number": 3,
+      "url": "https://github.com/Schneewolf-Labs/Witchgrid/pull/3",
+      "title": "cp: add MCP server (Streamable HTTP) over the control plane",
+      "merged_at": "2026-06-12T09:54:50Z",
+      "test_paths": [
+        "tests/mcp_test.hml",
+        "tests/run.hml"
+      ]
+    },
+    {
+      "repo": "sukie234/wavydanceai-solayer",
+      "number": 10,
+      "url": "https://github.com/sukie234/wavydanceai-solayer/pull/10",
+      "title": "fix(pricing): accept negative ratio sentinels from the backend",
+      "merged_at": "2026-06-14T13:50:37Z",
+      "test_paths": [
+        "web/wavy/src/components/console/pricing/PricingEditor.test.tsx",
+        "web/wavy/src/lib/pricing.test.ts"
+      ]
+    },
+    {
+      "repo": "frappe/payments",
+      "number": 225,
+      "url": "https://github.com/frappe/payments/pull/225",
+      "title": "chore: sync ci config and tests for version-15 (backport #221)",
+      "merged_at": "2026-06-15T13:36:45Z",
+      "test_paths": [
+        ".github/workflows/ci.yml",
+        "payments/payment_gateways/doctype/mpesa_settings/test_mpesa_settings.py"
+      ]
+    },
+    {
+      "repo": "danielxxomg/bak-cli",
+      "number": 18,
+      "url": "https://github.com/danielxxomg/bak-cli/pull/18",
+      "title": "feat(tui): wire toast, search, menu items, wizard cleanup, action dispatch",
+      "merged_at": "2026-06-16T06:53:11Z",
+      "test_paths": [
+        "internal/tui/dispatch_test.go",
+        "internal/tui/model_test.go",
+        "internal/tui/screens/dashboard_test.go"
+      ]
+    },
+    {
+      "repo": "pretoronix/Stangelispass",
+      "number": 4,
+      "url": "https://github.com/pretoronix/Stangelispass/pull/4",
+      "title": "fix: close redemption/retry/scan bugs and add regression tests",
+      "merged_at": "2026-06-17T09:05:55Z",
+      "test_paths": [
+        "app/src/__tests__/notificationProcessor.spec.ts",
+        "app/src/hooks/home/__tests__/useScanHandler.spec.ts",
+        "app/src/services/__tests__/promoCodes.spec.ts"
+      ]
+    },
+    {
+      "repo": "Hexpy-Games/butler",
+      "number": 19,
+      "url": "https://github.com/Hexpy-Games/butler/pull/19",
+      "title": "Implement persistent app menu bar helper",
+      "merged_at": "2026-06-17T16:37:04Z",
+      "test_paths": [
+        "tests/unit/app-agent-tray-menu.test.ts",
+        "tests/unit/app-client-design.test.ts",
+        "tests/unit/app-menu-bar-helper-lifecycle.test.ts",
+        "tests/unit/release-packaging.test.ts",
+        "tests/unit/release-workflow.test.ts"
+      ]
+    },
+    {
+      "repo": "Gallevy/hermex",
+      "number": 30,
+      "url": "https://github.com/Gallevy/hermex/pull/30",
+      "title": "fix: comply gate on minor/patch release-age breaches, preserve worstLevel on fallback",
+      "merged_at": "2026-07-22T10:27:16Z",
+      "test_paths": [
+        "tests/helpers/mock-reports.test.ts",
+        "tests/npm-registry/enricher.test.ts",
+        "tests/utils/compliance.test.ts",
+        "tests/utils/print-utils.test.ts"
+      ]
+    },
+    {
+      "repo": "uFawkes/prei",
+      "number": 332,
+      "url": "https://github.com/uFawkes/prei/pull/332",
+      "title": "feat(sources): wire tarrant county source and fix hud fmr token selection",
+      "merged_at": "2026-08-01T12:52:34Z",
+      "test_paths": [
+        ".coveragerc",
+        ".github/workflows/ci-quality.yml",
+        "core/tests/test_live_sources.py",
+        "core/tests/test_pipeline_bridge.py",
+        "core/tests/test_validators.py",
+        "prei/pipeline/tests/test_api.py",
+        "prei/pipeline/tests/test_batch_screening.py",
+        "prei/pipeline/tests/test_county.py",
+        "prei/pipeline/tests/test_discovery.py",
+        "prei/pipeline/tests/test_discovery_processor.py",
+        "prei/pipeline/tests/test_engine.py",
+        "prei/pipeline/tests/test_offer.py",
+        "prei/pipeline/tests/test_orchestrator.py",
+        "prei/pipeline/tests/test_reo_sources.py",
+        "prei/pipeline/tests/test_repository.py",
+        "prei/pipeline/tests/test_screening.py",
+        "prei/pipeline/tests/test_sources.py",
+        "prei/pipeline/tests/test_underwriting.py",
+        "pytest.ini",
+        "tests/test_brrrr.py",
+        "tests/test_discovery.py",
+        "tests/test_discovery_e2e.py",
+        "tests/test_discovery_integration.py",
+        "tests/test_hold_period.py",
+        "tests/test_makefile.py",
+        "tests/test_offer_integration.py",
+        "tests/test_pipeline.py",
+        "tests/test_pipeline_e2e.py",
+        "tests/test_production_settings.py",
+        "tests/test_screening_integration.py",
+        "tests/test_tax_analysis.py",
+        "tests/test_underwriting_integration.py",
+        "tests/test_underwriting_score.py"
+      ]
+    },
+    {
+      "repo": "friofry/git-memory",
+      "number": 9,
+      "url": "https://github.com/friofry/git-memory/pull/9",
+      "title": "v2.1: the scripts get their own directory, and a README that fits",
+      "merged_at": "2026-08-01T18:20:55Z",
+      "test_paths": [
+        "scaffold/.git-memory-scripts/test/run-tests.sh"
+      ]
+    },
+    {
+      "repo": "nbx-liz/pycatdap",
+      "number": 174,
+      "url": "https://github.com/nbx-liz/pycatdap/pull/174",
+      "title": "feat(policy): install managed Git safeguards",
+      "merged_at": "2026-08-01T22:42:19Z",
+      "test_paths": [
+        "tests/artifact-language-probe.py",
+        "tests/test-artifact-language.sh"
+      ]
+    },
+    {
+      "repo": "kashroman/bitrix-expo-app",
+      "number": 12,
+      "url": "https://github.com/kashroman/bitrix-expo-app/pull/12",
+      "title": "Календарь: фильтры, read-only режим и деплой только в Yandex",
+      "merged_at": "2026-08-07T13:31:39Z",
+      "test_paths": [
+        ".github/workflows/ci.yml",
+        "scripts/fill-source-urls/lib.test.ts",
+        "tests/lib/calendar-filters.test.ts",
+        "tests/parsers/expocentr.test.ts",
+        "tests/server/adminAuth.test.ts",
+        "tests/server/fillSourceUrls.test.ts",
+        "tests/server/fillSourceUrlsJobs.test.ts",
+        "tests/utils/calculateDates.test.ts"
+      ]
+    },
+    {
+      "repo": "open-AIMS/bayesnec",
+      "number": 168,
+      "url": "https://github.com/open-AIMS/bayesnec/pull/168",
+      "title": "Fix `beta_binomial(link = \"identity\")` init failure",
+      "merged_at": "2026-08-10T04:05:43Z",
+      "test_paths": [
+        ".github/workflows/test-coverage.yaml",
+        "tests/testthat/test-inits_functions.R"
+      ]
+    },
+    {
+      "repo": "apache/hertzbeat",
+      "number": 4314,
+      "url": "https://github.com/apache/hertzbeat/pull/4314",
+      "title": "test(web): make web-app unit tests runnable",
+      "merged_at": "2026-08-12T15:26:39Z",
+      "test_paths": [
+        ".github/workflows/frontend-build-test.yml",
+        "web-app/src/app/core/i18n/i18n.service.spec.ts",
+        "web-app/src/app/layout/basic/directives/setting-drawer-i18n.directive.spec.ts",
+        "web-app/src/app/routes/alert/alert-center/alert-center.component.spec.ts",
+        "web-app/src/app/routes/alert/alert-group/alert-group-converge.component.spec.ts",
+        "web-app/src/app/routes/alert/alert-inhibit/alert-inhibit.component.spec.ts",
+        "web-app/src/app/routes/alert/alert-integration/alert-integration.component.spec.ts",
+        "web-app/src/app/routes/alert/alert-notice/alert-notice-receiver/alert-notice-receiver.component.spec.ts",
+        "web-app/src/app/routes/alert/alert-notice/alert-notice-rule/alert-notice-rule.component.spec.ts",
+        "web-app/src/app/routes/alert/alert-notice/alert-notice-template/alert-notice-template.component.spec.ts",
+        "web-app/src/app/routes/alert/alert-notice/alert-notice.component.spec.ts",
+        "web-app/src/app/routes/alert/alert-setting/alert-setting.component.spec.ts",
+        "web-app/src/app/routes/alert/alert-silence/alert-silence.component.spec.ts",
+        "web-app/src/app/routes/bulletin/bulletin.component.spec.ts",
+        "web-app/src/app/routes/monitor/monitor-data-chart/monitor-data-chart.component.spec.ts",
+        "web-app/src/app/routes/monitor/monitor-data-table/monitor-data-table.component.spec.ts",
+        "web-app/src/app/routes/monitor/monitor-detail/monitor-detail.component.spec.ts",
+        "web-app/src/app/routes/monitor/monitor-edit/monitor-edit.component.spec.ts",
+        "web-app/src/app/routes/monitor/monitor-form/monitor-form.component.spec.ts",
+        "web-app/src/app/routes/monitor/monitor-list/monitor-list.component.spec.ts",
+        "web-app/src/app/routes/monitor/monitor-new/monitor-new.component.spec.ts",
+        "web-app/src/app/routes/setting/collector/collector.component.spec.ts",
+        "web-app/src/app/routes/setting/define/define.component.spec.ts",
+        "web-app/src/app/routes/setting/label/label.component.spec.ts",
+        "web-app/src/app/routes/setting/plugins/plugin.component.spec.ts",
+        "web-app/src/app/routes/setting/settings/message-server/message-server.component.spec.ts",
+        "web-app/src/app/routes/setting/settings/object-store/object-store.component.spec.ts",
+        "web-app/src/app/routes/setting/settings/settings.component.spec.ts",
+        "web-app/src/app/routes/setting/settings/system-config/system-config.component.spec.ts",
+        "web-app/src/app/routes/setting/status/status.component.spec.ts",
+        "web-app/src/app/routes/status-public/status-public.component.spec.ts",
+        "web-app/src/app/service/alert-define.service.spec.ts",
+        "web-app/src/app/service/alert-group.service.spec.ts",
+        "web-app/src/app/service/alert-inhibit.service.spec.ts",
+        "web-app/src/app/service/alert-silence.service.spec.ts",
+        "web-app/src/app/service/alert.service.spec.ts",
+        "web-app/src/app/service/app-define.service.spec.ts",
+        "web-app/src/app/service/auth.service.spec.ts",
+        "web-app/src/app/service/collector.service.spec.ts",
+        "web-app/src/app/service/label.service.spec.ts",
+        "web-app/src/app/service/monitor.service.spec.ts",
+        "web-app/src/app/service/notice-receiver.service.spec.ts",
+        "web-app/src/app/service/notice-rule.service.spec.ts",
+        "web-app/src/app/service/notice-template.service.spec.ts",
+        "web-app/src/app/service/plugin.service.spec.ts",
+        "web-app/src/app/service/status-page-public.service.spec.ts",
+        "web-app/src/app/service/status-page.service.spec.ts",
+        "web-app/src/app/shared/components/configurable-field/configurable-field.component.spec.ts",
+        "web-app/src/app/shared/components/form-field/form-field.component.spec.ts",
+        "web-app/src/app/shared/components/help-message-show/help-message-show.component.spec.ts",
+        "web-app/src/app/shared/components/label-selector/label-selector.component.spec.ts",
+        "web-app/src/app/shared/components/monitor-select-list/monitor-select-list.component.spec.ts",
+        "web-app/src/app/shared/components/monitor-select-menu/monitor-select-menu.component.spec.ts",
+        "web-app/src/app/shared/components/multi-func-input/multi-func-input.component.spec.ts",
+        "web-app/src/app/shared/components/toolbar/toolbar.component.spec.ts"
+      ]
+    },
+    {
+      "repo": "davidmosiah/delx-plugins",
+      "number": 1,
+      "url": "https://github.com/davidmosiah/delx-plugins/pull/1",
+      "title": "test: add local unittest suite for plugin invariants",
+      "merged_at": "2026-08-13T11:19:04Z",
+      "test_paths": [
+        "tests/__init__.py",
+        "tests/fixtures/continuity-capsule-v1.json",
+        "tests/helpers.py",
+        "tests/run.sh",
+        "tests/test_continuity_capsule.py",
+        "tests/test_hooks.py",
+        "tests/test_manifests.py",
+        "tests/test_no_secrets.py",
+        "tests/test_tool_names.py"
+      ]
+    },
+    {
+      "repo": "wilsonguenther-dev/wilson-voice",
+      "number": 115,
+      "url": "https://github.com/wilsonguenther-dev/wilson-voice/pull/115",
+      "title": "feat(yap): YV98 crash-report button — bundle + redact + compose, network-free guarantee intact",
+      "merged_at": "2026-08-14T16:06:13Z",
+      "test_paths": [
+        "desktop/src-tauri/tests/fixtures/support/dirty-yap.log",
+        "desktop/src-tauri/tests/support_bundle_contents.rs",
+        "desktop/src-tauri/tests/support_bundle_redaction.rs",
+        "desktop/src-tauri/tests/vocab_corpus_is_literals_only.rs",
+        "desktop/src/support/bundle.test.ts"
+      ]
+    },
+    {
+      "repo": "mickmetalholic/CthuTool",
+      "number": 72,
+      "url": "https://github.com/mickmetalholic/CthuTool/pull/72",
+      "title": "Commit shared OpenSpec skills and remove checkout setup",
+      "merged_at": "2026-09-12T05:09:27Z",
+      "test_paths": [
+        "tests/contract/ai-tooling-bootstrap.test.ts",
+        "tests/contract/ci-affected-workflow.test.ts",
+        "tests/contract/git-hooks.test.ts"
+      ]
+    },
+    {
+      "repo": "michaelkage/campus-plug67",
+      "number": 5,
+      "url": "https://github.com/michaelkage/campus-plug67/pull/5",
+      "title": "feat: platform integrity and production hardening v1",
+      "merged_at": "2026-09-27T12:54:21Z",
+      "test_paths": [
+        "src/lib/transactionStateMachine.test.ts"
+      ]
+    },
+    {
+      "repo": "discohaus/discopanel",
+      "number": 143,
+      "url": "https://github.com/discohaus/discopanel/pull/143",
+      "title": "[Feat] Command Completion",
+      "merged_at": "2026-10-04T21:24:58Z",
+      "test_paths": [
+        "internal/command/completion_test.go",
+        "pkg/mcconsole/completion_paper_test.go",
+        "pkg/mcconsole/completion_test.go",
+        "pkg/mcconsole/completion_vanilla_test.go",
+        "pkg/mcconsole/console_test.go"
+      ]
+    },
+    {
+      "repo": "LedFx/ledfx-tools",
+      "number": 8,
+      "url": "https://github.com/LedFx/ledfx-tools/pull/8",
+      "title": "feat: add reusable LedFx application performance tools",
+      "merged_at": "2026-10-05T09:21:32Z",
+      "test_paths": [
+        "tests/test_integrity.py",
+        "tests/test_migration.py"
+      ]
+    },
+    {
+      "repo": "vedika-io/vedika-sdk-javascript",
+      "number": 3,
+      "url": "https://github.com/vedika-io/vedika-sdk-javascript/pull/3",
+      "title": "test(sdk): make the canonical Vastu corpus portable",
+      "merged_at": "2026-10-07T09:46:55Z",
+      "test_paths": [
+        "tests/axios-compatibility.test.js",
+        "tests/credential-routing.test.js",
+        "tests/error-and-idempotency-policy.test.js",
+        "tests/fixtures/vastu-sandbox-demos.json",
+        "tests/redirect-refusal.test.js",
+        "tests/retry-and-idempotency.test.js",
+        "tests/type-fixtures/vastu-batch-report.ts",
+        "tests/type-fixtures/vastu-jobs.ts",
+        "tests/vastu-cad.test.js",
+        "tests/vastu-drawing-workspace.test.js",
+        "tests/vastu-jobs.test.js",
+        "tests/vastu-rules.test.js",
+        "tests/vastu-transport.test.js"
+      ]
+    },
+    {
+      "repo": "vedika-io/vedika-sdk-python",
+      "number": 1,
+      "url": "https://github.com/vedika-io/vedika-sdk-python/pull/1",
+      "title": "Sync to the current SDK and fix retry, idempotency and error handling (3.1.1)",
+      "merged_at": "2026-10-07T09:47:05Z",
+      "test_paths": [
+        "tests/conftest.py",
+        "tests/test_error_and_retry_policy.py",
+        "tests/test_models.py",
+        "tests/test_redirect_refusal.py",
+        "tests/test_retry_and_idempotency.py",
+        "tests/test_vastu_batch.py",
+        "tests/test_vastu_cad.py",
+        "tests/test_vastu_drawing_workspace.py",
+        "tests/test_vastu_jobs.py",
+        "tests/test_vastu_rules.py",
+        "tests/test_vastu_transport.py"
+      ]
+    },
+    {
+      "repo": "vedika-io/vedika-mcp-server",
+      "number": 3,
+      "url": "https://github.com/vedika-io/vedika-mcp-server/pull/3",
+      "title": "Sync to 2.0.6 lineage; fix idempotency, retries, errors and two tool routes",
+      "merged_at": "2026-10-07T09:47:20Z",
+      "test_paths": [
+        "test/client-contract.test.ts",
+        "test/error-safety.test.ts",
+        "test/pagination-contracts.test.ts",
+        "test/query-parser-security.test.ts",
+        "test/release-artifact.test.ts",
+        "test/route-contracts.test.ts",
+        "test/vastu-contracts.test.ts",
+        "test/vastu-idempotency.test.ts",
+        "test/vastu-jobs.test.ts",
+        "test/vastu-operation-count.test.ts"
+      ]
+    },
+    {
+      "repo": "vedika-io/vedika-sdk-swift",
+      "number": 3,
+      "url": "https://github.com/vedika-io/vedika-sdk-swift/pull/3",
+      "title": "Release 1.3.2: pin Vastu zones to the floor",
+      "merged_at": "2026-10-12T20:59:22Z",
+      "test_paths": [
+        "Tests/VedikaRoomCaptureTests/RelocalizationTests.swift",
+        "Tests/VedikaSDKTests/CredentialRoutingTests.swift",
+        "Tests/VedikaSDKTests/ErrorHandlingTests.swift",
+        "Tests/VedikaSDKTests/PortfolioTests.swift",
+        "Tests/VedikaSDKTests/Resources/vastu-sandbox-demos.json",
+        "Tests/VedikaSDKTests/VastuCadBudgetTests.swift",
+        "Tests/VedikaSDKTests/VastuJobsTests.swift",
+        "Tests/VedikaSDKTests/VastuResponseFixtureTests.swift",
+        "Tests/VedikaSDKTests/VastuRuntimeBundleTests.swift"
+      ]
+    },
+    {
+      "repo": "vedika-io/vedika-sdk-android-ar",
+      "number": 1,
+      "url": "https://github.com/vedika-io/vedika-sdk-android-ar/pull/1",
+      "title": "Prepare Android AR 1.1.0 capture API and floor remedies",
+      "merged_at": "2026-10-13T10:32:08Z",
+      "test_paths": [
+        "scripts/test_verify_artifacts.py",
+        "src/test/kotlin/io/vedika/sdk/ar/CaptureOutboxTest.kt",
+        "src/test/kotlin/io/vedika/sdk/ar/FloorRemedyTest.kt",
+        "src/test/kotlin/io/vedika/sdk/ar/OverlayRelocalizationTest.kt",
+        "src/test/kotlin/io/vedika/sdk/ar/PublicApiTest.kt",
+        "src/test/kotlin/io/vedika/sdk/ar/RoomCaptureFixtures.kt",
+        "src/test/kotlin/io/vedika/sdk/ar/RoomCaptureReplayProvenanceTest.kt",
+        "src/test/resources/vastu-room-capture/l-shape-traced.json",
+        "src/test/resources/vastu-room-capture/magnetic-frame.json",
+        "src/test/resources/vastu-room-capture/outline-gap.json",
+        "src/test/resources/vastu-room-capture/room-3x4-yaw0.json",
+        "src/test/resources/vastu-room-capture/room-3x4-yaw233.json",
+        "src/test/resources/vastu-room-capture/room-3x4-yaw90.json",
+        "src/test/resources/vastu-room-capture/twenty-rooms.json"
+      ]
+    },
+    {
+      "repo": "vedika-io/vedika-sdk-flutter",
+      "number": 4,
+      "url": "https://github.com/vedika-io/vedika-sdk-flutter/pull/4",
+      "title": "Release 1.0.5: call documented routes",
+      "merged_at": "2026-10-15T09:48:10Z",
+      "test_paths": [
+        "test/endpoint_paths_test.dart",
+        "test/openapi_paths_test.dart"
+      ]
+    },
+    {
+      "repo": "StewartScottRogers/Curl",
+      "number": 265,
+      "url": "https://github.com/StewartScottRogers/Curl/pull/265",
+      "title": "ci: keep work/dark-factory's CI under 15 minutes (BL-3512)",
+      "merged_at": "2026-11-01T02:57:03Z",
+      "test_paths": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "repo": "bruno-frederic/dctelnet",
+      "number": 68,
+      "url": "https://github.com/bruno-frederic/dctelnet/pull/68",
+      "title": "Build and ship ssh.library in the CI package",
+      "merged_at": "2026-11-05T14:50:47Z",
+      "test_paths": [
+        "src/sshlib/test/ssh_lib_test.c",
+        "src/sshlib/test/sshconn_test.c",
+        "tests/Makefile",
+        "tests/bignum_vectors.h",
+        "tests/crypto_vectors.h",
+        "tests/shim/clib/compiler-specific.h",
+        "tests/shim/exec/types.h",
+        "tests/ssh_sessions/curve25519_password_rekey.bin",
+        "tests/ssh_sessions/group14_keyboard_interactive.bin",
+        "tests/test_booklist.c",
+        "tests/test_crypto.c",
+        "tests/test_knownhosts.c",
+        "tests/test_prefs_file.c",
+        "tests/test_site_prefs.c",
+        "tests/test_ssh.c",
+        "tests/test_textedit.c"
+      ]
+    },
+    {
+      "repo": "Myxogastria0808/coast-sample",
+      "number": 5,
+      "url": "https://github.com/Myxogastria0808/coast-sample/pull/5",
+      "title": "ci: remove test cron and run submodule update monthly",
+      "merged_at": "2026-11-11T19:33:03Z",
+      "test_paths": [
+        ".github/workflows/test.yaml"
+      ]
+    },
+    {
+      "repo": "walkthru-earth/opensensor-space-mobile",
+      "number": 321,
+      "url": "https://github.com/walkthru-earth/opensensor-space-mobile/pull/321",
+      "title": "Bound device replies, refuse bad Wi-Fi values and bundle the CrowPanel template",
+      "merged_at": "2026-11-18T00:29:05Z",
+      "test_paths": [
+        "app/src/test/java/space/opensensor/AppStartupTest.kt",
+        "app/src/test/java/space/opensensor/data/DeviceFacadeTest.kt"
+      ]
+    },
+    {
+      "repo": "sqzw-x/amane",
+      "number": 787,
+      "url": "https://github.com/sqzw-x/amane/pull/787",
+      "title": "fix(parsing): 帧率与位深标记不再被识别为番号",
+      "merged_at": "2026-11-20T00:46:06Z",
+      "test_paths": [
+        "tests/parsing/test_file_info.py"
+      ]
+    },
+    {
+      "repo": "nrsandoval1231-oss/apex-3.0",
+      "number": 46,
+      "url": "https://github.com/nrsandoval1231-oss/apex-3.0/pull/46",
+      "title": "Fix public-site launch blockers: loading text, staff link, process CTA division",
+      "merged_at": "2026-11-23T23:05:14Z",
+      "test_paths": [
+        "apps/web/tests/application.spec.ts",
+        "apps/web/tests/marketing/website.spec.ts"
+      ]
+    },
+    {
+      "repo": "RocketChat/Rocket.Chat.ReactNative",
+      "number": 7891,
+      "url": "https://github.com/RocketChat/Rocket.Chat.ReactNative/pull/7891",
+      "title": "fix(android): push notifications show a letter instead of the real avatar",
+      "merged_at": "2026-11-25T13:48:53Z",
+      "test_paths": [
+        "android/app/src/test/java/chat/rocket/reactnative/notification/NotificationHelperTest.kt"
+      ]
+    },
+    {
+      "repo": "soroushdeimi/sushTun",
+      "number": 9,
+      "url": "https://github.com/soroushdeimi/sushTun/pull/9",
+      "title": "fix(ui): live protection state on the Security page and reconnect prompt",
+      "merged_at": "2026-11-25T18:29:32Z",
+      "test_paths": [
+        "tests/test_security_page.py",
+        "tests/test_ui.py"
+      ]
+    },
+    {
+      "repo": "Marvin-Mueller/DAOlicious",
+      "number": 285,
+      "url": "https://github.com/Marvin-Mueller/DAOlicious/pull/285",
+      "title": "Shopping cost per recipe and week from paid prices (wish 27b, stage 1)",
+      "merged_at": "2026-12-08T10:07:37Z",
+      "test_paths": [
+        "ingest/tests/test_basics.py",
+        "tests/DAOlicious.Web.Tests/ShoppingCostTests.cs",
+        "tests/DAOlicious.Web.Tests/ShoppingTests.cs",
+        "tests/DAOlicious.Web.Tests/VerdictEndpointsTests.cs"
+      ]
+    },
+    {
+      "repo": "1222-takeshi/autonomy-agent-bench",
+      "number": 35,
+      "url": "https://github.com/1222-takeshi/autonomy-agent-bench/pull/35",
+      "title": "fix(bench): verify saved grader input identity",
+      "merged_at": "2026-12-10T09:12:51Z",
+      "test_paths": [
+        "tests/test_saved_evidence_grader_identity.py"
+      ]
+    },
+    {
+      "repo": "servo/servo",
+      "number": 51129,
+      "url": "https://github.com/servo/servo/pull/51129",
+      "title": "xpath: Keep substring()'s start and length as f64 instead of isize",
+      "merged_at": "2026-12-25T12:10:36Z",
+      "test_paths": [
+        "tests/wpt/tests/domxpath/fn-substring.html"
+      ]
+    },
+    {
+      "repo": "hunchulchoi/hdir",
+      "number": 351,
+      "url": "https://github.com/hunchulchoi/hdir/pull/351",
+      "title": "HDIR-383: vim 프리셋의 리더 메뉴가 패널의 vim 글자를 씀",
+      "merged_at": "2026-12-25T13:47:45Z",
+      "test_paths": [
+        "src/app/tests/cleanup_tests.rs",
+        "src/app/tests/help_reload_tests.rs",
+        "src/app/tests/leader_tests.rs",
+        "src/app/tests/server_tests.rs",
+        "src/app/tests/toolwin_tests.rs"
+      ]
+    },
+    {
+      "repo": "Zummit-Africa-Inc/datarango",
+      "number": 179,
+      "url": "https://github.com/Zummit-Africa-Inc/datarango/pull/179",
+      "title": "fix(ui): links from the zummitafrica web domain go to the hosted apps",
+      "merged_at": "2026-12-25T13:49:15Z",
+      "test_paths": [
+        "packages/ui/src/lib/app-url.test.ts"
+      ]
+    },
+    {
+      "repo": "vasilistotskas/grooveshop-storefront-ui-node-nuxt",
+      "number": 862,
+      "url": "https://github.com/vasilistotskas/grooveshop-storefront-ui-node-nuxt/pull/862",
+      "title": "feat(reviews): show the store's answer under a review",
+      "merged_at": "2026-12-25T13:49:18Z",
+      "test_paths": [
+        "test/browser/ownReviews.spec.ts",
+        "test/browser/productStore.ts",
+        "test/browser/reviewAnswer.spec.ts",
+        "test/fixtures/product.ts",
+        "test/nuxt/components/Product/Review.spec.ts",
+        "test/nuxt/components/Product/Reviews/Answer.spec.ts",
+        "test/nuxt/components/Product/Reviews/Item.spec.ts",
+        "test/nuxt/components/Product/Reviews/Section.spec.ts",
+        "test/nuxt/components/Storefront/Account/Reviews.spec.ts",
+        "test/unit/app/utils/productSchemaOrg.spec.ts",
+        "test/unit/fixtures/product.spec.ts",
+        "test/unit/server/api/store-feature-gates.spec.ts",
+        "test/unit/shared/constants/lockedTexts.spec.ts"
+      ]
+    },
+    {
+      "repo": "almihrab/mihrab",
+      "number": 329,
+      "url": "https://github.com/almihrab/mihrab/pull/329",
+      "title": "[THM-01f] تطابقُ القوس إطارٌ وحده: التعبئةُ شفّافة فلا يبدو القوسُ محدَّدًا ولا تكرارًا، والإطارُ يُقاس فوق السطر والتحديد",
+      "merged_at": "2026-12-25T13:49:31Z",
+      "test_paths": [
+        "extensions/mihrab-welcome/accent-color.test.js",
+        "tests/apply/snapshot/src/vs/editor/contrib/bracketMatching/browser/bracketMatching.css",
+        "tests/apply/snapshot/src/vs/editor/contrib/bracketMatching/browser/bracketMatching.ts",
+        "tests/apply/snapshot/vscodium/INDEX.json",
+        "tests/meta/mutants/extensions/mihrab-welcome/accent-color.test.js.json",
+        "tests/meta/mutants/tests/static/lint_checks/extensions/mihrab_themes/gen_themes.py.json",
+        "tests/static/lint_checks/extensions/mihrab_themes/gen_themes.py"
+      ]
+    },
+    {
+      "repo": "ashlrai/ashlr-ao",
+      "number": 25,
+      "url": "https://github.com/ashlrai/ashlr-ao/pull/25",
+      "title": "test: make cost burn rate fixture independent of runner uptime",
+      "merged_at": "2026-12-25T13:50:09Z",
+      "test_paths": [
+        "tests/test_agent_features.py"
+      ]
+    }
+  ]
+}

@@ -66,3 +66,21 @@
 - Meaningful assertion replacements and moved tests retaining their original checks remain non-blocking.
 - Added four CLI regressions: two tests changed to `pass`, meaningful assertion replacement, deleted file replaced by an always-true dummy, and unchanged test moved to a new file.
 - No test, benchmark expectation, language support, or TIG009 behavior was removed or weakened. CI results will be appended after merge.
+
+## Quiet-mode fix verification
+
+- PR #304 merged as `484e064fc84c849a7457a852aaef7692671b15ce`.
+- Post-merge `main` CI for that commit: `Tests` and `Package` completed successfully. The test workflow ran 431 tests across Python 3.10–3.13, including the benchmark.
+- Added an additional regression for replacing the last real Python assertion with `assert True`; this is included with the Stage 6 evaluation tooling PR and does not change analyzer behavior.
+
+## Stage 6 independent sample frozen
+
+- Final manifest: `evaluation/stage6-new-pr-sample.json`.
+- Freeze workflow run [51794832488](https://github.com/nikatose/test-integrity-guard/actions/runs/51794832488) completed successfully on 2026-12-25.
+- Manifest frozen at `2026-12-25T13:59:11.126715+00:00` (UTC), before any strict/quiet scan of the new sample.
+- Verified: exactly 100 merged PRs, 100 distinct repositories, and 0 repository overlap with the 100-PR v0.2.0 baseline.
+- Eligibility requires at least one recognized test source or test/CI configuration path; Markdown documentation paths are excluded.
+- Sampling is a 2026 calendar-year convenience sample with monthly quotas, chronological backfill, and one PR per repository; it is not random or statistically representative.
+- New-sample manual triage and both-mode scans remain pending. Keep the manifest and scanner rules frozen during evaluation.
+
+- Audit: a redundant freeze run replaced the manifest in commit `8173406` (timestamp 14:33:26 UTC, only 55 PRs in common). Restored the byte-identical original manifest from `a801399` in `1c4bc2b`; Git blob `b057ed96d2b1a47db2dd798a923564ad1a84a48a`, SHA-256 `f8259ef4031c6162156234d47849d2f257714d6a36d63b15ff159b257a7c6a47`. Confirmed 100 distinct repositories, zero overlap with baseline; no scan results were used to select or change PRs. The first frozen sample is the only new sample to evaluate.

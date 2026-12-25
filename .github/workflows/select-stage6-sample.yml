@@ -1,0 +1,56 @@
+name: Freeze independent Stage 6 PR sample
+
+on:
+  pull_request:
+    types: [opened]
+    paths:
+      - "evaluation/select_stage6_sample.py"
+      - ".github/workflows/select-stage6-sample.yml"
+
+concurrency:
+  group: stage6-sample-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  freeze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out PR branch
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.head_ref }}
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.13"
+      - name: Select and freeze 100 independent PRs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python evaluation/select_stage6_sample.py
+      - name: Commit frozen manifest to the PR branch
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add evaluation/stage6-new-pr-sample.json
+          if git diff --cached --quiet; then
+            echo "Frozen manifest is unchanged."
+          else
+            git commit -m "Freeze independent Stage 6 PR sample"
+            git fetch origin "+refs/heads/${BRANCH}:refs/remotes/origin/${BRANCH}"
+            git rebase "refs/remotes/origin/${BRANCH}"
+            git push origin "HEAD:${BRANCH}"
+          fi
+      - name: Upload frozen sample manifest
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: stage6-independent-pr-sample
+          path: evaluation/stage6-new-pr-sample.json
+          if-no-files-found: error
+          retention-days: 30
