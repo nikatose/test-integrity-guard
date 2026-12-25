@@ -27,6 +27,7 @@ from .python_rules import (
 )
 from .javascript_rules import moved_javascript_test_lines, preserved_await_javascript_assertions
 from .rust_rules import preserved_rust_parameterization_lines
+from .skip_rules import qunit_skip_replacement_lines, rust_conditional_ignore_lines
 from .models import DiffLine, Finding
 
 _TEST_DEFINITION = re.compile(
@@ -137,6 +138,8 @@ def _is_test_path(path: str) -> bool:
         filename.startswith("test_")
         or (raw_filename[:4].lower() == "test" and len(raw_filename) > 4 and raw_filename[4].isupper())
     ):
+        return True
+    if PurePosixPath(filename).suffix in _JS_TEST_EXTENSIONS and stem in {"test", "spec"}:
         return True
     if filename in {"tests.rs", "test.rs"} or filename.endswith("_tests.rs"):
         return True
@@ -1255,6 +1258,16 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
     deleted = [item for item in changed if item.kind == "delete"]
     added = [item for item in changed if item.kind == "add"]
     context = [item for item in changed if item.kind == "context"]
+
+    def side_source(item: DiffLine, side: str) -> str:
+        return multiline_masks.get((item, side), item.content)
+
+    def side_code(item: DiffLine, side: str) -> str:
+        path = (item.old_path or item.path) if side == "delete" else item.path
+        return _without_quoted_strings(side_source(item, side), path)
+
+    rust_conditional_ignores = rust_conditional_ignore_lines(changed, side_code)
+    qunit_skip_replacements = qunit_skip_replacement_lines(changed, side_code)
     removed_test_hunks = {
         (item.path, item.hunk_id)
         for item in deleted
@@ -1518,7 +1531,8 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
             ( _SKIP.search(signal_text(item)) or item in multiline_pytestmark_skip_lines
               or item in custom_skip_lines or item in fixture_skip_lines
               or item in pytest_collection_opt_out_lines or item in pytest_module_skip_lines
-              or item in shadowed_top_level_test_lines)
+              or item in shadowed_top_level_test_lines or item in rust_conditional_ignores
+              or item in qunit_skip_replacements)
             and not (
                 item in preserved_python_skips
                 or (
