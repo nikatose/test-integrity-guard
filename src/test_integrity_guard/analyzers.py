@@ -956,7 +956,7 @@ def _preserved_reformatted_assertions(
         value = signature(block)
         if value is not None and value in new_signatures:
             for item in block:
-                if re.search(r"\bassert(?:_eq|_ne)?\s*!|\bassert\s*\(|\bassert[A-Z]\w*\s*\(", item.content):
+                if re.search(r"\bassert\b|\bassert(?:_eq|_ne)?\s*!|\bassert[A-Z]\w*\s*\(", item.content):
                     preserved.add(item)
     return preserved
 
