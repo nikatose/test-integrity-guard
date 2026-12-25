@@ -11,6 +11,10 @@ The project is pre-1.0.0. Current development changes are tracked under **Unrele
 - Quiet-mode last-check detection no longer treats inert assertion-looking strings/comments as remaining executable checks, and incomparable literal comparisons no longer crash the CLI.
 - Quiet whole-file fallback no longer generates synthetic TIG001 errors merely because a non-code fixture or unsupported source file was deleted under a test directory.
 - The repository's pinned scanner pipeline fails if Git diff generation fails and disables text conversion.
+- TIG003 no longer suppresses an unrelated newly added Python skip merely because a different skip was removed in the same diff hunk.
+- TIG003 collection opt-out, duplicate test-definition and imported skip checks distinguish executable Python source from inert multiline text; imported skip names remain scoped to their file and visible binding.
+- Quiet reports a warning rather than an error for a narrowly verified conditional skip in an explicitly new standalone pytest test module. Strict mode, existing tests, uncertain scopes and other integrity signals retain blocking behavior.
+- TIG002 recognizes existing Python/JS/TS assertion lines made inert by a matched pair of standalone added string/comment delimiters inside a visible test body. Quiet blocks a proven last-check loss; incomplete Python body evidence remains a warning.
 
 ## [0.3.0] - 2026-12-25
 
