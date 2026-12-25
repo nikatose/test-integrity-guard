@@ -122,7 +122,7 @@ def main() -> int:
                     "title": item["title"],
                     "merged_at": merged_at,
                 })
-            time.sleep(0.15)
+            time.sleep(1.0)
         found.sort(key=lambda item: (str(item["merged_at"]), str(item["repo"]).lower(), int(item["number"])))
         candidates_by_month[month] = found
         print(f"{month}: {len(found)} unique candidate PRs after baseline exclusion")
@@ -146,7 +146,7 @@ def main() -> int:
             return False
         paths = [entry["filename"] for entry in files if "filename" in entry]
         matches = [path for path in paths if test_related_path(path)]
-        time.sleep(0.15)
+        time.sleep(7.0)
         if not matches:
             return False
         selected.append({**item, "test_paths": matches})
