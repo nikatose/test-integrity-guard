@@ -66,3 +66,16 @@
 - Meaningful assertion replacements and moved tests retaining their original checks remain non-blocking.
 - Added four CLI regressions: two tests changed to `pass`, meaningful assertion replacement, deleted file replaced by an always-true dummy, and unchanged test moved to a new file.
 - No test, benchmark expectation, language support, or TIG009 behavior was removed or weakened. CI results will be appended after merge.
+
+## Quiet-mode fix verification
+
+- PR #304 merged as `484e064fc84c849a7457a852aaef7692671b15ce`.
+- Post-merge `main` CI for that commit: `Tests` and `Package` completed successfully. The test workflow ran 431 tests across Python 3.10–3.13, including the benchmark.
+- Added an additional regression for replacing the last real Python assertion with `assert True`; this is included with the Stage 6 evaluation tooling PR and does not change analyzer behavior.
+
+## Stage 6 paired evaluation tooling
+
+- The evaluator downloads each frozen PR diff once, stores its SHA-256 and a local diff artifact, then runs strict and quiet against that exact same diff.
+- Per-PR JSON retains full findings and severity; summary output separates red, yellow, and clean results, including the six known positives and 18 known noisy PRs in the baseline sample.
+- The independent 100-PR manifest is selected and frozen in a separate step before this evaluator runs. The new sample is checked for 100 distinct repositories and zero overlap with the baseline repositories.
+- New-sample triage is not yet complete. The report will explicitly identify the annotator and distinguish AI-assisted review from independent human review.
