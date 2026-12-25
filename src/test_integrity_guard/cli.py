@@ -13,6 +13,7 @@ from typing import TextIO
 from . import __version__
 from .analyzers import (
     _ASSERTION,
+    _contextual_assertion_losses,
     _JS_TEST_EXTENSIONS,
     _is_test_path,
     _mask_multiline_literals,
@@ -249,7 +250,9 @@ def _meaningful_test_names(path: str, source: list[str]) -> set[str]:
     )
     return definitions if has_check else set()
 
-def _python_tests_losing_all_checks(diff_text: str) -> set[tuple[str, int]]:
+def _python_tests_losing_all_checks(
+    diff_text: str, contextual_losses: set[DiffLine] | None = None,
+) -> set[tuple[str, int]]:
     """Find removed Python assertions whose surviving test body has no real check."""
     groups: dict[tuple[str, int | None], list] = {}
     for item in parse_unified_diff(diff_text):
@@ -269,11 +272,11 @@ def _python_tests_losing_all_checks(diff_text: str) -> set[tuple[str, int]]:
             if item.kind in {"context", "add"} and item.new_line is not None
         ]
         old_blocks = _python_test_blocks(old_lines)
-        new_blocks = {
-            name: body for name, _, _, body in _python_test_blocks(new_lines)
-        }
+        new_block_list = _python_test_blocks(new_lines)
+        new_blocks = {name: body for name, _, _, body in new_block_list}
         for item in items:
-            if item.kind != "delete" or item.old_line is None:
+            contextual = contextual_losses is not None and item in contextual_losses
+            if (item.kind != "delete" and not contextual) or item.old_line is None:
                 continue
             stripped = item.content.strip()
             assertion = re.match(r"^assert\s+(.+?)(?:,\s*.+)?$", stripped)
@@ -282,7 +285,7 @@ def _python_tests_losing_all_checks(diff_text: str) -> set[tuple[str, int]]:
                 continue
             old_block = next(
                 (
-                    (name, body)
+                    (name, first, last, body)
                     for name, first, last, body in old_blocks
                     if first <= item.old_line <= last
                 ),
@@ -290,8 +293,29 @@ def _python_tests_losing_all_checks(diff_text: str) -> set[tuple[str, int]]:
             )
             if old_block is None:
                 continue
-            name, _ = old_block
+            name, first, last, _ = old_block
             new_body = new_blocks.get(name)
+            if contextual:
+                # Match the same unchanged header, not another test with
+                # the same name. Require a visible end of the Python body:
+                # an omitted remainder of the hunk could contain a check.
+                anchor = next(
+                    (line for line in items if line.kind == "context" and line.old_line == first),
+                    None,
+                )
+                match = next(
+                    (block for block in new_block_list
+                     if anchor is not None and block[1] == anchor.new_line
+                     and item.new_line is not None and block[1] <= item.new_line <= block[2]),
+                    None,
+                )
+                if (
+                    match is None
+                    or not any(number > last and code.strip() for number, code in old_lines)
+                    or not any(number > match[2] and code.strip() for number, code in new_lines)
+                ):
+                    continue
+                new_body = match[3]
             if new_body is not None and not _has_meaningful_python_check(new_body):
                 lost.add((path, item.old_line))
     return lost
@@ -485,7 +509,9 @@ def _javascript_test_blocks(lines: list[tuple[int, str]]) -> list[tuple[str, int
     return blocks
 
 
-def _javascript_tests_losing_all_checks(diff_text: str) -> set[tuple[str, int]]:
+def _javascript_tests_losing_all_checks(
+    diff_text: str, contextual_losses: set[DiffLine] | None = None,
+) -> set[tuple[str, int]]:
     """Find removed JS/TS assertions whose matching test callback becomes empty."""
     from .diff_parser import parse_unified_diff
 
@@ -504,12 +530,29 @@ def _javascript_tests_losing_all_checks(diff_text: str) -> set[tuple[str, int]]:
         old_blocks = _javascript_test_blocks(old_lines)
         new_blocks = _javascript_test_blocks(new_lines)
         for item in items:
-            if item.kind != "delete" or item.old_line is None or not _ASSERTION.search(item.content):
+            contextual = contextual_losses is not None and item in contextual_losses
+            if (
+                (item.kind != "delete" and not contextual)
+                or item.old_line is None
+                or not _ASSERTION.search(item.content)
+            ):
                 continue
             old_block = next((block for block in old_blocks if block[1] <= item.old_line <= block[2]), None)
             if old_block is None:
                 continue
-            new_block = next((block for block in new_blocks if block[0] == old_block[0]), None)
+            if contextual:
+                anchor = next(
+                    (line for line in items if line.kind == "context" and line.old_line == old_block[1]),
+                    None,
+                )
+                new_block = next(
+                    (block for block in new_blocks
+                     if anchor is not None and block[1] == anchor.new_line
+                     and item.new_line is not None and block[1] <= item.new_line <= block[2]),
+                    None,
+                )
+            else:
+                new_block = next((block for block in new_blocks if block[0] == old_block[0]), None)
             if new_block is not None and not any(
                 _ASSERTION.search(code)
                 for code in _executable_lines(path, new_block[3].splitlines())
@@ -524,8 +567,9 @@ def _apply_mode(findings: list[Finding], diff_text: str, mode: str) -> list[Find
         return findings
 
     deleted_paths = _deleted_test_file_paths(diff_text)
-    javascript_empty_check_lines = _javascript_tests_losing_all_checks(diff_text)
-    empty_check_lines = _python_tests_losing_all_checks(diff_text)
+    contextual_losses = _contextual_assertion_losses(list(parse_unified_diff(diff_text)))
+    javascript_empty_check_lines = _javascript_tests_losing_all_checks(diff_text, contextual_losses)
+    empty_check_lines = _python_tests_losing_all_checks(diff_text, contextual_losses)
     empty_check_lines |= javascript_empty_check_lines
     # Keep all TIG003 findings. Quiet can warn for a provably new test
     # location only when no other rule signals possible coverage loss.
