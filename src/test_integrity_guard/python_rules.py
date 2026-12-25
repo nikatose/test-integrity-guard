@@ -319,107 +319,132 @@ def relaxed_xfail(lines: list[DiffLine]) -> list[Finding]:
 
 
 def early_returns(lines: list[DiffLine]) -> list[Finding]:
-    """Report a bare return before a test reaches any assertion or explicit skip."""
+    """Report added returns reachable before an assertion or explicit skip.
+
+    Each diff hunk is parsed independently. Returns are evaluated with
+    path-sensitive state: a check in one branch cannot protect a return in
+    another branch. Incomplete or syntactically invalid hunks are ignored
+    rather than guessed at.
+    """
     findings: list[Finding] = []
-    current_key: tuple[str, int | None] | None = None
-    test_indent: int | None = None
-    nested_indent: int | None = None
-    has_check = False
-    first_body_statement = False
-    docstring_quote: str | None = None
+    groups: dict[tuple[str, int | None], list[DiffLine]] = {}
+    for item in lines:
+        if item.path.endswith(".py") and item.kind != "delete":
+            groups.setdefault(_hunk(item), []).append(item)
 
-    def reset(key: tuple[str, int | None] | None = None) -> None:
-        nonlocal current_key, test_indent, nested_indent, has_check
-        nonlocal first_body_statement, docstring_quote
-        current_key = key
-        test_indent = None
-        nested_indent = None
-        has_check = False
-        first_body_statement = False
-        docstring_quote = None
-
-    def is_check(content: str) -> bool:
-        stripped = content.strip()
-        return bool(
-            re.match(r"^assert\b", stripped)
-            or re.search(r"\b(?:self|cls)\.assert[A-Za-z0-9_]*\s*\(", stripped)
-            or re.search(r"\bassertRaises\s*\(", stripped)
-            or re.search(r"\bpytest\.(?:raises|fail|skip)\s*\(", stripped)
-            or re.search(r"\bself\.skipTest\s*\(", stripped)
-            or re.match(r"^raise\s+AssertionError\b", stripped)
-            or _call(content)
+    def is_check_call(node: ast.AST) -> bool:
+        if not isinstance(node, ast.Call):
+            return False
+        try:
+            name = ast.unparse(node.func).rsplit(".", 1)[-1]
+        except (AttributeError, ValueError):
+            return False
+        return (
+            name.startswith("assert")
+            or name.endswith("assert_close")
+            or name in {"raises", "skip", "skipTest", "fail"}
         )
 
-    for item in lines:
-        if item.kind == "delete":
-            continue
-        key = _hunk(item)
-        if key != current_key:
-            reset(key)
-        stripped = item.content.strip()
-        if not stripped or stripped.startswith("#"):
-            continue
-
-        if docstring_quote is not None:
-            if docstring_quote in item.content:
-                docstring_quote = None
-            continue
-
-        definition = re.match(r"^(\s*)(?:async\s+)?(def|class)\s+([A-Za-z_]\w*)\s*\(", item.content)
-        if definition is not None:
-            indent = len(definition.group(1))
-            if test_indent is not None and nested_indent is not None and indent <= nested_indent:
-                nested_indent = None
-            if test_indent is not None and indent > test_indent:
-                nested_indent = indent
-                continue
-            if test_indent is not None and indent <= test_indent:
-                reset(key)
-            test_definition = _DEF.match(item.content)
-            if test_definition is not None:
-                test_indent = len(test_definition.group(1))
-                has_check = False
-                first_body_statement = True
-                continue
-            continue
-
-        if test_indent is None:
-            continue
-
-        indent = len(item.content) - len(item.content.lstrip(" "))
-        if nested_indent is not None:
-            if indent > nested_indent:
-                continue
-            nested_indent = None
-        if indent <= test_indent:
-            continue
-
-        if first_body_statement:
-            first_body_statement = False
-            docstring = re.match(r"""^(?:[rubfRUBF]{0,2})?(['"]{3})""", stripped)
-            if docstring is not None:
-                quote = docstring.group(1)
-                if stripped.count(quote) < 2:
-                    docstring_quote = quote
-                continue
-
-        if (
-            item.kind == "add"
-            and item.path.endswith(".py")
-            and not has_check
-            and re.match(r"^\s+return(?:\s+None)?\s*(?:#.*)?$", item.content)
-        ):
-            findings.append(
-                Finding(
-                    "TIG009",
-                    "error",
-                    item.path,
-                    item.new_line,
-                    "A test now returns before reaching an assertion or explicit skip.",
-                    item.content.strip(),
-                )
+    def contains_check(node: ast.AST) -> bool:
+        if isinstance(node, ast.Assert):
+            return True
+        if isinstance(node, ast.Raise):
+            return isinstance(node.exc, ast.Call) and (
+                ast.unparse(node.exc.func).endswith("AssertionError")
             )
-        if is_check(item.content):
-            has_check = True
+        return any(is_check_call(child) for child in ast.walk(node))
+
+    def flow(
+        statements: list[ast.stmt],
+        states: set[bool],
+        line_map: dict[int, DiffLine],
+    ) -> set[bool]:
+        active = set(states)
+        for statement in statements:
+            if not active:
+                break
+            next_states: set[bool] = set()
+            for checked in active:
+                if isinstance(statement, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                    next_states.add(checked)
+                elif isinstance(statement, ast.Return):
+                    item = line_map.get(statement.lineno)
+                    if item is not None and item.kind == "add" and not checked and not contains_check(statement):
+                        findings.append(
+                            Finding(
+                                "TIG009",
+                                "error",
+                                item.path,
+                                item.new_line,
+                                "A test now returns before reaching an assertion or explicit skip.",
+                                item.content.strip(),
+                            )
+                        )
+                elif isinstance(statement, ast.Assert) or contains_check(statement):
+                    next_states.add(True)
+                elif isinstance(statement, ast.If):
+                    next_states.update(flow(statement.body, {checked}, line_map))
+                    if statement.orelse:
+                        next_states.update(flow(statement.orelse, {checked}, line_map))
+                    else:
+                        next_states.add(checked)
+                elif isinstance(statement, (ast.For, ast.AsyncFor, ast.While)):
+                    # A loop may execute zero times; checks inside it do not
+                    # protect code after the loop on every path.
+                    next_states.add(checked)
+                    next_states.update(flow(statement.body, {checked}, line_map))
+                    if statement.orelse:
+                        next_states.update(flow(statement.orelse, {checked}, line_map))
+                elif isinstance(statement, (ast.With, ast.AsyncWith)):
+                    with_check = any(
+                        contains_check(item.context_expr)
+                        for item in statement.items
+                    )
+                    next_states.update(
+                        flow(statement.body, {checked or with_check}, line_map)
+                    )
+                elif isinstance(statement, (ast.Try, getattr(ast, "TryStar", ast.Try))):
+                    body_states = flow(statement.body, {checked}, line_map)
+                    if statement.orelse:
+                        body_states = flow(statement.orelse, body_states, line_map)
+                    next_states.update(body_states)
+                    for handler in statement.handlers:
+                        next_states.update(flow(handler.body, {checked}, line_map))
+                    if statement.finalbody:
+                        next_states = flow(statement.finalbody, next_states, line_map)
+                elif isinstance(statement, ast.Match):
+                    matched_states: set[bool] = set()
+                    for case in statement.cases:
+                        matched_states.update(flow(case.body, {checked}, line_map))
+                    # A match without a wildcard may not execute any case.
+                    if not any(
+                        isinstance(case.pattern, ast.MatchAs) and case.pattern.name is None
+                        for case in statement.cases
+                    ):
+                        matched_states.add(checked)
+                    next_states.update(matched_states)
+                else:
+                    next_states.add(checked)
+            active = next_states
+        return active
+
+    def visit_scope(statements: list[ast.stmt], line_map: dict[int, DiffLine]) -> None:
+        for statement in statements:
+            if isinstance(statement, ast.ClassDef):
+                visit_scope(statement.body, line_map)
+            elif isinstance(statement, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                if statement.name.startswith("test"):
+                    flow(statement.body, {False}, line_map)
+
+    for group in groups.values():
+        source_lines = [item for item in group if item.kind in {"add", "context"}]
+        if not source_lines:
+            continue
+        try:
+            tree = ast.parse("\n".join(item.content for item in source_lines))
+        except SyntaxError:
+            continue
+        line_map = {index: item for index, item in enumerate(source_lines, start=1)}
+        visit_scope(tree.body, line_map)
 
     return findings
