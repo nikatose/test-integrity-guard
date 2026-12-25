@@ -6,6 +6,20 @@ The project is pre-1.0.0. Current development changes are tracked under **Unrele
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-25
+
+### Changed
+
+- Added strict and quiet reporting modes; quiet blocks high-risk findings, whole-test-file deletion without a meaningful replacement, and loss of the last meaningful check in visible Python and supported JS/TS test bodies.
+- Reduced known noise around test renames, equivalent assertion formatting, and repeated output without suppressing JSON evidence.
+- Documented the quiet-mode language boundary: individual last-check removals in other supported languages remain warnings.
+
+### Validation
+
+- 437 unit tests locally, with CI matrix verification required before tagging.
+- Completed paired mode scans of 100 frozen baseline PRs and 100 PRs from independent repositories. See [Stage 6 evaluation](evaluation/stage6-mode-evaluation.md) for all results, including both real misses on the new sample and remaining noisy blocks.
+- Scanner rules were not tuned against the frozen new sample; 0.3.0 remains alpha.
+
 ## [0.2.1] - 2026-12-25
 
 ### Fixed
@@ -16,7 +30,7 @@ The project is pre-1.0.0. Current development changes are tracked under **Unrele
 
 ### Validation
 
-- 398 unit tests across Python 3.10–3.13.
+- 410 unit tests across Python 3.10–3.13 at tag v0.2.1 (verified historical CI and local tag checkout).
 - Main benchmark: 113/113 exact matches, with no false positives or false negatives.
 - External evaluation v1: 13/13 exact matches.
 - No benchmark labels or cases were changed for this release.

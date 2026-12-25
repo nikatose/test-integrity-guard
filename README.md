@@ -136,7 +136,7 @@ python -m unittest discover -s tests -v
 
 ## Project status
 
-Alpha release v0.2.1. The project is pre-1.0.0; rules and output formats may change between minor releases.
+Alpha release v0.3.0. The project is pre-1.0.0; rules and output formats may change between minor releases.
 
 
 ### Quiet-mode coverage and limits
@@ -150,3 +150,5 @@ For TIG002 (removed checks), quiet mode also blocks a test when the diff shows t
 For other languages, TIG002 remains a warning (yellow) in quiet mode when an individual assertion is removed, even if the visible test body becomes empty. This currently includes **Go, Rust, Java/Kotlin, C#, PHP, and Ruby**. Their assertion-removal findings are still reported; quiet mode does not yet infer that the surrounding test body has lost its final meaningful check. A warning does not fail quiet-mode CI.
 
 A moved test whose original body and checks remain intact, or a test whose removed check is replaced by another meaningful check, should not be treated as an empty-test regression. These behaviors are covered by regression tests where supported. The language-specific empty-body detection above is intentionally narrower than TIG002's general assertion-removal detection.
+
+The paired [Stage 6 strict/quiet evaluation](evaluation/stage6-mode-evaluation.md) reports the original frozen baseline and an independently AI-annotated new sample, including missed issues and false blocking. Results are not a claim of production-ready precision.
