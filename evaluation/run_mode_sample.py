@@ -74,6 +74,14 @@ def evaluate(sample_path: Path, token: str, workers: int, diff_dir: Path) -> dic
     prs = manifest["prs"]
     if len(prs) != 100 or len({item["repo"].lower() for item in prs}) != 100:
         raise ValueError("Expected exactly 100 PRs from 100 distinct repositories.")
+    if sample_path.name == "stage6-new-pr-sample.json":
+        baseline = json.loads((ROOT / "evaluation" / "v0.2.0-pr-sample.json").read_text(encoding="utf-8"))
+        baseline_repos = {item["repo"].lower() for item in baseline["prs"]}
+        overlap = baseline_repos.intersection(item["repo"].lower() for item in prs)
+        if overlap:
+            raise ValueError(f"Independent sample overlaps baseline repositories: {sorted(overlap)}")
+        if not manifest.get("selection", {}).get("frozen_at"):
+            raise ValueError("Independent sample must record a freeze timestamp before scanning.")
 
     scans: list[dict[str, object]] = []
     errors: list[str] = []
