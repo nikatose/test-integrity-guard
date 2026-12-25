@@ -44,3 +44,16 @@
 - Added 10 regression tests (clean controls and true-weakening controls); suite size is now 420, up from 410. No tests or benchmark expectations were removed or weakened.
 - PR #297 checks passed on head `f9f6d2ba3ccfaf62f2e84521b16968b23df2dc7e`: Python 3.10–3.13, labeled benchmark, package build/install, and pinned scanner workflow.
 - Post-merge main CI for `0e400a95ca6e00e681e22a51eab1754f5199b058` is being verified separately.
+
+## Stage 5 — strict and quiet reporting modes
+
+- Base: Stage 4 main `0e400a95ca6e00e681e22a51eab1754f5199b058`.
+- PR #300 merged as `59ff75e50bf42556decb31e8c369ec09ae5e783b`.
+- Added `--mode strict` (default). Strict mode retains the previous finding severities and CLI default failure threshold.
+- Added `--mode quiet`. TIG003, TIG005, TIG006, TIG008, TIG009 and whole-test-file deletion without a replacement are errors/blocking. All other findings are warnings/non-blocking. Quiet mode fails only on errors.
+- Whole-file deletion is recognized from Git's `+++ /dev/null` file header and recognized test-file paths. A synthetic TIG001 error is emitted if the deleted file contains no individually recognized test definition.
+- Added the `mode` input to `action.yml` and documented CLI/action usage in README. JSON output retains all findings and per-finding severity.
+- Added 6 mode regressions. Suite size is now 426 tests; no existing tests or expectations were removed or weakened.
+- PR #300 checks passed on head `499f26d7b62d3b1a4b03497918339d38d6d33527`: Python 3.10–3.13, benchmark, package build/install, and pinned scanner workflow.
+- No TIG009 rules or edge cases were added or modified.
+- Post-merge main CI for `59ff75e50bf42556decb31e8c369ec09ae5e783b` is being verified separately.
