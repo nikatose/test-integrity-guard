@@ -1,4 +1,7 @@
-"""Select and freeze 100 independent merged PRs that change test-related files."""
+"""Select and freeze 100 independent merged PRs that change test-related files.
+
+The checked-in Stage 6 manifest is imported from the successful pre-scan artifact.
+"""
 from __future__ import annotations
 
 import json
