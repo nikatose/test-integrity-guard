@@ -23,7 +23,7 @@ class NewRuleTests(unittest.TestCase):
         diff = (
             "diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\n"
             "--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n"
-            "@@ -1,4 +1,5 @@\n"
+            "@@ -1,6 +1,7 @@\n"
             " jobs:\n"
             "   tests:\n"
             "     steps:\n"
@@ -52,7 +52,7 @@ class NewRuleTests(unittest.TestCase):
         diff = (
             "diff --git a/.gitlab-ci.yml b/.gitlab-ci.yml\n"
             "--- a/.gitlab-ci.yml\n+++ b/.gitlab-ci.yml\n"
-            "@@ -1,4 +1,5 @@\n"
+            "@@ -1,3 +1,4 @@\n"
             "unit-tests:\n"
             "  script:\n"
             "    - pytest\n"
