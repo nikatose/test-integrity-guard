@@ -12,3 +12,5 @@
 - Measured: 10 regression tests added to the 400-test baseline (410 tests per Python version); benchmark and external-evaluation jobs passed. The 100-PR external sample is reserved for Stage 2 and has not yet been re-run. No tests or benchmark expectations were removed or weakened.
 - Follow-up commit: `9ae93f42fdbf92716c4f7f685c36aa26c0081463` limits `__test__ = False` detection to top-level statements and adds a clean local-variable regression test.
 - Not done: no TIG009 edge cases or new language support added.
+
+- Stage 2 evaluation implementation commits: `f10e0801550c9baada07c7cc85d22f9b155799e1`, `284e15a9fe7b7b437e5bb68ea4d68987d1d3e4aa`, `822b6828977b198470ca93a19ff1cb443ef07f3e`, and `ff11d6b4ae40d613ce43999b33a800cddc8499de`.
