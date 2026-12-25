@@ -771,7 +771,9 @@ def _preserved_javascript_assertions(
     return kept
 
 
-def _shadowed_top_level_test_lines(lines: list[DiffLine]) -> set[DiffLine]:
+def _shadowed_top_level_test_lines(
+    lines: list[DiffLine], masks: dict[tuple[DiffLine, str], str],
+) -> set[DiffLine]:
     """Find added top-level test definitions that shadow an earlier test."""
     by_path: dict[str, list[DiffLine]] = {}
     for item in lines:
@@ -783,9 +785,10 @@ def _shadowed_top_level_test_lines(lines: list[DiffLine]) -> set[DiffLine]:
     for items in by_path.values():
         seen: set[str] = set()
         for item in sorted(items, key=lambda line: line.new_line or 0):
-            if item.content[:1].isspace():
+            source = masks.get((item, "add"), item.content)
+            if source[:1].isspace():
                 continue
-            match = definition.match(item.content)
+            match = definition.match(source)
             if match is None:
                 continue
             name = match.group(1)
@@ -830,7 +833,9 @@ def _preserved_javascript_test_title_renames(
 
 
 
-def _pytest_collection_opt_out_lines(lines: list[DiffLine]) -> set[DiffLine]:
+def _pytest_collection_opt_out_lines(
+    lines: list[DiffLine], masks: dict[tuple[DiffLine, str], str],
+) -> set[DiffLine]:
     """Find added module-, class-, or function-level pytest collection opt-outs."""
     by_path: dict[str, list[DiffLine]] = {}
     for item in lines:
@@ -843,13 +848,14 @@ def _pytest_collection_opt_out_lines(lines: list[DiffLine]) -> set[DiffLine]:
         class_indents: list[int] = []
         for item in sorted(items, key=lambda line: line.new_line or 0):
             raw = item.content
+            source = masks.get((item, "add"), raw)
             stripped = raw.lstrip()
-            if not stripped:
+            if not source.strip() or not stripped:
                 continue
             indent = len(raw) - len(stripped)
             while class_indents and indent <= class_indents[-1]:
                 class_indents.pop()
-            if class_definition.match(raw):
+            if class_definition.match(source):
                 class_indents.append(indent)
                 continue
             if item.kind != "add":
@@ -961,47 +967,58 @@ def _preserved_reformatted_assertions(
     return preserved
 
 
-def _pytest_module_skip_lines(lines: list[DiffLine]) -> set[DiffLine]:
-    """Find top-level skip calls imported directly from pytest."""
-    aliases: set[str] = set()
+def _pytest_module_skip_lines(
+    lines: list[DiffLine], masks: dict[tuple[DiffLine, str], str],
+) -> set[DiffLine]:
+    """Find visible top-level skip calls imported directly from pytest in this file."""
+    by_path: dict[str, list[DiffLine]] = {}
     for item in lines:
-        if item.kind not in {"add", "context"} or not item.path.endswith(".py"):
-            continue
-        try:
-            statements = ast.parse(item.content).body
-        except SyntaxError:
-            continue
-        for statement in statements:
-            if isinstance(statement, ast.ImportFrom) and statement.module == "pytest":
-                aliases.update(
-                    alias.asname or alias.name
-                    for alias in statement.names
-                    if alias.name == "skip"
-                )
+        if item.kind in {"add", "context"} and item.path.endswith(".py"):
+            by_path.setdefault(item.path, []).append(item)
 
     findings: set[DiffLine] = set()
-    for item in lines:
-        if item.kind != "add" or not item.path.endswith(".py") or item.content[:1].isspace():
-            continue
-        try:
-            statements = ast.parse(item.content).body
-        except SyntaxError:
-            continue
-        for statement in statements:
-            if not isinstance(statement, ast.Expr) or not isinstance(statement.value, ast.Call):
+    for items in by_path.values():
+        aliases: set[str] = set()
+        for item in sorted(items, key=lambda line: line.new_line or 0):
+            if item.content[:1].isspace() or not masks.get((item, "add"), item.content).strip():
                 continue
-            call = statement.value
-            if not isinstance(call.func, ast.Name) or call.func.id not in aliases:
+            # A visible top-level definition may rebind a previously
+            # imported skip alias, even when the hunk ends at its header.
+            definition = re.match(r"^(?:(?:async\s+)?def|class)\s+([A-Za-z_]\w*)\b", item.content)
+            if definition:
+                aliases.discard(definition.group(1))
+            try:
+                statements = ast.parse(item.content).body
+            except SyntaxError:
                 continue
-            if any(
-                keyword.arg == "allow_module_level"
-                and isinstance(keyword.value, ast.Constant)
-                and keyword.value.value is True
-                for keyword in call.keywords
-            ):
-                findings.add(item)
+            for statement in statements:
+                if isinstance(statement, (ast.ImportFrom, ast.Import)):
+                    for alias in statement.names:
+                        name = alias.asname or alias.name.split(".")[0]
+                        aliases.discard(name)
+                        if isinstance(statement, ast.ImportFrom) and statement.module == "pytest" and alias.name == "skip":
+                            aliases.add(name)
+                    continue
+                if isinstance(statement, (ast.Assign, ast.AnnAssign)):
+                    targets = statement.targets if isinstance(statement, ast.Assign) else [statement.target]
+                    aliases.difference_update(
+                        node.id for target in targets for node in ast.walk(target)
+                        if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store)
+                    )
+                    continue
+                if item.kind != "add" or not isinstance(statement, ast.Expr) or not isinstance(statement.value, ast.Call):
+                    continue
+                call = statement.value
+                if not isinstance(call.func, ast.Name) or call.func.id not in aliases:
+                    continue
+                if any(
+                    keyword.arg == "allow_module_level"
+                    and isinstance(keyword.value, ast.Constant)
+                    and keyword.value.value is True
+                    for keyword in call.keywords
+                ):
+                    findings.add(item)
     return findings
-
 
 
 def _preserved_python_skip_replacements(
@@ -1165,9 +1182,9 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
         for item in deleted
         if _TEST_DEFINITION.search(definition_text(item))
     }
-    pytest_collection_opt_out_lines = _pytest_collection_opt_out_lines(all_lines)
-    shadowed_top_level_test_lines = _shadowed_top_level_test_lines(all_lines)
-    pytest_module_skip_lines = _pytest_module_skip_lines(all_lines)
+    pytest_collection_opt_out_lines = _pytest_collection_opt_out_lines(all_lines, multiline_masks)
+    shadowed_top_level_test_lines = _shadowed_top_level_test_lines(all_lines, multiline_masks)
+    pytest_module_skip_lines = _pytest_module_skip_lines(all_lines, multiline_masks)
     removed_skip_hunks = {
         (item.path, item.hunk_id)
         for item in deleted
