@@ -11,9 +11,17 @@ from pathlib import Path, PurePosixPath
 from typing import TextIO
 
 from . import __version__
-from .analyzers import _ASSERTION, _is_test_path, analyze_diff, find_moved_out_tests, with_severity
+from .analyzers import (
+    _ASSERTION,
+    _is_test_path,
+    _mask_multiline_literals,
+    _without_quoted_strings,
+    analyze_diff,
+    find_moved_out_tests,
+    with_severity,
+)
 from .diff_parser import _decode_path, has_malformed_hunk, parse_unified_diff
-from .models import Finding
+from .models import DiffLine, Finding
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -153,33 +161,51 @@ def _is_trivially_true_assertion(expression: str) -> bool:
         except (ValueError, TypeError):
             return False
         operation = node.ops[0]
-        if isinstance(operation, (ast.Eq, ast.Is)):
-            return left == right
-        if isinstance(operation, (ast.NotEq, ast.IsNot)):
-            return left != right
-        if isinstance(operation, ast.Gt):
-            return left > right
-        if isinstance(operation, ast.GtE):
-            return left >= right
-        if isinstance(operation, ast.Lt):
-            return left < right
-        if isinstance(operation, ast.LtE):
-            return left <= right
+        try:
+            if isinstance(operation, (ast.Eq, ast.Is)):
+                return left == right
+            if isinstance(operation, (ast.NotEq, ast.IsNot)):
+                return left != right
+            if isinstance(operation, ast.Gt):
+                return left > right
+            if isinstance(operation, ast.GtE):
+                return left >= right
+            if isinstance(operation, ast.Lt):
+                return left < right
+            if isinstance(operation, ast.LtE):
+                return left <= right
+        except TypeError:
+            # An incomparable literal pair is not a known true assertion.
+            return False
     return False
 
 
+def _executable_lines(path: str, body: list[str]) -> list[str]:
+    """Mask inert text with the same lexical helpers as the analyzer."""
+    lines = [
+        DiffLine(path, "add", source, new_line=number)
+        for number, source in enumerate(body, 1)
+    ]
+    masks = _mask_multiline_literals(lines)
+    return [
+        _without_quoted_strings(masks.get((item, "add"), item.content), path)
+        for item in lines
+    ]
+
+
 def _has_meaningful_python_check(body: list[str]) -> bool:
-    for source in body:
-        stripped = source.strip()
-        if not stripped or stripped.startswith("#"):
+    for source, code in zip(body, _executable_lines("test_body.py", body)):
+        if not _ASSERTION.search(code):
             continue
+        stripped = source.strip()
         assertion = re.match(r"^assert\s+(.+?)(?:,\s*.+)?$", stripped)
         if assertion:
+            # Keep the raw expression for literal evaluation; the executable
+            # mask is only for distinguishing syntax from comments/strings.
             if not _is_trivially_true_assertion(assertion.group(1)):
                 return True
             continue
-        if _ASSERTION.search(source):
-            return True
+        return True
     return False
 
 
@@ -472,7 +498,10 @@ def _javascript_tests_losing_all_checks(diff_text: str) -> set[tuple[str, int]]:
             if old_block is None:
                 continue
             new_block = next((block for block in new_blocks if block[0] == old_block[0]), None)
-            if new_block is not None and not _ASSERTION.search(new_block[3]):
+            if new_block is not None and not any(
+                _ASSERTION.search(code)
+                for code in _executable_lines(path, new_block[3].splitlines())
+            ):
                 lost.add((path, item.old_line))
     return lost
 
