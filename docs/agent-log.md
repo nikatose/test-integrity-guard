@@ -1,0 +1,14 @@
+# Agent log
+
+## Stage 1 — pytest collection bypasses
+
+- Base: `8071e7084f4ce548d5b9bc4f0aa2d164d0eadf6b`.
+- Added regression coverage for module-level `__test__ = False`, function-level `test_a.__test__ = False`, same-scope duplicate test definitions that discard the original assertion, later top-level duplicate definitions that shadow an earlier test, and module-level `skip(allow_module_level=True)` imported from pytest.
+- Added clean controls for `__test__ = True`, function-local `__test__ = False`, same-named tests in separate classes, and a `skip` helper imported from a non-pytest module.
+- Changed TIG003 detection to recognize pytest collection opt-outs and the explicit pytest module-level skip import.
+- Changed same-scope redefinition handling so the duplicate definition does not hide deleted assertions from TIG002. Existing class methods are not treated as same-scope module-level redefinitions.
+- Commits: initial implementation `4b96f7b48be6c3774eab75e5e542d873bf3ea790`; scope refinement and local-variable regression `9ae93f42fdbf92716c4f7f685c36aa26c0081463`; top-level-scope clarification `7e4067ee487d9dd4171a663064649746b01362c7`; duplicate-shadow detection `1ede7f128e313525b61dc06a3f9f1f1524699305`.
+- Validation: the final code commit `1ede7f128e313525b61dc06a3f9f1f1524699305` passed all GitHub Actions jobs: Python 3.10–3.13 test matrix, labeled benchmark, external evaluation v1, pinned scanner workflow, and package build/install.
+- Measured: 10 regression tests added to the 400-test baseline (410 tests per Python version); benchmark and external-evaluation jobs passed. The 100-PR external sample is reserved for Stage 2 and has not yet been re-run. No tests or benchmark expectations were removed or weakened.
+- Follow-up commit: `9ae93f42fdbf92716c4f7f685c36aa26c0081463` limits `__test__ = False` detection to top-level statements and adds a clean local-variable regression test.
+- Not done: no TIG009 edge cases or new language support added.

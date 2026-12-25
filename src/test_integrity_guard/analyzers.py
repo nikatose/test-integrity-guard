@@ -768,6 +768,103 @@ def _preserved_javascript_assertions(
     return kept
 
 
+def _shadowed_top_level_test_lines(lines: list[DiffLine]) -> set[DiffLine]:
+    """Find added top-level test definitions that shadow an earlier test."""
+    by_path: dict[str, list[DiffLine]] = {}
+    for item in lines:
+        if item.kind in {"add", "context"} and item.path.endswith(".py"):
+            by_path.setdefault(item.path, []).append(item)
+
+    findings: set[DiffLine] = set()
+    definition = re.compile(r"^(?:async\s+)?def\s+(test\w*)\s*\(")
+    for items in by_path.values():
+        seen: set[str] = set()
+        for item in sorted(items, key=lambda line: line.new_line or 0):
+            if item.content[:1].isspace():
+                continue
+            match = definition.match(item.content)
+            if match is None:
+                continue
+            name = match.group(1)
+            if item.kind == "add" and name in seen:
+                findings.add(item)
+            seen.add(name)
+    return findings
+
+
+def _pytest_collection_opt_out_lines(lines: list[DiffLine]) -> set[DiffLine]:
+    """Find added top-level pytest collection opt-outs."""
+    findings: set[DiffLine] = set()
+    for item in lines:
+        if item.kind != "add" or not item.path.endswith(".py") or item.content[:1].isspace():
+            continue
+        try:
+            statements = ast.parse(item.content).body
+        except SyntaxError:
+            continue
+        for statement in statements:
+            if not isinstance(statement, (ast.Assign, ast.AnnAssign)):
+                continue
+            targets = statement.targets if isinstance(statement, ast.Assign) else [statement.target]
+            value = statement.value
+            if not isinstance(value, ast.Constant) or value.value is not False:
+                continue
+            for target in targets:
+                module_opt_out = isinstance(target, ast.Name) and target.id == "__test__"
+                function_opt_out = (
+                    isinstance(target, ast.Attribute)
+                    and target.attr == "__test__"
+                    and isinstance(target.value, ast.Name)
+                    and target.value.id.startswith("test")
+                )
+                if module_opt_out or function_opt_out:
+                    findings.add(item)
+                    break
+    return findings
+
+
+def _pytest_module_skip_lines(lines: list[DiffLine]) -> set[DiffLine]:
+    """Find top-level skip calls imported directly from pytest."""
+    aliases: set[str] = set()
+    for item in lines:
+        if item.kind not in {"add", "context"} or not item.path.endswith(".py"):
+            continue
+        try:
+            statements = ast.parse(item.content).body
+        except SyntaxError:
+            continue
+        for statement in statements:
+            if isinstance(statement, ast.ImportFrom) and statement.module == "pytest":
+                aliases.update(
+                    alias.asname or alias.name
+                    for alias in statement.names
+                    if alias.name == "skip"
+                )
+
+    findings: set[DiffLine] = set()
+    for item in lines:
+        if item.kind != "add" or not item.path.endswith(".py") or item.content[:1].isspace():
+            continue
+        try:
+            statements = ast.parse(item.content).body
+        except SyntaxError:
+            continue
+        for statement in statements:
+            if not isinstance(statement, ast.Expr) or not isinstance(statement.value, ast.Call):
+                continue
+            call = statement.value
+            if not isinstance(call.func, ast.Name) or call.func.id not in aliases:
+                continue
+            if any(
+                keyword.arg == "allow_module_level"
+                and isinstance(keyword.value, ast.Constant)
+                and keyword.value.value is True
+                for keyword in call.keywords
+            ):
+                findings.add(item)
+    return findings
+
+
 def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
     """Return findings for changed lines in files recognized as test files."""
     all_lines = list(lines)
@@ -817,6 +914,9 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
         for item in deleted
         if _TEST_DEFINITION.search(definition_text(item))
     }
+    pytest_collection_opt_out_lines = _pytest_collection_opt_out_lines(all_lines)
+    shadowed_top_level_test_lines = _shadowed_top_level_test_lines(all_lines)
+    pytest_module_skip_lines = _pytest_module_skip_lines(all_lines)
     removed_skip_hunks = {
         (item.path, item.hunk_id)
         for item in deleted
@@ -833,9 +933,15 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
     # A matched cross-file move means the test definition survives; allow
     # unmatched deleted assertions in that hunk to reach TIG002.
     removed_test_hunks -= moved_test_hunks
+    redefined_test_lines = redefined_tests(deleted, added)
     redefined_test_hunks = {
-        (item.path, item.hunk_id) for item in redefined_tests(deleted, added)
+        (item.path, item.hunk_id) for item in redefined_test_lines
     } | moved_test_hunks
+    # A same-scope redefinition keeps the test definition, not its old body:
+    # removed assertions must still be evaluated by TIG002.
+    removed_test_hunks -= {
+        (item.path, item.hunk_id) for item in redefined_test_lines
+    }
     parameterization_skip_hunks = removed_skip_hunks & redefined_test_hunks
 
     # Assertion pairing must not inspect source-looking text inside multiline
@@ -862,7 +968,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
     weakened_old = {old for old, _, _ in weakened}
     preserved_exception_assertions = _preserved_exception_assertions(deleted, added)
     kept = _unchanged_apart_from_name_or_message(deleted, added)
-    kept |= redefined_tests(deleted, added)
+    kept |= redefined_test_lines
     kept |= moved_tests
     kept |= messages_moved_to_match(deleted, added)
     kept |= preserved_pytest_raises_contexts(deleted, added)
@@ -1042,7 +1148,9 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
             )
         elif item.kind == "add" and (
             ( _SKIP.search(signal_text(item)) or item in multiline_pytestmark_skip_lines
-              or item in custom_skip_lines or item in fixture_skip_lines)
+              or item in custom_skip_lines or item in fixture_skip_lines
+              or item in pytest_collection_opt_out_lines or item in pytest_module_skip_lines
+              or item in shadowed_top_level_test_lines)
             and not (
                 (item.path, item.hunk_id) in removed_skip_hunks
                 and skip_addition_is_replacement(item)
