@@ -489,7 +489,13 @@ def _apply_mode(findings: list[Finding], diff_text: str, mode: str) -> list[Find
     for finding in findings:
         blocking = (
             finding.rule_id in _QUIET_BLOCKING_RULES
-            or (finding.rule_id == "TIG001" and finding.path in deleted_paths)
+            or (
+                finding.rule_id == "TIG001"
+                and (
+                    finding.path in deleted_paths
+                    or (finding.path, finding.line) in empty_check_lines
+                )
+            )
             or (finding.rule_id == "TIG002" and (finding.path, finding.line) in empty_check_lines)
         )
         result.append(replace(finding, severity="error" if blocking else "warning"))
