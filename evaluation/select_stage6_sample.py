@@ -146,7 +146,7 @@ def main() -> int:
             return False
         paths = [entry["filename"] for entry in files if "filename" in entry]
         matches = [path for path in paths if test_related_path(path)]
-        time.sleep(7.0)
+        time.sleep(2.0)
         if not matches:
             return False
         selected.append({**item, "test_paths": matches})
