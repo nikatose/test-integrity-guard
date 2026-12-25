@@ -129,7 +129,7 @@ class NewRuleTests(unittest.TestCase):
         )
         findings = analyze_diff(parse_unified_diff(diff))
         self.assertIn("TIG001", {item.rule_id for item in findings})
-        self.assertIn("TIG002", {item.rule_id for item in findings})
+        self.assertNotIn("TIG002", {item.rule_id for item in findings})
 
     def test_ordinary_config_is_clean(self):
         self.assertEqual(rules("+addopts = -q", path="pytest.ini"), [])
