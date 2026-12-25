@@ -39,7 +39,7 @@ _TEST_DEFINITION = re.compile(
     r"@\s*(?:Test|ParameterizedTest|RepeatedTest|TestFactory|TestTemplate|Nested)\b)"
 )
 _DSL_TEST_DEFINITION = re.compile(
-    r"""^\s*(?:(?:it|specify|test|describe|context|suite)(?:\.(?:only|skip))?\s*\(|"""
+    r"""^\s*(?:(?:it|specify|test|describe|context|suite)(?:\.(?:only|skip|each|concurrent))*\s*\(|"""
     r"""(?:it|specify|describe|context)\s+['"])"""
 )
 _JS_TEST_EXTENSIONS = {".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".mts", ".cts"}
