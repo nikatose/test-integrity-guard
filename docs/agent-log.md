@@ -169,3 +169,4 @@
 - Per-rule correct signal: TIG001 16/16, TIG002 7/8, TIG003 15/23, TIG008 4/19. Sampling goal of 20 clear positives unmet for TIG001/002/008. Targeted convenience sample not representative; general report unchanged.
 - Report and 92 human review rows published with per-PR outcomes. All 531 local unit tests pass; rules, tests, expected outcomes, frozen sample labels, release tag and pinned workflow SHA unchanged. No tuning after scans. Retain v0.3.0 alpha pending evidence.
 - Exact raw freeze and full-result archives retained privately; hashes published in freeze/report. No source patches republished.
+- Report PR #333 merged `ac923492e78301d459febd8c40da7594d18721f4`: pre-merge Tests 51857338923, Package 51857338986, TIG 51857339020, Frozen external evaluation 51857339034 green (all eight jobs successful); post-merge Tests 51857440805 and Package 51857440921 green. Only README, journal and evaluation artifacts differ from the frozen scanner.
