@@ -63,13 +63,22 @@ git diff origin/main...HEAD | test-integrity-guard --format json
 
 The JSON response includes the full `findings` array and a `summary` with total counts grouped by rule ID and severity (`by_rule` and `by_severity`). Empty groups are returned as empty objects.
 
-Choose which finding severity should make the command fail:
+Choose the reporting mode:
+
+```bash
+git diff origin/main...HEAD | test-integrity-guard --mode quiet
+```
+
+- `--mode strict` is the default and preserves existing behavior: findings retain their normal severities, and warnings fail the CLI by default.
+- `--mode quiet` keeps every finding visible, but only TIG003, TIG005, TIG006, TIG008, TIG009, and deletion of an entire test file without a replacement are red/blocking. Other findings are yellow warnings and do not fail the CLI. The full finding list remains available in JSON.
+
+Choose which finding severity should make the command fail in strict mode:
 
 ```bash
 git diff origin/main...HEAD | test-integrity-guard --fail-on error
 ```
 
-`--fail-on` accepts `none`, `warning` (the default), or `error`. This is useful when a CI job should report lower-severity findings without failing the build.
+`--fail-on` accepts `none`, `warning` (the strict-mode default), or `error`. Quiet mode always fails only on errors so yellow findings do not fail CI.
 
 The command exits with:
 
@@ -100,11 +109,13 @@ jobs:
         with:
           python-version: "3.12"
       - uses: nikatose/test-integrity-guard@<commit SHA>
+        with:
+          mode: quiet # optional; strict is the default
 ```
 
 Replace `<commit SHA>` with a reviewed commit. The action needs Python 3.11 or newer.
 
-Severity is `error` for added skips, expected-failure markers and focused-test modifiers; early returns; test files moved outside recognized test paths; and added configuration that excludes tests or allows a test step/job to fail. A removed CI test command is a `warning`; other findings are also `warning`.
+In strict mode, severity is `error` for added skips, expected-failure markers and focused-test modifiers; early returns; test files moved outside recognized test paths; and added configuration that excludes tests or allows a test step/job to fail. A removed CI test command is a `warning`; other findings are also `warning`. Set `with: mode: quiet` to block only the high-risk rules while keeping lower-risk findings as non-blocking annotations.
 
 - **TIG008**: test configuration or a CI test command was changed so tests are excluded or failures ignored.
 - **TIG009**: an added `return` can terminate a Python test before an assertion or explicit skip on at least one control-flow path.
