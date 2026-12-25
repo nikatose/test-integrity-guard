@@ -821,13 +821,17 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
         if _SKIP.search(signal_text(item))
     }
     moved_tests = moved_test_lines(deleted, added)
-    redefined_test_hunks = {
-        (item.path, item.hunk_id) for item in redefined_tests(deleted, added)
-    } | {
+    moved_test_hunks = {
         (item.path, item.hunk_id)
         for item in moved_tests
         if _TEST_DEFINITION.search(definition_text(item))
     }
+    # A matched cross-file move means the test definition survives; allow
+    # unmatched deleted assertions in that hunk to reach TIG002.
+    removed_test_hunks -= moved_test_hunks
+    redefined_test_hunks = {
+        (item.path, item.hunk_id) for item in redefined_tests(deleted, added)
+    } | moved_test_hunks
     parameterization_skip_hunks = removed_skip_hunks & redefined_test_hunks
 
     # Assertion pairing must not inspect source-looking text inside multiline
