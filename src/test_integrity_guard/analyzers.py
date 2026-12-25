@@ -23,6 +23,7 @@ from .python_rules import (
     stricter_assertions,
 )
 from .javascript_rules import moved_javascript_test_lines, preserved_await_javascript_assertions
+from .rust_rules import preserved_rust_parameterization_lines
 from .models import DiffLine, Finding
 
 _TEST_DEFINITION = re.compile(
@@ -822,6 +823,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
         if _SKIP.search(signal_text(item))
     }
     moved_tests = moved_test_lines(deleted, added, context)
+    preserved_parameterization_lines = preserved_rust_parameterization_lines(deleted, added)
     moved_tests |= moved_javascript_test_lines(deleted, added, context, signal_text)
     moved_test_hunks = {
         (item.path, item.hunk_id)
@@ -990,6 +992,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
         elif item.kind == "delete" and (
             (item.path, item.hunk_id) not in removed_test_hunks
             and (item.path, item.hunk_id) not in parameterization_skip_hunks
+            and item not in preserved_parameterization_lines
             and (
                 _PARAMETERIZED_CASE.search(signal_text(item))
                 or _PHP_DATA_PROVIDER.search(item.content)
