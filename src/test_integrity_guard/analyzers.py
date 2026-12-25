@@ -1269,9 +1269,16 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
         if _SKIP.search(signal_text(item))
     }
     preserved_python_skips = _preserved_python_skip_replacements(all_lines, multiline_masks)
-    moved_tests = moved_test_lines(deleted, added, context)
+    def move_mask(item: DiffLine, side: str) -> str:
+        return multiline_masks.get((item, side), item.content)
+
+    def js_move_mask(item: DiffLine, side: str) -> str:
+        path = (item.old_path or item.path) if side == "delete" else item.path
+        return _without_quoted_strings(move_mask(item, side), path)
+
+    moved_tests = moved_test_lines(deleted, added, context, move_mask)
     preserved_parameterization_lines = preserved_rust_parameterization_lines(deleted, added)
-    moved_tests |= moved_javascript_test_lines(deleted, added, context, signal_text)
+    moved_tests |= moved_javascript_test_lines(deleted, added, context, js_move_mask)
     moved_test_hunks = {
         (item.path, item.hunk_id)
         for item in moved_tests

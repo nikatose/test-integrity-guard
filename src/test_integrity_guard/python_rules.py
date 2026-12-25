@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ast
 import re
+from collections.abc import Callable
 from difflib import SequenceMatcher
 
 from .models import DiffLine, Finding
@@ -47,14 +48,16 @@ def redefined_tests(deleted: list[DiffLine], added: list[DiffLine]) -> set[DiffL
 
 
 def moved_test_lines(
-    deleted: list[DiffLine], added: list[DiffLine], context: list[DiffLine]
+    deleted: list[DiffLine], added: list[DiffLine], context: list[DiffLine],
+    mask_line: Callable[[DiffLine, str], str],
 ) -> set[DiffLine]:
     """Pair Python tests moved between files without hiding removed assertions.
 
     A definition is paired only with a same-named, same-signature test in a
     different file whose changed body has at least 50% line similarity.
     Only the definition and exactly matching body lines are preserved, so a
-    removed assertion remains visible to TIG002.
+    removed assertion remains visible to TIG002. Both headers must be
+    actual changes, not pre-existing definitions or text inside literals.
     """
     function_start = re.compile(
         r"^(\s*)(?:(?:async\s+)?def\s+[A-Za-z_]\w*|class\s+[A-Za-z_]\w*)\b"
@@ -62,30 +65,33 @@ def moved_test_lines(
 
     def blocks(
         items: list[DiffLine], *, old: bool
-    ) -> list[tuple[str, str, DiffLine, tuple[str, ...], tuple[DiffLine, ...]]]:
+    ) -> list[tuple[str, str, DiffLine, tuple[tuple[str, bool], ...], tuple[DiffLine, ...]]]:
         grouped: dict[tuple[str, int | None], list[DiffLine]] = {}
         for item in items:
             path = (item.old_path or item.path) if old else item.path
-            grouped.setdefault((path, item.hunk_id), []).append(item)
+            if path.lower().endswith(".py"):
+                grouped.setdefault((path, item.hunk_id), []).append(item)
 
         found = []
+        side = "delete" if old else "add"
         for (path, _), unsorted_group in grouped.items():
             line_number = (lambda item: item.old_line) if old else (lambda item: item.new_line)
             group = sorted(unsorted_group, key=lambda item: line_number(item) or 0)
             for index, item in enumerate(group):
-                definition = _DEF.match(item.content)
-                if definition is None:
+                definition = _DEF.match(mask_line(item, side))
+                if item.kind != side or definition is None:
                     continue
                 indent = len(definition.group(1))
                 end = len(group)
                 for following in range(index + 1, len(group)):
-                    nested = function_start.match(group[following].content)
+                    nested = function_start.match(mask_line(group[following], side))
                     if nested is not None and len(nested.group(1)) <= indent:
                         end = following
                         break
 
                 body = [
-                    (re.sub(r"\s+", " ", line.content.strip()), line)
+                    ((re.sub(r"\s+", " ", line.content.strip()),
+                      bool(mask_line(line, side).strip())), line)
                     for line in group[index + 1:end]
                     if line.content.strip() and not line.content.lstrip().startswith("#")
                 ]

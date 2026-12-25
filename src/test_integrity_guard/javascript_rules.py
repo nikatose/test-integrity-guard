@@ -19,19 +19,20 @@ def moved_javascript_test_lines(
     deleted: list[DiffLine],
     added: list[DiffLine],
     context: list[DiffLine],
-    mask_line: Callable[[DiffLine], str],
+    mask_line: Callable[[DiffLine, str], str],
 ) -> set[DiffLine]:
     """Preserve renamed or moved JS/TS tests when their callback body survives.
 
     Test titles are masked when comparing headers. A block is paired only when
     its callback signature matches and its body has substantial line overlap.
     Only the definition and exactly matching body lines are preserved, so
-    assertions that disappeared remain visible to TIG002.
+    assertions that disappeared remain visible to TIG002. Only deleted
+    and added headers can establish a move, not pre-existing tests.
     """
 
     def blocks(
         items: list[DiffLine], *, old: bool
-    ) -> list[tuple[str, DiffLine, tuple[str, ...], tuple[DiffLine, ...]]]:
+    ) -> list[tuple[str, DiffLine, tuple[tuple[str, bool], ...], tuple[DiffLine, ...]]]:
         grouped: dict[tuple[str, int | None], list[DiffLine]] = {}
         for item in items:
             path = (item.old_path or item.path) if old else item.path
@@ -39,13 +40,14 @@ def moved_javascript_test_lines(
                 continue
             grouped.setdefault((path, item.hunk_id), []).append(item)
 
-        found: list[tuple[str, DiffLine, tuple[str, ...], tuple[DiffLine, ...]]] = []
+        found: list[tuple[str, DiffLine, tuple[tuple[str, bool], ...], tuple[DiffLine, ...]]] = []
+        side = "delete" if old else "add"
         line_number = (lambda item: item.old_line) if old else (lambda item: item.new_line)
 
         for _, unsorted_group in grouped.items():
             group = sorted(unsorted_group, key=lambda item: line_number(item) or 0)
             for index, definition in enumerate(group):
-                if _TEST_CALL.match(mask_line(definition)) is None:
+                if definition.kind != side or _TEST_CALL.match(mask_line(definition, side)) is None:
                     continue
 
                 header_parts: list[str] = []
@@ -53,7 +55,7 @@ def moved_javascript_test_lines(
                 open_index: int | None = None
                 open_column: int | None = None
                 for following in range(index, min(len(group), index + 40)):
-                    code = mask_line(group[following])
+                    code = mask_line(group[following], side)
                     header_parts.append(re.sub(r"\s+", " ", code.strip()))
 
                     marker = code.rfind("=>")
@@ -82,13 +84,13 @@ def moved_javascript_test_lines(
                     continue
 
                 depth = 0
-                body_values: list[str] = []
+                body_values: list[tuple[str, bool]] = []
                 body_lines: list[DiffLine] = []
                 complete = False
 
                 for position in range(open_index, len(group)):
                     item = group[position]
-                    code = mask_line(item)
+                    code = mask_line(item, side)
                     if position == open_index:
                         code_segment = code[open_column + 1 :]
                         raw_segment = item.content[open_column + 1 :]
@@ -104,10 +106,11 @@ def moved_javascript_test_lines(
                     if depth == 0 and closes:
                         close_column = code_segment.rfind("}")
                         raw_segment = raw_segment[:close_column]
+                        code_segment = code_segment[:close_column]
 
                     normalized = re.sub(r"\s+", " ", raw_segment.strip())
                     if normalized and normalized not in {";", "});", "};"}:
-                        body_values.append(normalized)
+                        body_values.append((normalized, bool(code_segment.strip())))
                         body_lines.append(item)
 
                     if depth == 0:
