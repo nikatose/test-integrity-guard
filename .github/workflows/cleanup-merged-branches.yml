@@ -29,9 +29,10 @@ jobs:
             --jq '.[] | select(.head.repo.full_name == strenv(REPOSITORY)) | .head.ref')"
 
           gh api --paginate "repos/${REPOSITORY}/pulls?state=closed&per_page=100" \
-            --jq '.[] | select(.merged_at != null and .head.repo.full_name == strenv(REPOSITORY)) | [.head.ref, .head.sha] | @tsv' \
+            --jq '.[] | select(.merged_at != null and .head.repo.full_name == strenv(REPOSITORY)) | .head.ref + "|" + .head.sha' \
             | sort -u \
-            | while IFS=                [ -n "${branch}" ] || continue
+            | while IFS='|' read -r branch merged_sha; do
+                [ -n "${branch}" ] || continue
 
                 case "${branch}" in
                   main|backup/*|release/*)
@@ -44,24 +45,6 @@ jobs:
                   echo "Preserving branch with an open PR: ${branch}"
                   continue
                 fi
-
-                current_sha="$(gh api "repos/${REPOSITORY}/branches/${branch}" --jq '.commit.sha' 2>/dev/null || true)"
-                if [ "${current_sha}" = "${merged_sha}" ]; then
-                  gh api --method DELETE "repos/${REPOSITORY}/git/refs/heads/${branch}"
-                  echo "Deleted merged branch: ${branch}"
-                else
-                  echo "Preserving branch with post-merge changes or missing ref: ${branch}"
-                fi
-              done
-\t' read -r branch merged_sha; do
-                [ -n "${branch}" ] || continue
-
-                case "${branch}" in
-                  main|backup/*|release/*)
-                    echo "Preserving protected branch: ${branch}"
-                    continue
-                    ;;
-                esac
 
                 current_sha="$(gh api "repos/${REPOSITORY}/branches/${branch}" --jq '.commit.sha' 2>/dev/null || true)"
                 if [ "${current_sha}" = "${merged_sha}" ]; then
