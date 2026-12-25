@@ -69,6 +69,17 @@ class AnalyzeDiffTests(unittest.TestCase):
         )
         self.assertEqual([item.rule_id for item in self.analyze(diff)], ["TIG003"])
 
+    def test_function_local_pytest_opt_out_inside_class_is_clean(self):
+        diff = (
+            "diff --git a/tests/test_a.py b/tests/test_a.py\\n"
+            "--- a/tests/test_a.py\\n+++ b/tests/test_a.py\\n"
+            "@@ -1,2 +1,3 @@\\n"
+            " class TestPayments:\\n"
+            "     def test_payment(self):\\n"
+            "+        __test__ = False\\n"
+        )
+        self.assertEqual(self.analyze(diff), [])
+
     def test_class_level_pytest_opt_out_does_not_hide_assertion_removal(self):
         diff = (
             "diff --git a/tests/test_a.py b/tests/test_a.py\n"
