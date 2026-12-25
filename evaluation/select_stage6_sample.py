@@ -62,6 +62,8 @@ def month_ranges() -> list[tuple[str, str, str]]:
 def test_related_path(path: str) -> bool:
     value = path.lower().replace("\\", "/")
     base = value.rsplit("/", 1)[-1]
+    if base.endswith((".md", ".rst", ".txt")):
+        return False
     parts = set(value.split("/"))
     if parts.intersection({"test", "tests", "spec", "specs", "__tests__"}):
         return True
@@ -194,7 +196,7 @@ def main() -> int:
             "frozen_at": datetime.now(timezone.utc).isoformat(),
             "date_range": "2026-01-01 through 2026-12-25",
             "source": "GitHub merged pull-request search API; monthly windows; query terms test/tests",
-            "eligibility": "at least one changed recognized test file or test/CI configuration path",
+            "eligibility": "at least one changed recognized test source file or test/CI configuration path; Markdown documentation is excluded",
             "independence": "all 100 repositories are excluded from evaluation/v0.2.0-pr-sample.json",
             "sampling": "deterministic monthly quota of up to 8 PRs, then chronological backfill; one PR per repository",
             "scan_status": "not scanned at selection time; frozen manifest is committed before evaluation",
