@@ -14,3 +14,7 @@
 - Not done: no TIG009 edge cases or new language support added.
 
 - Stage 2 evaluation implementation commits: `f10e0801550c9baada07c7cc85d22f9b155799e1`, `284e15a9fe7b7b437e5bb68ea4d68987d1d3e4aa`, `822b6828977b198470ca93a19ff1cb443ef07f3e`, and `ff11d6b4ae40d613ce43999b33a800cddc8499de`.
+
+- Stage 2 measurement: 100/100 PRs scanned successfully against post-Stage-1 main `d3b76a2d8a9a616fb7bb93277030a4217c836756`; 24 flagged PRs / 325 findings versus v0.2.0's 25 / 345. All 6 clear positives retained findings; 17/18 clear-noise PRs still flagged; the one remaining noise PR (`Sibhimanyu/squeak#577`) became clean; zero of the 75 previously unflagged PRs gained findings. The mixed `jorgeluis594/yoyos#707` remains 241 findings (manual disposition: 172 non-actionable clusters / 69 mixed).
+- Current false-positive candidates and frozen reasons are recorded individually in `evaluation/v0.2.0-current-results.md`. Full per-finding evidence is retained as Actions artifact in run [51721644694](https://github.com/nikatose/test-integrity-guard/actions/runs/51721644694).
+- Validation: evaluation workflow scanned 100/100 and passed; final PR CI is pending after adding the written results.
