@@ -224,6 +224,30 @@ class NewRuleTests(unittest.TestCase):
             [],
         )
 
+    def test_assertion_inside_generator_expression_does_not_protect_early_return(self):
+        self.assertEqual(
+            rules(" def test_payment():",
+                  "+    deferred = (assert_payment_is_valid() for _ in (1,))",
+                  "+    return"),
+            ["TIG009"],
+        )
+
+    def test_assertion_inside_filtered_nonempty_comprehension_does_not_protect_early_return(self):
+        self.assertEqual(
+            rules(" def test_payment():",
+                  "+    checked = [assert_payment_is_valid() for _ in (1,) if ready]",
+                  "+    return"),
+            ["TIG009"],
+        )
+
+    def test_assertion_inside_nonempty_dict_comprehension_protects_early_return(self):
+        self.assertEqual(
+            rules(" def test_payment():",
+                  "+    checked = {key: assert_payment_is_valid() for key in (1,)}",
+                  "+    return"),
+            [],
+        )
+
     def test_early_return(self):
         self.assertEqual(rules(" def test_a():", "+    return", "     assert f()"), ["TIG009"])
         self.assertEqual(rules(" def helper():", "+    return"), [])
