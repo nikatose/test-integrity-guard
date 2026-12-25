@@ -273,6 +273,25 @@ class CliTests(unittest.TestCase):
         self.assertEqual(exit_code, 1)
         self.assertIn("ERROR TIG002", output.getvalue())
 
+
+    def test_quiet_mode_keeps_moved_javascript_test_with_unchanged_check_clean(self):
+        diff = (
+            "diff --git a/tests/old.test.js b/tests/new.test.js\n"
+            "similarity index 80%\n"
+            "rename from tests/old.test.js\n"
+            "rename to tests/new.test.js\n"
+            "--- a/tests/old.test.js\n"
+            "+++ b/tests/new.test.js\n"
+            "@@ -1 +1 @@\n"
+            "-test('a', () => { expect(f()).toBe(5); });\n"
+            "+test('a', () => { expect(f()).toBe(5); });\n"
+        )
+        output = io.StringIO()
+        with patch("sys.stdin", io.StringIO(diff)), redirect_stdout(output):
+            exit_code = main(["--mode", "quiet"])
+        self.assertEqual(exit_code, 0)
+        self.assertNotIn("ERROR TIG002", output.getvalue())
+
     def test_quiet_mode_keeps_javascript_meaningful_expectation_replacement_yellow(self):
         diff = (
             "diff --git a/tests/payment.test.ts b/tests/payment.test.ts\n"
