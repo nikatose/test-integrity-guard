@@ -440,13 +440,26 @@ def early_returns(lines: list[DiffLine]) -> list[Finding]:
 
         # A check inside a deferred expression has not run merely because
         # the enclosing assignment or expression was evaluated.
-        deferred = (ast.Lambda, ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)
-
         def executed_check(child: ast.AST) -> bool:
-            if isinstance(child, deferred):
+            if isinstance(child, (ast.Lambda, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
                 return False
             if is_check_call(child):
                 return True
+            if isinstance(child, ast.IfExp):
+                # The condition always runs; only one value branch runs.
+                return executed_check(child.test)
+            if isinstance(child, ast.BoolOp):
+                # Only the first operand is guaranteed to run.
+                return bool(child.values) and executed_check(child.values[0])
+            if isinstance(child, ast.Compare):
+                # The left side and first comparator always run; later
+                # comparators are short-circuited after a failed comparison.
+                return executed_check(child.left) or (
+                    bool(child.comparators) and executed_check(child.comparators[0])
+                )
+            if isinstance(child, (ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)):
+                # The outer iterable is evaluated, but the body may run zero times.
+                return bool(child.generators) and executed_check(child.generators[0].iter)
             return any(executed_check(grandchild) for grandchild in ast.iter_child_nodes(child))
 
         return executed_check(node)
