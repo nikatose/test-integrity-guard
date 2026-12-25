@@ -63,6 +63,15 @@ git diff origin/main...HEAD | test-integrity-guard --format json
 
 The JSON response includes the full `findings` array and a `summary` with total counts grouped by rule ID and severity (`by_rule` and `by_severity`). Empty groups are returned as empty objects.
 
+For a plain-language review of each finding, including what happened, why it matters and what to ask your coding agent:
+
+```bash
+git diff origin/main...HEAD | test-integrity-guard --mode quiet --explain --lang ru
+git diff origin/main...HEAD | test-integrity-guard --explain --lang en
+```
+
+The original signal, evidence, rule ID, severity and exit code are unchanged. Explanations describe possible effects, not the author's intent. Without `--explain`, all formats keep their previous output. With `--format json --explain`, an additive top-level `explanations` array contains `finding_index` (zero-based), `what`, `risk`, and `agent_prompt`; the original `findings` and `summary` stay unchanged. GitHub annotations also support opt-in explanations. `--lang` selects explanation text only (English by default).
+
 Choose the reporting mode:
 
 ```bash

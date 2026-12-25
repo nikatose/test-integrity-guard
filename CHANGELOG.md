@@ -6,6 +6,14 @@ The project is pre-1.0.0. Current development changes are tracked under **Unrele
 
 ## [Unreleased]
 
+### Added
+
+- Optional English/Russian plain-language explanations for every rule, with risk and a suggested question for the coding agent. Existing JSON and scanner exit behavior remain compatible.
+
+### Fixed
+
+- Recognize locally visible loss of test-named CI dependencies, whole literal OS platform families, and a mandatory PR-label gate added to an existing test job.
+
 ## [0.3.1] - 2026-12-26
 
 ### Fixed
