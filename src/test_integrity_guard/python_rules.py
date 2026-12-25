@@ -437,7 +437,19 @@ def early_returns(lines: list[DiffLine]) -> list[Finding]:
             return isinstance(node.exc, ast.Call) and (
                 ast.unparse(node.exc.func).endswith("AssertionError")
             )
-        return any(is_check_call(child) for child in ast.walk(node))
+
+        # A check inside a deferred expression has not run merely because
+        # the enclosing assignment or expression was evaluated.
+        deferred = (ast.Lambda, ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)
+
+        def executed_check(child: ast.AST) -> bool:
+            if isinstance(child, deferred):
+                return False
+            if is_check_call(child):
+                return True
+            return any(executed_check(grandchild) for grandchild in ast.iter_child_nodes(child))
+
+        return executed_check(node)
 
     def flow(
         statements: list[ast.stmt],
