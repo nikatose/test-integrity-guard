@@ -107,7 +107,7 @@ def evaluate(sample_path: Path, token: str, workers: int, diff_dir: Path) -> dic
                     "title": pr["title"],
                     "merged_at": pr.get("merged_at"),
                     "diff_bytes": len(diff.encode("utf-8")),
-                    "diff_file": str(diff_file.relative_to(ROOT)),
+                    "diff_file": str(diff_file),
                     "strict_findings": [item.to_dict() for item in strict],
                     "quiet_findings": [item.to_dict() for item in quiet],
                 })
