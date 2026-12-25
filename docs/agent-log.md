@@ -150,3 +150,11 @@
 - PR #327 merged at `8413be620d1739d02f2b9e1e7740d498065a2946`; exact literal check no longer counts as meaningful in quiet. Three added methods (four baseline failing subcases); meaningful replacement and remaining real check stay nonblocking. Strict unchanged. No old test or expected answer modified.
 - Local 531 tests pass; frozen regressions 113/113 and 13/13 exact. PR head `fd1a555e`: Tests 51853834838, Package 51853834822 and TIG 51853834832 green. Post-merge Tests 51853934235 and Package 51853934276 green.
 - Scanner rules frozen at `8413be620d1739d02f2b9e1e7740d498065a2946`. No additional edge-case fixes before report; no tag or pin changes.
+
+## v0.3.1 stage 2: general holdout
+
+- Scanner frozen at `8413be620d1739d02f2b9e1e7740d498065a2946`; 100 distinct PRs across 12 monthly quotas, zero overlap with 232 excluded repositories. 99 validated exact raw diffs, one HTTP 406 retained; candidate-level log lost during session restart and limitation recorded before scan.
+- PR #328 input manifest merged `ceca9431`; PR #329 blind AI-developer annotations merged `1bdd9e27`. Both pre-merge Tests, Package, TIG and Frozen external PR evaluation green; post-merge Tests/Package #328 51854195717/51854195840, #329 51854573962/51854573995 green. Annotation content frozen at `4aafb2a5` before scan.
+- 198 valid CLI runs, strict/quiet from identical input bytes. AI labels 93 clean, 2 clear positives (TIG008), 3 mixed, 1 uncertain, 1 unavailable. Strict false blocks 19/93, Quiet 6/93; each blocks 2/2 clear positives, 0 warning-only and 0 missed. Blocking precision 2/21 and 2/8 respectively (clear labels only).
+- Published general report, all 25 red/positive PR review rows, per-PR results, unchanged pre-scan labels. Full results archive SHA-256 e422252170598f366e4c69547efcbb2b5d56e167a734878f231ab950bd8791bd retained privately. No rule tuning or old corpus edits.
+- General scan is complete, but independent human adjudication and targeted positive-enriched sample are pending. Retain v0.3.0 alpha/tag/pin; no release accuracy claim based on 2 positives. README explicitly marks tested development commit and limits.
