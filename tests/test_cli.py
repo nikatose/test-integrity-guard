@@ -298,10 +298,10 @@ class CliTests(unittest.TestCase):
             "--- a/tests/payment.test.ts\n"
             "+++ b/tests/payment.test.ts\n"
             "@@ -1,3 +1,3 @@\n"
-            "test('a', () => {\n"
+            " test('a', () => {\n"
             "-  expect(f()).toBe(5);\n"
             "+  expect(g()).toBe(6);\n"
-            "});\n"
+            " });\n"
         )
         output = io.StringIO()
         with patch("sys.stdin", io.StringIO(diff)), redirect_stdout(output):
