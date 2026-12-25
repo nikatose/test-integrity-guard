@@ -137,7 +137,7 @@ class AnalyzeDiffTests(unittest.TestCase):
         diff = (
             "diff --git a/tests/payment_test.rs b/tests/payment_test.rs\n"
             "--- a/tests/payment_test.rs\n+++ b/tests/payment_test.rs\n"
-            "@@ -1,2 +1,4 @@\n"
+            "@@ -1 +1,4 @@\n"
             "-    assert_eq!(actual, expected);\n"
             "+    std::assert_eq!(\n"
             "+        actual,\n"
