@@ -82,5 +82,10 @@ jobs:
           chore/safe-merged-branch-cleanup 6491965947cceeaa99cb313d5564ad7fd5838d09
           fix/merged-branch-cleanup-jq-args b32b267a15606232588e77a2eb97c23949085ad9
           tig-stage2-js-template-interpolation ed13989c9dad0efc468d43badc19fb64278ba169
+          audit-fix-java-php-test-path-boundaries bd51af19627928c86b034bf96ee4f60251b502c8
+          tig-stage2-java-php-test-path-boundaries 6012a21d177475c64df848e310cf2ed6443e9658
+          tig-stage2-csharp-raw-string-delimiters 09fd24499853633056ca09e35d7cd30ba15881f8
+          tig-stage2-python-fstring-expressions 2e5378d96a741afbf1acb0a2e1b07b0fd6754339
+          tig-stage2-python-fstring-expressions-v2 2e5378d96a741afbf1acb0a2e1b07b0fd6754339
           tig-stage2-javascript-regex-literals fd836af491ae5339afc07d888d04e2c41124bd33
           RETIRED_BRANCHES
