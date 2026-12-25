@@ -26,6 +26,7 @@ from .analyzers import (
     find_moved_out_tests,
     with_severity,
 )
+from .config_rules import find_disabled_workflows
 from .diff_parser import _decode_path, has_malformed_hunk, parse_unified_diff
 from .models import DiffLine, Finding
 from .python_rules import moved_test_lines
@@ -681,6 +682,7 @@ def main(argv: list[str] | None = None) -> int:
 
     findings = with_severity(analyze_diff(parse_unified_diff(diff_text)))
     findings += find_moved_out_tests(diff_text)
+    findings += find_disabled_workflows(diff_text)
     findings = _apply_mode(findings, diff_text, args.mode)
 
     if args.format == "json":
