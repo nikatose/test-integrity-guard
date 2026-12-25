@@ -31,3 +31,5 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python -I -m test_integrity_guard.pr_review --lang ru
+
+# Second verification run: update the same marked comment for the new head.
