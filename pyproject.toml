@@ -31,6 +31,7 @@ Issues = "https://github.com/nikatose/test-integrity-guard/issues"
 
 [project.scripts]
 test-integrity-guard = "test_integrity_guard.cli:main"
+tig-claude-hook = "test_integrity_guard.claude_hook:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
