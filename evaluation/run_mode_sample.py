@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from test_integrity_guard.analyzers import analyze_diff, find_moved_out_tests, with_severity
 from test_integrity_guard.cli import _apply_mode
-from test_integrity_guard.diff_parser import parse_unified_diff
+from test_integrity_guard.diff_parser import has_malformed_hunk, parse_unified_diff
 
 OLD_POSITIVES = {
     ("lucabose80-cmd/Frontline-Helion", 86),
@@ -83,6 +83,8 @@ def evaluate(sample_path: Path, token: str, workers: int) -> dict[str, object]:
             pr = futures[future]
             try:
                 diff = future.result()
+                if not diff or has_malformed_hunk(diff):
+                    raise ValueError('empty or malformed PR diff')
                 base_findings = with_severity(analyze_diff(parse_unified_diff(diff)))
                 base_findings += find_moved_out_tests(diff)
                 strict = _apply_mode(base_findings, diff, "strict")
