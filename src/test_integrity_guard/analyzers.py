@@ -22,7 +22,7 @@ from .python_rules import (
     relaxed_xfail,
     stricter_assertions,
 )
-from .javascript_rules import moved_javascript_test_lines
+from .javascript_rules import moved_javascript_test_lines, preserved_await_javascript_assertions
 from .models import DiffLine, Finding
 
 _TEST_DEFINITION = re.compile(
@@ -866,6 +866,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
     kept |= preserved_pytest_raises_contexts(deleted, added)
     kept |= stricter_assertions(deleted, added)
     kept |= _preserved_javascript_assertions(deleted, added)
+    kept |= preserved_await_javascript_assertions(deleted, added, context, signal_text)
     loosened, same_checks = compare_assertion_calls(deleted, added)
     kept |= same_checks
     weakened += loosened_tolerance_assignments(deleted, added)

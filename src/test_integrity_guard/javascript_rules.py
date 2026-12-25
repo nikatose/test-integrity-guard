@@ -149,3 +149,178 @@ def moved_javascript_test_lines(
                 kept.add(old_lines[old_start + offset])
 
     return kept
+
+
+_EXPECT_START = re.compile(r"^\s*await\s+expect\s*\(")
+_MATCHER_CALL = re.compile(r"\.[A-Za-z_$][A-Za-z0-9_$]*\s*\(")
+
+
+def _compact_javascript_suffix(source: str) -> str | None:
+    """Remove formatting and comments while preserving quoted values.
+
+    Regex literals and template strings are intentionally left unmatched until
+    they can be tokenized without ambiguity.
+    """
+    result: list[str] = []
+    quote: str | None = None
+    escaped = False
+    index = 0
+
+    while index < len(source):
+        char = source[index]
+        following = source[index : index + 2]
+
+        if quote is not None:
+            result.append(char)
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == quote:
+                quote = None
+            index += 1
+            continue
+
+        if following == "//":
+            newline = source.find("\n", index + 2)
+            index = len(source) if newline < 0 else newline + 1
+            continue
+        if following == "/*":
+            close = source.find("*/", index + 2)
+            if close < 0:
+                return None
+            index = close + 2
+            continue
+        if char in {"'", '"'}:
+            quote = char
+            result.append(char)
+            index += 1
+            continue
+        if char == chr(96) or char == "/":
+            return None
+        if not char.isspace():
+            result.append(char)
+        index += 1
+
+    if quote is not None:
+        return None
+    return "".join(result).rstrip(";") or None
+
+
+def preserved_await_javascript_assertions(
+    deleted: list[DiffLine],
+    added: list[DiffLine],
+    context: list[DiffLine],
+    mask_line: Callable[[DiffLine], str],
+) -> set[DiffLine]:
+    """Keep reformatted await-expect assertions with the same matcher result.
+
+    The matcher chain and expected value must remain identical. The expression
+    passed to expect() may only stay the same, gain trailing call arguments, or
+    gain a chained call; unrelated replacement expressions are not preserved.
+    """
+
+    def assertions(
+        items: list[DiffLine], *, old: bool
+    ) -> list[tuple[str, str, tuple[DiffLine, ...]]]:
+        grouped: dict[tuple[str, int | None], list[DiffLine]] = {}
+        for item in items:
+            grouped.setdefault((item.path, item.hunk_id), []).append(item)
+
+        found: list[tuple[str, str, tuple[DiffLine, ...]]] = []
+        line_number = (lambda item: item.old_line) if old else (lambda item: item.new_line)
+        changed_kind = "delete" if old else "add"
+
+        for unsorted_group in grouped.values():
+            group = sorted(unsorted_group, key=lambda item: line_number(item) or 0)
+            for index, start in enumerate(group):
+                if start.kind != changed_kind:
+                    continue
+                first_code = mask_line(start)
+                match = _EXPECT_START.match(first_code)
+                if match is None:
+                    continue
+
+                expect_depth = 0
+                expect_closed = False
+                suffix_depth = 0
+                matcher_call_seen = False
+                expression_parts: list[str] = []
+                suffix_parts: list[str] = []
+                block_lines: list[DiffLine] = []
+                suffix_signature: str | None = None
+                expression_signature: str | None = None
+
+                for position in range(index, min(len(group), index + 30)):
+                    item = group[position]
+                    code = mask_line(item)
+                    raw = item.content
+                    block_lines.append(item)
+
+                    if not expect_closed:
+                        scan_from = first_code.find("(", match.start()) if position == index else 0
+                        expression_start = scan_from + 1 if position == index else 0
+                        for column in range(scan_from, len(code)):
+                            if code[column] == "(":
+                                expect_depth += 1
+                            elif code[column] == ")":
+                                expect_depth -= 1
+                                if expect_depth == 0:
+                                    expression_parts.append(raw[expression_start:column])
+                                    expect_closed = True
+                                    suffix_parts.append(raw[column + 1 :])
+                                    suffix_code = code[column + 1 :]
+                                    matcher_call_seen |= bool(_MATCHER_CALL.search(suffix_code))
+                                    for char in suffix_code:
+                                        if char in "([{":
+                                            suffix_depth += 1
+                                        elif char in ")]}":
+                                            suffix_depth -= 1
+                                    break
+                        if not expect_closed:
+                            expression_parts.append(raw[expression_start:])
+                    else:
+                        suffix_parts.append(raw)
+                        matcher_call_seen |= bool(_MATCHER_CALL.search(code))
+                        for char in code:
+                            if char in "([{":
+                                suffix_depth += 1
+                            elif char in ")]}":
+                                suffix_depth -= 1
+
+                    if expect_closed and matcher_call_seen and suffix_depth == 0:
+                        suffix_signature = _compact_javascript_suffix("\n".join(suffix_parts))
+                        expression_signature = _compact_javascript_suffix("\n".join(expression_parts))
+                        break
+
+                if suffix_signature is not None and expression_signature is not None:
+                    found.append((suffix_signature, expression_signature, tuple(block_lines)))
+
+        return found
+
+    old_assertions = assertions(deleted + context, old=True)
+    new_assertions = assertions(added + context, old=False)
+    used_new: set[int] = set()
+    kept: set[DiffLine] = set()
+
+    for old_suffix, old_expression, old_lines in old_assertions:
+        for index, (new_suffix, new_expression, _) in enumerate(new_assertions):
+            if index in used_new or old_suffix != new_suffix:
+                continue
+            same_expression = old_expression == new_expression
+            trailing_call_extension = (
+                old_expression.endswith(")")
+                and new_expression.endswith(")")
+                and new_expression.startswith(old_expression[:-1])
+            )
+            chained_call_extension = (
+                old_expression.endswith(")")
+                and new_expression.startswith(old_expression)
+            )
+            if not (same_expression or trailing_call_extension or chained_call_extension):
+                continue
+            used_new.add(index)
+            kept.update(item for item in old_lines if item.kind == "delete")
+            break
+
+    return kept
