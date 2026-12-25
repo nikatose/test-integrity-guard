@@ -89,6 +89,24 @@ def main() -> int:
 
     baseline = json.loads(BASELINE.read_text(encoding="utf-8"))
     excluded_repos = {item["repo"].lower() for item in baseline["prs"]}
+
+    # A committed manifest is a freeze point. Never silently replace it on reruns.
+    if OUTPUT.exists():
+        frozen = json.loads(OUTPUT.read_text(encoding="utf-8"))
+        frozen_prs = frozen.get("prs", [])
+        frozen_repos = {str(item.get("repo", "")).lower() for item in frozen_prs}
+        overlap = frozen_repos & excluded_repos
+        if len(frozen_prs) != 100 or len(frozen_repos) != 100 or overlap:
+            raise RuntimeError(
+                "Existing frozen manifest is invalid; refusing to overwrite it. "
+                f"PRs={len(frozen_prs)}, unique repositories={len(frozen_repos)}, "
+                f"baseline overlap={len(overlap)}."
+            )
+        print(
+            "An independently validated 100-PR manifest already exists; "
+            "leaving its frozen contents and timestamp unchanged."
+        )
+        return 0
     if len(excluded_repos) != 100:
         raise RuntimeError("Baseline sample is not 100 distinct repositories.")
 
