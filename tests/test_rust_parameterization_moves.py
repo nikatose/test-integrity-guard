@@ -81,13 +81,13 @@ class RustParameterizationMoveTests(unittest.TestCase):
 
     def test_nested_array_values_are_not_matched_from_truncated_attributes(self):
         diff = (
-            "diff --git a/tests/queue.rs b/tests/queue.rs\\n"
-            "--- a/tests/queue.rs\\n+++ b/tests/queue.rs\\n"
-            "@@ -1,3 +1,3 @@\\n"
-            " #[rstest]\\n"
-            "-    #[values([1, 2], [3, 4])] pair: (Vec<i32>, Vec<i32>),\\n"
-            "+    #[values([1, 2], [3, 5])] pair: (Vec<i32>, Vec<i32>),\\n"
-            " fn mixed_ops(pair: (Vec<i32>, Vec<i32>)) {\\n"
+            "diff --git a/tests/queue.rs b/tests/queue.rs\n"
+            "--- a/tests/queue.rs\n+++ b/tests/queue.rs\n"
+            "@@ -1,3 +1,3 @@\n"
+            " #[rstest]\n"
+            "-    #[values([1, 2], [3, 4])] pair: (Vec<i32>, Vec<i32>),\n"
+            "+    #[values([1, 2], [3, 5])] pair: (Vec<i32>, Vec<i32>),\n"
+            " fn mixed_ops(pair: (Vec<i32>, Vec<i32>)) {\n"
         )
         lines = parse_unified_diff(diff)
         deleted = [item for item in lines if item.kind == "delete"]
