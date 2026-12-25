@@ -1133,6 +1133,84 @@ def _preserved_python_skip_replacements(
     return kept
 
 
+def _contextual_assertion_losses(
+    lines: list[DiffLine],
+    masks: dict[tuple[DiffLine, str], str] | None = None,
+) -> set[DiffLine]:
+    """Recognize direct wrapping of existing checks in inert text.
+
+    Require an unchanged, visible test header, a matched pair of standalone
+    added delimiters, and unchanged intervening lines. Do not infer a wrapper
+    spanning omitted hunks or treat newly written examples as lost checks.
+    """
+    if masks is None:
+        masks = _mask_multiline_literals(lines)
+    groups: dict[tuple[str, int | None], list[DiffLine]] = {}
+    for item in lines:
+        if (
+            _is_test_path(item.path)
+            and (item.old_path is None or item.old_path == item.path)
+            and PurePosixPath(item.path.lower()).suffix in _JS_TEST_EXTENSIONS | {".py"}
+        ):
+            groups.setdefault((item.path, item.hunk_id), []).append(item)
+
+    lost: set[DiffLine] = set()
+    for (path, _), group in groups.items():
+        python = path.lower().endswith(".py")
+        delimiters = {"'" * 3: "'" * 3, '"' * 3: '"' * 3} if python else {"/*": "*/"}
+        header = (
+            re.compile(r"^\s*(?:async\s+)?def\s+test(?:_\w*|[A-Z]\w*)\s*\([^)]*\)\s*:\s*$")
+            if python else
+            re.compile(r"^\s*(?:it|specify|test)\s*\(.*(?:=>|function\s*\()[^{]*\{\s*$")
+        )
+        for index, opening in enumerate(group):
+            delimiter = opening.content.strip()
+            if opening.kind != "add" or delimiter not in delimiters:
+                continue
+            end = index + 1
+            while end < len(group) and group[end].kind == "context":
+                end += 1
+            if (
+                end == index + 1 or end == len(group)
+                or group[end].kind != "add"
+                or group[end].content.strip() != delimiters[delimiter]
+            ):
+                continue
+            indent = len(opening.content) - len(opening.content.lstrip())
+            # Stop at a visible dedent/closing brace rather than guessing scope.
+            anchor = None
+            for item in reversed(group[:index]):
+                if item.kind == "add":
+                    continue
+                old_code = masks.get((item, "delete"), item.content)
+                if not old_code.strip():
+                    continue
+                item_indent = len(item.content) - len(item.content.lstrip())
+                if item_indent < indent:
+                    if (
+                        item.kind == "context"
+                        and header.match(item.content)
+                        and header.match(old_code)
+                        and header.match(masks.get((item, "add"), item.content))
+                    ):
+                        anchor = item
+                    break
+                if not python and item.content.strip() in {"}", "});", "})"}:
+                    break
+            if anchor is None:
+                continue
+            for item in group[index + 1:end]:
+                old_code = masks.get((item, "delete"), "")
+                new_code = masks.get((item, "add"), item.content)
+                if python:
+                    check = re.match(r"^\s*assert\s+|^\s*\w+(?:\.\w+)*\.assert\w+\s*\(", old_code)
+                else:
+                    check = re.match(r"^\s*(?:await\s+)?(?:expect\s*\(|assert(?:\s*\(|\.\w+\s*\())", old_code)
+                if check and not new_code.strip():
+                    lost.add(item)
+    return lost
+
+
 def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
     """Return findings for changed lines in files recognized as test files."""
     all_lines = list(lines)
@@ -1313,7 +1391,19 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
             if in_pytestmark_list and "]" in code:
                 in_pytestmark_list = False
 
-    findings: list[Finding] = []
+    contextual_losses = _contextual_assertion_losses(all_lines, multiline_masks)
+    findings: list[Finding] = [
+        Finding(
+            rule_id="TIG002",
+            severity="warning",
+            path=item.path,
+            line=item.old_line,
+            message="An existing assertion was made non-executable by added delimiters.",
+            evidence=item.content.strip(),
+        )
+        for item in all_lines
+        if item in contextual_losses
+    ]
 
     for old, new, explanation in weakened:
         findings.append(
