@@ -207,6 +207,56 @@ class NewRuleTests(unittest.TestCase):
             [],
         )
 
+    def test_early_return_in_other_branch_is_detected(self):
+        self.assertEqual(
+            rules(" def test_a():",
+                  "     if condition:",
+                  "         assert value",
+                  "     else:",
+                  "+        return False",
+                  "     assert done"),
+            ["TIG009"],
+        )
+
+    def test_return_in_if_branch_is_detected_when_else_checks(self):
+        self.assertEqual(
+            rules(" def test_a():",
+                  "     if condition:",
+                  "+        return False",
+                  "     else:",
+                  "         assert value"),
+            ["TIG009"],
+        )
+
+    def test_returns_after_checks_on_both_branches_are_clean(self):
+        self.assertEqual(
+            rules(" def test_a():",
+                  "     if condition:",
+                  "         assert left",
+                  "     else:",
+                  "         assert right",
+                  "+    return False"),
+            [],
+        )
+
+    def test_early_return_in_exception_handler_is_detected(self):
+        self.assertEqual(
+            rules(" def test_a():",
+                  "     try:",
+                  "         prepare()",
+                  "     except ValueError:",
+                  "+        return False",
+                  "     assert value"),
+            ["TIG009"],
+        )
+
+    def test_return_with_expression_is_detected(self):
+        self.assertEqual(
+            rules(" def test_a():",
+                  "+    return False"),
+            ["TIG009"],
+        )
+
     def test_xfail_variants(self):
         self.assertEqual(rules('+    pytest.param(1, marks=pytest.mark.xfail(reason="x")),'), ["TIG005"])
         self.assertEqual(rules(" @pytest.mark.xfail(", "+    strict=False,", " )"), ["TIG005"])
