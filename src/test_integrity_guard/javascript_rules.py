@@ -151,8 +151,8 @@ def moved_javascript_test_lines(
     return kept
 
 
-_EXPECT_START = re.compile(r"^\\s*await\\s+expect\\s*\\(")
-_MATCHER_CALL = re.compile(r"\\.[A-Za-z_$][A-Za-z0-9_$]*\\s*\\(")
+_EXPECT_START = re.compile(r"^\s*await\s+expect\s*\(")
+_MATCHER_CALL = re.compile(r"\.[A-Za-z_$][A-Za-z0-9_$]*\s*\(")
 
 
 def _compact_javascript_suffix(source: str) -> str | None:
@@ -174,7 +174,7 @@ def _compact_javascript_suffix(source: str) -> str | None:
             result.append(char)
             if escaped:
                 escaped = False
-            elif char == "\\\\":
+            elif char == "\\":
                 escaped = True
             elif char == quote:
                 quote = None
@@ -182,7 +182,7 @@ def _compact_javascript_suffix(source: str) -> str | None:
             continue
 
         if following == "//":
-            newline = source.find("\\n", index + 2)
+            newline = source.find("\n", index + 2)
             index = len(source) if newline < 0 else newline + 1
             continue
         if following == "/*":
@@ -196,7 +196,7 @@ def _compact_javascript_suffix(source: str) -> str | None:
             result.append(char)
             index += 1
             continue
-        if char in {"`", "/"}:
+        if char == chr(96) or char == "/":
             return None
         if not char.isspace():
             result.append(char)
@@ -283,7 +283,7 @@ def preserved_await_javascript_assertions(
                                 suffix_depth -= 1
 
                     if expect_closed and matcher_call_seen and suffix_depth == 0:
-                        signature = _compact_javascript_suffix("\\n".join(suffix_parts))
+                        signature = _compact_javascript_suffix("\n".join(suffix_parts))
                         break
 
                 if signature is not None:
