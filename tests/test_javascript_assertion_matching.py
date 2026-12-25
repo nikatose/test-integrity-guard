@@ -7,11 +7,11 @@ from test_integrity_guard.diff_parser import parse_unified_diff
 class AwaitExpectAssertionMatchingTests(unittest.TestCase):
     def analyze(self, old, new):
         diff = (
-            "diff --git a/tests/payment.test.ts b/tests/payment.test.ts\\n"
-            "--- a/tests/payment.test.ts\\n+++ b/tests/payment.test.ts\\n"
-            f"@@ -1,{len(old)} +1,{len(new)} @@\\n"
-            + "".join("-" + line + "\\n" for line in old)
-            + "".join("+" + line + "\\n" for line in new)
+            "diff --git a/tests/payment.test.ts b/tests/payment.test.ts\n"
+            "--- a/tests/payment.test.ts\n+++ b/tests/payment.test.ts\n"
+            f"@@ -1,{len(old)} +1,{len(new)} @@\n"
+            + "".join("-" + line + "\n" for line in old)
+            + "".join("+" + line + "\n" for line in new)
         )
         return analyze_diff(parse_unified_diff(diff))
 
