@@ -159,3 +159,13 @@
 - Published general report, all 25 red/positive PR review rows, per-PR results, unchanged pre-scan labels. Full results archive SHA-256 e422252170598f366e4c69547efcbb2b5d56e167a734878f231ab950bd8791bd retained privately. No rule tuning or old corpus edits.
 - General scan is complete, but independent human adjudication and targeted positive-enriched sample are pending. Retain v0.3.0 alpha/tag/pin; no release accuracy claim based on 2 positives. README explicitly marks tested development commit and limits.
 - Report PR #330 merged `aab561b7f8ae34010fe139db9fc028813c2c6437`: pre-merge Tests 51854966240, Package 51854966218, TIG 51854966234, Frozen external PR evaluation 51854966226 all green; post-merge Tests 51855066687 and Package 51855066673 green. Compared with frozen scanner commit, only README, journal and evaluation artifacts changed.
+
+## v0.3.1 stage 2: targeted holdout
+
+- Frozen scanner `8413be620d1739d02f2b9e1e7740d498065a2946`, verified module and pyproject blob hashes. 180 distinct repos, 31 fixed title searches, 332 prior repositories excluded; 178 verified inputs, two HTTP 406, one exact duplicate retained/excluded from clear denominators.
+- Independent AI reviewers A/B/C labeled TIG002/003/008 blindly; developer AI TIG001 with 16 secondary reviews. Four disagreements categorized mixed before scan. 58 clear positives, 76 clean, 7 mixed, 4 uncertain, 32 out-of-scope, 2 unavailable, 1 duplicate. No human review.
+- Freeze PR #332 head `26b926f10504aa2659218155ce7a0dc241a475fe` committed and verified before scan; merged `202015fbea9776b3bb9ff285e1752c66aa023efe`. Pre-merge Tests 51857099836, Package 51857099834, TIG 51857099897, Frozen evaluation 51857099878 all green; post-merge Tests 51857229437 and Package 51857229375 green.
+- 356 actual CLI runs, no CLI errors. Strict: 40/58 red, 0/58 yellow, 18/58 missed; false blocks 25/76. Quiet: 29/58 red, 11/58 yellow, 18/58 missed; false blocks 8/76. Correct family 36/58 both modes.
+- Per-rule correct signal: TIG001 16/16, TIG002 7/8, TIG003 15/23, TIG008 4/19. Sampling goal of 20 clear positives unmet for TIG001/002/008. Targeted convenience sample not representative; general report unchanged.
+- Report and 92 human review rows published with per-PR outcomes. All 531 local unit tests pass; rules, tests, expected outcomes, frozen sample labels, release tag and pinned workflow SHA unchanged. No tuning after scans. Retain v0.3.0 alpha pending evidence.
+- Exact raw freeze and full-result archives retained privately; hashes published in freeze/report. No source patches republished.
