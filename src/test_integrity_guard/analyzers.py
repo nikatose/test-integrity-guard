@@ -793,34 +793,129 @@ def _shadowed_top_level_test_lines(lines: list[DiffLine]) -> set[DiffLine]:
 
 
 def _pytest_collection_opt_out_lines(lines: list[DiffLine]) -> set[DiffLine]:
-    """Find added top-level pytest collection opt-outs."""
-    findings: set[DiffLine] = set()
+    """Find added module-, class-, or function-level pytest collection opt-outs."""
+    by_path: dict[str, list[DiffLine]] = {}
     for item in lines:
-        if item.kind != "add" or not item.path.endswith(".py") or item.content[:1].isspace():
-            continue
-        try:
-            statements = ast.parse(item.content).body
-        except SyntaxError:
-            continue
-        for statement in statements:
-            if not isinstance(statement, (ast.Assign, ast.AnnAssign)):
+        if item.kind in {"add", "context"} and item.path.endswith(".py"):
+            by_path.setdefault(item.path, []).append(item)
+
+    findings: set[DiffLine] = set()
+    class_definition = re.compile(r"^\s*class\s+[A-Za-z_]\w*\b")
+    for items in by_path.values():
+        class_indents: list[int] = []
+        for item in sorted(items, key=lambda line: line.new_line or 0):
+            raw = item.content
+            stripped = raw.lstrip()
+            if not stripped:
                 continue
-            targets = statement.targets if isinstance(statement, ast.Assign) else [statement.target]
-            value = statement.value
-            if not isinstance(value, ast.Constant) or value.value is not False:
+            indent = len(raw) - len(stripped)
+            while class_indents and indent <= class_indents[-1]:
+                class_indents.pop()
+            if class_definition.match(raw):
+                class_indents.append(indent)
                 continue
-            for target in targets:
-                module_opt_out = isinstance(target, ast.Name) and target.id == "__test__"
-                function_opt_out = (
-                    isinstance(target, ast.Attribute)
-                    and target.attr == "__test__"
-                    and isinstance(target.value, ast.Name)
-                    and target.value.id.startswith("test")
-                )
-                if module_opt_out or function_opt_out:
-                    findings.add(item)
-                    break
+            if item.kind != "add":
+                continue
+            try:
+                statements = ast.parse(stripped).body
+            except SyntaxError:
+                continue
+            for statement in statements:
+                if not isinstance(statement, (ast.Assign, ast.AnnAssign)):
+                    continue
+                targets = statement.targets if isinstance(statement, ast.Assign) else [statement.target]
+                value = statement.value
+                if not isinstance(value, ast.Constant) or value.value is not False:
+                    continue
+                for target in targets:
+                    module_opt_out = indent == 0 and isinstance(target, ast.Name) and target.id == "__test__"
+                    class_opt_out = (
+                        bool(class_indents)
+                        and indent == class_indents[-1] + 4
+                        and isinstance(target, ast.Name)
+                        and target.id == "__test__"
+                    )
+                    function_opt_out = (
+                        indent == 0
+                        and isinstance(target, ast.Attribute)
+                        and target.attr == "__test__"
+                        and isinstance(target.value, ast.Name)
+                        and target.value.id.startswith("test")
+                    )
+                    if module_opt_out or class_opt_out or function_opt_out:
+                        findings.add(item)
+                        break
     return findings
+
+
+def _preserved_reformatted_assertions(
+    deleted: list[DiffLine], added: list[DiffLine]
+) -> set[DiffLine]:
+    """Preserve assertion checks rewritten only by whitespace or line wrapping."""
+    def groups(items: list[DiffLine], kind: str) -> list[list[DiffLine]]:
+        grouped: dict[tuple[str, int | None], list[DiffLine]] = {}
+        for item in items:
+            if item.kind == kind and item.old_line is not None if kind == "delete" else item.kind == kind and item.new_line is not None:
+                grouped.setdefault((item.path, item.hunk_id), []).append(item)
+        result: list[list[DiffLine]] = []
+        for values in grouped.values():
+            ordered = sorted(values, key=lambda item: (item.old_line if kind == "delete" else item.new_line) or 0)
+            current: list[DiffLine] = []
+            previous: int | None = None
+            for item in ordered:
+                number = item.old_line if kind == "delete" else item.new_line
+                if current and number != (previous or 0) + 1:
+                    result.append(current)
+                    current = []
+                current.append(item)
+                previous = number
+            if current:
+                result.append(current)
+        return result
+
+    def signature(block: list[DiffLine]) -> tuple[str, object] | None:
+        path = block[0].path.lower()
+        source = "\n".join(item.content for item in block)
+        if path.endswith(".py"):
+            try:
+                tree = ast.parse(source)
+            except SyntaxError:
+                return None
+            checks = [
+                node for node in ast.walk(tree)
+                if isinstance(node, ast.Assert)
+                or (
+                    isinstance(node, ast.Expr)
+                    and isinstance(node.value, ast.Call)
+                    and isinstance(node.value.func, ast.Attribute)
+                    and node.value.func.attr.startswith("assert")
+                )
+            ]
+            if len(checks) != 1:
+                return None
+            return ("python", ast.dump(checks[0], include_attributes=False))
+        if path.endswith(".rs"):
+            source = re.sub(r"\b(?:std|core)::(?=assert_(?:eq|ne)!)", "", source)
+            tokens = re.findall(
+                r'"(?:\\.|[^"\\])*"|\'(?:(?:\\.)|[^\'\\])*\'|[A-Za-z_][A-Za-z0-9_]*|\d+(?:\.\d+)?|::|=>|==|!=|<=|>=|&&|\|\||[^\s]',
+                source,
+            )
+            if not any(token in {"assert_eq", "assert_ne", "assert"} for token in tokens):
+                return None
+            return ("rust", tuple(tokens))
+        return None
+
+    old_groups = groups(deleted, "delete")
+    new_groups = groups(added, "add")
+    new_signatures = {value for block in new_groups if (value := signature(block)) is not None}
+    preserved: set[DiffLine] = set()
+    for block in old_groups:
+        value = signature(block)
+        if value is not None and value in new_signatures:
+            for item in block:
+                if re.search(r"\bassert(?:_eq|_ne)?\s*!|\bassert\s*\(|\bassert[A-Z]\w*\s*\(", item.content):
+                    preserved.add(item)
+    return preserved
 
 
 def _pytest_module_skip_lines(lines: list[DiffLine]) -> set[DiffLine]:
@@ -968,6 +1063,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
     weakened_old = {old for old, _, _ in weakened}
     preserved_exception_assertions = _preserved_exception_assertions(deleted, added)
     kept = _unchanged_apart_from_name_or_message(deleted, added)
+    kept |= _preserved_reformatted_assertions(deleted, added)
     kept |= redefined_test_lines
     kept |= moved_tests
     kept |= messages_moved_to_match(deleted, added)
