@@ -1,0 +1,60 @@
+name: Clean up merged branches
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - .github/workflows/cleanup-merged-branches.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: merged-branch-cleanup
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete branches whose merged PR head is still unchanged
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          open_branches="$(gh api --paginate "repos/${REPOSITORY}/pulls?state=open&per_page=100" \
+            --jq '.[] | select(.head.repo.full_name == strenv(REPOSITORY)) | .head.ref')"
+
+          gh api --paginate "repos/${REPOSITORY}/pulls?state=closed&per_page=100" \
+            --jq '.[] | select(.merged_at != null and .head.repo.full_name == strenv(REPOSITORY)) | .head.ref + "|" + .head.sha' \
+            | sort -u \
+            | while IFS='|' read -r branch merged_sha; do
+                [ -n "${branch}" ] || continue
+
+                case "${branch}" in
+                  main|backup/*|release/*)
+                    echo "Preserving protected branch: ${branch}"
+                    continue
+                    ;;
+                esac
+
+                if grep -Fxq "${branch}" <<< "${open_branches}"; then
+                  echo "Preserving branch with an open PR: ${branch}"
+                  continue
+                fi
+
+                current_sha="$(gh api "repos/${REPOSITORY}/branches/${branch}" --jq '.commit.sha' 2>/dev/null || true)"
+                if [ "${current_sha}" = "${merged_sha}" ]; then
+                  gh api --method DELETE "repos/${REPOSITORY}/git/refs/heads/${branch}"
+                  echo "Deleted merged branch: ${branch}"
+                else
+                  echo "Preserving branch with post-merge changes or missing ref: ${branch}"
+                fi
+              done
