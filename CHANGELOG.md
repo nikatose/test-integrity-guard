@@ -6,6 +6,12 @@ The project is pre-1.0.0. Current development changes are tracked under **Unrele
 
 ## [Unreleased]
 
+### Fixed
+
+- Quiet-mode last-check detection no longer treats inert assertion-looking strings/comments as remaining executable checks, and incomparable literal comparisons no longer crash the CLI.
+- Quiet whole-file fallback no longer generates synthetic TIG001 errors merely because a non-code fixture or unsupported source file was deleted under a test directory.
+- The repository's pinned scanner pipeline fails if Git diff generation fails and disables text conversion.
+
 ## [0.3.0] - 2026-12-25
 
 ### Changed

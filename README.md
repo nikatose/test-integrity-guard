@@ -115,6 +115,8 @@ jobs:
 
 Replace `<commit SHA>` with a reviewed commit. The action needs Python 3.11 or newer.
 
+The CLI and composite action have different strict-mode defaults: running the CLI directly fails on warnings by default, whereas the action's `fail-on` input defaults to `error`. Set `fail-on: warning` in the action's `with:` block for the same strict exit threshold as the CLI. Quiet mode always fails only on errors, regardless of `fail-on`.
+
 In strict mode, severity is `error` for added skips, expected-failure markers and focused-test modifiers; early returns; test files moved outside recognized test paths; and added configuration that excludes tests or allows a test step/job to fail. A removed CI test command is a `warning`; other findings are also `warning`. Set `with: mode: quiet` to block only the high-risk rules while keeping lower-risk findings as non-blocking annotations.
 
 - **TIG008**: test configuration or a CI test command was changed so tests are excluded or failures ignored.
