@@ -91,13 +91,13 @@ class NewRuleTests(unittest.TestCase):
 
     def test_gitlab_allow_failure_accepts_uppercase_yaml_boolean(self):
         diff = (
-            "diff --git a/.gitlab-ci.yml b/.gitlab-ci.yml\\n"
-            "--- a/.gitlab-ci.yml\\n+++ b/.gitlab-ci.yml\\n"
-            "@@ -1,3 +1,4 @@\\n"
-            " unit-tests:\\n"
-            "   script:\\n"
-            "    - pytest\\n"
-            "+  allow_failure: TRUE\\n"
+            "diff --git a/.gitlab-ci.yml b/.gitlab-ci.yml\n"
+            "--- a/.gitlab-ci.yml\n+++ b/.gitlab-ci.yml\n"
+            "@@ -1,3 +1,4 @@\n"
+            " unit-tests:\n"
+            "   script:\n"
+            "    - pytest\n"
+            "+  allow_failure: TRUE\n"
         )
         self.assertIn("TIG008", {f.rule_id for f in analyze_diff(parse_unified_diff(diff))})
 
