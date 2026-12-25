@@ -13,6 +13,7 @@ from typing import TextIO
 from . import __version__
 from .analyzers import (
     _ASSERTION,
+    _JS_TEST_EXTENSIONS,
     _is_test_path,
     _mask_multiline_literals,
     _without_quoted_strings,
@@ -115,6 +116,16 @@ def _render_github(findings: list[Finding], stream: TextIO) -> None:
 
 
 _QUIET_BLOCKING_RULES = {"TIG003", "TIG005", "TIG006", "TIG008", "TIG009"}
+_QUIET_TEST_SOURCE_EXTENSIONS = _JS_TEST_EXTENSIONS | {
+    ".py", ".go", ".rs", ".rb", ".java", ".kt", ".cs", ".php",
+}
+
+
+def _is_quiet_test_source(path: str) -> bool:
+    return (
+        _is_test_path(path)
+        and PurePosixPath(path.lower()).suffix in _QUIET_TEST_SOURCE_EXTENSIONS
+    )
 
 
 def _python_test_blocks(lines: list[tuple[int, str]]) -> list[tuple[str, int, int, list[str]]]:
@@ -313,11 +324,11 @@ def _deleted_test_file_paths(diff_text: str) -> set[str]:
             elif line.startswith("+") and not line.startswith("+++"):
                 added_source.append(line[1:])
 
-        if new_path == "/dev/null" and old_path and _is_test_path(old_path):
+        if new_path == "/dev/null" and old_path and _is_quiet_test_source(old_path):
             source = "\n".join(removed_source)
             names = {match.group(1) for pattern in definition_patterns for match in pattern.finditer(source)}
             deleted.append((old_path, names))
-        elif old_path is None and new_path and _is_test_path(new_path):
+        elif old_path is None and new_path and _is_quiet_test_source(new_path):
             source = "\n".join(added_source)
             names = {match.group(1) for pattern in definition_patterns for match in pattern.finditer(source)}
             added.append((new_path, names, added_source))
