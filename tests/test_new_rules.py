@@ -48,6 +48,35 @@ class NewRuleTests(unittest.TestCase):
         )
         self.assertIn("TIG008", {f.rule_id for f in analyze_diff(parse_unified_diff(diff))})
 
+    def test_github_continue_on_error_accepts_yaml_boolean_and_true_expression(self):
+        for value in ("TRUE", "True", "${{ true }}", "${{ TRUE }}"):
+            diff = (
+                "diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\\n"
+                "--- a/.github/workflows/ci.yml\\n+++ b/.github/workflows/ci.yml\\n"
+                "@@ -1,5 +1,6 @@\\n"
+                " jobs:\\n"
+                "   tests:\\n"
+                "     steps:\\n"
+                "       - name: Run unit tests\\n"
+                "         run: pytest\\n"
+                f"+        continue-on-error: {value}\\n"
+            )
+            self.assertIn("TIG008", {f.rule_id for f in analyze_diff(parse_unified_diff(diff))})
+
+    def test_dynamic_github_continue_on_error_expression_is_not_assumed_true(self):
+        diff = (
+            "diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\\n"
+            "--- a/.github/workflows/ci.yml\\n+++ b/.github/workflows/ci.yml\\n"
+            "@@ -1,5 +1,6 @@\\n"
+            " jobs:\\n"
+            "   tests:\\n"
+            "     steps:\\n"
+            "       - name: Run unit tests\\n"
+            "         run: pytest\\n"
+            "+        continue-on-error: ${{ matrix.experimental }}\\n"
+        )
+        self.assertNotIn("TIG008", {f.rule_id for f in analyze_diff(parse_unified_diff(diff))})
+
     def test_gitlab_allow_failure_is_bound_to_its_job(self):
         diff = (
             "diff --git a/.gitlab-ci.yml b/.gitlab-ci.yml\n"
@@ -57,6 +86,18 @@ class NewRuleTests(unittest.TestCase):
             "   script:\n"
             "    - pytest\n"
             "+  allow_failure: true\n"
+        )
+        self.assertIn("TIG008", {f.rule_id for f in analyze_diff(parse_unified_diff(diff))})
+
+    def test_gitlab_allow_failure_accepts_uppercase_yaml_boolean(self):
+        diff = (
+            "diff --git a/.gitlab-ci.yml b/.gitlab-ci.yml\\n"
+            "--- a/.gitlab-ci.yml\\n+++ b/.gitlab-ci.yml\\n"
+            "@@ -1,3 +1,4 @@\\n"
+            " unit-tests:\\n"
+            "   script:\\n"
+            "    - pytest\\n"
+            "+  allow_failure: TRUE\\n"
         )
         self.assertIn("TIG008", {f.rule_id for f in analyze_diff(parse_unified_diff(diff))})
 
