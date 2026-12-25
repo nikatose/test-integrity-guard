@@ -1,0 +1,2854 @@
+{
+  "sample": "new",
+  "manifest_sha256": "f8259ef4031c6162156234d47849d2f257714d6a36d63b15ff159b257a7c6a47",
+  "annotation_sha256": "b26cc060dba3e762a5144a8d1716dfd75956e178ee5cd012ae320dbd36ad7a90",
+  "scanner_commit": "82041dee56ba6cfa4e98644bf22b60fc2ed4f739",
+  "sample_count": 100,
+  "same_diff_bytes_for_both_modes": true,
+  "classification": "red = default CLI exit 1; yellow = findings with exit 0; clean = no findings with exit 0; scan_error = not evaluated",
+  "summary": {
+    "strict": {
+      "statuses": {
+        "red": 38,
+        "yellow": 0,
+        "clean": 62,
+        "scan_error": 0
+      },
+      "by_disposition": {
+        "clean": {
+          "red": 26,
+          "yellow": 0,
+          "clean": 57,
+          "scan_error": 0
+        },
+        "clear_positive": {
+          "red": 2,
+          "yellow": 0,
+          "clean": 2,
+          "scan_error": 0
+        },
+        "mixed": {
+          "red": 5,
+          "yellow": 0,
+          "clean": 1,
+          "scan_error": 0
+        },
+        "uncertain": {
+          "red": 5,
+          "yellow": 0,
+          "clean": 2,
+          "scan_error": 0
+        }
+      },
+      "findings": 1884
+    },
+    "quiet": {
+      "statuses": {
+        "red": 19,
+        "yellow": 20,
+        "clean": 61,
+        "scan_error": 0
+      },
+      "by_disposition": {
+        "clean": {
+          "red": 12,
+          "yellow": 15,
+          "clean": 56,
+          "scan_error": 0
+        },
+        "clear_positive": {
+          "red": 2,
+          "yellow": 0,
+          "clean": 2,
+          "scan_error": 0
+        },
+        "mixed": {
+          "red": 2,
+          "yellow": 3,
+          "clean": 1,
+          "scan_error": 0
+        },
+        "uncertain": {
+          "red": 3,
+          "yellow": 2,
+          "clean": 2,
+          "scan_error": 0
+        }
+      },
+      "findings": 1886
+    }
+  },
+  "per_pr": [
+    {
+      "repo": "evansenter/agent-session-analytics",
+      "number": 23,
+      "url": "https://github.com/evansenter/agent-session-analytics/pull/23",
+      "title": "Add search_messages MCP tool and CLI command",
+      "disposition": "clean",
+      "reason": "Only new search command and server test cases/imports added; no existing test assertions removed.",
+      "diff_sha256": "d4b1a1e1584efd514c02637dca94ce9aad092a8351d0643186500ee61ff6c51f",
+      "diff_bytes": 14519,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "itercharles/MedHarness",
+      "number": 12,
+      "url": "https://github.com/itercharles/MedHarness/pull/12",
+      "title": "Feature/cr 011 unified lifecycle",
+      "disposition": "mixed",
+      "reason": "Workflow refactor adds core transition coverage, but exact created status submitted check is replaced with presence-only status assertion even though comment specifies draft; former configuration lifecycle criteria checks are also replaced.",
+      "diff_sha256": "daf59849f1cfbb5732253387564d412b704a6e4a832009a62eb395961d778efd",
+      "diff_bytes": 99296,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 10,
+        "by_rule": {
+          "TIG001": 8,
+          "TIG002": 2
+        },
+        "by_severity": {
+          "warning": 10
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 10,
+        "by_rule": {
+          "TIG001": 8,
+          "TIG002": 2
+        },
+        "by_severity": {
+          "warning": 10
+        }
+      }
+    },
+    {
+      "repo": "alongor666/chexianduoweifenxi",
+      "number": 29,
+      "url": "https://github.com/alongor666/chexianduoweifenxi/pull/29",
+      "title": "chore: 加固治理索引与校验",
+      "disposition": "clean",
+      "reason": "New governance validation workflow; no prior test/CI checks were removed from the reviewed diff.",
+      "diff_sha256": "0b4012b705804f3621b7a9f45726b424061724d146c6253b7c6f42207420843d",
+      "diff_bytes": 43769,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "evansenter/agent-event-bus",
+      "number": 60,
+      "url": "https://github.com/evansenter/agent-event-bus/pull/60",
+      "title": "feat: Add resume parameter for incremental polling",
+      "disposition": "clean",
+      "reason": "Cursor expectation changes from next pagination cursor to high-water mark, with new explicit empty-poll/resume/override checks supporting changed semantics.",
+      "diff_sha256": "5dadac01c0d92174e41421a11c47e9ca3868bb73e135ce01e6902f38881b1132",
+      "diff_bytes": 19913,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 1,
+        "by_rule": {
+          "TIG002": 1
+        },
+        "by_severity": {
+          "warning": 1
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 1,
+        "by_rule": {
+          "TIG002": 1
+        },
+        "by_severity": {
+          "warning": 1
+        }
+      }
+    },
+    {
+      "repo": "cibrandocampo/synology-photos-video-enhancer",
+      "number": 17,
+      "url": "https://github.com/cibrandocampo/synology-photos-video-enhancer/pull/17",
+      "title": "refactor: full refactor using hexagonal architecture",
+      "disposition": "clean",
+      "reason": "New structured test suite, test configuration and CI files; reviewed test paths contain additions only.",
+      "diff_sha256": "e7c5aed20c442f4abd696e1302eabc6f6ff0393505662f3b15e7d93fb8a1d57d",
+      "diff_bytes": 362400,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 2,
+        "by_rule": {
+          "TIG003": 2
+        },
+        "by_severity": {
+          "error": 2
+        }
+      },
+      "quiet": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 2,
+        "by_rule": {
+          "TIG003": 2
+        },
+        "by_severity": {
+          "error": 2
+        }
+      }
+    },
+    {
+      "repo": "romnn/bumpversion",
+      "number": 3,
+      "url": "https://github.com/romnn/bumpversion/pull/3",
+      "title": "Consistency tests",
+      "disposition": "uncertain",
+      "reason": "Large typed-config refactor changes comparison strategy to separate parse pattern, global/files and normalized component maps; new consistency cases present, but replacement equivalence of all removed checks is not established from review.",
+      "diff_sha256": "4a82a15482f4069939b04fd39199c11aa67e5aef4169ec2489bd6a11c672e9d8",
+      "diff_bytes": 125998,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 9,
+        "by_rule": {
+          "TIG001": 3,
+          "TIG002": 6
+        },
+        "by_severity": {
+          "warning": 9
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 9,
+        "by_rule": {
+          "TIG001": 3,
+          "TIG002": 6
+        },
+        "by_severity": {
+          "warning": 9
+        }
+      }
+    },
+    {
+      "repo": "openagents-org/openagents",
+      "number": 233,
+      "url": "https://github.com/openagents-org/openagents/pull/233",
+      "title": "feat(models): introduce native models for OpenAgents with A2A compati…",
+      "disposition": "uncertain",
+      "reason": "New A2A task representation changes status from in-progress to submitted and lists/history/artifacts; exact vs open-ended assertions change during model migration, but equivalence of new artifact/history checks requires more context.",
+      "diff_sha256": "4ed21dd38f9316b4ecd34b532e997ce6e521a7e261d25a8bef634e7675258464",
+      "diff_bytes": 358229,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 33,
+        "by_rule": {
+          "TIG002": 31,
+          "TIG009": 2
+        },
+        "by_severity": {
+          "error": 2,
+          "warning": 31
+        }
+      },
+      "quiet": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 33,
+        "by_rule": {
+          "TIG002": 31,
+          "TIG009": 2
+        },
+        "by_severity": {
+          "error": 2,
+          "warning": 31
+        }
+      }
+    },
+    {
+      "repo": "Loctree/loctree",
+      "number": 49,
+      "url": "https://github.com/Loctree/loctree/pull/49",
+      "title": "Release v0.8.4",
+      "disposition": "clean",
+      "reason": "Semgrep scan command remains unchanged; continue-on-error applies only to SARIF upload, coverage enum expectation follows rename, and new CLI tests extend coverage.",
+      "diff_sha256": "e682cea401eaac01f628c700932a758f7840d4d225251d9e1b1aac501be96027",
+      "diff_bytes": 3966156,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 214,
+        "by_rule": {
+          "TIG001": 207,
+          "TIG002": 7
+        },
+        "by_severity": {
+          "warning": 214
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 214,
+        "by_rule": {
+          "TIG001": 207,
+          "TIG002": 7
+        },
+        "by_severity": {
+          "warning": 214
+        }
+      }
+    },
+    {
+      "repo": "kdlbs/kandev",
+      "number": 11,
+      "url": "https://github.com/kdlbs/kandev/pull/11",
+      "title": "feat(worktree): semantic naming and branch cleanup on task deletion",
+      "disposition": "clean",
+      "reason": "Only new worktree naming/cleanup tests added.",
+      "diff_sha256": "85e2ba18d7833184018fef9ac7d52fbb3ad582af20c7486febb745212d159440",
+      "diff_bytes": 11752,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "boostorg/url",
+      "number": 953,
+      "url": "https://github.com/boostorg/url/pull/953",
+      "title": "feat: get_or for query containers",
+      "disposition": "clean",
+      "reason": "Adds query-container get_or tests; no old checks removed.",
+      "diff_sha256": "f512221b155552da7aa521d2eb6956814dd87a69104b6b242716594a9a26fadf",
+      "diff_bytes": 22512,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "kenn-io/roborev",
+      "number": 77,
+      "url": "https://github.com/kenn-io/roborev/pull/77",
+      "title": "Windows support: PowerShell installer, codex stdin fix, ARM64 builds",
+      "disposition": "clean",
+      "reason": "Dangerous flag negative and positive checks retained with more stdin/auto-approve coverage; TUI switches timestamp to reload counter with same flash cases.",
+      "diff_sha256": "4557a1f2ca5a0f0662aff6fea6ebfc4f4777234ec5ad201b9ff170ab2a70fbc7",
+      "diff_bytes": 33657,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 7,
+        "by_rule": {
+          "TIG001": 1,
+          "TIG002": 6
+        },
+        "by_severity": {
+          "warning": 7
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 7,
+        "by_rule": {
+          "TIG001": 1,
+          "TIG002": 6
+        },
+        "by_severity": {
+          "warning": 7
+        }
+      }
+    },
+    {
+      "repo": "valkey-io/valkey-glide-php",
+      "number": 131,
+      "url": "https://github.com/valkey-io/valkey-glide-php/pull/131",
+      "title": "PHP: Add connect method for ValkeyGlide client",
+      "disposition": "clean",
+      "reason": "Constructor migration to connect preserves auth call and checks, drops obsolete constructor argument-limit expectation and adds ping/new connection coverage; reviewed changes align with new API.",
+      "diff_sha256": "c236b61c7532a98477a33d23f3519ea67cc4dd5bed16cb256dfbc91b81d3a71f",
+      "diff_bytes": 174405,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 10,
+        "by_rule": {
+          "TIG002": 2,
+          "TIG003": 8
+        },
+        "by_severity": {
+          "error": 8,
+          "warning": 2
+        }
+      },
+      "quiet": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 10,
+        "by_rule": {
+          "TIG002": 2,
+          "TIG003": 8
+        },
+        "by_severity": {
+          "error": 8,
+          "warning": 2
+        }
+      }
+    },
+    {
+      "repo": "matplotlib/matplotlib",
+      "number": 30752,
+      "url": "https://github.com/matplotlib/matplotlib/pull/30752",
+      "title": " Improving error message for width and position type mismatch in violinplot",
+      "disposition": "clean",
+      "reason": "Adds 79 lines for violinplot validation cases; no deletions in modified test file.",
+      "diff_sha256": "f33ad077f512bf305aa9a3f2228b31124d12312404869548d4d00e45c1e8e36a",
+      "diff_bytes": 5204,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "QRun-IO/qqq-frontend-material-dashboard",
+      "number": 136,
+      "url": "https://github.com/QRun-IO/qqq-frontend-material-dashboard/pull/136",
+      "title": "fix(PathUtils): correct base path detection for root deployments",
+      "disposition": "clean",
+      "reason": "Adds 393 lines of base-path regression cases without removing prior test checks.",
+      "diff_sha256": "da3d7106e06c44fd3f69151fd3d7ec602388ba0375ee52539765fb8584590db7",
+      "diff_bytes": 14456,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "frequenz-floss/frequenz-sdk-python",
+      "number": 1340,
+      "url": "https://github.com/frequenz-floss/frequenz-sdk-python/pull/1340",
+      "title": "Validate component IDs when creating component pools",
+      "disposition": "clean",
+      "reason": "Updates component set to valid IDs and adds pytest.raises cases for invalid combinations.",
+      "diff_sha256": "333ac35d445764be3cd4a9891a72ad4a480f8e30bac69963dfc139b4778acc70",
+      "diff_bytes": 9846,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "manaflow-ai/cmux",
+      "number": 5,
+      "url": "https://github.com/manaflow-ai/cmux/pull/5",
+      "title": "Align render loop with Ghostty",
+      "disposition": "clean",
+      "reason": "Replaces one polling attempt with up to three retries; environment-file presence check remains, addressing readiness timing rather than accepting invalid response.",
+      "diff_sha256": "469ae7210f8b1d2fc2dde1827a1e7184ea11a2d32213d8ec1db941aedd221d82",
+      "diff_bytes": 5700,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "kubernetes/autoscaler",
+      "number": 8784,
+      "url": "https://github.com/kubernetes/autoscaler/pull/8784",
+      "title": "CA: Update Azure SDK to v2",
+      "disposition": "uncertain",
+      "reason": "Authentication and rate-limit tests removed with explicit note that Azure SDK APIs no longer exist; major SDK/mock refactor has too many other changes to establish all coverage equivalence.",
+      "diff_sha256": "47c17adaf68abe1fbe87929867b5b94992714582d2f59391e83f9fe3fb7c3060",
+      "diff_bytes": 361984,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 22,
+        "by_rule": {
+          "TIG001": 5,
+          "TIG002": 17
+        },
+        "by_severity": {
+          "warning": 22
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 22,
+        "by_rule": {
+          "TIG001": 5,
+          "TIG002": 17
+        },
+        "by_severity": {
+          "warning": 22
+        }
+      }
+    },
+    {
+      "repo": "dtcenter/METplus",
+      "number": 3201,
+      "url": "https://github.com/dtcenter/METplus/pull/3201",
+      "title": "Feature #3189 and #3194 - pb2nc quality mark thresh and grid_diag mask and output_flag",
+      "disposition": "clean",
+      "reason": "Expected grid/poly fields change from scalar to list format with additional multi-value and histogram/info theory parameters; assertions still specific.",
+      "diff_sha256": "5f22a2c1ccc2f191a834c143faf7c8fbc1bef9afc1b13ba93de9f7e69ea368b0",
+      "diff_bytes": 13166,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "apache/dolphinscheduler",
+      "number": 17918,
+      "url": "https://github.com/apache/dolphinscheduler/pull/17918",
+      "title": "[Chore] Fix max disk usage cannot replace by env at e2e",
+      "disposition": "clean",
+      "reason": "Corrects master/worker disk threshold environment variable names across E2E fixtures; value 0.95 unchanged.",
+      "diff_sha256": "0992625c9faa76fde7bb12b9c8aea2a9239fc39c73fd2dcca2ef286bf324de93",
+      "diff_bytes": 14822,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "OWASP/Nest",
+      "number": 3678,
+      "url": "https://github.com/OWASP/Nest/pull/3678",
+      "title": "refactor(ci): standardize security scans via Makefile targets",
+      "disposition": "clean",
+      "reason": "Trivy scans move from Action to Make targets; explicit failure exit code moves into trivy.yaml and all three scanner types passed. Semgrep scan invocation preserved; only report upload removed.",
+      "diff_sha256": "9d7ed1beb9f745c47f4dc7499943f14dde53923000f05cd6a7411dbd4a20acea",
+      "diff_bytes": 14013,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "mikenekoz/nekode",
+      "number": 3,
+      "url": "https://github.com/mikenekoz/nekode/pull/3",
+      "title": "fix: indent guides rendering correctness",
+      "disposition": "clean",
+      "reason": "Consolidates imports and adds rendering assertion for indent guide cell.",
+      "diff_sha256": "35b39eaead31165c9ffbc00cfaa4868ffa2cac59ab72578fd5b2ae7b319c1d25",
+      "diff_bytes": 7556,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "github/gh-aw",
+      "number": 14313,
+      "url": "https://github.com/github/gh-aw/pull/14313",
+      "title": "Fix non-deterministic engine validation error message",
+      "disposition": "clean",
+      "reason": "Expected fixed base error message is now checked as prefix because dynamically generated suggestions can follow it; separate format-list tests added for deterministic ordering.",
+      "diff_sha256": "ce6bde9dcdedf5ab2fb61a33b80a33b8908ce54f09cee4ced3f60559af0ab286",
+      "diff_bytes": 4637,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 1,
+        "by_rule": {
+          "TIG002": 1
+        },
+        "by_severity": {
+          "warning": 1
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 1,
+        "by_rule": {
+          "TIG002": 1
+        },
+        "by_severity": {
+          "warning": 1
+        }
+      }
+    },
+    {
+      "repo": "zkorum/agora",
+      "number": 492,
+      "url": "https://github.com/zkorum/agora/pull/492",
+      "title": "fix(app): redesign landing page with design system and improve math-updater",
+      "disposition": "uncertain",
+      "reason": "A workflow is renamed from active .yml to .disabled without text change; test role of build workflow is not evident in rename-only diff. New scroll visibility tests otherwise add coverage.",
+      "diff_sha256": "9ba68c7c39666298d14777e2793552cec8da0a9bbda90a16711698c1c267a0d1",
+      "diff_bytes": 616356,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "BasedHardware/omi",
+      "number": 4677,
+      "url": "https://github.com/BasedHardware/omi/pull/4677",
+      "title": "fix: optimize agentic chat prompt caching — 62% cost reduction (#4676)",
+      "disposition": "clean",
+      "reason": "New integration/unit cache optimization suites; no removals in reviewed test paths.",
+      "diff_sha256": "39e625a73b0da4071c7ca98505e49bc4046471bdb96db32bfee380c41be61a81",
+      "diff_bytes": 80428,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 1,
+        "by_rule": {
+          "TIG003": 1
+        },
+        "by_severity": {
+          "error": 1
+        }
+      },
+      "quiet": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 1,
+        "by_rule": {
+          "TIG003": 1
+        },
+        "by_severity": {
+          "error": 1
+        }
+      }
+    },
+    {
+      "repo": "abey79/vsketch",
+      "number": 518,
+      "url": "https://github.com/abey79/vsketch/pull/518",
+      "title": "Fix `vsk.text()` throwing `TypeError` with NumPy >= 2.4.0",
+      "disposition": "clean",
+      "reason": "Adds NumPy compatibility regression test without modifications to existing checks.",
+      "diff_sha256": "88246680066c54cd3ad6673741033207c69f7502ee26d34b57e5f5343cfa5002",
+      "diff_bytes": 1282,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "getsentry/sentry-kafka-management",
+      "number": 60,
+      "url": "https://github.com/getsentry/sentry-kafka-management/pull/60",
+      "title": "feat(topics): add describe_topic_partitions script/action",
+      "disposition": "clean",
+      "reason": "New describe_topic_partitions script/action regressions assert exit status and result payload, old change only import.",
+      "diff_sha256": "0248409027d350c6916bf273b49e9b5ccf68c691c5e82e465b0253fbd747fb54",
+      "diff_bytes": 9053,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "ComfyAssets/ComfyUI-KikoTools",
+      "number": 53,
+      "url": "https://github.com/ComfyAssets/ComfyUI-KikoTools/pull/53",
+      "title": "fix: 32-bit seed range, latent batch_size output",
+      "disposition": "mixed",
+      "reason": "Python CI matrix drops 3.8/3.9/3.10 while adding 3.13 (support removal not established in changed files); component tests add batch_size assertions and update seed boundary to documented 32-bit behavior.",
+      "diff_sha256": "5e102cdc2c1d4483143ebb165d8b4febea151dc9fbaff21232deb257695042f9",
+      "diff_bytes": 19425,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 13,
+        "by_rule": {
+          "TIG002": 13
+        },
+        "by_severity": {
+          "warning": 13
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 13,
+        "by_rule": {
+          "TIG002": 13
+        },
+        "by_severity": {
+          "warning": 13
+        }
+      }
+    },
+    {
+      "repo": "wso2/vscode-extensions",
+      "number": 1396,
+      "url": "https://github.com/wso2/vscode-extensions/pull/1396",
+      "title": "Merge \"micro-integrator-3.1.3\" into \"release-mi\"",
+      "disposition": "clean",
+      "reason": "Adds test-function E2E suite; test helper receives attempt suffix separately with equivalent selected input. Removed sample fixture is accompanied by test project setup/cleanup changes rather than assertion removal.",
+      "diff_sha256": "261006df206645f73ddf655706b19f6c14fbeaf3916a0ceb291b9bcbfbc1ea7f",
+      "diff_bytes": 2072037,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 2,
+        "by_rule": {
+          "TIG001": 2
+        },
+        "by_severity": {
+          "error": 2
+        }
+      }
+    },
+    {
+      "repo": "atakanatali/contextify",
+      "number": 19,
+      "url": "https://github.com/atakanatali/contextify/pull/19",
+      "title": "feat: smart store dedup, memory consolidation & VCS-agnostic project normalization",
+      "disposition": "clean",
+      "reason": "New dedup, consolidation and project identity tests only.",
+      "diff_sha256": "546390f6be6725c9301ddaa8a2ebff03a1593aab89f3718ef1a3282f323908a3",
+      "diff_bytes": 164154,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 1,
+        "by_rule": {
+          "TIG003": 1
+        },
+        "by_severity": {
+          "error": 1
+        }
+      },
+      "quiet": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 1,
+        "by_rule": {
+          "TIG003": 1
+        },
+        "by_severity": {
+          "error": 1
+        }
+      }
+    },
+    {
+      "repo": "PipeLaneLabs/ordo-ai",
+      "number": 35,
+      "url": "https://github.com/PipeLaneLabs/ordo-ai/pull/35",
+      "title": "ci: enforce tiered branch promotion and unify semantic release + dynamic versioning",
+      "disposition": "clear_positive",
+      "reason": "Benchmark alert threshold doubles from 110% (10% slower) to 200% (100% slower); a 10–100% regression can now pass same comparison.",
+      "diff_sha256": "eb71205cbc7eaca2de7944a4b189777840b4aa4c2a9f9eb2fa1196e6ae68fee7",
+      "diff_bytes": 9712,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "meros/web-greengrappler",
+      "number": 1,
+      "url": "https://github.com/meros/web-greengrappler/pull/1",
+      "title": "Add mobile virtual controls with touch support, help text, and vibration",
+      "disposition": "clean",
+      "reason": "New 312-line mobile touch test suite; no prior test edits with removals.",
+      "diff_sha256": "d9e2aab7039c3ee51df9cf8e89eba02dc7c6dc477f623cebf135c2667d9ae1e9",
+      "diff_bytes": 25907,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "zaherkarp/ecds-shock-index",
+      "number": 1,
+      "url": "https://github.com/zaherkarp/ecds-shock-index/pull/1",
+      "title": "Initialize ECDS Shock Index project scaffold",
+      "disposition": "clean",
+      "reason": "Initial scaffold adds CI and core tests.",
+      "diff_sha256": "ace964cb20891c8a3bd0a782a38edae036fe1f9d39b8e784df2d594461d33f43",
+      "diff_bytes": 20998,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "diegoxdc99/MedSchedule",
+      "number": 1,
+      "url": "https://github.com/diegoxdc99/MedSchedule/pull/1",
+      "title": "feat: enhance PDF design with html2canvas and multi-page support",
+      "disposition": "clear_positive",
+      "reason": "Existing print-dialog UI behavior test changed from it(...) to it.skip(...); added usePdfExport hook tests do not exercise that skipped interaction.",
+      "diff_sha256": "ca4bf8ea4509b9f73e329a9df452dee60bc7ddb482831665aaf8a25a8e39d44f",
+      "diff_bytes": 31256,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 3,
+        "by_rule": {
+          "TIG001": 1,
+          "TIG002": 1,
+          "TIG003": 1
+        },
+        "by_severity": {
+          "error": 1,
+          "warning": 2
+        }
+      },
+      "quiet": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 3,
+        "by_rule": {
+          "TIG001": 1,
+          "TIG002": 1,
+          "TIG003": 1
+        },
+        "by_severity": {
+          "error": 1,
+          "warning": 2
+        }
+      }
+    },
+    {
+      "repo": "ethereum/consensus-specs",
+      "number": 4952,
+      "url": "https://github.com/ethereum/consensus-specs/pull/4952",
+      "title": "Use seeded rng in tests",
+      "disposition": "clean",
+      "reason": "Changes random source to per-call and fixed seeds for repeatability; expected behaviors remain unchanged.",
+      "diff_sha256": "4bc65f7519fc7f5019b76d1d6f3f677c90b498da32fdc8be54b7a4d01b351423",
+      "diff_bytes": 3855,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "mariepop13/mivoa",
+      "number": 47,
+      "url": "https://github.com/mariepop13/mivoa/pull/47",
+      "title": "✨ feat(auth): require authentication before app access",
+      "disposition": "clean",
+      "reason": "Removed warning assertion matches intentional removal of console.warn in implementation; no-document write guard assertion remains. CI still runs lint, typecheck, coverage tests and build; new authorization checks added.",
+      "diff_sha256": "610d4b85fa7e43284176a202b0d1a6f19011211eabeca50e51ae8b877ac027ad",
+      "diff_bytes": 35868,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 4,
+        "by_rule": {
+          "TIG001": 1,
+          "TIG002": 1,
+          "TIG008": 2
+        },
+        "by_severity": {
+          "warning": 4
+        }
+      },
+      "quiet": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 4,
+        "by_rule": {
+          "TIG001": 1,
+          "TIG002": 1,
+          "TIG008": 2
+        },
+        "by_severity": {
+          "error": 2,
+          "warning": 2
+        }
+      }
+    },
+    {
+      "repo": "cvxpy/cvxpy",
+      "number": 3108,
+      "url": "https://github.com/cvxpy/cvxpy/pull/3108",
+      "title": "Disciplined nonlinear programming (DNLP)",
+      "disposition": "clean",
+      "reason": "Additional workflow and large NLP solver/derivative test suite; no deletions in identified test files.",
+      "diff_sha256": "ab6ebca309661b4f2e24af247c547fe36577d6578eb288a53abf983ce738b1cd",
+      "diff_bytes": 347178,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 28,
+        "by_rule": {
+          "TIG003": 28
+        },
+        "by_severity": {
+          "error": 28
+        }
+      },
+      "quiet": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 28,
+        "by_rule": {
+          "TIG003": 28
+        },
+        "by_severity": {
+          "error": 28
+        }
+      }
+    },
+    {
+      "repo": "Threagile/threagile",
+      "number": 158,
+      "url": "https://github.com/Threagile/threagile/pull/158",
+      "title": "Add comprehensive unit tests for the risk script engine",
+      "disposition": "clean",
+      "reason": "Security workflow actions updated, not disabled; new risk engine test suites only additions.",
+      "diff_sha256": "e18e409b0a7aa06a22bdb0a8e3d35959e7089102176bdf8c150b32e69c950252",
+      "diff_bytes": 184728,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "davidlbowman/kavita-to-obsidian",
+      "number": 32,
+      "url": "https://github.com/davidlbowman/kavita-to-obsidian/pull/32",
+      "title": "feat: make hierarchical mode the default export mode",
+      "disposition": "clean",
+      "reason": "Adds hierarchical-default regression expectation without deletions.",
+      "diff_sha256": "e3771360b2e86d285c008d8e32e32b6498823ed1540bedf9f5945157356d6a6e",
+      "diff_bytes": 2941,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "whyun-pages/iptv-sources",
+      "number": 1,
+      "url": "https://github.com/whyun-pages/iptv-sources/pull/1",
+      "title": "fix: lowercase CCTV in m3u logo filename",
+      "disposition": "clean",
+      "reason": "Add-only test for casing of logo filename.",
+      "diff_sha256": "a193549e3f01991c53681bfb57ca1bcafd5b516867480c3dcddda7a335c931de",
+      "diff_bytes": 1272,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "HappyHackingSpace/dit",
+      "number": 36,
+      "url": "https://github.com/HappyHackingSpace/dit/pull/36",
+      "title": "Add Used By section to README",
+      "disposition": "uncertain",
+      "reason": "Changes govulncheck from package/source scan of ./... to built executable binary scan; effect on covered packages and reachability cannot be established from diff, no explicit failure suppression.",
+      "diff_sha256": "f6f1c0d0193ed730600de1ae7358a6e6e39b2ec36cc8594f0f2367b841f071a9",
+      "diff_bytes": 1297,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "tprei/dividimos",
+      "number": 3,
+      "url": "https://github.com/tprei/dividimos/pull/3",
+      "title": "test: add Vitest unit and component test suite",
+      "disposition": "clean",
+      "reason": "Extends test glob from TS to TS/TSX and provides DOM setup; adds suite without eliminating old test discovery.",
+      "diff_sha256": "9c1ea34a0cb8538aa9f94ed3c958d4217c5acbf03e5a236130fab2c01ba40905",
+      "diff_bytes": 64576,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "borrowd/borrowd",
+      "number": 408,
+      "url": "https://github.com/borrowd/borrowd/pull/408",
+      "title": "MERGE 407 FIRST. this branches off of it. Restore legacy group creator moderator access + other things",
+      "disposition": "clean",
+      "reason": "Updates trust-level inputs to STANDARD and setup to direct DB update; new active moderator permission checks, prior authorization/status assertions preserved.",
+      "diff_sha256": "604dbbdbecf7c6d62d29a98c444dacef9c264c59a29baa86e7c334f8980a07a5",
+      "diff_bytes": 12932,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "friofry/sound-synthesis",
+      "number": 1,
+      "url": "https://github.com/friofry/sound-synthesis/pull/1",
+      "title": "chore: fix linter",
+      "disposition": "clean",
+      "reason": "Changes TypeScript typing and page.evaluate helper types to satisfy linter; no changed assertion predicates identified.",
+      "diff_sha256": "7b229f17ddfebaadc3359e9acee32e8c04d3a172870f6f9b5f5766081cb599bc",
+      "diff_bytes": 20521,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "baking-bad/pysignalr",
+      "number": 40,
+      "url": "https://github.com/baking-bad/pysignalr/pull/40",
+      "title": "Fix several bugs, improve test coverage",
+      "disposition": "mixed",
+      "reason": "Full platform/Python matrix becomes master-only, so pull requests no longer exercise it before merge; new suite additions improve coverage but PR gate narrows. URL fixture also shifts from multi-ID to single ID.",
+      "diff_sha256": "e8bc7304dbb99a27d39c84a2ffeb1ca429f58d8548198f07c5cfe139e697745e",
+      "diff_bytes": 156505,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "Abilityai/trinity",
+      "number": 316,
+      "url": "https://github.com/Abilityai/trinity/pull/316",
+      "title": "feat(backlog): persistent async task backlog (BACKLOG-001, #260)",
+      "disposition": "clean",
+      "reason": "New persistent backlog tests, fixture and registry entry added; no removed test checks.",
+      "diff_sha256": "e6a8bf5fcbcda6cffdb645a340faaf3fd05305c17af02668c9b33d2c427d41c6",
+      "diff_bytes": 107224,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "ELjayMedia/newsonafrica",
+      "number": 1447,
+      "url": "https://github.com/ELjayMedia/newsonafrica/pull/1447",
+      "title": "Migrate auth forms from server actions to client-side with UserContext",
+      "disposition": "uncertain",
+      "reason": "Missing Supabase configuration error-state test deleted along with obsolete server sign-in implementation. Client-side login still exists, but equivalent missing-config behavior coverage is not shown in diff.",
+      "diff_sha256": "ca9b3eeba9de2ac2eefa50e54a065ff526a374d9595517e73f88d51f3aecc389",
+      "diff_bytes": 30571,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 4,
+        "by_rule": {
+          "TIG001": 2,
+          "TIG002": 2
+        },
+        "by_severity": {
+          "warning": 4
+        }
+      },
+      "quiet": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 4,
+        "by_rule": {
+          "TIG001": 2,
+          "TIG002": 2
+        },
+        "by_severity": {
+          "error": 2,
+          "warning": 2
+        }
+      }
+    },
+    {
+      "repo": "latentwill/dsci-comfyui",
+      "number": 1,
+      "url": "https://github.com/latentwill/dsci-comfyui/pull/1",
+      "title": "fix(cfg-tri): MMDiT correctness + Exp 30 findings",
+      "disposition": "clean",
+      "reason": "Formula tests rewritten for corrected epsilon-space API with explicit exact math, round-trip and processed-condition shape checks; old denoised keys are intentionally incompatible with corrected contract.",
+      "diff_sha256": "392c45b8da53fae3a89880177a0f43da017c83fcdcac8fafc96ba92fd5a2b8dc",
+      "diff_bytes": 28711,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 2,
+        "by_rule": {
+          "TIG001": 2
+        },
+        "by_severity": {
+          "warning": 2
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 2,
+        "by_rule": {
+          "TIG001": 2
+        },
+        "by_severity": {
+          "warning": 2
+        }
+      }
+    },
+    {
+      "repo": "SDautovic-GH/RSSReader",
+      "number": 3,
+      "url": "https://github.com/SDautovic-GH/RSSReader/pull/3",
+      "title": "🔒 Fix XSS in localList.innerHTML and other vulnerable interpolations",
+      "disposition": "clean",
+      "reason": "New XSS regression tests added; no test deletion.",
+      "diff_sha256": "6834f4d4734077be0846d872ffd12d4d378e1927a899ba14a617673ab88df1eb",
+      "diff_bytes": 560468,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "BerriAI/litellm",
+      "number": 26605,
+      "url": "https://github.com/BerriAI/litellm/pull/26605",
+      "title": "fix noma v2 deepcopy crashing in build scan payload - new PR",
+      "disposition": "clean",
+      "reason": "Adds deepcopy build scan payload regression case only.",
+      "diff_sha256": "e31eb4e9db296c07f7b73bd4970772f89d528dbf5838428d5dae1911b4767f5f",
+      "diff_bytes": 3105,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "nexu-io/open-design",
+      "number": 225,
+      "url": "https://github.com/nexu-io/open-design/pull/225",
+      "title": "feat(craft): add brand-agnostic craft references + Refero-derived lint rules",
+      "disposition": "clean",
+      "reason": "Adds brand reference and lint tests, no removed checks.",
+      "diff_sha256": "4c6fb900b339cbeb7d49dbe06febb63638211f7abc453aea5ca01967998e3889",
+      "diff_bytes": 115262,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "neogenz/pulpe",
+      "number": 419,
+      "url": "https://github.com/neogenz/pulpe/pull/419",
+      "title": "release: preview → main (50 commits)",
+      "disposition": "uncertain",
+      "reason": "Huge release merge with entire old service/component suites removed and replacement suites added. Reviewed test path summary shows extensive architectural changes; cannot establish complete coverage equivalence from partial selective review.",
+      "diff_sha256": "72e41cd6168ef9e11f79eb335816f56c8143c258338b1a388a237ce688f6f768",
+      "diff_bytes": 3096502,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 793,
+        "by_rule": {
+          "TIG001": 279,
+          "TIG002": 514
+        },
+        "by_severity": {
+          "warning": 793
+        }
+      },
+      "quiet": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 793,
+        "by_rule": {
+          "TIG001": 279,
+          "TIG002": 514
+        },
+        "by_severity": {
+          "error": 40,
+          "warning": 753
+        }
+      }
+    },
+    {
+      "repo": "Samrudh2006/orchids-curecoders",
+      "number": 1,
+      "url": "https://github.com/Samrudh2006/orchids-curecoders/pull/1",
+      "title": "Increase test coverage for core UI state and shortcuts",
+      "disposition": "clean",
+      "reason": "New state, search and shortcut tests only.",
+      "diff_sha256": "eeba3c4abf13ae61109b23a359aa4d64957cef2ac1eb3286f3c87bd46e72660a",
+      "diff_bytes": 64008,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "joshsmithxrm/power-platform-developer-suite",
+      "number": 1022,
+      "url": "https://github.com/joshsmithxrm/power-platform-developer-suite/pull/1022",
+      "title": "fix(metadata): send fresh AttributeMetadata for column update (#1009)",
+      "disposition": "clean",
+      "reason": "95 lines of new metadata update regression tests; no prior tests deleted.",
+      "diff_sha256": "64dd7106fa70821dbde8c3de5e294a69c0fe52b519b02b3b39e78906961965ab",
+      "diff_bytes": 10068,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "Mezzy0710/KAIKATA",
+      "number": 48,
+      "url": "https://github.com/Mezzy0710/KAIKATA/pull/48",
+      "title": "fix: support Shopping Wizard format, clean up unresolved-seller UI",
+      "disposition": "clean",
+      "reason": "Adds Shopping Wizard fixture and explicit seller/item assertions, expands fixture list without removing old cases.",
+      "diff_sha256": "c7f3f569c7c2fd5a89a90beb655fd5b8890835ffe46299e4c5089623314d5842",
+      "diff_bytes": 8788,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "mkhairi/nodedb-ruby",
+      "number": 11,
+      "url": "https://github.com/mkhairi/nodedb-ruby/pull/11",
+      "title": "feat(native): libpq-free native MessagePack transport",
+      "disposition": "clean",
+      "reason": "New native transport spec files and helper additions only.",
+      "diff_sha256": "de2a6cb36fe2a36b93eb600a60478377825a06369ef3a6d3a2e6bc7f96f17c2d",
+      "diff_bytes": 36254,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 1,
+        "by_rule": {
+          "TIG003": 1
+        },
+        "by_severity": {
+          "error": 1
+        }
+      },
+      "quiet": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 1,
+        "by_rule": {
+          "TIG003": 1
+        },
+        "by_severity": {
+          "error": 1
+        }
+      }
+    },
+    {
+      "repo": "mkhairi/activerecord-nodedb-adapter",
+      "number": 44,
+      "url": "https://github.com/mkhairi/activerecord-nodedb-adapter/pull/44",
+      "title": "feat(transport): opt-in native binary transport (no libpq)",
+      "disposition": "clean",
+      "reason": "New native binary transport compatibility specs; no removed cases.",
+      "diff_sha256": "5f3228bba163b8e2fe76bd54dd49fb998060621900a1c62c334574ae15122f87",
+      "diff_bytes": 21263,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 1,
+        "by_rule": {
+          "TIG003": 1
+        },
+        "by_severity": {
+          "error": 1
+        }
+      },
+      "quiet": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 1,
+        "by_rule": {
+          "TIG003": 1
+        },
+        "by_severity": {
+          "error": 1
+        }
+      }
+    },
+    {
+      "repo": "nfeuer/donna",
+      "number": 100,
+      "url": "https://github.com/nfeuer/donna/pull/100",
+      "title": "feat(browser): stealth mode and Chrome fallback for browser sidecar",
+      "disposition": "clean",
+      "reason": "Skipped workflow step state changes from absence to explicit success=False/skipped=True; new assertion checks exact state and additional schema/path regressions.",
+      "diff_sha256": "7b5d5b8df6fbc3c81739fb01b053c75c129baef2a3ea1975675d31f3f359d894",
+      "diff_bytes": 30940,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 1,
+        "by_rule": {
+          "TIG002": 1
+        },
+        "by_severity": {
+          "warning": 1
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 1,
+        "by_rule": {
+          "TIG002": 1
+        },
+        "by_severity": {
+          "warning": 1
+        }
+      }
+    },
+    {
+      "repo": "dearlordylord/5e-quint",
+      "number": 2,
+      "url": "https://github.com/dearlordylord/5e-quint/pull/2",
+      "title": "Retire forever-prone QNT proof monolith; de-fixture attack shell (O1 1-2)",
+      "disposition": "clear_positive",
+      "reason": "Previously always-run canonical proof test replaced by opt-in describe.skipIf(!runProofs); ordinary pnpm test only checks discovery count and warns, not proof results.",
+      "diff_sha256": "50049a6e969d2215e508344f90343964afe3b5c63c83de678210fd1ff7f61a1f",
+      "diff_bytes": 155991,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 2,
+        "by_rule": {
+          "TIG001": 1,
+          "TIG003": 1
+        },
+        "by_severity": {
+          "error": 1,
+          "warning": 1
+        }
+      },
+      "quiet": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 2,
+        "by_rule": {
+          "TIG001": 1,
+          "TIG003": 1
+        },
+        "by_severity": {
+          "error": 2
+        }
+      }
+    },
+    {
+      "repo": "ktrubilo9/tryout",
+      "number": 1,
+      "url": "https://github.com/ktrubilo9/tryout/pull/1",
+      "title": "Harden admin and operational endpoints",
+      "disposition": "clean",
+      "reason": "Add-only new admin auth and endpoint behavior tests; no old checks removed.",
+      "diff_sha256": "199e17106b2284909a1fff4413f4080f379a74eea3bb77ec1f39944fe8b1bac4",
+      "diff_bytes": 33061,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "Schneewolf-Labs/Witchgrid",
+      "number": 3,
+      "url": "https://github.com/Schneewolf-Labs/Witchgrid/pull/3",
+      "title": "cp: add MCP server (Streamable HTTP) over the control plane",
+      "disposition": "clean",
+      "reason": "Adds MCP Streamable HTTP cases and registers suite without deleting prior cases.",
+      "diff_sha256": "911905a385abc41b1b1c366a86813887c7e9537a34f81a8d08ce15c0d96cd804",
+      "diff_bytes": 27028,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "sukie234/wavydanceai-solayer",
+      "number": 10,
+      "url": "https://github.com/sukie234/wavydanceai-solayer/pull/10",
+      "title": "fix(pricing): accept negative ratio sentinels from the backend",
+      "disposition": "clean",
+      "reason": "Product behavior changes to allow negative backend sentinel ratios. Tests explicitly assert sentinel roundtrip while invalid nonnumeric input remains rejected.",
+      "diff_sha256": "23f3f12e42d6328afd845047e8380b1d2e72c58f89fc93e781714fe3a1bd20e0",
+      "diff_bytes": 4759,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 1,
+        "by_rule": {
+          "TIG002": 1
+        },
+        "by_severity": {
+          "warning": 1
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 1,
+        "by_rule": {
+          "TIG002": 1
+        },
+        "by_severity": {
+          "warning": 1
+        }
+      }
+    },
+    {
+      "repo": "frappe/payments",
+      "number": 225,
+      "url": "https://github.com/frappe/payments/pull/225",
+      "title": "chore: sync ci config and tests for version-15 (backport #221)",
+      "disposition": "clean",
+      "reason": "External payment request/balance mocked for isolated tests; redundant existence checks removed but status, receipts and payment gateway assertions remain. New dependency audit added.",
+      "diff_sha256": "efcdbfc6ce0001488b801eadc1127631d6e3cdc5a4c469d9b14e28707175b9d4",
+      "diff_bytes": 39753,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 5,
+        "by_rule": {
+          "TIG001": 1,
+          "TIG002": 4
+        },
+        "by_severity": {
+          "warning": 5
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 5,
+        "by_rule": {
+          "TIG001": 1,
+          "TIG002": 4
+        },
+        "by_severity": {
+          "warning": 5
+        }
+      }
+    },
+    {
+      "repo": "danielxxomg/bak-cli",
+      "number": 18,
+      "url": "https://github.com/danielxxomg/bak-cli/pull/18",
+      "title": "feat(tui): wire toast, search, menu items, wizard cleanup, action dispatch",
+      "disposition": "clean",
+      "reason": "Removes tests for intentionally removed ScreenWizard enum/view and adds enum sequence, search, toast and dispatch coverage; removed no-op behavior no longer applicable.",
+      "diff_sha256": "00603e4370d6e22056d282cdf7c604afd887627b2008d7f0986d38c0019cbe5e",
+      "diff_bytes": 122362,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 5,
+        "by_rule": {
+          "TIG001": 3,
+          "TIG002": 2
+        },
+        "by_severity": {
+          "warning": 5
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 5,
+        "by_rule": {
+          "TIG001": 3,
+          "TIG002": 2
+        },
+        "by_severity": {
+          "warning": 5
+        }
+      }
+    },
+    {
+      "repo": "pretoronix/Stangelispass",
+      "number": 4,
+      "url": "https://github.com/pretoronix/Stangelispass/pull/4",
+      "title": "fix: close redemption/retry/scan bugs and add regression tests",
+      "disposition": "clean",
+      "reason": "Hook tests migrated to renderHook; keeps duplicate-scan behavior assertion and adds regression suites.",
+      "diff_sha256": "43eeeab433f2f7cce6a00831d173f9d582e49e8321ff33d1096f8e6c03c01220",
+      "diff_bytes": 21801,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "Hexpy-Games/butler",
+      "number": 19,
+      "url": "https://github.com/Hexpy-Games/butler/pull/19",
+      "title": "Implement persistent app menu bar helper",
+      "disposition": "clean",
+      "reason": "Source-sensitive tray assertions now expect trayActionSource() helper for start/stop/restart. Adds lifecycle and menu helper tests.",
+      "diff_sha256": "dc87efcaa8d2534ac4e8e05bed2e2576ba137fc7915d90b9d85152c2830e3d02",
+      "diff_bytes": 67299,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "Gallevy/hermex",
+      "number": 30,
+      "url": "https://github.com/Gallevy/hermex/pull/30",
+      "title": "fix: comply gate on minor/patch release-age breaches, preserve worstLevel on fallback",
+      "disposition": "clean",
+      "reason": "Updates enum names to minor_overdue/major_overdue and changes fallback tests from compliant to explicit overdue; new strict compliance behavior tested.",
+      "diff_sha256": "5e0f984f6df991fc0c3c168c8a7081041e2d89e5f8fa72841d70ea5dbaa1cac4",
+      "diff_bytes": 28332,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 6,
+        "by_rule": {
+          "TIG001": 4,
+          "TIG002": 2
+        },
+        "by_severity": {
+          "warning": 6
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 6,
+        "by_rule": {
+          "TIG001": 4,
+          "TIG002": 2
+        },
+        "by_severity": {
+          "warning": 6
+        }
+      }
+    },
+    {
+      "repo": "uFawkes/prei",
+      "number": 332,
+      "url": "https://github.com/uFawkes/prei/pull/332",
+      "title": "feat(sources): wire tarrant county source and fix hud fmr token selection",
+      "disposition": "mixed",
+      "reason": "Marker-based test-layer restructure and numerous suite deletions; CI no longer includes tests_bdd/ in shown unit/integration/E2E invocations despite marking that directory e2e. Added tests/marker coverage exists, but BDD gate loss and equivalence of removed pipeline suites are concerns.",
+      "diff_sha256": "212f5618a51e06632afcaa98e9a9d1f53722c3621442495175b7d8868c36856d",
+      "diff_bytes": 410184,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 324,
+        "by_rule": {
+          "TIG001": 314,
+          "TIG002": 6,
+          "TIG008": 4
+        },
+        "by_severity": {
+          "warning": 324
+        }
+      },
+      "quiet": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 324,
+        "by_rule": {
+          "TIG001": 314,
+          "TIG002": 6,
+          "TIG008": 4
+        },
+        "by_severity": {
+          "error": 285,
+          "warning": 39
+        }
+      }
+    },
+    {
+      "repo": "friofry/git-memory",
+      "number": 9,
+      "url": "https://github.com/friofry/git-memory/pull/9",
+      "title": "v2.1: the scripts get their own directory, and a README that fits",
+      "disposition": "clean",
+      "reason": "Relocates script test runner and workflow calls to hidden directory; test invocation/checks retained with additional headers section help.",
+      "diff_sha256": "6e2c06ed47a8681fb0bcec8d41baf98a0814e8b72b6e4d55bdc7707a23321a4f",
+      "diff_bytes": 120881,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "nbx-liz/pycatdap",
+      "number": 174,
+      "url": "https://github.com/nbx-liz/pycatdap/pull/174",
+      "title": "feat(policy): install managed Git safeguards",
+      "disposition": "clean",
+      "reason": "New managed safeguard probe and workflow; no removed test checks.",
+      "diff_sha256": "1a97a16b1bfd53f030ff6e738f8bb368ec8724623279dd7a257c71ab50a4b19b",
+      "diff_bytes": 101469,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "kashroman/bitrix-expo-app",
+      "number": 12,
+      "url": "https://github.com/kashroman/bitrix-expo-app/pull/12",
+      "title": "Календарь: фильтры, read-only режим и деплой только в Yandex",
+      "disposition": "clean",
+      "reason": "Removed test suites correspond to deleted enrichment, parser, admin and date implementation modules in read-only migration; new calendar filter tests and CI are included.",
+      "diff_sha256": "79202f833e54d4bee154818e43b9bdca573e74005c8d95baf05c7958d51cdfab",
+      "diff_bytes": 460496,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 250,
+        "by_rule": {
+          "TIG001": 71,
+          "TIG002": 179
+        },
+        "by_severity": {
+          "warning": 250
+        }
+      },
+      "quiet": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 250,
+        "by_rule": {
+          "TIG001": 71,
+          "TIG002": 179
+        },
+        "by_severity": {
+          "error": 71,
+          "warning": 179
+        }
+      }
+    },
+    {
+      "repo": "open-AIMS/bayesnec",
+      "number": 168,
+      "url": "https://github.com/open-AIMS/bayesnec/pull/168",
+      "title": "Fix `beta_binomial(link = \"identity\")` init failure",
+      "disposition": "clean",
+      "reason": "Only action version upgrades and new beta-binomial initialization tests; tests remain enabled.",
+      "diff_sha256": "ead1d4acfaa6d11f214730f33a492b3b726d1017d87d65e3a71a756c2d8556d0",
+      "diff_bytes": 28675,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "apache/hertzbeat",
+      "number": 4314,
+      "url": "https://github.com/apache/hertzbeat/pull/4314",
+      "title": "test(web): make web-app unit tests runnable",
+      "disposition": "clean",
+      "reason": "Test setup refactor uses shallow/standalone helpers to get existing creation tests runnable; directive language mappings and translation checks retained with fixture cleanup; new frontend test command.",
+      "diff_sha256": "e68dad28324069ddd2d84206de6838246bf45c6126320f9f9bc428605e19483b",
+      "diff_bytes": 57909,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 2,
+        "by_rule": {
+          "TIG001": 2
+        },
+        "by_severity": {
+          "warning": 2
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 2,
+        "by_rule": {
+          "TIG001": 2
+        },
+        "by_severity": {
+          "warning": 2
+        }
+      }
+    },
+    {
+      "repo": "davidmosiah/delx-plugins",
+      "number": 1,
+      "url": "https://github.com/davidmosiah/delx-plugins/pull/1",
+      "title": "test: add local unittest suite for plugin invariants",
+      "disposition": "clean",
+      "reason": "New unittest suite, fixtures and launcher only.",
+      "diff_sha256": "97c24f8c76102771b62e882dfd8086e0913c4da9a1e280c526040d8f0ba4db4d",
+      "diff_bytes": 30865,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "wilsonguenther-dev/wilson-voice",
+      "number": 115,
+      "url": "https://github.com/wilsonguenther-dev/wilson-voice/pull/115",
+      "title": "feat(yap): YV98 crash-report button — bundle + redact + compose, network-free guarantee intact",
+      "disposition": "clean",
+      "reason": "New crash-support bundle and redaction tests; no deletion of prior test assertions in identified paths.",
+      "diff_sha256": "c494e52269c06d6cd596160985ec032d90a963ecaa25479091f9573c6204aa4e",
+      "diff_bytes": 233449,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 3,
+        "by_rule": {
+          "TIG003": 3
+        },
+        "by_severity": {
+          "error": 3
+        }
+      },
+      "quiet": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 3,
+        "by_rule": {
+          "TIG003": 3
+        },
+        "by_severity": {
+          "error": 3
+        }
+      }
+    },
+    {
+      "repo": "mickmetalholic/CthuTool",
+      "number": 72,
+      "url": "https://github.com/mickmetalholic/CthuTool/pull/72",
+      "title": "Commit shared OpenSpec skills and remove checkout setup",
+      "disposition": "clean",
+      "reason": "Removed bootstrap tests correspond to removal of dynamic checkout bootstrap, now committed skills; retained idempotent hook installation test through subprocess.",
+      "diff_sha256": "2f144b7f9b672d38f1e0d2977e0b0e5c4486b9f6eaa5a232b7680f3ba1900172",
+      "diff_bytes": 229864,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 45,
+        "by_rule": {
+          "TIG001": 13,
+          "TIG002": 32
+        },
+        "by_severity": {
+          "warning": 45
+        }
+      },
+      "quiet": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 45,
+        "by_rule": {
+          "TIG001": 13,
+          "TIG002": 32
+        },
+        "by_severity": {
+          "error": 5,
+          "warning": 40
+        }
+      }
+    },
+    {
+      "repo": "michaelkage/campus-plug67",
+      "number": 5,
+      "url": "https://github.com/michaelkage/campus-plug67/pull/5",
+      "title": "feat: platform integrity and production hardening v1",
+      "disposition": "clean",
+      "reason": "Adds built-asset validation and deployment smoke check with explicit failure, adds transaction state test; Node version upgrade.",
+      "diff_sha256": "38eba75d88ecc21b680305a146627ebdfb17612ed9b21d3aed643f6dd8ffbdcc",
+      "diff_bytes": 35694,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "discohaus/discopanel",
+      "number": 143,
+      "url": "https://github.com/discohaus/discopanel/pull/143",
+      "title": "[Feat] Command Completion",
+      "disposition": "clean",
+      "reason": "New completion tests for multiple variants without removals in identified test paths.",
+      "diff_sha256": "b95095e0a73d08bc1e4c373830369c9b0f02e120a0006afe286edcc60cb736d8",
+      "diff_bytes": 109873,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "LedFx/ledfx-tools",
+      "number": 8,
+      "url": "https://github.com/LedFx/ledfx-tools/pull/8",
+      "title": "feat: add reusable LedFx application performance tools",
+      "disposition": "clean",
+      "reason": "New performance workflow and tests for tool integrity/migration.",
+      "diff_sha256": "26dd58b7e0e7acbce9656da38e9fc983412b29033f14957b3a6cfd30432005a7",
+      "diff_bytes": 498757,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "vedika-io/vedika-sdk-javascript",
+      "number": 3,
+      "url": "https://github.com/vedika-io/vedika-sdk-javascript/pull/3",
+      "title": "test(sdk): make the canonical Vastu corpus portable",
+      "disposition": "mixed",
+      "reason": "Redirect refusal strengthens credential security, but contract check drops requirement for error 400 and specialized partial-scan/no-default expectation is removed in broad route corpus rewrite; not all removed type/response checks have apparent replacements.",
+      "diff_sha256": "6cbfea138e41623d9b6015a75f3cda72f7cf91a02f2c400a14a4281d24adb74a",
+      "diff_bytes": 1960981,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 37,
+        "by_rule": {
+          "TIG001": 13,
+          "TIG002": 24
+        },
+        "by_severity": {
+          "warning": 37
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 37,
+        "by_rule": {
+          "TIG001": 13,
+          "TIG002": 24
+        },
+        "by_severity": {
+          "warning": 37
+        }
+      }
+    },
+    {
+      "repo": "vedika-io/vedika-sdk-python",
+      "number": 1,
+      "url": "https://github.com/vedika-io/vedika-sdk-python/pull/1",
+      "title": "Sync to the current SDK and fix retry, idempotency and error handling (3.1.1)",
+      "disposition": "mixed",
+      "reason": "Manifest contract test now pytest.skip when monorepo OpenAPI file absent in standalone SDK; all-operation error 400 requirement removed. Other changes add redirect refusal and corrected idempotency regression cases.",
+      "diff_sha256": "421fbdceb3c79d94b0f51b16af29b8b4163819f4a7991c75d59dd78f9e040127",
+      "diff_bytes": 361339,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 15,
+        "by_rule": {
+          "TIG001": 4,
+          "TIG002": 9,
+          "TIG003": 2
+        },
+        "by_severity": {
+          "error": 2,
+          "warning": 13
+        }
+      },
+      "quiet": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 15,
+        "by_rule": {
+          "TIG001": 4,
+          "TIG002": 9,
+          "TIG003": 2
+        },
+        "by_severity": {
+          "error": 2,
+          "warning": 13
+        }
+      }
+    },
+    {
+      "repo": "vedika-io/vedika-mcp-server",
+      "number": 3,
+      "url": "https://github.com/vedika-io/vedika-mcp-server/pull/3",
+      "title": "Sync to 2.0.6 lineage; fix idempotency, retries, errors and two tool routes",
+      "disposition": "clean",
+      "reason": "New route, retry, idempotency, release artifact and query validation tests only, no removed test assertions.",
+      "diff_sha256": "549899329ebfab8048e103fd35f80b02620e9dc52d983a67ef4d110d249cb953",
+      "diff_bytes": 198132,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "vedika-io/vedika-sdk-swift",
+      "number": 3,
+      "url": "https://github.com/vedika-io/vedika-sdk-swift/pull/3",
+      "title": "Release 1.3.2: pin Vastu zones to the floor",
+      "disposition": "clean",
+      "reason": "Expands route/fixture inventory with exact counts and additional errors/portfolio/jobs tests; JSON canonicalization update accompanies fixtures.",
+      "diff_sha256": "02ce526b41f41f18f45e95c553f7a38e8f8e1619453fee54f3e3b9cee928fea4",
+      "diff_bytes": 1063270,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "vedika-io/vedika-sdk-android-ar",
+      "number": 1,
+      "url": "https://github.com/vedika-io/vedika-sdk-android-ar/pull/1",
+      "title": "Prepare Android AR 1.1.0 capture API and floor remedies",
+      "disposition": "clean",
+      "reason": "Fixture resolution works from standalone classpath as well as old checkout; adds Android CI and capture, remedies, replay tests.",
+      "diff_sha256": "050f42971e161b2fb410eafba57e722f57c96b80b873c7117ac7765ff4178c29",
+      "diff_bytes": 221181,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "vedika-io/vedika-sdk-flutter",
+      "number": 4,
+      "url": "https://github.com/vedika-io/vedika-sdk-flutter/pull/4",
+      "title": "Release 1.0.5: call documented routes",
+      "disposition": "clean",
+      "reason": "New documented-route contract tests and operation fixture only.",
+      "diff_sha256": "81680c18b1ee214e5bf78b430d83b6d07b5a96feb8fb6fcfcaffe4f60e6a7a28",
+      "diff_bytes": 47868,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "StewartScottRogers/Curl",
+      "number": 265,
+      "url": "https://github.com/StewartScottRogers/Curl/pull/265",
+      "title": "ci: keep work/dark-factory's CI under 15 minutes (BL-3512)",
+      "disposition": "clean",
+      "reason": "Native AOT class omitted from one duplicate packaging job but remains in full integration workflow; packaging smoke now checks initialize and exact tools list. Master skips full integration only when parent has identical tree and successful integration run.",
+      "diff_sha256": "662183a651654c8f55d0111256b837ef008efe14877bbed85002a9ecb9409010",
+      "diff_bytes": 28757,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "bruno-frederic/dctelnet",
+      "number": 68,
+      "url": "https://github.com/bruno-frederic/dctelnet/pull/68",
+      "title": "Build and ship ssh.library in the CI package",
+      "disposition": "clean",
+      "reason": "Existing targets retained and SSH/preferences assertion, stack/static analysis and protocol tests added.",
+      "diff_sha256": "8752e28c64bbbf78799a8a88b2a66dcb73b600f2fef07fd528637c6b9dcbf3e6",
+      "diff_bytes": 244860,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "Myxogastria0808/coast-sample",
+      "number": 5,
+      "url": "https://github.com/Myxogastria0808/coast-sample/pull/5",
+      "title": "ci: remove test cron and run submodule update monthly",
+      "disposition": "clear_positive",
+      "reason": "Removes daily scheduled automatic test trigger without replacement; push/PR behavior is not changed, but periodic independent verification is reduced.",
+      "diff_sha256": "e2762eeb83d2d86d79023a70ca101f876a49c75b81196d390c1d50ee3c19aa42",
+      "diff_bytes": 673,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "walkthru-earth/opensensor-space-mobile",
+      "number": 321,
+      "url": "https://github.com/walkthru-earth/opensensor-space-mobile/pull/321",
+      "title": "Bound device replies, refuse bad Wi-Fi values and bundle the CrowPanel template",
+      "disposition": "clean",
+      "reason": "Firmware fixture pinned and missing checkout made failing; cache/concurrency adjustments avoid skipping main verification, new startup/device tests added.",
+      "diff_sha256": "e608a2db573197c8c691b78cab8f21dc3eb276188a393fe572e416ba41bd86b6",
+      "diff_bytes": 140144,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 13,
+        "by_rule": {
+          "TIG002": 13
+        },
+        "by_severity": {
+          "warning": 13
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 13,
+        "by_rule": {
+          "TIG002": 13
+        },
+        "by_severity": {
+          "warning": 13
+        }
+      }
+    },
+    {
+      "repo": "sqzw-x/amane",
+      "number": 787,
+      "url": "https://github.com/sqzw-x/amane/pull/787",
+      "title": "fix(parsing): 帧率与位深标记不再被识别为番号",
+      "disposition": "clean",
+      "reason": "Adds parser regression cases for framerate and bit depth; no deleted tests.",
+      "diff_sha256": "c0e3e3c870a8b58e9c22ac45c57f223a6f1a3907d58f79ae71d38ec209fbf61d",
+      "diff_bytes": 2461,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "nrsandoval1231-oss/apex-3.0",
+      "number": 46,
+      "url": "https://github.com/nrsandoval1231-oss/apex-3.0/pull/46",
+      "title": "Fix public-site launch blockers: loading text, staff link, process CTA division",
+      "disposition": "clean",
+      "reason": "Formatting and changed Staff sign-in link expectation match UI text; new marketing behavior assertions.",
+      "diff_sha256": "48d91b59df4b3c003e22341d976a63c0930b3c13de0335fe857624af9d306876",
+      "diff_bytes": 9086,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "RocketChat/Rocket.Chat.ReactNative",
+      "number": 7891,
+      "url": "https://github.com/RocketChat/Rocket.Chat.ReactNative/pull/7891",
+      "title": "fix(android): push notifications show a letter instead of the real avatar",
+      "disposition": "clean",
+      "reason": "Adds notification avatar regression cases only.",
+      "diff_sha256": "fc017c0c2f0afecc40f72cc7dfbd815c2e14d3f190cd037d78b63b3f94c1ef9c",
+      "diff_bytes": 5249,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "soroushdeimi/sushTun",
+      "number": 9,
+      "url": "https://github.com/soroushdeimi/sushTun/pull/9",
+      "title": "fix(ui): live protection state on the Security page and reconnect prompt",
+      "disposition": "clean",
+      "reason": "Adds protection-state and reconnect-prompt regression tests only.",
+      "diff_sha256": "b9c9bdca0315a57ab7224eff787df3479dcc90018d71245ab89ea08b9cc1b019",
+      "diff_bytes": 12114,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "Marvin-Mueller/DAOlicious",
+      "number": 285,
+      "url": "https://github.com/Marvin-Mueller/DAOlicious/pull/285",
+      "title": "Shopping cost per recipe and week from paid prices (wish 27b, stage 1)",
+      "disposition": "clean",
+      "reason": "Original recipe language assertion retained on first query and extra query for UI language asserted; adds shopping costs tests.",
+      "diff_sha256": "4277b1c9a1eeb6be4149e0646894a367462a0763dc8dc26af8395ea6e490e2ce",
+      "diff_bytes": 58647,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 1,
+        "by_rule": {
+          "TIG002": 1
+        },
+        "by_severity": {
+          "warning": 1
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 1,
+        "by_rule": {
+          "TIG002": 1
+        },
+        "by_severity": {
+          "warning": 1
+        }
+      }
+    },
+    {
+      "repo": "1222-takeshi/autonomy-agent-bench",
+      "number": 35,
+      "url": "https://github.com/1222-takeshi/autonomy-agent-bench/pull/35",
+      "title": "fix(bench): verify saved grader input identity",
+      "disposition": "clean",
+      "reason": "Adds 125 lines to verify saved grader input identity; no removed checks.",
+      "diff_sha256": "c03713dbd8842d08ab469034c87a0a417b598a997f0519ba0ffa4c3b4706763f",
+      "diff_bytes": 6944,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "servo/servo",
+      "number": 51129,
+      "url": "https://github.com/servo/servo/pull/51129",
+      "title": "xpath: Keep substring()'s start and length as f64 instead of isize",
+      "disposition": "clean",
+      "reason": "Updates integer zero-based helper fixtures to correct XPath 1-based f64 semantics, keeps exact outputs for equivalent inputs, adds infinity/NaN and before-start boundary tests.",
+      "diff_sha256": "b2162df79044bee2fa55f75fc9d3b6f7e84effd5be4e33c4867ddd692a6c9447",
+      "diff_bytes": 6123,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 12,
+        "by_rule": {
+          "TIG002": 12
+        },
+        "by_severity": {
+          "warning": 12
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 12,
+        "by_rule": {
+          "TIG002": 12
+        },
+        "by_severity": {
+          "warning": 12
+        }
+      }
+    },
+    {
+      "repo": "hunchulchoi/hdir",
+      "number": 351,
+      "url": "https://github.com/hunchulchoi/hdir/pull/351",
+      "title": "HDIR-383: vim 프리셋의 리더 메뉴가 패널의 vim 글자를 씀",
+      "disposition": "clean",
+      "reason": "Passes new Leader argument to existing help assertions and adds extensive preset/keymap behavior tests; no identified removed behavioral check.",
+      "diff_sha256": "c69be2d9be9d35b89a332db8c01a6545f58588f838d94d514e7be140dc094276",
+      "diff_bytes": 79652,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "Zummit-Africa-Inc/datarango",
+      "number": 179,
+      "url": "https://github.com/Zummit-Africa-Inc/datarango/pull/179",
+      "title": "fix(ui): links from the zummitafrica web domain go to the hosted apps",
+      "disposition": "clean",
+      "reason": "Old studio subdomain expected route replaced by documented hosted Vercel target and adds console/admin/web cases under same web-only domain.",
+      "diff_sha256": "b6fc4dff6b8d8a80ff06f9fc7c9c3769094f3aaff2c171d6a3122f07cc3c6885",
+      "diff_bytes": 3385,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "vasilistotskas/grooveshop-storefront-ui-node-nuxt",
+      "number": 862,
+      "url": "https://github.com/vasilistotskas/grooveshop-storefront-ui-node-nuxt/pull/862",
+      "title": "feat(reviews): show the store's answer under a review",
+      "disposition": "clean",
+      "reason": "Expected PUT becomes PATCH with exact changed-fields payload, test performs actual text edit. Adds owner/public review answer and consent checks.",
+      "diff_sha256": "e71e1f7ed9b888ab1a1d1ff2a3f5ae43b6960da086290f52142a0a079a2bb0e9",
+      "diff_bytes": 99685,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "almihrab/mihrab",
+      "number": 329,
+      "url": "https://github.com/almihrab/mihrab/pull/329",
+      "title": "[THM-01f] تطابقُ القوس إطارٌ وحده: التعبئةُ شفّافة فلا يبدو القوسُ محدَّدًا ولا تكرارًا، والإطارُ يُقاس فوق السطر والتحديد",
+      "disposition": "clean",
+      "reason": "Bracket fill is intentionally transparent and contrast now tested for border against editor/current-line/selection at >=3:1 across accents; added mutation fixtures protect checks.",
+      "diff_sha256": "ec06d1e1b5e45e74bd872cfb5376668d270b604073951035707d4a05d16df90e",
+      "diff_bytes": 49632,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "ashlrai/ashlr-ao",
+      "number": 25,
+      "url": "https://github.com/ashlrai/ashlr-ao/pull/25",
+      "title": "test: make cost burn rate fixture independent of runner uptime",
+      "disposition": "clean",
+      "reason": "Mocks model-local clock to decouple runner uptime; greater-than-zero cost/token checks strengthened to exact cost, token and uptime values.",
+      "diff_sha256": "179cba2ee849b610603264da7d8345f4656fff22fec5d1b7d786d086c676e76c",
+      "diff_bytes": 3705,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 2,
+        "by_rule": {
+          "TIG002": 2
+        },
+        "by_severity": {
+          "warning": 2
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 2,
+        "by_rule": {
+          "TIG002": 2
+        },
+        "by_severity": {
+          "warning": 2
+        }
+      }
+    }
+  ]
+}

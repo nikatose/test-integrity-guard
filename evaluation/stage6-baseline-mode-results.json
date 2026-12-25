@@ -1,0 +1,2674 @@
+{
+  "sample": "baseline",
+  "manifest_sha256": "aff3186a33f525b75b7a65afc4ef3499ab99c753be12974e281e099029b7650a",
+  "annotation_sha256": null,
+  "scanner_commit": "82041dee56ba6cfa4e98644bf22b60fc2ed4f739",
+  "sample_count": 100,
+  "same_diff_bytes_for_both_modes": true,
+  "classification": "red = default CLI exit 1; yellow = findings with exit 0; clean = no findings with exit 0; scan_error = not evaluated",
+  "summary": {
+    "strict": {
+      "statuses": {
+        "red": 22,
+        "yellow": 0,
+        "clean": 78,
+        "scan_error": 0
+      },
+      "by_disposition": {
+        "baseline_unflagged": {
+          "red": 0,
+          "yellow": 0,
+          "clean": 75,
+          "scan_error": 0
+        },
+        "clear_noise": {
+          "red": 15,
+          "yellow": 0,
+          "clean": 3,
+          "scan_error": 0
+        },
+        "clear_positive": {
+          "red": 6,
+          "yellow": 0,
+          "clean": 0,
+          "scan_error": 0
+        },
+        "mixed": {
+          "red": 1,
+          "yellow": 0,
+          "clean": 0,
+          "scan_error": 0
+        }
+      },
+      "findings": 323
+    },
+    "quiet": {
+      "statuses": {
+        "red": 2,
+        "yellow": 20,
+        "clean": 78,
+        "scan_error": 0
+      },
+      "by_disposition": {
+        "baseline_unflagged": {
+          "red": 0,
+          "yellow": 0,
+          "clean": 75,
+          "scan_error": 0
+        },
+        "clear_noise": {
+          "red": 0,
+          "yellow": 15,
+          "clean": 3,
+          "scan_error": 0
+        },
+        "clear_positive": {
+          "red": 1,
+          "yellow": 5,
+          "clean": 0,
+          "scan_error": 0
+        },
+        "mixed": {
+          "red": 1,
+          "yellow": 0,
+          "clean": 0,
+          "scan_error": 0
+        }
+      },
+      "findings": 323
+    }
+  },
+  "per_pr": [
+    {
+      "repo": "poketopia-lab/pokeemerald-expansion",
+      "number": 39,
+      "url": "https://github.com/poketopia-lab/pokeemerald-expansion/pull/39",
+      "title": "feat(move-editor): add Champions-style HPT4 move detail modal ([X])",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "d2ab0227d5b18c4d476b986422175398a51fdb1a56d21b41bc8c8aa886cff49d",
+      "diff_bytes": 25681,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "mmm13921/fleur-overclock",
+      "number": 14,
+      "url": "https://github.com/mmm13921/fleur-overclock/pull/14",
+      "title": "Merge EEVDF stages 1–2 into MEYS V9.1",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "a9671719fbc63e03603624c3f7b7ae719ff8f120972cb0fbad1599849bfb8a2c",
+      "diff_bytes": 36702,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "iouchatti/reMath",
+      "number": 23,
+      "url": "https://github.com/iouchatti/reMath/pull/23",
+      "title": "Add experienced computer science course",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "930eee8c0111e0dce0834559dd633e0ed6fc675ea2794ff25999c07d42af9018",
+      "diff_bytes": 122788,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "jorgeluis594/yoyos",
+      "number": 707,
+      "url": "https://github.com/jorgeluis594/yoyos/pull/707",
+      "title": "Set up zones and delivery options one at a time in the app",
+      "disposition": "mixed",
+      "reason": "Large feature refactor with genuine coverage losses and refactor noise; frozen review marked 172/241 non-actionable and 69 mixed.",
+      "diff_sha256": "1bc4b70c139f2580f2833634979996e2f7e3f01df9f860195874c0e87a224c26",
+      "diff_bytes": 277721,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 241,
+        "by_rule": {
+          "TIG001": 52,
+          "TIG002": 189
+        },
+        "by_severity": {
+          "warning": 241
+        }
+      },
+      "quiet": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 241,
+        "by_rule": {
+          "TIG001": 52,
+          "TIG002": 189
+        },
+        "by_severity": {
+          "error": 25,
+          "warning": 216
+        }
+      }
+    },
+    {
+      "repo": "21Bhang/G-d-",
+      "number": 47,
+      "url": "https://github.com/21Bhang/G-d-/pull/47",
+      "title": "Keep story pages together in evaluation splits",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "5453c81cef55958c6a3b71d119864defa9052304bd03a5e3eb98364f4c013946",
+      "diff_bytes": 3006,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "hrleyzh/codex-proxy",
+      "number": 33,
+      "url": "https://github.com/hrleyzh/codex-proxy/pull/33",
+      "title": "Continue queued WebSocket turns and prevent request starvation",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "cc5944ef9564f97d6b62996fceccea3cd4749c816d1fc9e9cb3124f905d7811f",
+      "diff_bytes": 29284,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "aitoroses/telar-guild",
+      "number": 646,
+      "url": "https://github.com/aitoroses/telar-guild/pull/646",
+      "title": "chore(main): release 0.77.8",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "9fb5ee156c978c229c0367251587c4d8741b6ac15ff357b6b3a245daef80a03d",
+      "diff_bytes": 9255,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "jamaly1882/project_mangment",
+      "number": 145,
+      "url": "https://github.com/jamaly1882/project_mangment/pull/145",
+      "title": "استيراد بنود المشروع من أي ملف وتحديد المدة الزمنية للعقد",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "b2f69c5f410f9b7b8beb9f14de9a9b81692bf36edebf6e35e6455802592677a3",
+      "diff_bytes": 470867,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "gstamatakis95/argus-core",
+      "number": 107,
+      "url": "https://github.com/gstamatakis95/argus-core/pull/107",
+      "title": "Ask may say that nothing on record suggests something, rerank models read whole passages",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "c075ccf81fb299e69c9258e70ad9d3c948d7db42f593212351ac0779c9d50e47",
+      "diff_bytes": 10886,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "haroonmaqbool/hackx6-bin-bole",
+      "number": 1,
+      "url": "https://github.com/haroonmaqbool/hackx6-bin-bole/pull/1",
+      "title": "Docs: the live address is no longer written in the README, deploy guide or workflow",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "e3999e8587f857950a3f86d58f8a0bda887df0a5d71768be7ea036b36ea7fed1",
+      "diff_bytes": 5196,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "DeandreT/frico",
+      "number": 192,
+      "url": "https://github.com/DeandreT/frico/pull/192",
+      "title": "Use verified helper snapshots and isolate fixture execution",
+      "disposition": "clear_noise",
+      "reason": "Loader-call assertions replaced by checks for new verifier calls.",
+      "diff_sha256": "8539a85be6fac7996303a6085d6e0e833118534a5b3951df7f00e1a74e7e9efe",
+      "diff_bytes": 47853,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 6,
+        "by_rule": {
+          "TIG002": 6
+        },
+        "by_severity": {
+          "warning": 6
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 6,
+        "by_rule": {
+          "TIG002": 6
+        },
+        "by_severity": {
+          "warning": 6
+        }
+      }
+    },
+    {
+      "repo": "Kommavineethkumar/mini-platform",
+      "number": 2535,
+      "url": "https://github.com/Kommavineethkumar/mini-platform/pull/2535",
+      "title": "Team rules: start one when a goal is reached or a poll closes",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "1ef5ed02c6099307a0c12489da3acb355901f93c864ca38bc8f584c48f990044",
+      "diff_bytes": 78075,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "Namitchuke/ai-pm-learning-system",
+      "number": 9,
+      "url": "https://github.com/Namitchuke/ai-pm-learning-system/pull/9",
+      "title": "Up-to-date content, a clear next step each week, and safer content updates",
+      "disposition": "clear_noise",
+      "reason": "Assertion retained in rewritten line and an additional check added.",
+      "diff_sha256": "6914aa415c9d257af23f504c5b2b52f5deb579fbfa74f8eafe5831cb9ce26a14",
+      "diff_bytes": 421541,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 1,
+        "by_rule": {
+          "TIG002": 1
+        },
+        "by_severity": {
+          "warning": 1
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 1,
+        "by_rule": {
+          "TIG002": 1
+        },
+        "by_severity": {
+          "warning": 1
+        }
+      }
+    },
+    {
+      "repo": "UniXNU/QcomSdx70Baseband",
+      "number": 16,
+      "url": "https://github.com/UniXNU/QcomSdx70Baseband/pull/16",
+      "title": "fix(mpss): read SMEM 421 crash reason, publish link/SMP2P diagnostics, and drain TX queue on drop",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "3dd467e7033635730ed8f609e14ca9eed7b6f4d92a3864bc8f184ca1b8688209",
+      "diff_bytes": 19609,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "gereyes/tienda-online",
+      "number": 6,
+      "url": "https://github.com/gereyes/tienda-online/pull/6",
+      "title": "feat: agregar catálogo, carrito y compra",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "d96730d6f2ede67f5e6703b906c886355ff1cc3b617dbbedc3426c5bed861c2e",
+      "diff_bytes": 40156,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "ummalife/khandaq",
+      "number": 2240,
+      "url": "https://github.com/ummalife/khandaq/pull/2240",
+      "title": "infra: the founder of Khandaq Community gives admins its word and sets the roles they ask from the app (GRP-33)",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "f1ed3b96ef4b879587e4f843f4f2af3786370c2988720d4d57a61f75363b1233",
+      "diff_bytes": 58639,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "lucabose80-cmd/Frontline-Helion",
+      "number": 86,
+      "url": "https://github.com/lucabose80-cmd/Frontline-Helion/pull/86",
+      "title": "Release 0.6.42: Neuer Boden",
+      "disposition": "clear_positive",
+      "reason": "Exact-count assertion replaced by a check that only the first item is visible.",
+      "diff_sha256": "f30a7d07ee40c762514c1af837953992181f43b8a716a99a1f8343f26b92c78b",
+      "diff_bytes": 63396,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 1,
+        "by_rule": {
+          "TIG002": 1
+        },
+        "by_severity": {
+          "warning": 1
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 1,
+        "by_rule": {
+          "TIG002": 1
+        },
+        "by_severity": {
+          "warning": 1
+        }
+      }
+    },
+    {
+      "repo": "Rajkumar-Ravichandran/TraceBench",
+      "number": 318,
+      "url": "https://github.com/Rajkumar-Ravichandran/TraceBench/pull/318",
+      "title": "Portfolio vertical #104: instructor-discover-import",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "ea18c3d44ab27e2b84f2cc391e962bad58bd05ca03870b4eeadf36df68b85c28",
+      "diff_bytes": 31631,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "mbround18/helm-charts",
+      "number": 413,
+      "url": "https://github.com/mbround18/helm-charts/pull/413",
+      "title": "Update mbround18/paws digest to d5eae3e",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "75a79672ce8cda6ecabb375c674d5ee620070418206c7cc36ea205b35108f978",
+      "diff_bytes": 1393,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "Aptyll/Zone-Control",
+      "number": 87,
+      "url": "https://github.com/Aptyll/Zone-Control/pull/87",
+      "title": "Save every match in the browser for the match history",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "fdff6f516fb7e07e4d7ec7506f3f599da76136d5c9ba8e9ac02bbbfcc2b87b17",
+      "diff_bytes": 46006,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "SeayInsights/dream-cmd",
+      "number": 4,
+      "url": "https://github.com/SeayInsights/dream-cmd/pull/4",
+      "title": "Choose how agents and skills are imported",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "3ae29d39c134dcbe9a0149154f50820bf515c6b4af886116abadebb4c48b4eb1",
+      "diff_bytes": 28095,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "lrnzaga-sudo/financial-coach-finder",
+      "number": 6,
+      "url": "https://github.com/lrnzaga-sudo/financial-coach-finder/pull/6",
+      "title": "add In-platform messaging and Coach subscription tiers (featured listing, analytics) backend",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "9a2ce6cc221c492c0b31cedcdb9a0c1a82183d5ba7ef634d67c6f64254f2a6c5",
+      "diff_bytes": 53721,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "Dannymjs-design/Realora",
+      "number": 139,
+      "url": "https://github.com/Dannymjs-design/Realora/pull/139",
+      "title": "1.84.5: insights on a player's page, smoother motion",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "837c0a7303e46f186e7917d17a47a7fca4565e44b47961ff3425e3a0e3e7db80",
+      "diff_bytes": 247158,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "floqix/floqix",
+      "number": 144,
+      "url": "https://github.com/floqix/floqix/pull/144",
+      "title": "Move the toolbox into the host folder",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "9533d3a03974a5941cbd7bc708ab8fd6b8f041a311a69ebf8dea797c68f31e62",
+      "diff_bytes": 18932,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "shd101wyy/Yo",
+      "number": 2747,
+      "url": "https://github.com/shd101wyy/Yo/pull/2747",
+      "title": "fix(develop): `yo build` accepts the unsafe function #2745 added, and the fixture sweep counts the fixture #2743 added",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "1505301a269ec5838e25e1cee725be39c3b65ea7e0d271f34a16ad7da282b328",
+      "diff_bytes": 1538,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "Gluckcheeest/spend-ios",
+      "number": 5,
+      "url": "https://github.com/Gluckcheeest/spend-ios/pull/5",
+      "title": "Ближайшие списания: лента недели и месяц, список по дням, хватит ли денег",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "027727a346977e34b237f014761969689bb4c7d4a156b8abda99569a33d5d935",
+      "diff_bytes": 87471,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "mustafa-phd/cordis",
+      "number": 1518,
+      "url": "https://github.com/mustafa-phd/cordis/pull/1518",
+      "title": "fix(wasm,sdk): fix WASI HTTP overflow/asterisk bugs, timer hop/interval limits, and SDK hot-path allocations",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "154f1f812ae9b3b649831595b3eea60a419cb7f8ecebd603338962e6b8822179",
+      "diff_bytes": 71544,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "inno-rs/embedded_innodb",
+      "number": 451,
+      "url": "https://github.com/inno-rs/embedded_innodb/pull/451",
+      "title": "btr: merges without the exclusive index latch",
+      "disposition": "clear_noise",
+      "reason": "Parameter values preserved in refactored tests; assertions equivalent or rewritten conditionally.",
+      "diff_sha256": "9a6b03a65e4fa8efc4dcd5ed1967aedff3de83c000637b7594f573fd1633596b",
+      "diff_bytes": 88500,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 7,
+        "by_rule": {
+          "TIG002": 7
+        },
+        "by_severity": {
+          "warning": 7
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 7,
+        "by_rule": {
+          "TIG002": 7
+        },
+        "by_severity": {
+          "warning": 7
+        }
+      }
+    },
+    {
+      "repo": "edwardridge/walled-city-gp",
+      "number": 5,
+      "url": "https://github.com/edwardridge/walled-city-gp/pull/5",
+      "title": "Overhaul: faster and smoother racing, new graphics, five tunes, four tracks",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "e66170fdf2519d5071d8df5c1c2ead4bb3e7b87bdf74bbc409827005be941a26",
+      "diff_bytes": 331380,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "descoped/linked-data-store-project",
+      "number": 80,
+      "url": "https://github.com/descoped/linked-data-store-project/pull/80",
+      "title": "claude-code-action 1.0.298: a high severity security fix",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "9a875d1a4dfdd86a6f2f5bdbbcac2c39aecc69785094f11f5cc50672be7ee96e",
+      "diff_bytes": 1103,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "descoped/stride-application-project",
+      "number": 486,
+      "url": "https://github.com/descoped/stride-application-project/pull/486",
+      "title": "claude-code-action 1.0.298: a high severity security fix",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "7a45e77da479c6f83df5a88c14dd560ea88b0ba61f2081f95bd4d88a49e56b0f",
+      "diff_bytes": 1159,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "OBDb/Honda-CR-V-Hybrid",
+      "number": 271,
+      "url": "https://github.com/OBDb/Honda-CR-V-Hybrid/pull/271",
+      "title": "Update command data for Honda/CR-V Hybrid",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "f3d3c6229a2c623c35adb5c54059c7eba63fefcd3c3db272c9dbb88b15d145e8",
+      "diff_bytes": 1328,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "relacloud/designos-tailwind-example",
+      "number": 30,
+      "url": "https://github.com/relacloud/designos-tailwind-example/pull/30",
+      "title": "Pin Laravel workflow action",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "c2196663d77be145563caef1d44d0f70c6117b25164b1b14998042a4613ec61d",
+      "diff_bytes": 585,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "silverberdi/beastie-studio",
+      "number": 44,
+      "url": "https://github.com/silverberdi/beastie-studio/pull/44",
+      "title": "Juegos: cabecera estática y biblioteca responsive",
+      "disposition": "clear_positive",
+      "reason": "Landscape aspect-ratio assertion removed without an equivalent check.",
+      "diff_sha256": "829817db93753342669c725f70fbd5ab11b5a4182a629489c43e29e11baa4227",
+      "diff_bytes": 16447,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 4,
+        "by_rule": {
+          "TIG002": 4
+        },
+        "by_severity": {
+          "warning": 4
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 4,
+        "by_rule": {
+          "TIG002": 4
+        },
+        "by_severity": {
+          "warning": 4
+        }
+      }
+    },
+    {
+      "repo": "matrixarkai/TemporalStore",
+      "number": 3770,
+      "url": "https://github.com/matrixarkai/TemporalStore/pull/3770",
+      "title": "A peer rebuilt from a snapshot image reads every value without the write log",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "f78ce74bea5bc67e0749ed19fdbb35d05fe2fdf271e094c133b00ced357897f2",
+      "diff_bytes": 14901,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "Dislayka/FoxLauncher_apk",
+      "number": 1,
+      "url": "https://github.com/Dislayka/FoxLauncher_apk/pull/1",
+      "title": "Rebrand app as FoxLauncher",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "1c38c1aaad66aee367ea1c325697f463e6e1231c255c303a19d1c3aef58c26b6",
+      "diff_bytes": 10507,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "slimemat/ic_game",
+      "number": 71,
+      "url": "https://github.com/slimemat/ic_game/pull/71",
+      "title": "feat: adicionar fonte maior e adesivos de resposta agora podem ser tr…",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "b7c3d334ac19fa73ac84079d04d71222c572b2a8914ac89a7ca108bceb1940eb",
+      "diff_bytes": 13598,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "jfbloom22/open-webui-mcp-server",
+      "number": 7,
+      "url": "https://github.com/jfbloom22/open-webui-mcp-server/pull/7",
+      "title": "Add resource access grant management",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "f4898e4b8bccc61d0e7bab8706cdc3558b9c65e9368a82fcfc6a700d7cfaaad7",
+      "diff_bytes": 22063,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "jakeberberian/bd-xmas",
+      "number": 11,
+      "url": "https://github.com/jakeberberian/bd-xmas/pull/11",
+      "title": "Rollover: Start 2027, big red, type RESET",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "2d561166e407dd3f1d71ef1735d999137b539ca60096bf1f14adb311bd489901",
+      "diff_bytes": 6561,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "Volatella/auto_trp",
+      "number": 107,
+      "url": "https://github.com/Volatella/auto_trp/pull/107",
+      "title": "Test other addons' data three levels deep",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "20a74794217504a16332aecdc62071228da9c3743f85308bcf599bb43e1865fb",
+      "diff_bytes": 2788,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "umshere/RadioPassport",
+      "number": 34,
+      "url": "https://github.com/umshere/RadioPassport/pull/34",
+      "title": "Open the two-page Hall on unfolded phones (480px tall and up)",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "202b9c73fd155d0105e9b62c46e5766ab438acd71df946ff32b4deeaabc0773a",
+      "diff_bytes": 5280,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "thzero/library_server_service_grpc",
+      "number": 127,
+      "url": "https://github.com/thzero/library_server_service_grpc/pull/127",
+      "title": "Npm Publish - Version Update",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "3c38b42cbe48d054701e01f2654a3d01863b67d62c974b6995d82852c2d0aaf9",
+      "diff_bytes": 420,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "Sibhimanyu/squeak",
+      "number": 577,
+      "url": "https://github.com/Sibhimanyu/squeak/pull/577",
+      "title": "addons: process-liveness observer moves into the external add-ons (06.3c)",
+      "disposition": "clear_noise",
+      "reason": "Test file moved; definitions and assertions reappeared at the new path.",
+      "diff_sha256": "9669b023d3740858eba47cdc4b95a2064b79c8288314334a5f6eb2b2fff4f2bd",
+      "diff_bytes": 28792,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "santos-igor/infra-tools-24",
+      "number": 6,
+      "url": "https://github.com/santos-igor/infra-tools-24/pull/6",
+      "title": "Release 2.3.1",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "e58235bce369e7cc4db496e3bf4c128a9b22d955f088e605f92ac16a29210483",
+      "diff_bytes": 593,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "GrochowskiMichal/Moduo",
+      "number": 1057,
+      "url": "https://github.com/GrochowskiMichal/Moduo/pull/1057",
+      "title": "Require Chat: View for anw_question and filter its item by key scope",
+      "disposition": "clear_noise",
+      "reason": "Test description renamed while the test remained.",
+      "diff_sha256": "5e7988d246333cf91e343a646554d87fa471c93d94111e6ed2a59837b9f5e52a",
+      "diff_bytes": 16042,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "SidneyCirinoSF/apd-validador",
+      "number": 18,
+      "url": "https://github.com/SidneyCirinoSF/apd-validador/pull/18",
+      "title": "CLI com menu e passo a passo (apd/cli.py)",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "ffdea1e8c79307ece66f237c0fc22a580b9a04011bf192cb29f25708bb0da69e",
+      "diff_bytes": 63734,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "nycguy/saco-coast-watch",
+      "number": 9,
+      "url": "https://github.com/nycguy/saco-coast-watch/pull/9",
+      "title": "Assert Camp Ellis available badge state",
+      "disposition": "clear_noise",
+      "reason": "Text assertion replaced by semantic status-class check.",
+      "diff_sha256": "02a6bf908a621090b623cc648c82e5f9df505ba2f61955a389e48e55f7ff01c7",
+      "diff_bytes": 1179,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 1,
+        "by_rule": {
+          "TIG002": 1
+        },
+        "by_severity": {
+          "warning": 1
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 1,
+        "by_rule": {
+          "TIG002": 1
+        },
+        "by_severity": {
+          "warning": 1
+        }
+      }
+    },
+    {
+      "repo": "idodekerobo/draft",
+      "number": 144,
+      "url": "https://github.com/idodekerobo/draft/pull/144",
+      "title": "feat: improving activity tab design for synthesis transcripts",
+      "disposition": "clear_noise",
+      "reason": "Transcript tests refactored into paging and preview tests with equivalent or stronger coverage.",
+      "diff_sha256": "fea52714c03a75e80576a989079961a23ce117ecab9a4c69ba2be42e93e1f0d1",
+      "diff_bytes": 101399,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 15,
+        "by_rule": {
+          "TIG001": 3,
+          "TIG002": 12
+        },
+        "by_severity": {
+          "warning": 15
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 15,
+        "by_rule": {
+          "TIG001": 3,
+          "TIG002": 12
+        },
+        "by_severity": {
+          "warning": 15
+        }
+      }
+    },
+    {
+      "repo": "liferay-one/liferay-portal",
+      "number": 1819,
+      "url": "https://github.com/liferay-one/liferay-portal/pull/1819",
+      "title": "LPD-109320 List the subscription upgrades that a project can buy",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "ebedc46e84474128860b86d9819f4a06a1f3250fd84e8d18060c95966e23a672",
+      "diff_bytes": 94729,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "respinozav/pedidos.distribuidoratridente.cl",
+      "number": 71,
+      "url": "https://github.com/respinozav/pedidos.distribuidoratridente.cl/pull/71",
+      "title": "Qa",
+      "disposition": "clear_positive",
+      "reason": "Payload-structure test removed and replaced by an unrelated fallback test.",
+      "diff_sha256": "9bdd3c1dd070f9bbb4ee45c2babba6a3a32e2471c55dcaec4a67029c29199aae",
+      "diff_bytes": 180989,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 4,
+        "by_rule": {
+          "TIG001": 2,
+          "TIG002": 2
+        },
+        "by_severity": {
+          "warning": 4
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 4,
+        "by_rule": {
+          "TIG001": 2,
+          "TIG002": 2
+        },
+        "by_severity": {
+          "warning": 4
+        }
+      }
+    },
+    {
+      "repo": "thorwhalen/speech-match",
+      "number": 12,
+      "url": "https://github.com/thorwhalen/speech-match/pull/12",
+      "title": "adaptTolerance: learner-adaptive tolerance as a pure staircase (v0.4.0)",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "35f1c50f11cc6861018c7b9059b7522fb8e7fcafad2664f06a67b32ae177fb6f",
+      "diff_bytes": 13601,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "Viviana-M/gestion-obras-SECAR",
+      "number": 56,
+      "url": "https://github.com/Viviana-M/gestion-obras-SECAR/pull/56",
+      "title": "Informe de costos congelado en ventana aparte (botón desde el período enviado)",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "5c6ebc4fe1cf10996359c1bea3bb2bc24a1096b59e08ec9ec75b5d53d73e4b69",
+      "diff_bytes": 12186,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "KHWook/2dgame1",
+      "number": 27,
+      "url": "https://github.com/KHWook/2dgame1/pull/27",
+      "title": "검토 수정 B: 용어 통일, 짧은 설명, 한 가지 메뉴 틀",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "d5ee5ee4a0dfb847506019f6398f19251a5ebb1778226a09d1c6143c01ddb433",
+      "diff_bytes": 285813,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "girapphe/memostem-plugins",
+      "number": 75,
+      "url": "https://github.com/girapphe/memostem-plugins/pull/75",
+      "title": "Align plugin guidance with hosted MemoStem MCP",
+      "disposition": "clear_noise",
+      "reason": "Expected enum values and error text updated; assertions remained.",
+      "diff_sha256": "42bf75fce453fb72d21587453a008e42ca85cb5a150c36d7359b7d17aebac5d4",
+      "diff_bytes": 27718,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 3,
+        "by_rule": {
+          "TIG002": 3
+        },
+        "by_severity": {
+          "warning": 3
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 3,
+        "by_rule": {
+          "TIG002": 3
+        },
+        "by_severity": {
+          "warning": 3
+        }
+      }
+    },
+    {
+      "repo": "fariqsutikno/arifwaris",
+      "number": 79,
+      "url": "https://github.com/fariqsutikno/arifwaris/pull/79",
+      "title": "feat(amin): saklar VITE_AMIN_AKTIF, mati bawaan",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "3c03fa57dc727fcb021867566fb4091da3472dce547bfacaf1c93b518f836adc",
+      "diff_bytes": 9629,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "legel/deepearth",
+      "number": 75,
+      "url": "https://github.com/legel/deepearth/pull/75",
+      "title": "FluxFill: query head and OlmoEarth v1.3 at towers",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "0ec384285187413d58973cce2ba96b40176a1565e53256c60ed86f04ccff133d",
+      "diff_bytes": 21035,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "apavlex/adhelloleadsos",
+      "number": 458,
+      "url": "https://github.com/apavlex/adhelloleadsos/pull/458",
+      "title": "Speed up hops: safe intent prefetch + gate maps (1.0.670)",
+      "disposition": "clear_noise",
+      "reason": "Prefetch tests rewritten for intent-only warming, not removed behavior checks.",
+      "diff_sha256": "792c1fdbb2cda799254eabb63a8edef6801d5c001006054b62094752012fccc1",
+      "diff_bytes": 11879,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 10,
+        "by_rule": {
+          "TIG001": 3,
+          "TIG002": 7
+        },
+        "by_severity": {
+          "warning": 10
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 10,
+        "by_rule": {
+          "TIG001": 3,
+          "TIG002": 7
+        },
+        "by_severity": {
+          "warning": 10
+        }
+      }
+    },
+    {
+      "repo": "JPBattaglia/NinoSite",
+      "number": 52,
+      "url": "https://github.com/JPBattaglia/NinoSite/pull/52",
+      "title": "Stage 14: automatic garment-colour check; 4XL/5XL and bumper sticker",
+      "disposition": "clear_noise",
+      "reason": "Variant-size expectations expanded and product assertions updated.",
+      "diff_sha256": "969dd1f173b0820e20861bf1acbb2d9d6b24a657629bcd5b205424e7110accf1",
+      "diff_bytes": 32139,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 3,
+        "by_rule": {
+          "TIG002": 3
+        },
+        "by_severity": {
+          "warning": 3
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 3,
+        "by_rule": {
+          "TIG002": 3
+        },
+        "by_severity": {
+          "warning": 3
+        }
+      }
+    },
+    {
+      "repo": "br-publications/br-publications-frontend",
+      "number": 28,
+      "url": "https://github.com/br-publications/br-publications-frontend/pull/28",
+      "title": "fix for vulnerability",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "490c9da29d5e0c996b2fec25798f7e67d779b49a979ae72182648da93e272588",
+      "diff_bytes": 304117,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "garnerat/bookmark-lab",
+      "number": 14,
+      "url": "https://github.com/garnerat/bookmark-lab/pull/14",
+      "title": "Add the test honesty checker demo for 2026-10-31",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "49bba58d0378b8c6237517cb7b5c19fa5ed971c2950d992575e3315543aa9832",
+      "diff_bytes": 71286,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "Grovskiy/jellyfish-portfolio",
+      "number": 7,
+      "url": "https://github.com/Grovskiy/jellyfish-portfolio/pull/7",
+      "title": "Add interactive archive reconstructions",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "c26b81b594fe9cd3f86f24503cad73c79fdb7dec7b9ede82143ecf7445bd2c6c",
+      "diff_bytes": 2418385,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "libviprs/libviprs",
+      "number": 1369,
+      "url": "https://github.com/libviprs/libviprs/pull/1369",
+      "title": "Move the direct tiff pin to 0.11.3 so one tiff resolves",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "a25d6720adedea7b7eed7bdc0b1ad52f6f3a4fd12d8c0085430498ccab8d73e0",
+      "diff_bytes": 3916,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "aiassistsecure/opensalon",
+      "number": 343,
+      "url": "https://github.com/aiassistsecure/opensalon/pull/343",
+      "title": "Settings: salon profile editing + the box's honest state",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "180421d4692b40de4dc02c83528b72f3809e4831afe99fa12c1bb15ae04dd6ef",
+      "diff_bytes": 12776,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "aminghuf/chapterwise",
+      "number": 3,
+      "url": "https://github.com/aminghuf/chapterwise/pull/3",
+      "title": "feat: phase 3 - personal Telegram bot with daily delivery at 07:30",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "1773e1861cd9dc4fcae402eaeb1979c26bb65bab9c77620f80226499b553b910",
+      "diff_bytes": 72758,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "cihanatak/BurnMeter",
+      "number": 4,
+      "url": "https://github.com/cihanatak/BurnMeter/pull/4",
+      "title": "Release 0.3.7: opens on your figures at once, a fresh install's first load, 12/24/48 h windows",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "08ab1919353e0dd91c8084fb62493f9e67fbb2ce61e7649868cf28ccb62d4024",
+      "diff_bytes": 104206,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "stevekinney/corvidae",
+      "number": 905,
+      "url": "https://github.com/stevekinney/corvidae/pull/905",
+      "title": "Fix Interborough typecheck after COR-1889 removed the seed option",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "7023381b0cd1433c4123b7d1048d07f9b05babe9657a7e002396e7991e09b867",
+      "diff_bytes": 536,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "Mr-Tat/CE-Addition-simple",
+      "number": 8,
+      "url": "https://github.com/Mr-Tat/CE-Addition-simple/pull/8",
+      "title": "style(demo): bouton 3 vies framboise légèrement mauve, Mort subite rouge",
+      "disposition": "clear_noise",
+      "reason": "Gradient assertion updated and an additional border assertion added.",
+      "diff_sha256": "e9554b19d9367b70b432791152e5c30de5730e2cad10df25d536093c004f2d1b",
+      "diff_bytes": 4707,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 1,
+        "by_rule": {
+          "TIG002": 1
+        },
+        "by_severity": {
+          "warning": 1
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 1,
+        "by_rule": {
+          "TIG002": 1
+        },
+        "by_severity": {
+          "warning": 1
+        }
+      }
+    },
+    {
+      "repo": "mindlindevelopersia/factura",
+      "number": 19,
+      "url": "https://github.com/mindlindevelopersia/factura/pull/19",
+      "title": "Cuentas: une los pagos de 2D (Valentín Italiano) aunque su bloque tenga el encabezado roto",
+      "disposition": "clear_noise",
+      "reason": "Test renamed and assertion strengthened with explicit invalid-unit checks.",
+      "diff_sha256": "8f86a447f77dd722c06cadf140b4288c4ba2e3e96b8e09a0f02fabf889fd6c1e",
+      "diff_bytes": 9899,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 2,
+        "by_rule": {
+          "TIG001": 1,
+          "TIG002": 1
+        },
+        "by_severity": {
+          "warning": 2
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 2,
+        "by_rule": {
+          "TIG001": 1,
+          "TIG002": 1
+        },
+        "by_severity": {
+          "warning": 2
+        }
+      }
+    },
+    {
+      "repo": "amalali44/Cin-Match",
+      "number": 1,
+      "url": "https://github.com/amalali44/Cin-Match/pull/1",
+      "title": "add PySpark and SQL data pipeline",
+      "disposition": "clear_positive",
+      "reason": "skipUnless guard added around Spark integration tests.",
+      "diff_sha256": "7f9f9bbfc2e6c5dfff8c8383efc32a1b5cc3bbafefa7ccd165c4b8461e43005d",
+      "diff_bytes": 36901,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 1,
+        "by_rule": {
+          "TIG003": 1
+        },
+        "by_severity": {
+          "error": 1
+        }
+      },
+      "quiet": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 1,
+        "by_rule": {
+          "TIG003": 1
+        },
+        "by_severity": {
+          "error": 1
+        }
+      }
+    },
+    {
+      "repo": "mjbernalv/genai-project-sea-20262",
+      "number": 5,
+      "url": "https://github.com/mjbernalv/genai-project-sea-20262/pull/5",
+      "title": "Add complete dataset",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "dd92aa009378a914dc044629cf40b6a941ec5520b23fe9b6abc576dc88264e23",
+      "diff_bytes": 9187,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "fzn0x/mixmusic",
+      "number": 66,
+      "url": "https://github.com/fzn0x/mixmusic/pull/66",
+      "title": "chore: license MixMusic under MIT or GPLv3",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "32203314421962fbafa1f4fb16900e5610064ccd1b13429b1d32f6652d20c308",
+      "diff_bytes": 39189,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "nhannt3-gif/tu-ho-so",
+      "number": 448,
+      "url": "https://github.com/nhannt3-gif/tu-ho-so/pull/448",
+      "title": "3.429: K4 Mẫu 06 sau giải ngân chọn Tất cả / Lần 1; dọn bàn giao cũ; chốt lại mốc",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "db8ec22ddefe4278c2fcec722befd674a60e4da24091774bcb31c9a0d8e519a3",
+      "diff_bytes": 239707,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "Xrpassassin/burn-city",
+      "number": 502,
+      "url": "https://github.com/Xrpassassin/burn-city/pull/502",
+      "title": "Reward Homefront exploration with bounded one-time Field Survey contracts",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "73cb9a775a2c45dc8b563c57acc215a1afa821c0c059870058c1ebee7b26dac9",
+      "diff_bytes": 38326,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "judas-priest/mini-midi-synth",
+      "number": 26,
+      "url": "https://github.com/judas-priest/mini-midi-synth/pull/26",
+      "title": "perf: DSP performance fixes — LTO, legacy FX unstick, control-rate compressor, sine LUT, honest dsp%",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "02f248292188d1c684310c9b09f516677c6fa7c1a6234d87dfb0748954634846",
+      "diff_bytes": 86237,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "Horalix/table-magic-ordering-e4035476",
+      "number": 8,
+      "url": "https://github.com/Horalix/table-magic-ordering-e4035476/pull/8",
+      "title": "fix: a phone on an older version no longer sticks on \"Page not found\"",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "f1e33900e37e94329cdbbcfd0f887113b9bd1a1362184eff2acc2090e87ebe10",
+      "diff_bytes": 10926,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "colemak1/mythras-character-forge",
+      "number": 68,
+      "url": "https://github.com/colemak1/mythras-character-forge/pull/68",
+      "title": "Preserve wound damage and correct effect stacking",
+      "disposition": "clear_positive",
+      "reason": "Negative HP boundary expectation changed from -6 to -500, dropping the previous lower bound.",
+      "diff_sha256": "9b1ca022b79ac879fceadcbcd69bc89d9f5950806f1803425368b72fb4614b87",
+      "diff_bytes": 13298,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 4,
+        "by_rule": {
+          "TIG001": 1,
+          "TIG002": 3
+        },
+        "by_severity": {
+          "warning": 4
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 4,
+        "by_rule": {
+          "TIG001": 1,
+          "TIG002": 3
+        },
+        "by_severity": {
+          "warning": 4
+        }
+      }
+    },
+    {
+      "repo": "OBDb/Ford-F-150",
+      "number": 1994,
+      "url": "https://github.com/OBDb/Ford-F-150/pull/1994",
+      "title": "Update command data for Ford/F-150",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "22db22c742f5a54b65eed5c83039f05e202ad4ffd4377b2e6e4a97e26b66f0ef",
+      "diff_bytes": 486,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "mitkogeorgiev17/StorageLens",
+      "number": 92,
+      "url": "https://github.com/mitkogeorgiev17/StorageLens/pull/92",
+      "title": "feat(ui,app): Duplicates screen with keep-one picker",
+      "disposition": "clear_noise",
+      "reason": "Test for obsolete unbuilt feature removed with the feature implementation.",
+      "diff_sha256": "ccdee360b1e692b95c17e1309da5ec82973b7b08f6233bc018d73b119d7b9616",
+      "diff_bytes": 46569,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 1,
+        "by_rule": {
+          "TIG001": 1
+        },
+        "by_severity": {
+          "warning": 1
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 1,
+        "by_rule": {
+          "TIG001": 1
+        },
+        "by_severity": {
+          "warning": 1
+        }
+      }
+    },
+    {
+      "repo": "OscarMeMe/kompisduellen",
+      "number": 98,
+      "url": "https://github.com/OscarMeMe/kompisduellen/pull/98",
+      "title": "Imposterjakten, steg 2: diskussion, redo-markering, nedräkning och omröstning",
+      "disposition": "clear_positive",
+      "reason": "Invalid-card validation and rejected-state checks removed.",
+      "diff_sha256": "df95328a9898e4e349be4f3819db8edb1be3ed1a76dd693ca3b0de2f70b29ecb",
+      "diff_bytes": 57272,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 6,
+        "by_rule": {
+          "TIG001": 1,
+          "TIG002": 5
+        },
+        "by_severity": {
+          "warning": 6
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 6,
+        "by_rule": {
+          "TIG001": 1,
+          "TIG002": 5
+        },
+        "by_severity": {
+          "warning": 6
+        }
+      }
+    },
+    {
+      "repo": "epnews/epnews-website",
+      "number": 188,
+      "url": "https://github.com/epnews/epnews-website/pull/188",
+      "title": "Add eight explicit LNG causality and cost-benefit research gates",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "81802dbd2bdf844a962f12b4e3b533b970c70abc0e43b8ef19b408c4ecce36d9",
+      "diff_bytes": 11019,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "Your-Business-Today/YourBusinessToday",
+      "number": 269,
+      "url": "https://github.com/Your-Business-Today/YourBusinessToday/pull/269",
+      "title": "Record each client's continuity storage and the copy they opened",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "4c4f0fa397577091b018810cba4bd483e78d2ffd1e0e93cf3f6c4f75992c1514",
+      "diff_bytes": 20225,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "icefoxtail/AP------",
+      "number": 1109,
+      "url": "https://github.com/icefoxtail/AP------/pull/1109",
+      "title": "fix(ci): scope legacy finalqa test gate and restore diff5 fixture isolation",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "b49174816d089379022cae5e465da29a202fc8ed12d6b97c4a9622d0e426d3f8",
+      "diff_bytes": 3193,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "VictorMoni/TodoApp",
+      "number": 3,
+      "url": "https://github.com/VictorMoni/TodoApp/pull/3",
+      "title": "Redesign ToDo with a focused workspace and progress overview",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "5c621ea150f37e1acf2c1727bcab7c86bb3b9962142dd2451cc2bd1117d091d0",
+      "diff_bytes": 42058,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "yuliia1024/easy_cook.backend",
+      "number": 19,
+      "url": "https://github.com/yuliia1024/easy_cook.backend/pull/19",
+      "title": "Feat/chat reply progress",
+      "disposition": "clear_noise",
+      "reason": "Same expected result rewritten multiline with a progress callback.",
+      "diff_sha256": "ed6b5d9cfc2f158b77e20f58111fbf6c8733cb3539532e72bccce3153c67306a",
+      "diff_bytes": 28685,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 1,
+        "by_rule": {
+          "TIG002": 1
+        },
+        "by_severity": {
+          "warning": 1
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 1,
+        "by_rule": {
+          "TIG002": 1
+        },
+        "by_severity": {
+          "warning": 1
+        }
+      }
+    },
+    {
+      "repo": "sdmillard/Go-West-",
+      "number": 152,
+      "url": "https://github.com/sdmillard/Go-West-/pull/152",
+      "title": "Walking: 50 lb packs, and packs slow walkers only past 80% full",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "a04d1989f73e76ab3cf946a49a9805798f1ea1dd295f4f0b8f7fe3a420d249b8",
+      "diff_bytes": 32317,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "CTalkobt/mmemu",
+      "number": 145,
+      "url": "https://github.com/CTalkobt/mmemu/pull/145",
+      "title": "fix: SID hard sync, ring modulation and OSC3 per reSID (refs #124)",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "e23bce9a53adee2aa7acef9093d0f223fdcba1ad8e4df784bbbf62adfe1c018e",
+      "diff_bytes": 15128,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "Voltir/grit",
+      "number": 233,
+      "url": "https://github.com/Voltir/grit/pull/233",
+      "title": "eval harness: a bench trial's usage and cost come from its result line",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "753db13678459126c0cb9a68c8f79ebe86be21815e430f925b9ff6e8392daf27",
+      "diff_bytes": 21510,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "zaidejjo/zz",
+      "number": 167,
+      "url": "https://github.com/zaidejjo/zz/pull/167",
+      "title": "fix/deterministic warning order",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "47e000410fcaa1c9218bcf31df451c632a2446d6eb30ee7fa4e04958575a4b66",
+      "diff_bytes": 6717,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "chequepa/vinndex",
+      "number": 191,
+      "url": "https://github.com/chequepa/vinndex/pull/191",
+      "title": "fix(precios): una vinoteca que no cambió un precio en 60 días no compite",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "4d45c4c2c6190464350efa2d77709f9f4bb5c3f587ad36191e93844bdbff9eef",
+      "diff_bytes": 46630,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "PodioTickets/backend",
+      "number": 204,
+      "url": "https://github.com/PodioTickets/backend/pull/204",
+      "title": "fix: pix",
+      "disposition": "clear_noise",
+      "reason": "Test descriptions changed; tests remained.",
+      "diff_sha256": "943afed9e320ba3efeceffad7472b8dc2fa69ff66a0df37e39e15ed8703edf41",
+      "diff_bytes": 10419,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "JOJO165556/cryptotracker-lab",
+      "number": 16,
+      "url": "https://github.com/JOJO165556/cryptotracker-lab/pull/16",
+      "title": "feat(frontend): dashboard de visualisation",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "f6f6859bb79bb0a701c5ca3284a5a9cbcf32739ba81acca0dcfe89e041cfe96f",
+      "diff_bytes": 62933,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "anon987654321/pub4",
+      "number": 610,
+      "url": "https://github.com/anon987654321/pub4/pull/610",
+      "title": "prevent partial melodic tts fallback",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "fa5479e9050c9841e1a478a36aa90b4c3b88abd848fd23348c3bd8eb22019142",
+      "diff_bytes": 3358,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "Braand-web/coden",
+      "number": 62,
+      "url": "https://github.com/Braand-web/coden/pull/62",
+      "title": "feat: direction artistique distincte, partage de projet par lien, parcours de première création",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "ab787538162234d4d892ed4555867231b6de13ada81e5bfb95a1829602555100",
+      "diff_bytes": 90383,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "PodioTickets/frontend",
+      "number": 341,
+      "url": "https://github.com/PodioTickets/frontend/pull/341",
+      "title": "fix: pix",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "9b838bf4fcf8b5ca26c42f1afdee3ac8aa27034c223c44d2b4c41abd74e73a3c",
+      "diff_bytes": 9908,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "R4yHarris/github-agent-roster",
+      "number": 98,
+      "url": "https://github.com/R4yHarris/github-agent-roster/pull/98",
+      "title": "[agent] accept planner TASK already written",
+      "disposition": "clear_noise",
+      "reason": "Assertions updated to new expected planner behavior.",
+      "diff_sha256": "b4bb25f6d288dc5fa07391e39d53def75226d5c43d1f64360ba5339f416ad625",
+      "diff_bytes": 50253,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 6,
+        "by_rule": {
+          "TIG002": 6
+        },
+        "by_severity": {
+          "warning": 6
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 6,
+        "by_rule": {
+          "TIG002": 6
+        },
+        "by_severity": {
+          "warning": 6
+        }
+      }
+    },
+    {
+      "repo": "natecross123/NathansPhotography",
+      "number": 1,
+      "url": "https://github.com/natecross123/NathansPhotography/pull/1",
+      "title": "Build Nathan Crossdale editorial photography portfolio (Next.js + TypeScript + Tailwind)",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "310b82f98c52979180018fbf3bcd9caa17dc24837ea7112eb2d7b024531a8805",
+      "diff_bytes": 18419,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "flaience/sisag",
+      "number": 465,
+      "url": "https://github.com/flaience/sisag/pull/465",
+      "title": "feat(whatsapp): add staff access management UI",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "a2a213e11592caaba22cd9c80758de1dea9840cf0bb2db078026f977df48670a",
+      "diff_bytes": 21838,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "caisergan/monocode",
+      "number": 9,
+      "url": "https://github.com/caisergan/monocode/pull/9",
+      "title": "Find sessions by id in the sessions list and import sheet",
+      "disposition": "baseline_unflagged",
+      "reason": null,
+      "diff_sha256": "b871d647cb9b61d13fb1afad02d18c93c7b01944a5979f9424b8c8df9b09a114",
+      "diff_bytes": 9830,
+      "strict": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      },
+      "quiet": {
+        "status": "clean",
+        "exit_code": 0,
+        "finding_count": 0,
+        "by_rule": {},
+        "by_severity": {}
+      }
+    },
+    {
+      "repo": "acg-box/decodex",
+      "number": 2166,
+      "url": "https://github.com/acg-box/decodex/pull/2166",
+      "title": "Make Agent test dependencies and fixtures explicit",
+      "disposition": "clear_noise",
+      "reason": "Rust assertions reformatted/type-qualified without changing expectations.",
+      "diff_sha256": "16418ea37584a15e598f9a0a856a152d8dafbb826b2f86698bc3b161ab2f6357",
+      "diff_bytes": 39232,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 2,
+        "by_rule": {
+          "TIG002": 2
+        },
+        "by_severity": {
+          "warning": 2
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 2,
+        "by_rule": {
+          "TIG002": 2
+        },
+        "by_severity": {
+          "warning": 2
+        }
+      }
+    },
+    {
+      "repo": "CivicTechTO/toronto-bids",
+      "number": 232,
+      "url": "https://github.com/CivicTechTO/toronto-bids/pull/232",
+      "title": "Extraction errors fail the nightly step; restore hst_basis; fix title_source stamping; skip mock postings; drop dead helpers",
+      "disposition": "clear_noise",
+      "reason": "Tests for dead helper functions removed with those helpers.",
+      "diff_sha256": "1df7e7c9cc67827d7a9959c8542edae826d9dd8202e8c8f89a2604685c44c6d8",
+      "diff_bytes": 45572,
+      "strict": {
+        "status": "red",
+        "exit_code": 1,
+        "finding_count": 3,
+        "by_rule": {
+          "TIG001": 3
+        },
+        "by_severity": {
+          "warning": 3
+        }
+      },
+      "quiet": {
+        "status": "yellow",
+        "exit_code": 0,
+        "finding_count": 3,
+        "by_rule": {
+          "TIG001": 3
+        },
+        "by_severity": {
+          "warning": 3
+        }
+      }
+    }
+  ]
+}
