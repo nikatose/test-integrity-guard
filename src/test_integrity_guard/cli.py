@@ -537,6 +537,17 @@ def _javascript_test_blocks(lines: list[tuple[int, str]]) -> list[tuple[str, int
     return blocks
 
 
+def _has_meaningful_javascript_check(path: str, body: str) -> bool:
+    """A standalone literal true-to-true Jest check verifies no behavior."""
+    for code in _executable_lines(path, body.splitlines()):
+        if _ASSERTION.search(code) and not re.fullmatch(
+            r"\s*expect\s*\(\s*true\s*\)\s*\.\s*toBe\s*\(\s*true\s*\)\s*;?\s*",
+            code,
+        ):
+            return True
+    return False
+
+
 def _javascript_tests_losing_all_checks(
     diff_text: str, contextual_losses: set[DiffLine] | None = None,
 ) -> set[tuple[str, int]]:
@@ -581,10 +592,7 @@ def _javascript_tests_losing_all_checks(
                 )
             else:
                 new_block = next((block for block in new_blocks if block[0] == old_block[0]), None)
-            if new_block is not None and not any(
-                _ASSERTION.search(code)
-                for code in _executable_lines(path, new_block[3].splitlines())
-            ):
+            if new_block is not None and not _has_meaningful_javascript_check(path, new_block[3]):
                 lost.add((path, item.old_line))
     return lost
 
