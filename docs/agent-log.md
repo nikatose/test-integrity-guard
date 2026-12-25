@@ -108,3 +108,10 @@
 - Created lightweight [v0.3.0 tag](https://github.com/nikatose/test-integrity-guard/tree/v0.3.0) after post-merge CI via one-time workflow [51803174046](https://github.com/nikatose/test-integrity-guard/actions/runs/51803174046); independently verified `git ls-remote` points to exact `80e6f966f416a0b0eb9b425a5960197b7a3ac4ea`. Temporary PR #310 closed unmerged; the one-time workflow is not in main.
 - Closed the superseded #302, #306, #290 and #289 without merge after useful changes were carried forward or identified as obsolete; all branch refs retained. No cleanup workflow was run and no parser-experiment branches were deleted.
 - Separate pin update: `.github/workflows/test-integrity-guard.yml` changes only the pinned scanner reference from `b4c58b8da316a199760dc8f3978a155f691b2559` to the verified tag commit `80e6f966f416a0b0eb9b425a5960197b7a3ac4ea`. Merge only upon green CI; record post-merge results separately.
+
+## v0.3.0 pinned scanner verified on main
+
+- Separate pin PR #311 merged at `9b8c9bbb63d3c06bb4cdc36093575e4277ec4694`. Final pre-merge head `73613c4`: [Tests 51803284223](https://github.com/nikatose/test-integrity-guard/actions/runs/51803284223), [Package 51803284226](https://github.com/nikatose/test-integrity-guard/actions/runs/51803284226) and [Test Integrity Guard 51803284218](https://github.com/nikatose/test-integrity-guard/actions/runs/51803284218) all passed.
+- Scanner job logs explicitly resolved `80e6f966f416a0b0eb9b425a5960197b7a3ac4ea` and installed test-integrity-guard 0.3.0. Main workflow pin was checked directly after merge and matches the verified tag.
+- Post-merge main [Tests 51803355899](https://github.com/nikatose/test-integrity-guard/actions/runs/51803355899) and [Package 51803355911](https://github.com/nikatose/test-integrity-guard/actions/runs/51803355911) both succeeded. No scanner rule changed after evaluation, no test expectation was weakened, and the temporary tag workflow was not merged.
+- Release complete: v0.3.0 tag, documented 437-test suite and measured limitations, separate pinned SHA; old superseded PRs closed without branch deletion. No PyPI publication was performed.
