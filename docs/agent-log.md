@@ -308,3 +308,9 @@
 - POSIX installer/retry marker use exclusive no-follow directory-handle traversal; verified synthetic symlink swap refusal. Static PR/hook guidance omits raw patch and labels filenames untrusted; GitHub API token stays on HTTPS GitHub API.
 - Retired legacy Stage 6 write-enabled sampler trigger replaced with a read-only frozen-manifest guard; no changes to frozen data, labels or existing evaluation gate. External evaluation log commands disabled around untrusted evidence. No settings changed.
 - 674 local tests pass. Residual: same-user/host changes, custom hook environments, Windows race fallback, model interpretation, live Claude host not verified. Release tag unchanged. Next: macOS CI and integration tests.
+
+## Task 3 — stage 5: mechanical refactor
+
+- Stage 4 #378 Linux matrix/benchmark/package/TIG are green; macOS runner is queued, so #378 remains unmerged. Work on independent source-only refactor while waiting; do not claim macOS test passed.
+- [Exact output contract](refactor-verification.md): frozen 687 diff inputs (126 benchmark, 4 repository fixture/examples, 557 archived, SHA-verified) in both modes, plus text/GitHub for repo inputs: 1,894 runs. Full compressed private baseline saved; repeated exact match. No foreign code executed or archive/labels changed.
+- First extraction: move lexical masking/comments into `lexical.py` verbatim, retain old import surface. Full 1,894/1,894 byte-for-byte match, 674 current-main tests pass. No test changes.
