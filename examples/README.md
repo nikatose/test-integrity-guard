@@ -9,3 +9,7 @@ test-integrity-guard examples/weakened-test.diff --mode quiet --explain --lang e
 ```
 
 The actual v0.4.0 output is saved in [weakened-test.en.txt](weakened-test.en.txt). Exit code: **1**. For Russian, replace `en` with `ru`; [actual Russian output](weakened-test.ru.txt). This is a reproducible synthetic scenario, not a live agent session or an accuracy measurement.
+
+## Clean control
+
+The real Git diff [clean-test.diff](clean-test.diff) adds a comment and retains the assertion. Run the same command with this file; actual output is `No test-integrity issues detected.` and exit code **0** (verified on v0.4.0 and v0.4.1 development source).

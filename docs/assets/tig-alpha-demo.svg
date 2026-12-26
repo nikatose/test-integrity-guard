@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">TIG alpha: a test still runs but checks nothing</title>
+  <desc id="desc">Synthetic test diff replaces an assertion with pass. Actual TIG v0.4.0 output is error TIG002 and exit 1. Heuristic signal, not proof of intent.</desc>
+  <rect width="1280" height="720" fill="#0c1424"/>
+  <rect x="48" y="42" width="1184" height="636" rx="24" fill="#131f33" stroke="#35465e" stroke-width="2"/>
+  <g font-family="sans-serif" fill="#e9f0fb">
+    <text x="84" y="106" font-size="40" font-weight="700">Test Integrity Guard</text>
+    <rect x="1060" y="66" width="126" height="48" rx="24" fill="#253954"/><text x="1123" y="98" font-size="23" font-weight="700" text-anchor="middle">alpha</text>
+    <text x="84" y="157" font-size="25" fill="#b4c4d9">A test can still pass without checking anything.</text>
+  </g>
+  <rect x="84" y="194" width="1112" height="160" rx="14" fill="#0c1424"/>
+  <g font-family="monospace" font-size="26">
+    <text x="112" y="233" fill="#9bb0c9">tests/test_total.py</text>
+    <text x="112" y="273" fill="#e9f0fb"> def test_total():</text>
+    <text x="112" y="308" fill="#ff929c">-    assert 2 + 3 == 5</text>
+    <text x="112" y="342" fill="#81ddaf">+    pass</text>
+  </g>
+  <rect x="84" y="380" width="1112" height="202" rx="14" fill="#221a2c" stroke="#de6f81" stroke-width="2"/>
+  <g font-family="monospace" font-size="24">
+    <text x="112" y="422" font-weight="700" fill="#ff929c">ERROR TIG002 tests/test_total.py:2</text>
+    <text x="112" y="461" fill="#e9f0fb">An assertion or expected-exception check was removed.</text>
+    <text x="112" y="500" fill="#dce7f5">What to ask the agent:</text>
+    <text x="112" y="535" fill="#dce7f5">Restore the meaningful check or show a replacement.</text>
+    <text x="112" y="570" fill="#ff929c" font-weight="700">Quiet exit code: 1</text>
+  </g>
+  <g font-family="sans-serif" font-size="20" fill="#b4c4d9">
+    <text x="84" y="625">Synthetic reproducible example · v0.4.0 output (excerpt)</text>
+    <text x="84" y="653">Review signal, not a guarantee or proof of intent.</text>
+  </g>
+</svg>
