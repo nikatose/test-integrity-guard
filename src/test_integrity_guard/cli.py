@@ -141,7 +141,7 @@ def _render_github(findings: list[Finding], stream: TextIO, explain: bool = Fals
           f"({len(findings)} total occurrences).", file=stream)
 
 
-_QUIET_BLOCKING_RULES = {"TIG003", "TIG005", "TIG006", "TIG008", "TIG009"}
+_QUIET_BLOCKING_RULES = {"TIG003", "TIG004", "TIG005", "TIG006", "TIG008", "TIG009"}
 _QUIET_TEST_SOURCE_EXTENSIONS = _JS_TEST_EXTENSIONS | {
     ".py", ".go", ".rs", ".rb", ".java", ".kt", ".cs", ".php",
 }

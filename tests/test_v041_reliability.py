@@ -1,7 +1,11 @@
 """Regression pairs for generic, locally visible changes; no external code executed."""
+import io
+import json
 import unittest
+from contextlib import redirect_stdout
+from unittest.mock import patch as mock_patch
 
-from test_integrity_guard.cli import scan_diff
+from test_integrity_guard.cli import main, scan_diff
 from test_move_identity import patch
 
 
@@ -12,6 +16,8 @@ class ReliabilityTests(unittest.TestCase):
             with self.subTest(mode=mode, path=path):
                 findings = scan_diff(d, mode)
                 self.assertEqual(expected, set(f.rule_id for f in findings))
+                if mode == "strict" and "TIG004" in expected:
+                    self.assertTrue(all(f.severity == "warning" for f in findings if f.rule_id == "TIG004"))
                 if quiet_error is not None and mode == "quiet":
                     self.assertEqual(quiet_error, any(f.severity == "error" for f in findings))
 
@@ -45,7 +51,7 @@ class ReliabilityTests(unittest.TestCase):
     def test_multiline_approx_larger_tolerance(self):
         before = ["def test_value():", "    assert value == pytest.approx(", "        4.0, abs=0.1", "    )"]
         after = before[:2] + ["        4.0, abs=0.2"] + before[3:]
-        self.check("tests/test_value.py", before, after, {"TIG004"}, quiet_error=False)
+        self.check("tests/test_value.py", before, after, {"TIG004"}, quiet_error=True)
 
     def test_approx_tightened_and_changed_target_not_weakening(self):
         before = ["def test_value():", "    assert value == pytest.approx(", "        4.0, abs=0.2", "    )"]
@@ -86,11 +92,11 @@ class ReliabilityTests(unittest.TestCase):
     def test_fluent_assertj_numeric_bound_loosened(self):
         before = ["return quantity -> assertThat(quantity)", "    .isGreaterThan(12.0);"]
         after = before[:1] + ["    .isGreaterThan(4.0);"]
-        self.check("tests/QuantityTest.java", before, after, {"TIG004"}, quiet_error=False)
+        self.check("tests/QuantityTest.java", before, after, {"TIG004"}, quiet_error=True)
 
     def test_assertj_single_line_upper_limit_loosened(self):
         self.check("tests/QuantityTest.java", ["assertThat(quantity).isLessThan(12);"],
-                   ["assertThat(quantity).isLessThan(24);"], {"TIG004"}, quiet_error=False)
+                   ["assertThat(quantity).isLessThan(24);"], {"TIG004"}, quiet_error=True)
 
     def test_assertj_tightening_or_changed_receiver_is_not_weakening(self):
         before = ["assertThat(quantity)", "    .isGreaterThan(12.0);"]
@@ -102,3 +108,43 @@ class ReliabilityTests(unittest.TestCase):
         self.check("tests/QuantityTest.java", before, before[:1] + ["    .isGreaterThan(4.0);"], set())
         self.check("tests/QuantityTest.java", ['String sample = "assertThat(x).isLessThan(12);";'],
                    ['String sample = "assertThat(x).isLessThan(24);";'], set())
+
+    def test_quiet_tolerance_tightening_is_nonblocking(self):
+        # Both layouts preserve the same expected target and narrow the
+        # accepted range. The one-line form still has the pre-existing
+        # advisory TIG002; the multiline case is completely clean.
+        for multiline in (True, False):
+            before = (["def test_value():", "    assert value == pytest.approx(",
+                       "        4.0, abs=0.2", "    )"] if multiline else
+                      ["def test_value():", "    assert value == pytest.approx(4.0, abs=0.2)"])
+            after = [line.replace("abs=0.2", "abs=0.1") for line in before]
+            diff = patch("tests/test_value.py", before, after)
+            for mode in ("quiet", "strict"):
+                with self.subTest(multiline=multiline, mode=mode):
+                    out = io.StringIO()
+                    with mock_patch("sys.stdin", io.StringIO(diff)), redirect_stdout(out):
+                        rc = main(["--mode", mode, "--format", "json"])
+                    findings = json.loads(out.getvalue())["findings"]
+                    self.assertEqual(rc, int(mode == "strict" and not multiline))
+                    self.assertEqual([(f["rule_id"], f["severity"]) for f in findings],
+                                     [] if multiline else [("TIG002", "warning")])
+
+    def test_quiet_tolerance_loosening_blocks_strict_threshold_unchanged(self):
+        before = ["def test_value():", "    assert value == pytest.approx(",
+                  "        4.0, abs=0.1", "    )"]
+        after = [line.replace("abs=0.1", "abs=0.2") for line in before]
+        diff = patch("tests/test_value.py", before, after)
+        for mode, fail_on, severity, rc_expected in (
+            ("quiet", "warning", "error", 1),
+            ("quiet", "none", "error", 1),
+            ("strict", "warning", "warning", 1),
+            ("strict", "error", "warning", 0),
+            ("strict", "none", "warning", 0),
+        ):
+            with self.subTest(mode=mode, fail_on=fail_on):
+                out = io.StringIO()
+                with mock_patch("sys.stdin", io.StringIO(diff)), redirect_stdout(out):
+                    rc = main(["--mode", mode, "--fail-on", fail_on, "--format", "json"])
+                self.assertEqual(rc, rc_expected)
+                self.assertEqual([(f["rule_id"], f["severity"]) for f in json.loads(out.getvalue())["findings"]],
+                                 [("TIG004", severity)])

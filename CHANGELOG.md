@@ -9,17 +9,18 @@ The project is pre-1.0.0. Current development changes are tracked under **Unrele
 ### Changed
 
 - English and Russian first-run guides, three-command pinned installation, reproducible synthetic red CLI example, and detailed limitations kept in a separate guide.
+- Owner-approved policy: recognized TIG004 assertion weakenings are red in quiet mode; strict and all other rules/quiet thresholds remain unchanged.
 
 ### Fixed
 
 - TIG003 recognizes an existing direct Playwright test-to-fixme replacement and avoids reporting same-method xUnit skip reason refactors as newly skipped tests. Context-aligned skip reassignment remains detectable.
-- TIG004 recognizes larger explicit literal pytest.approx tolerance and loosened numeric AssertJ bounds with the same visible receiver. Quiet threshold is unchanged pending owner decision.
+- TIG004 recognizes larger explicit literal pytest.approx tolerance and loosened numeric AssertJ bounds with the same visible receiver.
 - TIG008 recognizes a direct literal PR-label condition newly added to an existing visible CI test job, with scope checks.
 
 ### Validation
 
-- 652 unit tests; unchanged regression corpora 113/113 and 13/13. Fresh Linux pinned install and live same-repository PR comment creation/update verified; actual Claude Code host session still unverified.
-- The [v0.4.0 samples are now development-only](evaluation/v041-development-diagnosis.md). On 280 reused PRs, targeted quiet: 15/46 red, 21 yellow, 10 missed; 11/97 false red. Not an independent accuracy estimate; the project remains alpha.
+- 656 unit tests; unchanged regression corpora 113/113 and 13/13. Fresh Linux pinned install and live same-repository PR comment creation/update verified; actual Claude Code host session still unverified.
+- The [v0.4.0 samples are now development-only](evaluation/v041-development-diagnosis.md). On 280 reused development PRs after the owner-approved quiet policy, targeted quiet: 18/46 red, 18 yellow, 10 missed; 11/97 false red (three more positive reds and zero additional clean false reds compared with the pre-policy replay). Not an independent accuracy estimate; the project remains alpha.
 
 ## [0.4.0] - 2026-12-26
 

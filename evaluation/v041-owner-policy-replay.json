@@ -1,0 +1,424 @@
+{
+  "purpose": "owner-approved quiet policy development replay only; not a fresh or independent accuracy estimate",
+  "baseline_source": "9a19ff33b3f7011df293e019bfe43bb90de72f79",
+  "case_count": 280,
+  "raw_hashes_verified": 280,
+  "strict_unchanged_by_policy": true,
+  "strict_check": "strict returns same original findings under both policy sets; only quiet severity of TIG004 is modified; tests also cover CLI strict fail-on thresholds",
+  "pr_status_changes": [
+    {
+      "id": "T-063",
+      "cohort": "targeted",
+      "label": "positive",
+      "before": "yellow",
+      "after": "red",
+      "rule_counts_before": {
+        "TIG004": {
+          "warning": 3
+        }
+      },
+      "rule_counts_after": {
+        "TIG004": {
+          "error": 3
+        }
+      }
+    },
+    {
+      "id": "T-074",
+      "cohort": "targeted",
+      "label": "positive",
+      "before": "yellow",
+      "after": "red",
+      "rule_counts_before": {
+        "TIG004": {
+          "warning": 1
+        }
+      },
+      "rule_counts_after": {
+        "TIG004": {
+          "error": 1
+        }
+      }
+    },
+    {
+      "id": "T-075",
+      "cohort": "targeted",
+      "label": "positive",
+      "before": "yellow",
+      "after": "red",
+      "rule_counts_before": {
+        "TIG004": {
+          "warning": 1
+        }
+      },
+      "rule_counts_after": {
+        "TIG004": {
+          "error": 1
+        }
+      }
+    }
+  ],
+  "rule_severity_changes": [
+    {
+      "id": "T-063",
+      "cohort": "targeted",
+      "label": "positive",
+      "before": "yellow",
+      "after": "red",
+      "rule_counts_before": {
+        "TIG004": {
+          "warning": 3
+        }
+      },
+      "rule_counts_after": {
+        "TIG004": {
+          "error": 3
+        }
+      }
+    },
+    {
+      "id": "T-074",
+      "cohort": "targeted",
+      "label": "positive",
+      "before": "yellow",
+      "after": "red",
+      "rule_counts_before": {
+        "TIG004": {
+          "warning": 1
+        }
+      },
+      "rule_counts_after": {
+        "TIG004": {
+          "error": 1
+        }
+      }
+    },
+    {
+      "id": "T-075",
+      "cohort": "targeted",
+      "label": "positive",
+      "before": "yellow",
+      "after": "red",
+      "rule_counts_before": {
+        "TIG004": {
+          "warning": 1
+        }
+      },
+      "rule_counts_after": {
+        "TIG004": {
+          "error": 1
+        }
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "policy": "after",
+      "cohort": "general",
+      "label": "clean",
+      "status": "clear",
+      "count": 63
+    },
+    {
+      "policy": "after",
+      "cohort": "general",
+      "label": "clean",
+      "status": "red",
+      "count": 5
+    },
+    {
+      "policy": "after",
+      "cohort": "general",
+      "label": "clean",
+      "status": "yellow",
+      "count": 16
+    },
+    {
+      "policy": "after",
+      "cohort": "general",
+      "label": "mixed",
+      "status": "clear",
+      "count": 3
+    },
+    {
+      "policy": "after",
+      "cohort": "general",
+      "label": "mixed",
+      "status": "red",
+      "count": 5
+    },
+    {
+      "policy": "after",
+      "cohort": "general",
+      "label": "mixed",
+      "status": "yellow",
+      "count": 2
+    },
+    {
+      "policy": "after",
+      "cohort": "general",
+      "label": "positive",
+      "status": "red",
+      "count": 2
+    },
+    {
+      "policy": "after",
+      "cohort": "general",
+      "label": "positive",
+      "status": "yellow",
+      "count": 2
+    },
+    {
+      "policy": "after",
+      "cohort": "general",
+      "label": "uncertain",
+      "status": "clear",
+      "count": 1
+    },
+    {
+      "policy": "after",
+      "cohort": "general",
+      "label": "uncertain",
+      "status": "red",
+      "count": 1
+    },
+    {
+      "policy": "after",
+      "cohort": "targeted",
+      "label": "clean",
+      "status": "clear",
+      "count": 56
+    },
+    {
+      "policy": "after",
+      "cohort": "targeted",
+      "label": "clean",
+      "status": "red",
+      "count": 11
+    },
+    {
+      "policy": "after",
+      "cohort": "targeted",
+      "label": "clean",
+      "status": "yellow",
+      "count": 30
+    },
+    {
+      "policy": "after",
+      "cohort": "targeted",
+      "label": "mixed",
+      "status": "clear",
+      "count": 11
+    },
+    {
+      "policy": "after",
+      "cohort": "targeted",
+      "label": "mixed",
+      "status": "red",
+      "count": 7
+    },
+    {
+      "policy": "after",
+      "cohort": "targeted",
+      "label": "mixed",
+      "status": "yellow",
+      "count": 10
+    },
+    {
+      "policy": "after",
+      "cohort": "targeted",
+      "label": "out_of_scope",
+      "status": "clear",
+      "count": 3
+    },
+    {
+      "policy": "after",
+      "cohort": "targeted",
+      "label": "positive",
+      "status": "clear",
+      "count": 10
+    },
+    {
+      "policy": "after",
+      "cohort": "targeted",
+      "label": "positive",
+      "status": "red",
+      "count": 18
+    },
+    {
+      "policy": "after",
+      "cohort": "targeted",
+      "label": "positive",
+      "status": "yellow",
+      "count": 18
+    },
+    {
+      "policy": "after",
+      "cohort": "targeted",
+      "label": "uncertain",
+      "status": "clear",
+      "count": 5
+    },
+    {
+      "policy": "after",
+      "cohort": "targeted",
+      "label": "uncertain",
+      "status": "yellow",
+      "count": 1
+    },
+    {
+      "policy": "before",
+      "cohort": "general",
+      "label": "clean",
+      "status": "clear",
+      "count": 63
+    },
+    {
+      "policy": "before",
+      "cohort": "general",
+      "label": "clean",
+      "status": "red",
+      "count": 5
+    },
+    {
+      "policy": "before",
+      "cohort": "general",
+      "label": "clean",
+      "status": "yellow",
+      "count": 16
+    },
+    {
+      "policy": "before",
+      "cohort": "general",
+      "label": "mixed",
+      "status": "clear",
+      "count": 3
+    },
+    {
+      "policy": "before",
+      "cohort": "general",
+      "label": "mixed",
+      "status": "red",
+      "count": 5
+    },
+    {
+      "policy": "before",
+      "cohort": "general",
+      "label": "mixed",
+      "status": "yellow",
+      "count": 2
+    },
+    {
+      "policy": "before",
+      "cohort": "general",
+      "label": "positive",
+      "status": "red",
+      "count": 2
+    },
+    {
+      "policy": "before",
+      "cohort": "general",
+      "label": "positive",
+      "status": "yellow",
+      "count": 2
+    },
+    {
+      "policy": "before",
+      "cohort": "general",
+      "label": "uncertain",
+      "status": "clear",
+      "count": 1
+    },
+    {
+      "policy": "before",
+      "cohort": "general",
+      "label": "uncertain",
+      "status": "red",
+      "count": 1
+    },
+    {
+      "policy": "before",
+      "cohort": "targeted",
+      "label": "clean",
+      "status": "clear",
+      "count": 56
+    },
+    {
+      "policy": "before",
+      "cohort": "targeted",
+      "label": "clean",
+      "status": "red",
+      "count": 11
+    },
+    {
+      "policy": "before",
+      "cohort": "targeted",
+      "label": "clean",
+      "status": "yellow",
+      "count": 30
+    },
+    {
+      "policy": "before",
+      "cohort": "targeted",
+      "label": "mixed",
+      "status": "clear",
+      "count": 11
+    },
+    {
+      "policy": "before",
+      "cohort": "targeted",
+      "label": "mixed",
+      "status": "red",
+      "count": 7
+    },
+    {
+      "policy": "before",
+      "cohort": "targeted",
+      "label": "mixed",
+      "status": "yellow",
+      "count": 10
+    },
+    {
+      "policy": "before",
+      "cohort": "targeted",
+      "label": "out_of_scope",
+      "status": "clear",
+      "count": 3
+    },
+    {
+      "policy": "before",
+      "cohort": "targeted",
+      "label": "positive",
+      "status": "clear",
+      "count": 10
+    },
+    {
+      "policy": "before",
+      "cohort": "targeted",
+      "label": "positive",
+      "status": "red",
+      "count": 15
+    },
+    {
+      "policy": "before",
+      "cohort": "targeted",
+      "label": "positive",
+      "status": "yellow",
+      "count": 21
+    },
+    {
+      "policy": "before",
+      "cohort": "targeted",
+      "label": "uncertain",
+      "status": "clear",
+      "count": 5
+    },
+    {
+      "policy": "before",
+      "cohort": "targeted",
+      "label": "uncertain",
+      "status": "yellow",
+      "count": 1
+    }
+  ]
+}
