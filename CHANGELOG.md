@@ -6,6 +6,16 @@ The project is pre-1.0.0. Current development changes are tracked under **Unrele
 
 ## [Unreleased]
 
+### Fixed
+
+- Reject incomplete/malformed diff input, invalid UTF-8 stdin and opaque test/configuration source instead of silently reporting clean; preserve Quiet last-check blocking across supported test renames.
+- Harden composite action ref handling and isolated imports, installer and retry-marker file creation, PR/hook guidance and evaluation token redirects. Retire the obsolete write-enabled sample-selection workflow in favor of read-only freeze verification.
+
+### Validation
+
+- Add integration error-path coverage and installed Stop simulation on Linux and macOS. Actual Claude Code host testing is still pending; no new scanner thresholds, languages or rules.
+- Post-release development fixes do not modify the immutable v0.4.1 tag.
+
 ## [0.4.1] - 2026-12-26 (alpha)
 
 **Claude Code hook has not been tested in a real Claude Code session. Хук не проверен в настоящей сессии Claude Code.** The owner authorized releasing alpha before the manual host test; simulated hook checks do not replace it.

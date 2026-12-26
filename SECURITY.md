@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Supported release: **v0.2.0** (pre-1.0.0). Security fixes are handled on the latest release and the default branch. Users should upgrade to the latest available release.
+Latest published release: **v0.4.1 alpha** (pre-1.0.0). The default branch contains post-release security fixes documented in [Security review](docs/security-review.md); these are not included in the immutable v0.4.1 tag. Use only reviewed, fully pinned commits. TIG is not a security boundary or production-ready certification.
 
 ## Reporting a vulnerability
 

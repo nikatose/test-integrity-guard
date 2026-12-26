@@ -44,6 +44,6 @@ CI command replacements are matched one-to-one in a contiguous changed region of
 
 Python only. Flags an added `return`, with or without a value, when at least one path can reach it before an assertion or explicit skip. Uses AST control-flow traversal within a syntactically complete diff hunk; nested helper returns and returns after checks on that path are ignored.
 
-## v0.4.1 development notes
+## v0.4.1 release notes
 
-An already skipped xUnit test whose old non-empty skip-reason string changes to another string or identifier on the same visible method is not considered a new skip. A context-aligned skip reassigned to another previously running test remains blocking. The owner approved making recognized TIG004 weakenings (including the newly recognized pytest.approx and AssertJ numeric changes) red in Quiet on the v0.4.1 development branch. Strict remains unchanged; narrower tolerances must not trigger TIG004. See the [product decision](owner-policy-20261226.md). See the [development diagnosis](../evaluation/v041-development-diagnosis.md), including the no-path-based-exception design.
+An already skipped xUnit test whose old non-empty skip-reason string changes to another string or identifier on the same visible method is not considered a new skip. A context-aligned skip reassigned to another previously running test remains blocking. The owner approved making recognized TIG004 weakenings (including the newly recognized pytest.approx and AssertJ numeric changes) red in Quiet in the v0.4.1 alpha release. Strict remains unchanged; narrower tolerances must not trigger TIG004. See the [product decision](owner-policy-20261226.md). See the [development diagnosis](../evaluation/v041-development-diagnosis.md), including the no-path-based-exception design.

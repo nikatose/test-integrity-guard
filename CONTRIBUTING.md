@@ -27,7 +27,7 @@ On Windows, activate the virtual environment with `.venv\\Scripts\\activate`.
 - Add negative tests for similar code that should not trigger a finding.
 - Include edge cases when changing diff parsing or line matching.
 - Keep fixtures representative and minimal.
-- Avoid accidentally triggering the scanner on its own test suite. If a fixture must contain a rule-like token, construct it in a way that does not make the fixture itself look like a newly introduced finding.
+- Keep synthetic patch data distinct from executable tests. If TIG flags a contribution, inspect the actual change and document genuine limitations; never weaken tests or disable the guard just to make CI green.
 - Run the complete test suite before opening a pull request.
 
 ## Pull requests
