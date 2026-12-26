@@ -42,7 +42,7 @@ def parse_unified_diff(source: str | Iterable[str]) -> list[DiffLine]:
     Each parsed line also retains its hunk identity so analyzers never compare
     unrelated edits from separate regions of the same file.
     """
-    lines: Iterator[str] = iter(source.splitlines() if isinstance(source, str) else source)
+    lines: Iterator[str] = iter(source.split("\n") if isinstance(source, str) else source)
     current_path: str | None = None
     current_old_path: str | None = None
     current_new_path: str | None = None
@@ -161,17 +161,44 @@ def parse_unified_diff(source: str | Iterable[str]) -> list[DiffLine]:
 
 
 def has_malformed_hunk(source: str) -> bool:
-    """Return whether any hunk has fewer or more lines than its header says."""
+    """Reject incomplete/unusable textual patches before scanning.
+
+    The low-level parser deliberately recovers partial data for callers that
+    inspect individual lines. A security gate must not report that such an
+    incomplete scan is clean. Recognize Git's metadata-only and opaque binary
+    sections separately from text hunks.
+    """
     old = new = 0
-    for line in source.splitlines():
-        match = _HUNK_RE.match(line)
-        if match or line.startswith("diff --git "):
-            if old or new:
-                return True
-            if match:
-                old = int(match.group(2) or 1)
-                new = int(match.group(4) or 1)
-        elif old or new:
+    paths: tuple[str | None, str | None] = (None, None)
+    file_open = False
+    file_change = False
+    old_header = False
+    binary = False
+    metadata: set[str] = set()
+    empty_blob_index = False
+    known_metadata = (
+        "index ", "old mode ", "new mode ", "new file mode ",
+        "deleted file mode ", "similarity index ", "dissimilarity index ",
+        "rename from ", "rename to ", "copy from ", "copy to ",
+    )
+
+    def complete_metadata() -> bool:
+        return (
+            {"old mode ", "new mode "} <= metadata
+            or {"rename from ", "rename to "} <= metadata
+            or {"copy from ", "copy to "} <= metadata
+            # Preserve legacy non-attribution for isolated rename records.
+            or bool({"rename from ", "rename to "} & metadata)
+            or (("new file mode " in metadata or "deleted file mode " in metadata)
+                and empty_blob_index)
+        )
+
+    def finish_file() -> bool:
+        return not file_open or (file_change or complete_metadata())
+
+    for raw in source.split("\n"):
+        line = raw.rstrip("\r")
+        if old or new:
             if line.startswith("-"):
                 old -= 1
             elif line.startswith("+"):
@@ -179,8 +206,94 @@ def has_malformed_hunk(source: str) -> bool:
             elif line.startswith(" "):
                 old -= 1
                 new -= 1
-            elif not line.startswith("\\"):
+            elif line == "\\ No newline at end of file":
+                continue
+            else:
                 return True
             if old < 0 or new < 0:
                 return True
-    return bool(old or new)
+            continue
+
+        if line.startswith("diff --git "):
+            if not finish_file():
+                return True
+            match = _DIFF_HEADER_RE.match(line)
+            paths = ((_decode_path(match.group(1), "a/"), _decode_path(match.group(2), "b/"))
+                     if match else (None, None))
+            file_open, file_change, old_header, binary = True, False, False, False
+            metadata = set()
+            empty_blob_index = False
+            continue
+        if binary:
+            # Git binary patch payload is encoded, not a textual hunk.
+            continue
+        if line.startswith("--- "):
+            # Plain unified diffs may start a new file without a Git header.
+            if file_change:
+                paths = (None, None)
+                file_change = False
+                metadata = set()
+                empty_blob_index = False
+            elif old_header:
+                return True
+            raw_path = line[4:].split("\t", 1)[0].strip()
+            decoded = _decode_path(raw_path, "a/")
+            if raw_path != "/dev/null" and decoded is None:
+                return True
+            paths = (decoded, None)
+            file_open, old_header = True, True
+            continue
+        if line.startswith("+++ "):
+            if not old_header:
+                return True
+            raw_path = line[4:].split("\t", 1)[0].strip()
+            decoded = _decode_path(raw_path, "b/")
+            if raw_path != "/dev/null" and decoded is None:
+                return True
+            paths = (paths[0], decoded)
+            old_header = False
+            continue
+        if line.startswith("@@"):
+            match = _HUNK_RE.match(line)
+            if not match or not file_open or old_header or not any(paths):
+                return True
+            if any(len(number) > 20 for number in match.groups() if number is not None):
+                return True
+            try:
+                old = int(match.group(2) or 1)
+                new = int(match.group(4) or 1)
+                # Validate both starting offsets too, including overlong ints.
+                int(match.group(1))
+                int(match.group(3))
+            except ValueError:
+                return True
+            if not (old or new):
+                return True
+            file_change = True
+            continue
+        if (line.startswith("Binary files ") and line.endswith(" differ")) or line == "GIT binary patch":
+            if not file_open:
+                return True
+            binary = file_change = True
+            continue
+        if file_open and not file_change:
+            key = next((prefix for prefix in known_metadata if line.startswith(prefix)), None)
+            if key:
+                metadata.add(key)
+                if key == "index ":
+                    hashes = line[len(key):].split(" ", 1)[0].split("..")
+                    empties = ("e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+                               "473a0f4c3be8a93681a267e3b1e9a7dcda1185436fe141f7749120a303721813")
+                    if len(hashes) == 2:
+                        left, right = hashes
+                        empty_blob_index = any(
+                            re.fullmatch(r"0{4,64}", zero) and len(blob) >= 4
+                            and any(empty.startswith(blob) for empty in empties)
+                            for zero, blob in ((left, right), (right, left))
+                        )
+                continue
+        if not line or line == "\\ No newline at end of file":
+            continue
+        # Nonempty input outside recognized sections is not a complete patch.
+        return True
+    return bool(old or new or old_header or not finish_file())
