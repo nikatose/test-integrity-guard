@@ -6,6 +6,8 @@ The project is pre-1.0.0. Current development changes are tracked under **Unrele
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-26
+
 ### Added
 
 - Optional English/Russian plain-language explanations for every rule, with risk and a suggested question for the coding agent. Existing JSON and scanner exit behavior remain compatible.
@@ -15,6 +17,12 @@ The project is pre-1.0.0. Current development changes are tracked under **Unrele
 ### Fixed
 
 - Recognize locally visible loss of test-named CI dependencies, whole literal OS platform families, and a mandatory PR-label gate added to an existing test job.
+
+### Validation
+
+- 636 unit tests; unchanged regression corpora 113/113 and 13/13.
+- [Fresh disjoint holdouts](evaluation/v040-holdout-report.md): 100 general and 180 targeted PRs, all 560 mode runs completed. AI-only labels, not human ground truth. Quiet general 2/4 positive reds, 2/4 warnings, 0/4 missed at PR level; 5/84 clean false reds. Quiet targeted 13/46 positive reds, 20/46 warnings, 13/46 missed; 12/97 clean false reds. Matching rule families remain weak, especially TIG003, TIG004 and TIG008. TIG009 has no clear positive denominator.
+- Version metadata only after freezing source; no rules tuned to holdout results. **Alpha**, never automatic proof of test integrity.
 
 ## [0.3.1] - 2026-12-26
 
