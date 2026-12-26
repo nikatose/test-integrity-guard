@@ -6,6 +6,10 @@ The project is pre-1.0.0. Current development changes are tracked under **Unrele
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-26 (alpha)
+
+**Claude Code hook has not been tested in a real Claude Code session. Хук не проверен в настоящей сессии Claude Code.** Installed-hook simulations are not live host verification. This release packages the already verified main at `0e5311f`; no new scanner behavior, rules, thresholds, or languages are introduced by the release.
+
 ### Fixed
 
 - Reject incomplete/malformed diff input, invalid UTF-8 stdin and opaque test/configuration source instead of silently reporting clean; preserve Quiet last-check blocking across supported test renames.
@@ -14,7 +18,8 @@ The project is pre-1.0.0. Current development changes are tracked under **Unrele
 ### Validation
 
 - Add integration error-path coverage and installed Stop simulation on Linux and macOS. Actual Claude Code host testing is still pending; no new scanner thresholds, languages or rules.
-- Post-release development fixes do not modify the immutable v0.4.1 tag.
+- 685 tests, Linux Python 3.10–3.13 and macOS ARM64 Python 3.12; both regression corpora unchanged (113/113 and 13/13). Mechanical extraction of analyzer, CI, quiet-mode and rendering modules preserved 1,894/1,894 complete outputs on 687 inputs; this is equivalence, not a new accuracy estimate.
+- These fixes were developed after v0.4.1 and are included in v0.4.2; the immutable v0.4.1 tag is unchanged.
 
 ## [0.4.1] - 2026-12-26 (alpha)
 
