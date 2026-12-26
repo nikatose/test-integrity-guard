@@ -338,3 +338,7 @@
 - Same #378 updated again from final main `4d3c06a` after independent refactor/docs; preserved its test/CI changes. Source SHA exactly matches frozen 1,894/1,894 replay. Merge only after updated head CI fully green. Owner's remaining task: [manual live Claude Code](owner-checklist.md).
 - Updated #378 PR runs 51893505510/51893505528/51893505508 green (macOS job 160440190741 actual arm64 simulation PASS), but GitHub rejected merge 405 because matrix expansion renamed four existing required contexts. Keep their original names explicitly and use a distinct macOS name. No repository settings changed, no checks/tests removed; rerun same PR.
 - Final #378 merged `79046a8` after required context names were restored, PR CI 51893669334/51893669332/51893668933 green (macOS job 160446036399). Main CI 51895444765/51895444760 green, macOS job 160446413393: 685 tests and installed simulation PASS; 113/113 + 13/13 frozen benches. No existing tests/rules/labels/CI weakened, open PRs 0 after merge; live Claude Code host remains owner checklist. Task 3 engineering complete.
+
+## v0.4.2 — release-only update
+
+- Owner authorized a new alpha from verified main `0e5311f`; version and changelog only, no new scanner behavior or tests changed. Live Claude Code host test still not performed. Tag follows green main; installation pins updated separately.
