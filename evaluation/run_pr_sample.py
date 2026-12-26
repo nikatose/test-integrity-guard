@@ -2,6 +2,7 @@
 from __future__ import annotations
 import argparse, concurrent.futures, json, os, sys, time, urllib.error, urllib.request
 from pathlib import Path
+from github_http import open_api
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"src"))
 from test_integrity_guard.analyzers import analyze_diff
@@ -47,7 +48,7 @@ def fetch(pr,token):
  err=None
  for attempt in range(6):
   try:
-   with urllib.request.urlopen(req,timeout=90) as res:return res.read().decode("utf-8",errors="replace")
+   with open_api(req,timeout=90) as res:return res.read().decode("utf-8",errors="replace")
   except urllib.error.HTTPError as exc:
    err=f"HTTP {exc.code}: {exc.read(500).decode('utf-8',errors='replace')}"
    if exc.code not in {403,429,500,502,503,504}:break

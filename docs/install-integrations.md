@@ -16,7 +16,7 @@ It prints the target project and the exact proposed new files; no changes by def
 tig-install --scanner-ref REVIEWED_TIG_COMMIT_SHA --lang ru --apply
 ```
 
-Replace the placeholder with the actual reviewed commit. Choose `--target ci` for only GitHub or `--target claude` for only the Claude Code hook (the latter needs no scanner-ref). Optional `--base-ref` controls Claude's local comparison. The default is `origin/main`. If the installed trusted hook executable is not on PATH, specify `--hook-command /absolute/trusted/venv/bin/tig-claude-hook`.
+Replace the placeholder with the actual reviewed commit. Choose `--target ci` for only GitHub or `--target claude` for only the Claude Code hook (the latter needs no scanner-ref). Optional `--base-ref` controls Claude's local comparison. The default is `origin/main`. If the installed trusted hook executable is not on PATH, specify `--hook-command /absolute/trusted/venv/bin/tig-claude-hook`. The standard venv installation generates an isolated Python module invocation, so a project-provided PYTHONPATH cannot shadow TIG. Other explicitly selected executables are passed direct arguments and must be trusted.
 
 The installer creates only `.github/workflows/test-integrity-guard.yml` and/or `.claude/settings.local.json`. It refuses existing files and symlink targets/parents; if any requested file exists, **none** are written. You can inspect the exact preview and merge existing settings manually. On unexpected concurrent creation or I/O failure, it stops without replacing any existing file and lists completed creations. It does not commit, push, change repository settings, install dependencies, or edit branches. Inspect the files yourself, enable the hook in Claude if appropriate, and commit the CI workflow.
 
