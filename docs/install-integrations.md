@@ -2,21 +2,33 @@
 
 TIG is an alpha review guard, not a replacement for code review. Install it from a trusted, reviewed revision into a Python 3.10+ environment **outside** the project checkout that an agent edits. The `tig-install` command is included with the package.
 
+## Installation without uv
+
+If your Python is 3.10 or newer, use a trusted virtual environment outside the checkout:
+
+```sh
+python3 -I -m venv "$HOME/.venvs/tig"
+"$HOME/.venvs/tig/bin/python" -I -m pip install -q --disable-pip-version-check 'git+https://github.com/nikatose/test-integrity-guard@614938cdba681d1d5cdc8b8fab4b8894075a0973'
+"$HOME/.venvs/tig/bin/tig" --version
+```
+
+Expected version: 0.5.0. If Python is older, install uv using the [official instructions](https://docs.astral.sh/uv/getting-started/installation/) and use the pinned command in the README. Use only trusted local Git configuration and Python environment; never run an installed command with untrusted PYTHONPATH/PYTHONHOME. For the venv above, use its absolute executables (or activate it) in the commands below.
+
 ## Preview first
 
 Open the target Git project. Use a full 40-character reviewed TIG commit SHA (not a mutable branch or tag). This is the scanner source that the generated workflow will install.
 
 ```sh
-tig-install --scanner-ref dc802aee28e5d3410e385994b98dcdb66cc8c84b --lang ru
+tig-install --scanner-ref 614938cdba681d1d5cdc8b8fab4b8894075a0973 --lang ru
 ```
 
 It prints the target project and the exact proposed new files; no changes by default. To create them:
 
 ```sh
-tig-install --scanner-ref dc802aee28e5d3410e385994b98dcdb66cc8c84b --lang ru --apply
+tig-install --scanner-ref 614938cdba681d1d5cdc8b8fab4b8894075a0973 --lang ru --apply
 ```
 
-The example pins the published v0.4.2 alpha; use a different full SHA only after reviewing that exact commit. Choose `--target ci` for only GitHub or `--target claude` for only the Claude Code hook (the latter needs no scanner-ref). Optional `--base-ref` controls Claude's local comparison. The default is `origin/main`. If the installed trusted hook executable is not on PATH, specify `--hook-command /absolute/trusted/venv/bin/tig-claude-hook`. The v0.4.2 standard venv installation generates an isolated Python module invocation, so a project-provided PYTHONPATH cannot shadow TIG. Other explicitly selected executables and the v0.4.1 tagged installer use direct structured arguments; trust their environment and remove untrusted PYTHONPATH/PYTHONHOME before launching Claude.
+The example pins the published v0.5.0 alpha; use a different full SHA only after reviewing that exact commit. Choose `--target ci` for only GitHub or `--target claude` for only the Claude Code hook (the latter needs no scanner-ref). Optional `--base-ref` controls Claude's local comparison. The default is `origin/main`. If the installed trusted hook executable is not on PATH, specify `--hook-command /absolute/trusted/venv/bin/tig-claude-hook`. The v0.5.0 standard venv installation generates an isolated Python module invocation, so a project-provided PYTHONPATH cannot shadow TIG. Other explicitly selected executables and the v0.4.1 tagged installer use direct structured arguments; trust their environment and remove untrusted PYTHONPATH/PYTHONHOME before launching Claude.
 
 The installer creates only `.github/workflows/test-integrity-guard.yml` and/or `.claude/settings.local.json`. It refuses existing files and symlink targets/parents; if any requested file exists, **none** are written. You can inspect the exact preview and merge existing settings manually. On unexpected concurrent creation or I/O failure, it stops without replacing any existing file and lists completed creations. It does not commit, push, change repository settings, install dependencies, or edit branches. Inspect the files yourself, enable the hook in Claude if appropriate, and commit the CI workflow.
 
