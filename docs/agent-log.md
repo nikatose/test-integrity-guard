@@ -223,3 +223,14 @@
 - 636 unit tests (22 new), 113/113 and 13/13 regression corpora. PR CI 51865832412/51865832454/51865832420; main 51865925413/51865925412 green.
 - Live verification within TIG only: temporary PR #353 run 51865988524 created [bot comment 8079314103](https://github.com/nikatose/test-integrity-guard/pull/353#issuecomment-8079314103); second run 51866071712 updated the same ID for head `bf4283cb`, exactly one comment. Both CI sets green. Closed unmerged, branch preserved. Fork behavior tested with mocked event, no external test repository or changes to settings.
 - Next: stage 5, freeze scanner and genuinely new disjoint samples/labels before running, publish outcomes without tuning; remain alpha.
+
+## v0.4.0 roadmap — stage 5: fresh holdouts and alpha release
+
+- Scanner frozen `014b7b4c230c41d05df306c810a5d60305501f2e` (636 tests; 113/113 and 13/13). #355 manifest merged `5ca27804` before scan: 100 general + 180 targeted, 280 distinct new repositories, no overlap with 480 old repos or raw hash duplicates, 869 candidate decisions audited. Manifest SHA 11f92a52…; PR CI 51868145208/51868145202/51868145240/51868145262, main 51868230446/51868230380 green.
+- Five blind AI reviewers, no human adjudication. #356 labels merged `d27e4c93` before scan; all raw hash matches, labels SHA 6c9161a7… and private archive SHA 98c3df8b…. PR CI 51868279191/51868279265/51868279136/51868279256; main 51868393505/51868393511 green.
+- Actual 560 CLI runs, 280/280 PRs and zero scan errors. General strict 4/4 red, 21/84 false red; quiet 2/4 red, 2 yellow, 0 missed, 5/84 false red. Targeted strict 33/46 red, 13 missed, 42/97 false red; quiet 13/46 red, 20 yellow, 13 missed, 12/97 false red. Correct-family TIG003 2/8, TIG004 1/10, TIG008 3/11; TIG009 0 positive denominator. Mixed/uncertain/out-of-scope separate. [Complete report](../evaluation/v040-holdout-report.md) has both modes/rule numerators and denominators. No tuning, labels or expectations changed.
+- Report #357 merged `78a9cd10`, result SHA 4ef87725…; PR CI 51868587663/51868587725/51868587920/51868587669, main 51868698060/51868698157 green. Source diff unchanged relative to frozen scanner.
+- #358 version metadata, README/changelog, no rule change, merged `d7ee5e02a74f326a11a3d1850fff9ab89a3d8313`. PR CI 51868776592/51868776580/51868776610, main 51868859124/51868859140 green (636 on each Python 3.10–3.13).
+- Tag v0.4.0 Alpha created by one-time workflow 51868934837 after green main, verified exact Git ref. #359 closed unmerged; branch retained. No PyPI/Marketplace or repository settings changes.
+- Separate pin #360 merged `325682ad5f683e56533e8e97edc216c6f801c68d`; PR CI 51869006386/51869006397/51869006387 green (installed exactly tag SHA and version 0.4.0); main 51869102699/51869102673 green.
+- Next: stage 6 Russian owner review packet, ten red cases, simple setup and three verified X facts. Remains alpha; fresh results do not establish production precision or human truth.
