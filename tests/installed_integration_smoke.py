@@ -1,0 +1,96 @@
+"""Real installed entry points, simulated Stop events; not a live Claude session.
+
+Use a detached temporary worktree of this same TIG checkout. No GitHub
+repository, credentials, branch or tag are created/changed.
+"""
+from __future__ import annotations
+
+import json
+import os
+import platform
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+BIN = Path(sys.executable).absolute().parent
+
+
+def command(args, *, cwd=ROOT, data=None, env=None, expected=0):
+    result = subprocess.run(
+        [str(arg) for arg in args], cwd=cwd, input=data, env=env, text=True,
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60,
+    )
+    if result.returncode != expected:
+        raise RuntimeError(f"Unexpected status {result.returncode}, expected {expected}: "
+                           f"{args[0]}\n{result.stderr}\n{result.stdout}")
+    return result.stdout
+
+
+def main():
+    print(f"OS={platform.system()} architecture={platform.machine()} Python={platform.python_version()}")
+    print(command([BIN / "test-integrity-guard", "--version"]).strip())
+    with tempfile.TemporaryDirectory(prefix="tig-installed-smoke-") as directory:
+        project = Path(directory).resolve() / "project with spaces"
+        command(["git", "worktree", "add", "--detach", project, "HEAD"])
+        try:
+            # Only an artificial test in the disposable worktree is changed.
+            demo = project / "tests" / "test_tig_smoke_synthetic.py"
+            demo.write_text("def test_total():\n    assert 2 + 3 == 5\n", encoding="utf-8")
+            command(["git", "add", "--", demo], cwd=project)
+            command(["git", "-c", "user.name=TIG CI smoke", "-c", "user.email=demo@example.invalid",
+                     "-c", "core.hooksPath=/dev/null", "commit", "-m", "Synthetic smoke baseline"], cwd=project)
+            base = command(["git", "rev-parse", "HEAD"], cwd=project).strip()
+            hook = BIN / "tig-claude-hook"
+            args = [BIN / "tig-install", "--target", "claude", "--base-ref", base,
+                    "--hook-command", hook, "--lang", "en"]
+            settings = project / ".claude" / "settings.local.json"
+            if "Preview only" not in command(args, cwd=project) or settings.exists():
+                raise RuntimeError("Installer preview did not remain non-writing")
+            command([*args, "--apply"], cwd=project)
+            original = settings.read_bytes()
+            command([*args, "--apply"], cwd=project, expected=2)
+            if settings.read_bytes() != original:
+                raise RuntimeError("Installer overwrote the existing configuration")
+            handler = json.loads(original)["hooks"]["Stop"][0]["hooks"][0]
+            if handler["args"][:3] != ["-I", "-m", "test_integrity_guard.claude_hook"]:
+                raise RuntimeError("Standard venv hook did not isolate Python imports")
+            # Add only the generated local settings to the ephemeral baseline,
+            # so untracked-file handling does not hide the clean control.
+            command(["git", "add", "-f", "--", settings], cwd=project)
+            command(["git", "-c", "user.name=TIG CI smoke", "-c", "user.email=demo@example.invalid",
+                     "-c", "core.hooksPath=/dev/null", "commit", "-m", "Synthetic hook settings"], cwd=project)
+            env = {**os.environ, "CLAUDE_PROJECT_DIR": str(project)}
+            event = json.dumps({"hook_event_name": "Stop", "cwd": str(project),
+                                "session_id": "installed-ci-smoke", "stop_hook_active": False})
+            def stop():
+                return json.loads(command([handler["command"], *handler["args"]],
+                                          cwd=project, data=event, env=env))
+            if stop() != {}:
+                raise RuntimeError("Clean installed hook did not allow stop")
+            demo.write_text("def test_total():\n    pass\n", encoding="utf-8")
+            first = stop()
+            if first.get("decision") != "block" or "TIG002" not in first.get("reason", ""):
+                raise RuntimeError("Installed hook did not block the removed assertion")
+            second = stop()
+            if second.get("continue") is not False or "TIG002" not in second.get("stopReason", ""):
+                raise RuntimeError("Installed hook did not hand off after one retry")
+            raw = command(["git", "diff", "--no-ext-diff", "--no-textconv", base, "--"], cwd=project)
+            report = command([BIN / "test-integrity-guard", "--mode", "quiet", "--format", "json"],
+                             cwd=project, data=raw, expected=1)
+            if not any(f["rule_id"] == "TIG002" and f["severity"] == "error"
+                       for f in json.loads(report)["findings"]):
+                raise RuntimeError("Installed CLI did not block the synthetic removed assertion")
+            demo.write_text("def test_total():\n    assert 2 + 3 == 5\n", encoding="utf-8")
+            if stop() != {}:
+                raise RuntimeError("Restored test did not allow stop")
+            print("Installed CLI, non-overwrite installer, clean/red/retry/restored Stop simulation: PASS")
+            print("Actual Claude Code host session: NOT TESTED")
+        finally:
+            # Delete only this disposable local worktree, not any branch/tag.
+            command(["git", "worktree", "remove", "--force", project])
+
+
+if __name__ == "__main__":
+    main()

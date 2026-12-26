@@ -308,3 +308,10 @@
 - POSIX installer/retry marker use exclusive no-follow directory-handle traversal; verified synthetic symlink swap refusal. Static PR/hook guidance omits raw patch and labels filenames untrusted; GitHub API token stays on HTTPS GitHub API.
 - Retired legacy Stage 6 write-enabled sampler trigger replaced with a read-only frozen-manifest guard; no changes to frozen data, labels or existing evaluation gate. External evaluation log commands disabled around untrusted evidence. No settings changed.
 - 674 local tests pass. Residual: same-user/host changes, custom hook environments, Windows race fallback, model interpretation, live Claude host not verified. Release tag unchanged. Next: macOS CI and integration tests.
+- Security PR #377 merged `0381458`: all five PR runs 51889969536/51889969527/51889969534/51889969529/51889969518 green (including frozen sample guard and external evaluation); main 51890073066/51890072986 green.
+
+## Task 3 — stage 4: integration coverage and platforms
+
+- 11 focused tests cover malformed/oversized Stop input, Git timeout/size/base failures, invalid/opaque patch handoff, PR event/token/fork/scan errors, executable module exit codes, final symlink refusal. 685 local tests pass; no previous tests rewritten.
+- Add macOS Python 3.12 alongside all four original Ubuntu Python versions. Run installed CLI, non-overwriting installer, and clean/red/one-retry/restored Stop simulation in a disposable detached worktree of this TIG checkout, with venv outside the project. No remote repository/branch/secret; no real Claude Code session.
+- Installed simulation passed locally on Linux x86_64 Python 3.12.16. macOS verification requires green runner result; record its actual result before claiming success.
