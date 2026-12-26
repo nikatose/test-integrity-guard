@@ -1,0 +1,5 @@
+ERROR TIG002 tests/test_total.py:2: An assertion or expected-exception check was removed.
+  assert 2 + 3 == 5
+  What happened: An assertion or expected-exception check appears removed or made inactive.
+  Why it matters: A test can still run and pass without checking the behavior it used to verify.
+  What to ask the agent: Restore the meaningful check or show a replacement that verifies the same behavior. Do not merely make the test pass.
