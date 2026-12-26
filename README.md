@@ -1,4 +1,4 @@
-# Test Integrity Guard (TIG) · alpha
+# Test Integrity Guard (TIG) · v0.4.1 alpha
 
 [Русская версия](README.ru.md) · [Detailed reference](docs/usage-and-limitations.md)
 
@@ -39,9 +39,9 @@ Use the example in a TIG checkout, or substitute your own diff file. Exit 1 mean
 ## Limitations: read before relying on TIG
 
 - **Alpha, not a reviewer replacement.** TIG can miss real problems or wrongly block intentional changes. It cannot establish intent or verify semantic equivalence. Never disable human review solely because TIG is green.
-- Quiet does not treat every removed test or check as blocking. The upcoming v0.4.1 makes recognized explicit assertion weakenings (TIG004) red by owner decision; the currently pinned v0.4.0 still warns. Narrower tolerances are not TIG004. See [rule coverage](docs/rule-reference.md) and [detailed mode limits](docs/usage-and-limitations.md#quiet-mode-coverage-and-limits).
+- Quiet does not treat every removed test or check as blocking. v0.4.1 makes recognized explicit assertion weakenings (TIG004) red by owner decision; the currently pinned v0.4.0 still warns. Narrower tolerances are not TIG004. See [rule coverage](docs/rule-reference.md) and [detailed mode limits](docs/usage-and-limitations.md#quiet-mode-coverage-and-limits).
 - [v0.4.0 evaluation](evaluation/v040-holdout-report.md), AI-only labels: targeted quiet found 13/46 clear positives red, 20 yellow, 13 missed; 12/97 clean false red. General quiet: 2/4 red, 2 yellow; 5/84 clean false red. These are convenience samples, not production accuracy.
-- Local Claude Code host behavior is not yet verified in a real session. Keep separately protected, pinned CI as the second lock. [Hook limitations](docs/claude-code-hook.md).
+- **The hook has not been tested in a real Claude Code session.** Хук не проверен в настоящей сессии Claude Code. Keep separately protected, pinned CI as the second lock. [Hook limitations](docs/claude-code-hook.md).
 
 ## More
 

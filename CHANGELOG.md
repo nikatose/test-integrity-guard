@@ -6,6 +6,10 @@ The project is pre-1.0.0. Current development changes are tracked under **Unrele
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-26 (alpha)
+
+**Claude Code hook has not been tested in a real Claude Code session. Хук не проверен в настоящей сессии Claude Code.** The owner authorized releasing alpha before the manual host test; simulated hook checks do not replace it.
+
 ### Changed
 
 - English and Russian first-run guides, three-command pinned installation, reproducible synthetic red CLI example, and detailed limitations kept in a separate guide.
