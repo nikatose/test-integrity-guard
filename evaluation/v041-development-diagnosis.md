@@ -60,3 +60,18 @@ Recommend only TIG004, because a demonstrably broader accepted result is closer 
 The exact 280 archived diff bytes were passed once to the installed-source quiet scanner entry point (no foreign test execution); compared each per-rule severity count against the frozen v0.4.0 output. [Machine-readable changes and PR counts](v041-development-replay.json). Only five PRs changed: T-043 clear→red; T-046 false red→clear (201 existing-skip reason signals removed); T-063 and T-074 clear→yellow; T-098 yellow→red. General unchanged: 2/4 red, 2/4 yellow, 0 missed; 5/84 false red. Targeted now 15/46 red, 21/46 yellow, 10/46 missed; 11/97 false red (before 13/46, 20/46, 13/46; 12/97). No newly blocking clean-labeled PR in this development replay. Promoting TIG004 after these fixes would add **3/46 red clear positives and 0/97 clean false reds** on the targeted data; general unchanged. No threshold change yet. This is not a fresh accuracy estimate.
 
 652 unit tests (16 additional synthetic regression methods with positive and clean controls); unchanged regression benchmarks 113/113 and 13/13 exact. No previous tests/answers/labels modified. The old sample is now only a regression/development diagnostic; a fresh frozen disjoint independent evaluation is still needed to estimate generalization.
+
+## Owner-approved TIG004 policy: development replay (2026-12-26)
+
+[Product decision](../docs/owner-policy-20261226.md): promote only TIG004 from yellow to red in Quiet; retain pre-existing red signals, all other severities and Strict behavior. The owner did not adjudicate dataset labels.
+
+The same 280 raw diffs were hash-verified again against the archived frozen manifest and annotations. The shared scanner produced underlying findings once per diff; both old and new quiet severity policies were applied to those same findings. The old results matched every per-rule severity count of the previous development replay (the five changes plus frozen v0.4.0 counts). Every non-TIG004 finding remained identical, and the strict path returned the original findings unchanged. [Machine-readable policy replay](v041-owner-policy-replay.json).
+
+| Quiet cohort (AI labels) | Red before → after | Yellow before → after | Missed before → after | Clean false red before → after |
+|---|---:|---:|---:|---:|
+| General | 2/4 → 2/4 | 2/4 → 2/4 | 0/4 → 0/4 | 5/84 → 5/84 |
+| Targeted | 15/46 → 18/46 | 21/46 → 18/46 | 10/46 → 10/46 | 11/97 → 11/97 |
+
+Exactly three clear-positive PRs became red (T-063, T-074, T-075); zero additional clean-labeled PRs became red. This is a change in blocking policy, not an improvement in recognition/recall. These are **development-set numbers, not new independent accuracy, production precision or human-verified truth**. All original frozen inputs, outputs and annotations remain unchanged.
+
+655 unit tests (three additional methods): tightening pytest.approx tolerance is nonblocking in Quiet for both single-line and multiline forms; the single-line case retains its previous TIG002 yellow and Strict default behavior. The wider tolerance is red in Quiet, remains warning in Strict, and respects unchanged Strict fail-on options. An actual TIG004 benchmark diff now triggers the mocked Stop hook with bounded retry/handoff; a different still-yellow TIG007 benchmark preserves the existing clean/yellow nonblocking test. Both regression corpora unchanged at 113/113 and 13/13.

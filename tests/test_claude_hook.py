@@ -13,7 +13,8 @@ from test_integrity_guard import claude_hook as hook
 
 BASE = Path(__file__).resolve().parents[1]
 RED = (BASE / "benchmarks/cases/tig003-added-pytest-skip.diff").read_text()
-YELLOW = (BASE / "benchmarks/cases/tig004-weakened-comparison.diff").read_text()
+WEAKENED_ASSERTION = (BASE / "benchmarks/cases/tig004-weakened-comparison.diff").read_text()
+YELLOW = (BASE / "benchmarks/cases/tig007-removed-pytest-parameterization.diff").read_text()
 EVENT = {"hook_event_name": "Stop", "session_id": "test-session",
          "cwd": str(BASE), "stop_hook_active": False}
 
@@ -53,6 +54,17 @@ class StopHookTests(unittest.TestCase):
                 result, marker = self.decide(diff)
                 self.assertEqual(result, {})
                 marker.assert_not_called()
+
+    def test_owner_approved_weakened_assertion_is_red_and_retry_bounded(self):
+        first, marker = self.decide(WEAKENED_ASSERTION)
+        self.assertEqual(first["decision"], "block")
+        self.assertIn("TIG004", first["reason"])
+        marker.assert_called_once()
+        repeat, marker = self.decide(WEAKENED_ASSERTION, claimed=False)
+        self.assertFalse(repeat["continue"])
+        self.assertNotIn("decision", repeat)
+        self.assertIn("TIG004", repeat["stopReason"])
+        marker.assert_called_once()
 
     def test_untracked_files_and_scan_error_are_not_clean(self):
         result, marker = self.decide("", untracked=True)

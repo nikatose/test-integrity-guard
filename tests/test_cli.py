@@ -133,18 +133,18 @@ class CliTests(unittest.TestCase):
     def test_quiet_mode_blocks_all_high_risk_rule_ids(self):
         findings = [
             Finding(rule_id, "warning", "tests/test_demo.py", 1, "signal", "evidence")
-            for rule_id in ("TIG003", "TIG005", "TIG006", "TIG008", "TIG009")
+            for rule_id in ("TIG003", "TIG004", "TIG005", "TIG006", "TIG008", "TIG009")
         ]
         result = _apply_mode(findings, "", "quiet")
-        self.assertEqual([item.severity for item in result], ["error"] * 5)
+        self.assertEqual([item.severity for item in result], ["error"] * 6)
 
     def test_quiet_mode_keeps_other_rules_yellow(self):
         findings = [
             Finding(rule_id, "error", "tests/test_demo.py", 1, "signal", "evidence")
-            for rule_id in ("TIG001", "TIG002", "TIG004", "TIG007")
+            for rule_id in ("TIG001", "TIG002", "TIG007")
         ]
         result = _apply_mode(findings, "", "quiet")
-        self.assertEqual([item.severity for item in result], ["warning"] * 4)
+        self.assertEqual([item.severity for item in result], ["warning"] * 3)
 
     def test_quiet_mode_blocks_whole_test_file_deletion_without_test_definitions(self):
         diff = (

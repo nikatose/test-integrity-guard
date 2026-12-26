@@ -80,7 +80,7 @@ git diff origin/main...HEAD | test-integrity-guard --mode quiet
 ```
 
 - `--mode strict` is the default and preserves existing behavior: findings retain their normal severities, and warnings fail the CLI by default.
-- `--mode quiet` keeps every finding visible, but only high-risk TIG003, TIG005, TIG006, TIG008, TIG009, deletion of an entire test file without a meaningful replacement, and removal of the last meaningful assertion from a supported Python or JS/TS test body are red/blocking. A whole-file replacement requires one-to-one complete evidence, not a matching name or a dummy test such as `def test_dummy(): assert True`. A detected move outside recognized test paths is also blocking. Other findings are yellow warnings and do not fail the CLI. The full finding list remains available in JSON.
+- `--mode quiet` keeps every finding visible, but only high-risk TIG003, TIG004, TIG005, TIG006, TIG008, TIG009, deletion of an entire test file without a meaningful replacement, and removal of the last meaningful assertion from a supported Python or JS/TS test body are red/blocking. A whole-file replacement requires one-to-one complete evidence, not a matching name or a dummy test such as `def test_dummy(): assert True`. A detected move outside recognized test paths is also blocking. Other findings are yellow warnings and do not fail the CLI. The full finding list remains available in JSON.
 
 Choose which finding severity should make the command fail in strict mode:
 
@@ -161,7 +161,9 @@ Alpha release v0.4.0. The project is pre-1.0.0; rules and output formats may cha
 
 ### Quiet-mode coverage and limits
 
-Quiet mode blocks the high-risk rules TIG003, TIG005, TIG006, TIG008, and TIG009, plus whole-test-source-file deletion without a meaningful replacement. The synthetic whole-file TIG001 fallback is limited to recognized test paths with supported source extensions; deleting a non-code fixture (e.g. JSON or TOML) by itself does not trigger that fallback.
+The following describes the development branch for v0.4.1. By the [owner decision](owner-policy-20261226.md), TIG004 is the only additional red family relative to v0.4.0; strict and all other quiet rules remain unchanged. A genuinely narrower numeric tolerance is not a TIG004 weakening. The older pinned v0.4.0 still treats TIG004 as yellow.
+
+Quiet mode blocks the high-risk rules TIG003, TIG004, TIG005, TIG006, TIG008, and TIG009, plus whole-test-source-file deletion without a meaningful replacement. The synthetic whole-file TIG001 fallback is limited to recognized test paths with supported source extensions; deleting a non-code fixture (e.g. JSON or TOML) by itself does not trigger that fallback.
 
 A test move must involve a deleted executable declaration and an actual added declaration; a pre-existing same-named test or an example inside a string is not a replacement. For whole-file deletion, an exact new-file source match is consumed once. Otherwise, Python and JS/TS require one-to-one matches that preserve original visible test bodies, recognized definitions, checks and parameterization evidence. This can recognize complete splits across files, moves into an existing test file, and simple JS/TS title changes; it does not prove arbitrary semantic equivalence. For other supported languages, non-identical whole-file replacements remain conservative. A detected rename outside recognized test paths blocks in quiet mode too.
 

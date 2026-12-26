@@ -276,3 +276,10 @@
 - Two issue templates for false alert and missed problem, no requests for private code. Optional synthetic safe repro only; private credentials and data explicitly disallowed.
 - [Three first users](first-user-feedback.ru.md): same 10–15 minute trial and exactly three feedback questions. No outreach or external publication by agent. Ready for the owner following alpha release.
 - #369 merged `b0d9b709`: launch PNG visually checked, actual clean control exit 0 on v0.4.0 and development source; latest PR CI 51874163297/51874163293/51874163300 and main CI 51874240096/51874240124 green. No open PR left from material preparation. No existing tests, frozen files or workflow weakened. Pause at owner-dependent release gates; all independent deliverables are available.
+
+## v0.4.1 roadmap — stage 3 completion: owner-approved Quiet policy
+
+- [Owner decision, 2026-12-26](owner-policy-20261226.md): only TIG004 newly red in quiet; existing red/yellow behavior of other rules and strict unchanged. Product decision, not label adjudication. No path exceptions implemented.
+- One production-code change: add TIG004 to Quiet blocking set. Existing severity expectations strengthened for the expressly authorized policy; still-yellow TIG007 and all original frozen benchmark files remain intact. New CLI clean-control test for narrower pytest.approx tolerances, wide-tolerance strict/quiet and fail-on checks, plus mocked Stop hook TIG004 block/one-retry handoff.
+- 655 local unit tests; unchanged regression benchmarks 113/113 and 13/13. [Development-only policy replay](../evaluation/v041-owner-policy-replay.json): verify all 280 raw hashes; exactly three targeted AI-positive PRs yellow→red; targeted 18/46 red, 18/46 yellow, 10/46 missed, 11/97 clean false red; general unchanged. Non-TIG004 findings and strict unchanged. No new independent accuracy claim.
+- Updated bilingual README, detailed rules and Unreleased changelog; pinned v0.4.0 unaffected. Release still gated on live Claude Code result or explicit owner decision to proceed without it.
