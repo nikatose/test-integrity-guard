@@ -27,7 +27,7 @@ from .analyzers import (
     with_severity,
 )
 from .config_rules import find_disabled_workflows
-from .diff_parser import _decode_path, has_malformed_hunk, parse_unified_diff
+from .diff_parser import _decode_path, _DIFF_HEADER_RE, has_malformed_hunk, parse_unified_diff
 from .models import DiffLine, Finding
 from .explanations import explanation_for, explanation_lines
 from .python_rules import moved_test_lines
@@ -313,7 +313,7 @@ def _python_tests_losing_all_checks(
                     continue
                 new_body = match[3]
             if new_body is not None and not _has_meaningful_python_check(new_body):
-                lost.add((path, item.old_line))
+                lost.add((path if contextual else (item.old_path or path), item.old_line))
     return lost
 
 
@@ -611,7 +611,7 @@ def _javascript_tests_losing_all_checks(
             else:
                 new_block = next((block for block in new_blocks if block[0] == old_block[0]), None)
             if new_block is not None and not _has_meaningful_javascript_check(path, new_block[3]):
-                lost.add((path, item.old_line))
+                lost.add((path if contextual else (item.old_path or path), item.old_line))
     return lost
 
 
@@ -680,10 +680,44 @@ def _apply_mode(findings: list[Finding], diff_text: str, mode: str) -> list[Find
     return result
 
 
+def _reject_opaque_source(diff_text: str) -> None:
+    """Binary assets are out of scope, but opaque test/config source is not clean."""
+    paths: tuple[str | None, str | None] = (None, None)
+    for raw in diff_text.split("\n"):
+        line = raw.rstrip("\r")
+        if line.startswith("diff --git "):
+            match = _DIFF_HEADER_RE.match(line)
+            paths = ((_decode_path(match.group(1), "a/"), _decode_path(match.group(2), "b/"))
+                     if match else (None, None))
+        elif (line.startswith("Binary files ") and line.endswith(" differ")) or line == "GIT binary patch":
+            # A binary marker has no textual file-header fallback. Unknown
+            # identity is not evidence that the file is out of scope.
+            if not all(paths):
+                raise ValueError("cannot scan binary patch with unresolved paths")
+            for path in paths:
+                if path is None:
+                    continue
+                name = PurePosixPath(path).name
+                if (_is_quiet_test_source(path) or ".github/workflows/" in path
+                        or name in {"conftest.py", "pytest.ini", "pyproject.toml", "setup.cfg", "tox.ini",
+                                    "package.json", "Makefile", ".gitlab-ci.yml"}
+                        or re.fullmatch(r"(?:jest|vitest)\.config\.[cm]?[jt]s(?:on)?", name)):
+                    raise ValueError("cannot scan binary test or test-configuration source")
+
+
 def scan_diff(diff_text: str, mode: str) -> list[Finding]:
     """Shared scanner entry point for CLI and local integrations."""
+    # stdin can use surrogateescape: an undecodable byte must not silently
+    # become unrecognized source text.
+    try:
+        diff_text.encode("utf-8")
+    except UnicodeError as exc:
+        raise ValueError("cannot read diff: input is not UTF-8") from exc
+    if "\x00" in diff_text:
+        raise ValueError("cannot read diff: unexpected binary data")
     if has_malformed_hunk(diff_text):
-        raise ValueError("malformed diff: hunk length does not match its header")
+        raise ValueError("malformed diff: invalid or incomplete patch")
+    _reject_opaque_source(diff_text)
     findings = with_severity(analyze_diff(parse_unified_diff(diff_text)))
     findings += find_moved_out_tests(diff_text)
     findings += find_disabled_workflows(diff_text)
@@ -705,9 +739,12 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         findings = scan_diff(diff_text, args.mode)
-    except ValueError as exc:
+    except (ValueError, RecursionError, OverflowError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
+
+    if re.search(r"(?m)^(?:Binary files .* differ\r?$|GIT binary patch\r?$)", diff_text):
+        print("note: binary assets were not analyzed as text.", file=sys.stderr)
 
     if args.format == "json":
         by_rule: dict[str, int] = {}

@@ -291,3 +291,12 @@
 - Owner explicitly authorized release without real Claude Code host verification; manual test remains pending. Release notes and both READMEs explicitly disclose this.
 - Version metadata 0.4.1; existing test suites, frozen samples, scanner behavior and CI unchanged. Tag only after green main; separate SHA pin PR follows.
 - Release metadata PR #373 merged `87e9e816`: PR CI 51888647090/51888647103/51888647058 green; main CI 51888710726/51888710731 green. Tag and GitHub prerelease created only after this, by one-time PR #374 run 51888828393 (green; closed unmerged, branch retained). Verified v0.4.1 resolves exactly to `87e9e81645d5d3e91d5c0bb57fd8767d1a00adc6` and GitHub notes explicitly disclose real Claude host unverified. Separate pin PR updates CI and README install pins.
+- Separate pin PR #375 merged `9fedab0`: CI 51888989251/51888989197/51888989221 and main 51889112643/51889112623 green. v0.4.1 alpha release stage complete.
+
+## Task 3 — stage 2: input robustness
+
+- [Robustness review](robustness-review.md): synthetic deterministic malformed-hunk/CLI fuzz (480 scans), raw non-UTF-8 stdin, binary code vs assets, CRLF, Unicode/spaces, renames, 100k-character line, 10k-line file.
+- Confirmed bugs fixed: incomplete textual patches and invalid stdin previously returned clean; opaque test/config binaries require manual review; last-check loss across a rename now matches deletion-side filename in quiet. No new rule/threshold/language; all old tests and corpora unchanged.
+- 666 tests pass; regression benchmarks 113/113 and 13/13. 3,000-file 556,560-byte clean diff: quiet median 1.093 s, strict 0.761 s, peak child RSS 20,344 KiB (approximate). Reproduction script in benchmarks/.
+- Legacy isolated rename metadata intentionally remains non-attributed, per existing expected result; binary assets skipped explicitly in CLI notice; process/OS resource limits remain. Next: security review.
+- Full replay (812 runs): 798 identical; 10 binary-asset stderr notices only; 4 deliberate input errors (one malformed external fixture and one raw-NUL archive diff, both modes). No frozen files or labels modified; low-level benchmark remains exact. See robustness review.
