@@ -10,6 +10,8 @@ permissions:
 
 jobs:
   tests:
+    # Preserve the four existing required check context names when adding macOS.
+    name: ${{ matrix.os == 'ubuntu-latest' && format('tests ({0})', matrix.python-version) || format('tests (macOS, {0})', matrix.python-version) }}
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
