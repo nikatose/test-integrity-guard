@@ -133,18 +133,27 @@ class CliTests(unittest.TestCase):
     def test_quiet_mode_blocks_all_high_risk_rule_ids(self):
         findings = [
             Finding(rule_id, "warning", "tests/test_demo.py", 1, "signal", "evidence")
-            for rule_id in ("TIG003", "TIG004", "TIG005", "TIG006", "TIG008", "TIG009")
+            for rule_id in ("TIG003", "TIG005", "TIG006", "TIG008", "TIG009")
         ]
         result = _apply_mode(findings, "", "quiet")
-        self.assertEqual([item.severity for item in result], ["error"] * 6)
+        self.assertEqual([item.severity for item in result], ["error"] * 5)
 
     def test_quiet_mode_keeps_other_rules_yellow(self):
         findings = [
             Finding(rule_id, "error", "tests/test_demo.py", 1, "signal", "evidence")
             for rule_id in ("TIG001", "TIG002", "TIG007")
         ]
+        # Without evidence of whole-file deletion or a move, a path-level
+        # TIG001 signal is still advisory too, unlike a proven lost file.
+        findings.append(Finding("TIG001", "error", "tests/other_test.py", None,
+                                "unresolved test path", "path only"))
         result = _apply_mode(findings, "", "quiet")
-        self.assertEqual([item.severity for item in result], ["warning"] * 3)
+        self.assertEqual([item.severity for item in result], ["warning"] * 4)
+
+    def test_quiet_tig004_only_new_blocking_family(self):
+        finding = Finding("TIG004", "warning", "tests/test_demo.py", 1, "signal", "evidence")
+        self.assertEqual(_apply_mode([finding], "", "strict"), [finding])
+        self.assertEqual([item.severity for item in _apply_mode([finding], "", "quiet")], ["error"])
 
     def test_quiet_mode_blocks_whole_test_file_deletion_without_test_definitions(self):
         diff = (

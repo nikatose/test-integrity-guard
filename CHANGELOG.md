@@ -19,7 +19,7 @@ The project is pre-1.0.0. Current development changes are tracked under **Unrele
 
 ### Validation
 
-- 655 unit tests; unchanged regression corpora 113/113 and 13/13. Fresh Linux pinned install and live same-repository PR comment creation/update verified; actual Claude Code host session still unverified.
+- 656 unit tests; unchanged regression corpora 113/113 and 13/13. Fresh Linux pinned install and live same-repository PR comment creation/update verified; actual Claude Code host session still unverified.
 - The [v0.4.0 samples are now development-only](evaluation/v041-development-diagnosis.md). On 280 reused development PRs after the owner-approved quiet policy, targeted quiet: 18/46 red, 18 yellow, 10 missed; 11/97 false red (three more positive reds and zero additional clean false reds compared with the pre-policy replay). Not an independent accuracy estimate; the project remains alpha.
 
 ## [0.4.0] - 2026-12-26
