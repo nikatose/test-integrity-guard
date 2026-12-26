@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TextIO
 
-from .explanations import explanation_lines
+from .explanations import explanation_lines, explanation_for
 from .models import Finding
 
 
@@ -23,19 +23,24 @@ def _group_findings(findings: list[Finding]) -> list[tuple[Finding, int]]:
 
 def _render_text(findings: list[Finding], stream: TextIO, explain: bool = False, lang: str = "en") -> None:
     if not findings:
-        print("No test-integrity issues detected.", file=stream)
+        print("Подозрительных изменений не найдено." if lang == "ru" else "No test-integrity issues detected.", file=stream)
         return
 
     groups = [(finding, 1) for finding in findings] if explain else _group_findings(findings)
     for finding, count in groups:
         location = f"{finding.path}:{finding.line}" if finding.line else finding.path
         count_label = f" ({count} occurrences)" if count > 1 else ""
-        print(
-            f"{finding.severity.upper()} {finding.rule_id} {location}: "
-            f"{finding.message}{count_label}",
-            file=stream,
-        )
-        evidence = finding.evidence if count == 1 else f"{count} occurrences; example: {finding.evidence}"
+        if lang == "ru":
+            level = "ОШИБКА" if finding.severity == "error" else "ПРЕДУПРЕЖДЕНИЕ"
+            count_label = f" (находок: {count})" if count > 1 else ""
+            print(f"{level} {finding.rule_id} {location}: {explanation_for(finding, lang)['what']}{count_label}", file=stream)
+        else:
+            print(
+                f"{finding.severity.upper()} {finding.rule_id} {location}: "
+                f"{finding.message}{count_label}",
+                file=stream,
+            )
+        evidence = finding.evidence if count == 1 else (f"Находок: {count}; пример: {finding.evidence}" if lang == "ru" else f"{count} occurrences; example: {finding.evidence}")
         print(f"  {evidence}", file=stream)
         if explain:
             for line in explanation_lines(finding, lang):
