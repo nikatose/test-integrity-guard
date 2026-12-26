@@ -241,3 +241,10 @@
 - No human judgment fabricated; answer collection is optional follow-up by owner. Live Claude Code and fork-host behavior explicitly not verified in another repository; tests and same-repository PR comment verification are documented.
 - PR CI 51869589150/51869589117/51869589107 and main 51869662429/51869662454 green. Stage-5 journal merge main 51869288558/51869288552 green.
 - All stages 0–6 done. v0.4.0 Alpha remains deliberately limited, 636 tests and independently frozen AI-only results; no old expected answers/labels/CI weakened, no external repos created/changed, no force push, no branch/tag deletion, no repository setting change, no PyPI/Marketplace or X posting.
+
+## v0.4.1 roadmap — stage 1: real install and integration probe
+
+- Starting main `32c63ca` (#364 owner feedback, no scanner change), no open PRs. Fresh Linux TIG checkout and external clean Python 3.12 venv installed exactly tagged v0.4.0; version verified.
+- Installed CLI produced TIG002/exit 1 and Russian explanation on a synthetic local test. `tig-install` preview, exclusive creation/refusal and direct hook clean/red/one-retry handoff checked; no test weakening pushed.
+- Temporary same-repo #365 created comment 8080481605 (run 51872828361) then updated it in place (51872967704); all eight PR runs green, closed unmerged and branch retained. No external repository or fork-host claim.
+- [Verification and friction](v041-install-verification.md): pin, trusted executable/PATH, existing files, local base and CI commit steps need clarity. Claude host unavailable; owner sent isolated Mac M1 instructions, actual result pending. Continue independent stage 2; do not claim live hook verification.
