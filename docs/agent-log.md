@@ -320,3 +320,11 @@
 - Matching #380 merged `9383dd7` after PR CI 51892994902/51892994899/51892994922 green. Split `config_rules.py` into shared path/YAML patterns, command equivalence and CI scopes (original orchestrator 170 lines); all definitions AST-identical and cumulative 1,894/1,894 full outputs match. No tests changed.
 - Matching #380 main CI 51893068798/51893068800 green. CI modules #381 merged `a16558f` after 51893112728/51893112636/51893112635 green.
 - Move quiet policy and rendering out of CLI; `cli.py` now 193 lines, all 21 original function ASTs identical. Cumulative full output 1,894/1,894 byte matches, 674 current-main tests pass. All 75 functions AST-identical across the three original files. No existing tests rewritten.
+- CI modules #381 main CI 51893188314/51893188313 green. CLI #382 merged `e1c31d8` after PR CI 51893230031/51893230025/51893230036 green. Exact replay contract satisfied for all four refactors; no test rewriting or threshold/rule changes.
+
+## Task 3 — stage 6: documentation and owner handoff
+
+- [Russian architecture](architecture.md) explains the pipeline, integration trust boundary and limits. [Owner checklist](owner-checklist.md) gives isolated Mac M1 commands and expected results, including only the synthetic test and no secrets.
+- Re-executed published v0.4.1 pinned setup, EN/RU installer with isolated Python, safe Git-diff pipeline, saved diff/JSON/strict/quiet/explain commands, both red examples (exit 1, saved EN/RU output byte-identical) and clean controls (exit 0). Existing-target refusal preserved; local links verified. Owner-checklist commands and direct simulated Stop clean/red/retry/restored PASS on Linux; actual Claude host not launched.
+- Corrected outdated SECURITY version, exact action references and docs distinguishing release tag from post-release main; changelog Unreleased reflects fixes, historical AI-only metric denominators unchanged, launch drafts only. No external publication or new tag. 674 current-main tests, 113/113 and 13/13.
+- #378 retry macOS job 160437239298 green (685 tests, installed simulation arm64 Python 3.12.10, not real Claude). Once this docs PR lands, sync the same platform PR to final main and verify all CI; only then merge it.

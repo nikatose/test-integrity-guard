@@ -1,6 +1,6 @@
 # Launch materials (alpha; drafts only)
 
-These drafts are for the owner to adapt and publish if desired. Nothing has been posted. The example is synthetic and reproducible, not an actual agent transcript. Do not claim production precision, human ground truth, or a live Claude session unless it has been verified. All facts below refer to the already tagged v0.4.0 alpha (v0.4.1 materials can be updated after its tag and CI).
+These drafts are for the owner to adapt and publish if desired. Nothing has been posted. The example is synthetic and reproducible, not an actual agent transcript. Do not claim production precision, human ground truth, or a live Claude session unless it has been verified. v0.4.1 alpha is tagged and published; the accuracy numbers below describe the historical v0.4.0 holdout, not a new accuracy estimate. The hook has not been tested in a real Claude Code session.
 
 ![TIG alpha example: assertion removed and red TIG002](assets/tig-alpha-demo.png)
 
@@ -44,7 +44,7 @@ https://github.com/nikatose/test-integrity-guard/blob/main/evaluation/v040-holdo
 
 ## Verified facts and links
 
-- MIT-licensed repository, deterministic diff scanning, no execution of the changed project code; v0.4.0 is alpha.
-- The real installed v0.4.0 CLI blocks the synthetic last-assertion removal in quiet; both EN/RU explanations are available. [Demo](../examples/).
+- MIT-licensed repository, deterministic diff scanning, no execution of the changed project code; [v0.4.1](https://github.com/nikatose/test-integrity-guard/releases/tag/v0.4.1) is alpha.
+- The real installed v0.4.1 CLI blocks the synthetic last-assertion removal in quiet; both EN/RU explanations are available. [Demo](../examples/).
 - 280 distinct PRs with frozen blind AI labels, all results published including the weak ones; the same data is now development-only for v0.4.1. [Original report](../evaluation/v040-holdout-report.md), [development diagnosis](../evaluation/v041-development-diagnosis.md).
 - The same-repository live PR comment created and updated one bot comment; [verification](v041-install-verification.md). Not a claim of verified live Claude Code or fork behavior.

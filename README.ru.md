@@ -21,12 +21,12 @@ ERROR TIG002 tests/test_total.py:2: An assertion or expected-exception check was
 Нужны Python 3.10+, Git и интернет для установки. Открой терминал в папке своего Git-проекта. TIG устанавливается в отдельную доверенную папку, а фиксированный SHA соответствует проверенной alpha v0.4.1.
 
 ```sh
-python3 -m venv "$HOME/.venvs/tig"
-"$HOME/.venvs/tig/bin/python" -m pip install "git+https://github.com/nikatose/test-integrity-guard@87e9e81645d5d3e91d5c0bb57fd8767d1a00adc6"
-"$HOME/.venvs/tig/bin/tig-install" --scanner-ref 87e9e81645d5d3e91d5c0bb57fd8767d1a00adc6 --hook-command "$HOME/.venvs/tig/bin/tig-claude-hook" --lang ru --apply
+python3 -I -m venv "$HOME/.venvs/tig"
+"$HOME/.venvs/tig/bin/python" -I -m pip install "git+https://github.com/nikatose/test-integrity-guard@87e9e81645d5d3e91d5c0bb57fd8767d1a00adc6"
+"$HOME/.venvs/tig/bin/python" -I -m test_integrity_guard.install --scanner-ref 87e9e81645d5d3e91d5c0bb57fd8767d1a00adc6 --hook-command "$HOME/.venvs/tig/bin/tig-claude-hook" --lang ru --apply
 ```
 
-Убери `--apply` из третьей команды, если хочешь предварительно увидеть файлы. Чужие настройки не перезаписываются. Проверь и добавь созданный GitHub workflow в коммит; на новых PR он будет обновлять один комментарий с красными и жёлтыми сигналами (для форков — сводка только в логах). Хук Claude Code необязателен; проверь `/hooks` и базовую ветку (`origin/main` по умолчанию). Только GitHub: `--target ci`. Только Claude: `--target claude`. [Подробная инструкция](docs/install-integrations.md).
+Третья команда запускает тот же установщик `tig-install`, но с изолированными импортами Python. Убери `--apply` из третьей команды, если хочешь предварительно увидеть файлы. Чужие настройки не перезаписываются. Проверь и добавь созданный GitHub workflow в коммит; на новых PR он будет обновлять один комментарий с красными и жёлтыми сигналами (для форков — сводка только в логах). Хук Claude Code необязателен; проверь `/hooks` и базовую ветку (`origin/main` по умолчанию). Только GitHub: `--target ci`. Только Claude: `--target claude`. [Подробная инструкция](docs/install-integrations.md).
 
 ## Что TIG пока не умеет
 
@@ -34,6 +34,7 @@ python3 -m venv "$HOME/.venvs/tig"
 - Замер v0.4.0 с ИИ-разметкой: в целевой выборке 13/46 настоящих проблем красные, 20 жёлтые, 13 пропущены; 12/97 чистых PR ошибочно заблокированы. В общей выборке 2/4 красные, 2 жёлтые, 5/84 ложных блокировок. [Полные результаты](evaluation/v040-holdout-report.md). Это не человеческая оценка точности и не случайная выборка всех проектов.
 - По решению владельца в v0.4.1 явное ослабление проверки TIG004 красное в quiet, а сужение допуска не является TIG004. Остальные пороги и strict не меняются.
 - Не все языки и виды проверок одинаково хорошо распознаются. [Правила и ограничения](docs/rule-reference.md).
+- Фиксированный SHA выше относится к неизменяемому релизу v0.4.1. Последующие исправления устойчивости и безопасности находятся на main, но не в этом теге. [Отчёт](docs/security-review.md).
 - **Хук не проверен в настоящей сессии Claude Code**; его можно обойти. Оставляй отдельно защищённый CI вторым замком.
 
 [Подробное руководство](docs/usage-and-limitations.md) · [История изменений](CHANGELOG.md) · [Лицензия MIT](LICENSE)
