@@ -1,0 +1,33 @@
+name: Publish verified v0.5.0 alpha once
+on:
+  pull_request:
+    types: [opened]
+    branches: [main]
+    paths:
+      - .github/workflows/tag-v0-5-0-once.yml
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'release/tag-v0.5.0-once'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create exact tag and alpha release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          TARGET_SHA: 614938cdba681d1d5cdc8b8fab4b8894075a0973
+        shell: bash
+        run: |
+          set -euo pipefail
+          main_sha="$(gh api "repos/${REPOSITORY}/git/ref/heads/main" --jq '.object.sha')"
+          test "${main_sha}" = "${TARGET_SHA}"
+          if existing="$(gh api "repos/${REPOSITORY}/git/ref/tags/v0.5.0" --jq '.object.sha' 2>/dev/null)"; then
+            test "${existing}" = "${TARGET_SHA}"
+          else
+            gh api --method POST "repos/${REPOSITORY}/git/refs" -f ref=refs/tags/v0.5.0 -f sha="${TARGET_SHA}"
+          fi
+          verified="$(gh api "repos/${REPOSITORY}/git/ref/tags/v0.5.0" --jq '.object.sha')"
+          test "${verified}" = "${TARGET_SHA}"
+          gh release create v0.5.0 --repo "${REPOSITORY}" --verify-tag --prerelease --title "v0.5.0 alpha" --notes 'Alpha: simple bilingual output and read-only local tig check; rules and thresholds unchanged, JSON/GitHub formats and exit codes compatible. 696 tests and regression benchmarks 113/113 and 13/13. The owner reported a successful manual v0.4.2 CLI trial without an agent. The hook has not been tested in a real Claude Code session. Хук не проверен в настоящей сессии Claude Code. See CHANGELOG.md.'
+          echo "Verified v0.5.0 resolves to ${verified}"
