@@ -53,3 +53,4 @@ to obtain a match.
 |---|---:|---|
 | Baseline repeated without source change | 1,894/1,894 | identical |
 | Extract lexical masking from analyzers to lexical.py | 1,894/1,894 | identical |
+| Extract language patterns and preservation matching into signals.py/matching.py | 1,894/1,894 | identical |
