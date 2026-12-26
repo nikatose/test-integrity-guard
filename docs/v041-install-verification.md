@@ -16,3 +16,7 @@
 - Existing project files are correctly refused; user must merge deliberately rather than interpret this as a failed installation. CI workflow must be reviewed, committed and pushed before a PR comment appears; the installer does not do that or configure required checks.
 - `origin/main` is not available in a new local-only probe. Choose a fixed initial commit explicitly. Local settings should not be accidentally reported as untracked input; the probe uses local `.git/info/exclude` only for that generated settings file (not arbitrary test files).
 - Claude Code is not installed/authenticated here. Direct hook adapter tests do NOT prove the real Claude host interprets the Stop event. Owner received exact macOS isolated-folder steps; waiting for actual session result. No live host claim until reported.
+
+### Release decision (2026-12-26)
+
+The owner explicitly authorized v0.4.1 alpha without a real Claude Code host session. Manual host verification on macOS M1 is deferred to the owner; the simulation is not live verification.

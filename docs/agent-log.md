@@ -285,3 +285,8 @@
 - Updated bilingual README, detailed rules and Unreleased changelog; pinned v0.4.0 unaffected. Release still gated on live Claude Code result or explicit owner decision to proceed without it.
 - Initial PR #371 CI stopped on TIG v0.4.0 detecting two edited aggregate assertions (run 51875501945). Kept both original aggregate assertions intact, represented TIG004 in a separately asserted strict/quiet policy test, and added distinct path-level TIG001 nonblocking coverage. No assertion removed or weakened; pinned strict TIG scan reports zero findings on revised patch.
 - PR #371 merged `9e26e696` only after latest PR CI 51875738244/51875738241/51875738291/51875738246 green; main CI 51875828969/51875828944 green. 656 tests, both regression corpora unchanged. Owner threshold approval complete; only live Claude Code result (or explicit release-with-unverified-host decision) remains before version/tag/pin.
+
+## Task 3 — stage 1: v0.4.1 alpha release
+
+- Owner explicitly authorized release without real Claude Code host verification; manual test remains pending. Release notes and both READMEs explicitly disclose this.
+- Version metadata 0.4.1; existing test suites, frozen samples, scanner behavior and CI unchanged. Tag only after green main; separate SHA pin PR follows.
