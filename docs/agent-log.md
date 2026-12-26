@@ -255,3 +255,12 @@
 - Replaced README opening with three plain-language sentences, actual red output, 3-command pinned installation and connection, and alpha limitations up front; full prior reference moved to `docs/usage-and-limitations.md` with updated links. Russian quick-start `README.ru.md`.
 - `examples/weakened-test.diff` generated with Git from two synthetic files; actual v0.4.0 CLI output saved in EN/RU, both exit 1; repeated byte-for-byte. No claim of a live agent session. No source, existing tests, expected answers or CI changes in this PR.
 - Explained preview vs apply, trusted executable path, choosing CI or Claude only, manually reviewing/committing the workflow, and fork/host limits. Next: stage 3 development-only diagnosis and narrow rule fixes, pending explicit owner threshold decision.
+- Stage-2 #367 merged `ccb77b4b`; PR CI 51873417737/51873417760/51873417755 and main CI 51873571416/51873571437 green.
+
+## v0.4.1 roadmap — stage 3: quiet reliability (policy decision pending)
+
+- [Development-only diagnosis](../evaluation/v041-development-diagnosis.md) covers all 13 missed, 20 yellow targeted positives and 17 false reds across both cohorts. Verified archived manifest/labels and all 280 raw hashes; prior frozen files unchanged.
+- TIG003: direct Playwright test→fixme replacement; suppress only same-method xUnit skip reason refactor, retain detection of context-aligned skip reassignment. TIG004: literal pytest.approx tolerance increase and same-receiver AssertJ numeric bound broadening. TIG008: added standalone literal PR-label gate on existing visible test job. No new rule/language.
+- 652 unit tests (16 new), benchmark 113/113 and 13/13. Exact 280-case [development replay](../evaluation/v041-development-replay.json): general unchanged; targeted 15/46 red, 21/46 yellow, 10/46 missed, 11/97 clean false red. Only five PRs changed, no new clean blocker; not fresh accuracy.
+- Owner recommendation: TIG004 red would add 3 true red, 0 false red on this development data (baseline 1/0); keep general deletion yellow. No threshold change before explicit answer. Proposed owner-controlled base allowlist, changes themselves red TIG008; no automatic directory exemptions or implementation.
+- Remaining semantic or incomplete-context causes documented; next prepare launch/feedback materials while awaiting threshold and actual host test.

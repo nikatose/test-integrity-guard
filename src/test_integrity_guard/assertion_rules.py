@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import ast
+import math
+from decimal import Decimal, InvalidOperation
 import re
 from pathlib import PurePosixPath
 
@@ -142,6 +145,48 @@ def _split_call_arguments(arguments: str) -> list[str]:
 
     parts.append(arguments[start:].strip())
     return parts
+
+
+def _approx_tolerance(statement: str) -> tuple[str, str, float] | None:
+    """Only a single explicit numeric pytest.approx tolerance on an equality."""
+    if len(statement) > 4096 or not statement.lstrip().startswith("assert "):
+        return None
+    try:
+        body = ast.parse(statement.strip()).body
+    except (SyntaxError, ValueError, RecursionError):
+        return None
+    if len(body) != 1 or not isinstance(body[0], ast.Assert):
+        return None
+    comparison = body[0].test
+    if not isinstance(comparison, ast.Compare) or len(comparison.ops) != 1 or not isinstance(comparison.ops[0], ast.Eq):
+        return None
+    call = comparison.comparators[0]
+    if (not isinstance(call, ast.Call) or not isinstance(call.func, ast.Attribute)
+            or call.func.attr != "approx" or not isinstance(call.func.value, ast.Name)
+            or call.func.value.id != "pytest" or len(call.args) != 1):
+        return None
+    tol = [k for k in call.keywords if k.arg in {"abs", "rel"}]
+    if len(tol) != 1 or any(k.arg is None for k in call.keywords):
+        return None
+    keyword = tol[0]
+    value = keyword.value
+    if not isinstance(value, ast.Constant) or type(value.value) not in {int, float}:
+        return None
+    try:
+        number = float(value.value)
+    except OverflowError:
+        return None
+    if not math.isfinite(number) or number < 0:
+        return None
+    keyword.value = ast.Constant(value=0)
+    return ast.dump(body[0]), keyword.arg, number
+
+
+def _python_approx_weakening(old: str, new: str) -> str | None:
+    before, after = _approx_tolerance(old), _approx_tolerance(new)
+    if before and after and before[:2] == after[:2] and after[2] > before[2]:
+        return "pytest.approx accepts a larger explicit numeric tolerance."
+    return None
 
 
 def _weakening(old: str, new: str) -> str | None:
@@ -504,6 +549,63 @@ def _logical_statements(
     return statements
 
 
+def _assertj_bound_changes(old_side: list[DiffLine], new_side: list[DiffLine]) -> list[tuple[DiffLine, DiffLine, str]]:
+    """Pair a literal numerical bound on a visible unchanged AssertJ receiver.
+
+    Support a direct assertion or a fluent continuation in the same hunk.
+    Do not match a changed receiver, a custom arbitrary fluent call, an
+    ambiguous identifier/value, or a different matcher.
+    """
+    bound = re.compile(
+        r"^\s*(?P<receiver>assertThat\([^;]+\))?\."
+        r"(?P<matcher>isGreaterThan(?:OrEqualTo)?|isLessThan(?:OrEqualTo)?)"
+        r"\(\s*(?P<number>[+-]?\d{1,30}(?:\.\d{1,30})?)\s*\)\s*;?\s*$"
+    )
+    anchor = re.compile(r"^\s*(?:(?:return\s+)?[A-Za-z_]\w*\s*->\s*)?assertThat\([^;]+\)\s*$")
+    def candidates(side: list[DiffLine], kind: str):
+        groups: dict[tuple[str, int | None], list[DiffLine]] = {}
+        for item in side:
+            if (item.old_path or item.path).lower().endswith(".java") and item.path.lower().endswith(".java"):
+                groups.setdefault((item.path, item.hunk_id), []).append(item)
+        result = []
+        for group in groups.values():
+            for i, item in enumerate(group):
+                match = bound.fullmatch(item.content)
+                if item.kind != kind or match is None:
+                    continue
+                receiver = match.group("receiver")
+                # Context identity means the same executable receiver is still
+                # present, not another similar assertion elsewhere in the hunk.
+                context = None
+                if receiver is None:
+                    if i == 0 or group[i-1].kind != "context" or not anchor.fullmatch(group[i-1].content):
+                        continue
+                    context = group[i-1]
+                    receiver = context.content.strip()
+                region = (next((x for x in reversed(group[:i]) if x.kind == "context"), None),
+                          next((x for x in group[i+1:] if x.kind == "context"), None))
+                try:
+                    number = Decimal(match.group("number"))
+                except InvalidOperation:
+                    continue
+                result.append((item, receiver, (context, region), match.group("matcher"), number))
+        return result
+    old = candidates(old_side, "delete")
+    new = candidates(new_side, "add")
+    pairs = []
+    for line, receiver, context, matcher, value in new:
+        same = [x for x in old if x[0].path == line.path and x[0].hunk_id == line.hunk_id
+                and x[1:4] == (receiver, context, matcher)]
+        same_new = [x for x in new if x[0].path == line.path and x[0].hunk_id == line.hunk_id
+                    and x[1:4] == (receiver, context, matcher)]
+        if len(same) != 1 or len(same_new) != 1:
+            continue
+        before = same[0]
+        if (matcher.startswith("isGreater") and value < before[4]) or (matcher.startswith("isLess") and value > before[4]):
+            pairs.append((before[0], line, "An AssertJ numeric acceptance bound was loosened."))
+    return pairs
+
+
 def find_weakened_assertions(
     deleted: list[DiffLine],
     added: list[DiffLine],
@@ -537,9 +639,13 @@ def find_weakened_assertions(
             if index in used_deleted:
                 continue
             explanation = _weakening(old_statement, new_statement)
+            if explanation is None and (old_line.old_path or old_line.path).lower().endswith(".py") and new_line.path.lower().endswith(".py"):
+                explanation = _python_approx_weakening(old_statement, new_statement)
             if explanation:
                 findings.append((old_line, new_line, explanation))
                 used_deleted.add(index)
                 break
 
+    already = {(old, new) for old, new, _ in findings}
+    findings.extend(pair for pair in _assertj_bound_changes(old_side, new_side) if pair[:2] not in already)
     return findings

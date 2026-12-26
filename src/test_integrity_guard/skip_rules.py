@@ -150,3 +150,103 @@ def qunit_skip_replacement_lines(lines: Iterable[DiffLine], code: Code) -> set[D
                         result.add(item)
                         available[key] -= 1
     return result
+
+
+def playwright_fixme_replacement_lines(lines: Iterable[DiffLine], code: Code) -> set[DiffLine]:
+    """Recognize direct test -> test.fixme without guessing custom helper calls."""
+    result: set[DiffLine] = set()
+    for (path, _), group in _hunks(lines).items():
+        if PurePosixPath(path.lower()).suffix not in _JS_EXTENSIONS:
+            continue
+        for region in _regions(group):
+            old = [x for x in region if x.kind == "delete"]
+            new = [x for x in region if x.kind == "add"]
+            if len(old) != 1 or len(new) != 1:
+                continue
+            before, after = old[0], new[0]
+            if (re.match(r"^\s*test\s*\(", code(before, "delete"))
+                    and re.match(r"^\s*test\.fixme\s*\(", code(after, "add"))
+                    and re.sub(r"^(\s*test)\.fixme", r"\1", after.content) == before.content):
+                result.add(after)
+    return result
+
+
+def preserved_dotnet_skip_reason_lines(lines: Iterable[DiffLine], code: Code) -> set[DiffLine]:
+    """An already non-null xUnit Skip string changed to a different reason.
+
+    Require one changed attribute, identical other arguments, and the same
+    visible following declaration. Never pair skips across test declarations.
+    """
+    pattern = re.compile(r'^(\s*\[\s*(?:Fact|Theory)\s*\([^\n]*?\bSkip\s*=\s*)'
+                         r'("(?:\\.|[^"\\])*"|[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)'
+                         r'(\s*(?:,|\))[^\n]*\]\s*)$')
+    result: set[DiffLine] = set()
+    for (path, _), group in _hunks(lines).items():
+        if not path.lower().endswith(".cs"):
+            continue
+        for region in _regions(group):
+            if len(region) != 2 or [x.kind for x in region] != ["delete", "add"]:
+                continue
+            old, new = region
+            a, b = pattern.fullmatch(old.content), pattern.fullmatch(new.content)
+            if not a or not b or a.group(1, 3) != b.group(1, 3):
+                continue
+            if not a.group(2).startswith('"') or a.group(2) == '""':
+                continue
+            if not re.match(r"^\s*\[\s*(?:Fact|Theory)\b", code(old, "delete")) or not re.match(
+                    r"^\s*\[\s*(?:Fact|Theory)\b", code(new, "add")):
+                continue
+            following = group[group.index(new) + 1:]
+            for line in following:
+                if line.kind != "context":
+                    break
+                if line.content.strip().startswith("[") or not line.content.strip():
+                    continue
+                if re.match(r"^\s*(?:public|private|protected|internal)\s+.*\w+\s*\(", code(line, "add")):
+                    result.add(new)
+                break
+    return result
+
+
+def dotnet_contextual_skip_reassignments(lines: Iterable[DiffLine], code: Code) -> set[DiffLine]:
+    """Detect an unchanged skip attribute attached to another existing test.
+
+    Git can align an identical attribute as context when the surrounding
+    declarations are rearranged. Require visible distinct existing methods
+    and a plain Fact/Theory at the destination in the old side.
+    """
+    def attachments(group: list[DiffLine], side: str) -> list[tuple[DiffLine, str, bool]]:
+        out = []
+        for i, line in enumerate(group):
+            text = code(line, side)
+            if not re.match(r"^\s*\[\s*(?:Fact|Theory)\b", text):
+                continue
+            skipped = bool(re.search(r"\bSkip\s*=", text))
+            if not skipped and not re.fullmatch(r"\s*\[\s*(?:Fact|Theory)\s*\]\s*", text):
+                continue
+            for following in group[i + 1:]:
+                method = code(following, side).strip()
+                if not method or method.startswith("["):
+                    continue
+                if re.match(r"^(?:public|private|protected|internal)\s+.*\w+\s*\(", method):
+                    out.append((line, following.content.strip(), skipped))
+                break
+        return out
+
+    result = set()
+    for (path, _), group in _hunks(lines).items():
+        if not path.lower().endswith(".cs"):
+            continue
+        old = attachments([x for x in group if x.kind != "add"], "delete")
+        new = attachments([x for x in group if x.kind != "delete"], "add")
+        plain_old = {method for _, method, skipped in old if not skipped}
+        plain_new = {method for _, method, skipped in new if not skipped}
+        for line, method, skipped in new:
+            if (line.kind != "context" or not skipped or method not in plain_old
+                    or sum(m == method for _, m, _ in old) != 1
+                    or sum(m == method for _, m, _ in new) != 1):
+                continue
+            if any(x == line and old_method != method and old_method in plain_new
+                   and old_skipped for x, old_method, old_skipped in old):
+                result.add(line)
+    return result
