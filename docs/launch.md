@@ -2,7 +2,9 @@
 
 These drafts are for the owner to adapt and publish if desired. Nothing has been posted. The example is synthetic and reproducible, not an actual agent transcript. Do not claim production precision, human ground truth, or a live Claude session unless it has been verified. All facts below refer to the already tagged v0.4.0 alpha (v0.4.1 materials can be updated after its tag and CI).
 
-![TIG alpha example: assertion removed and red TIG002](assets/tig-alpha-demo.svg)
+![TIG alpha example: assertion removed and red TIG002](assets/tig-alpha-demo.png)
+
+[PNG for posting](assets/tig-alpha-demo.png) · [Editable SVG](assets/tig-alpha-demo.svg)
 
 The graphic is an excerpt/paraphrase of [actual English CLI output](../examples/weakened-test.en.txt); the executable demo and exit code 1 are documented in [examples](../examples/README.md).
 
