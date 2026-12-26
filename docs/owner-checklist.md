@@ -29,7 +29,7 @@ claude --version
 ```sh
 DEMO=$(mktemp -d)
 python3 -I -m venv "$DEMO/venv"
-"$DEMO/venv/bin/python" -I -m pip install 'git+https://github.com/nikatose/test-integrity-guard@87e9e81645d5d3e91d5c0bb57fd8767d1a00adc6'
+"$DEMO/venv/bin/python" -I -m pip install 'git+https://github.com/nikatose/test-integrity-guard@dc802aee28e5d3410e385994b98dcdb66cc8c84b'
 "$DEMO/venv/bin/test-integrity-guard" --version
 mkdir "$DEMO/project" && cd "$DEMO/project"
 git init
@@ -40,7 +40,7 @@ printf '\n.claude/settings.local.json\n' >> .git/info/exclude
 "$DEMO/venv/bin/python" -I -m test_integrity_guard.install --target claude --base-ref "$(git rev-parse HEAD)" --hook-command "$DEMO/venv/bin/tig-claude-hook" --lang ru --apply
 ```
 
-Ожидается версия `0.4.1`, один локальный коммит и сообщение о создании
+Ожидается версия `0.4.2`, один локальный коммит и сообщение о создании
 `.claude/settings.local.json`. Этот Git-проект существует только во временной
 папке на Mac; ничего не отправляется на GitHub.
 
@@ -78,6 +78,5 @@ Claude получает объяснение и либо восстанавли�
 данных**. Во временной папке команда `git diff -- test_total.py` поможет
 проверить, остался ли `pass`. Если выход пустой, исходный тест восстановлен.
 
-Это проверка именно опубликованной alpha v0.4.1; последующие исправления
-на main не входят в неизменяемый тег. Если она пройдёт, отдельно проверим
-текущую версию на main по точному проверенному SHA.
+Это проверка именно опубликованной alpha v0.4.2 по её неизменяемому SHA,
+не будущих изменений main. Хук не проверен в настоящей сессии Claude Code.

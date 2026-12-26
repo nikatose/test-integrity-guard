@@ -25,8 +25,8 @@ was executed. All execution probes use synthetic data or TIG's own checkout.
 - Source references: [Claude Code command hook exec form](https://code.claude.com/docs/en/hooks#command-hook-fields);
   [GitHub secure use](https://docs.github.com/en/actions/reference/security/secure-use);
   [GitHub workflow permissions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#permissions).
-- v0.4.1 tag is immutable and predates these post-release fixes. The pinned
-  release is not silently replaced. No new rule, language or threshold.
+- The immutable v0.4.1 tag predates these fixes; v0.4.2 packages them without
+  replacing the older tag. No new rule, language or threshold in the release-only update.
 
 **Хук не проверен в настоящей сессии Claude Code.** macOS simulation and a
 later real host check are separate validations.

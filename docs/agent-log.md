@@ -342,3 +342,8 @@
 ## v0.4.2 — release-only update
 
 - Owner authorized a new alpha from verified main `0e5311f`; version and changelog only, no new scanner behavior or tests changed. Live Claude Code host test still not performed. Tag follows green main; installation pins updated separately.
+
+- #385 merged `dc802ae` after PR CI 51954750290/51954750308/51954750314 green; main CI 51971297211/51971297311 green, macOS job 160797081861 passed. Earlier macOS runner cancellations occurred before test execution. 685 tests; 113/113 + 13/13 regression benchmarks.
+- Exact tag v0.4.2 and GitHub alpha prerelease verified at `dc802aee28e5d3410e385994b98dcdb66cc8c84b`; one-time #386 release run 52006200478 succeeded; closed unmerged, branch retained.
+- Updated workflow and current install docs to the tagged SHA in a separate PR. Executed updated owner-checklist section 2 in a fresh isolated Linux venv/local synthetic repository: pip resolved exact commit, CLI printed `test-integrity-guard 0.4.2`, local baseline and `.claude/settings.local.json` created; isolated Python Stop command and base verified. No live Claude session, no new remote repository.
+- Remaining: merge pin PR only after all CI is green. Live Claude Code host check remains with owner; stop after this release task.
