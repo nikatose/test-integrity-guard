@@ -7,16 +7,16 @@ TIG is an alpha review guard, not a replacement for code review. Install it from
 Open the target Git project. Use a full 40-character reviewed TIG commit SHA (not a mutable branch or tag). This is the scanner source that the generated workflow will install.
 
 ```sh
-tig-install --scanner-ref REVIEWED_TIG_COMMIT_SHA --lang ru
+tig-install --scanner-ref 87e9e81645d5d3e91d5c0bb57fd8767d1a00adc6 --lang ru
 ```
 
 It prints the target project and the exact proposed new files; no changes by default. To create them:
 
 ```sh
-tig-install --scanner-ref REVIEWED_TIG_COMMIT_SHA --lang ru --apply
+tig-install --scanner-ref 87e9e81645d5d3e91d5c0bb57fd8767d1a00adc6 --lang ru --apply
 ```
 
-Replace the placeholder with the actual reviewed commit. Choose `--target ci` for only GitHub or `--target claude` for only the Claude Code hook (the latter needs no scanner-ref). Optional `--base-ref` controls Claude's local comparison. The default is `origin/main`. If the installed trusted hook executable is not on PATH, specify `--hook-command /absolute/trusted/venv/bin/tig-claude-hook`. The standard venv installation generates an isolated Python module invocation, so a project-provided PYTHONPATH cannot shadow TIG. Other explicitly selected executables are passed direct arguments and must be trusted.
+The example pins the published v0.4.1 alpha; use a different full SHA only after reviewing that exact commit. Choose `--target ci` for only GitHub or `--target claude` for only the Claude Code hook (the latter needs no scanner-ref). Optional `--base-ref` controls Claude's local comparison. The default is `origin/main`. If the installed trusted hook executable is not on PATH, specify `--hook-command /absolute/trusted/venv/bin/tig-claude-hook`. The post-release main standard venv installation generates an isolated Python module invocation, so a project-provided PYTHONPATH cannot shadow TIG. Other explicitly selected executables and the v0.4.1 tagged installer use direct structured arguments; trust their environment and remove untrusted PYTHONPATH/PYTHONHOME before launching Claude.
 
 The installer creates only `.github/workflows/test-integrity-guard.yml` and/or `.claude/settings.local.json`. It refuses existing files and symlink targets/parents; if any requested file exists, **none** are written. You can inspect the exact preview and merge existing settings manually. On unexpected concurrent creation or I/O failure, it stops without replacing any existing file and lists completed creations. It does not commit, push, change repository settings, install dependencies, or edit branches. Inspect the files yourself, enable the hook in Claude if appropriate, and commit the CI workflow.
 

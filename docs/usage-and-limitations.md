@@ -23,6 +23,8 @@ It does not execute changed code, install project dependencies, contact external
 ## Project documentation
 
 - [Changelog](../CHANGELOG.md) — notable changes, including unreleased work.
+- [Architecture (Russian)](architecture.md) — how the scanner and integrations fit together.
+- [Owner checklist (Russian)](owner-checklist.md) — isolated manual Claude Code test.
 - [Rule reference](rule-reference.md) — recognized signals and known limitations for TIG001–TIG009.
 - [Owner review (Russian)](owner-review.md) — ten real quiet-red cases for human judgment, setup and verified release facts.
 - [Contributing](../CONTRIBUTING.md) — development setup, tests, and pull request expectations.
@@ -35,31 +37,31 @@ It does not execute changed code, install project dependencies, contact external
 - Python 3.10+
 - No runtime dependencies
 
-## Install from a checkout
+## Install from a trusted TIG checkout
 
 ```bash
-python -m pip install .
+python -I -m pip install .
 ```
 
 ## Usage
 
-Read a diff from standard input:
+Read a diff from standard input (Bash/Zsh: run `set -o pipefail` first so a Git failure cannot be mistaken for a clean scan):
 
 ```bash
-git diff origin/main...HEAD | test-integrity-guard
+git -c core.fsmonitor=false diff --no-ext-diff --no-textconv -M --unified=10 origin/main...HEAD -- | test-integrity-guard
 ```
 
 Or scan a saved patch:
 
 ```bash
-git diff origin/main...HEAD > changes.diff
+git -c core.fsmonitor=false diff --no-ext-diff --no-textconv -M --unified=10 origin/main...HEAD -- > changes.diff
 test-integrity-guard changes.diff
 ```
 
 Produce machine-readable output:
 
 ```bash
-git diff origin/main...HEAD | test-integrity-guard --format json
+git -c core.fsmonitor=false diff --no-ext-diff --no-textconv -M --unified=10 origin/main...HEAD -- | test-integrity-guard --format json
 ```
 
 The JSON response includes the full `findings` array and a `summary` with total counts grouped by rule ID and severity (`by_rule` and `by_severity`). Empty groups are returned as empty objects.
@@ -67,8 +69,8 @@ The JSON response includes the full `findings` array and a `summary` with total 
 For a plain-language review of each finding, including what happened, why it matters and what to ask your coding agent:
 
 ```bash
-git diff origin/main...HEAD | test-integrity-guard --mode quiet --explain --lang ru
-git diff origin/main...HEAD | test-integrity-guard --explain --lang en
+git -c core.fsmonitor=false diff --no-ext-diff --no-textconv -M --unified=10 origin/main...HEAD -- | test-integrity-guard --mode quiet --explain --lang ru
+git -c core.fsmonitor=false diff --no-ext-diff --no-textconv -M --unified=10 origin/main...HEAD -- | test-integrity-guard --explain --lang en
 ```
 
 The original signal, evidence, rule ID, severity and exit code are unchanged. Explanations describe possible effects, not the author's intent. Without `--explain`, all formats keep their previous output. With `--format json --explain`, an additive top-level `explanations` array contains `finding_index` (zero-based), `what`, `risk`, and `agent_prompt`; the original `findings` and `summary` stay unchanged. GitHub annotations also support opt-in explanations. `--lang` selects explanation text only (English by default).
@@ -76,7 +78,7 @@ The original signal, evidence, rule ID, severity and exit code are unchanged. Ex
 Choose the reporting mode:
 
 ```bash
-git diff origin/main...HEAD | test-integrity-guard --mode quiet
+git -c core.fsmonitor=false diff --no-ext-diff --no-textconv -M --unified=10 origin/main...HEAD -- | test-integrity-guard --mode quiet
 ```
 
 - `--mode strict` is the default and preserves existing behavior: findings retain their normal severities, and warnings fail the CLI by default.
@@ -85,7 +87,7 @@ git diff origin/main...HEAD | test-integrity-guard --mode quiet
 Choose which finding severity should make the command fail in strict mode:
 
 ```bash
-git diff origin/main...HEAD | test-integrity-guard --fail-on error
+git -c core.fsmonitor=false diff --no-ext-diff --no-textconv -M --unified=10 origin/main...HEAD -- | test-integrity-guard --fail-on error
 ```
 
 `--fail-on` accepts `none`, `warning` (the strict-mode default), or `error`. Quiet mode always fails only on errors so yellow findings do not fail CI.
@@ -94,7 +96,7 @@ The command exits with:
 
 - `0` when no finding meets the selected `--fail-on` threshold (including when `--fail-on none` is used);
 - `1` when at least one finding meets the selected threshold;
-- `2` when the input cannot be read.
+- `2` when the input cannot be read. Post-release main also rejects recognized incomplete/malformed input and opaque test/config source explicitly; see [robustness review](robustness-review.md).
 
 ## Integration installer and PR summaries
 
@@ -120,18 +122,19 @@ jobs:
   test-integrity:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: "3.12"
-      - uses: nikatose/test-integrity-guard@<commit SHA>
+      - uses: nikatose/test-integrity-guard@0381458315fd5194b0879e892bfed6fa36d324a1
         with:
           mode: quiet # optional; strict is the default
 ```
 
-Replace `<commit SHA>` with a reviewed commit. The action needs Python 3.11 or newer.
+The example pins the reviewed post-release security-fix commit `0381458` (not the v0.4.1 tag). The tagged action needs Python 3.11 or newer; the hardened example also supports Python 3.10. Never use a mutable branch or an action supplied by the PR being checked.
 
 The CLI and composite action have different strict-mode defaults: running the CLI directly fails on warnings by default, whereas the action's `fail-on` input defaults to `error`. Set `fail-on: warning` in the action's `with:` block for the same strict exit threshold as the CLI. Quiet mode always fails only on errors, regardless of `fail-on`.
 
@@ -156,7 +159,7 @@ python -m unittest discover -s tests -v
 
 ## Project status
 
-Alpha release v0.4.1. The project is pre-1.0.0; rules and output formats may change between minor releases.
+Alpha release v0.4.1. Post-release main contains further robustness/security fixes; the immutable tag remains unchanged. The project is pre-1.0.0; rules and output formats may change between minor releases.
 
 
 ### Quiet-mode coverage and limits

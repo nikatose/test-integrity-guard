@@ -314,11 +314,25 @@
 - Stage 4 #378 Linux matrix/benchmark/package/TIG are green; macOS runner is queued, so #378 remains unmerged. Work on independent source-only refactor while waiting; do not claim macOS test passed.
 - [Exact output contract](refactor-verification.md): frozen 687 diff inputs (126 benchmark, 4 repository fixture/examples, 557 archived, SHA-verified) in both modes, plus text/GitHub for repo inputs: 1,894 runs. Full compressed private baseline saved; repeated exact match. No foreign code executed or archive/labels changed.
 - First extraction: move lexical masking/comments into `lexical.py` verbatim, retain old import surface. Full 1,894/1,894 byte-for-byte match, 674 current-main tests pass. No test changes.
-- Security PR #377 merged `0381458`: all five PR runs 51889969536/51889969527/51889969534/51889969529/51889969518 green (including frozen sample guard and external evaluation); main 51890073066/51890072986 green.
+- Lexical #379 merged `34b69da`, PR CI 51890600625/51890600680/51890600631 and main 51890728002/51890728099 green.
+- macOS stage 4: initial job 160429567666 actually passed 685 tests and installed simulation on macOS 26 arm64/Python 3.12.10. Updated #378 job 160431697545 was cancelled before any step; rerun requested on the same head. Linux jobs remain green. Finish verified independent code/docs while runner is unavailable, then update #378 once against final main and wait for green; no incomplete CI merge.
+- Extract language patterns and preservation helpers into `signals.py` and `matching.py`; analyzer orchestration now ~513 lines. All moved functions unchanged; exact output 1,894/1,894. Tests and thresholds untouched.
+- Matching #380 merged `9383dd7` after PR CI 51892994902/51892994899/51892994922 green. Split `config_rules.py` into shared path/YAML patterns, command equivalence and CI scopes (original orchestrator 170 lines); all definitions AST-identical and cumulative 1,894/1,894 full outputs match. No tests changed.
+- Matching #380 main CI 51893068798/51893068800 green. CI modules #381 merged `a16558f` after 51893112728/51893112636/51893112635 green.
+- Move quiet policy and rendering out of CLI; `cli.py` now 193 lines, all 21 original function ASTs identical. Cumulative full output 1,894/1,894 byte matches, 674 current-main tests pass. All 75 functions AST-identical across the three original files. No existing tests rewritten.
+- CI modules #381 main CI 51893188314/51893188313 green. CLI #382 merged `e1c31d8` after PR CI 51893230031/51893230025/51893230036 green. Exact replay contract satisfied for all four refactors; no test rewriting or threshold/rule changes.
 
-## Task 3 — stage 4: integration coverage and platforms
+## Task 3 — stage 6: documentation and owner handoff
 
-- 11 focused tests cover malformed/oversized Stop input, Git timeout/size/base failures, invalid/opaque patch handoff, PR event/token/fork/scan errors, executable module exit codes, final symlink refusal. 685 local tests pass; no previous tests rewritten.
-- Add macOS Python 3.12 alongside all four original Ubuntu Python versions. Run installed CLI, non-overwriting installer, and clean/red/one-retry/restored Stop simulation in a disposable detached worktree of this TIG checkout, with venv outside the project. No remote repository/branch/secret; no real Claude Code session.
-- Installed simulation passed locally on Linux x86_64 Python 3.12.16. macOS verification requires green runner result; record its actual result before claiming success.
-- First macOS PR run 51890193660/job 160429567666 passed all 685 tests and installed Stop simulation on macos-26-arm64, Python 3.12.10. While it queued, lexical #379 landed independently; update the existing #378 head with that main commit and repeat all CI, not a new PR.
+- [Russian architecture](architecture.md) explains the pipeline, integration trust boundary and limits. [Owner checklist](owner-checklist.md) gives isolated Mac M1 commands and expected results, including only the synthetic test and no secrets.
+- Re-executed published v0.4.1 pinned setup, EN/RU installer with isolated Python, safe Git-diff pipeline, saved diff/JSON/strict/quiet/explain commands, both red examples (exit 1, saved EN/RU output byte-identical) and clean controls (exit 0). Existing-target refusal preserved; local links verified. Owner-checklist commands and direct simulated Stop clean/red/retry/restored PASS on Linux; actual Claude host not launched.
+- Corrected outdated SECURITY version, exact action references and docs distinguishing release tag from post-release main; changelog Unreleased reflects fixes, historical AI-only metric denominators unchanged, launch drafts only. No external publication or new tag. 674 current-main tests, 113/113 and 13/13.
+- #378 retry macOS job 160437239298 green (685 tests, installed simulation arm64 Python 3.12.10, not real Claude). Once this docs PR lands, sync the same platform PR to final main and verify all CI; only then merge it.
+- CLI #382 main CI 51893290919/51893290931 green. Docs #383 merged `4d3c06a` after all PR CI 51893334032/51893334036/51893334063 and main 51893416894/51893416868 green.
+
+## Task 3 — stage 4: macOS platform completion
+
+- Historical security PR #377 main 51890073066/51890072986 and all five PR runs green, including frozen evaluation and manifest integrity gate.
+- Add 11 integration error-path tests: invalid/oversized Stop input, Git timeout/size/base, invalid/opaque patch handoff, PR identity/token/fork errors, module exit codes, final symlink refusal. 685 local tests, both benchmarks 113/113 and 13/13; no prior tests changed.
+- macOS Python 3.12 matrix supplements the original four Ubuntu Python versions. Local installed CLI/installer/Stop simulation on final refactor source passed; no live Claude session. Initial and retry macOS jobs 160429567666 and 160437239298 passed all 685 tests and installed simulation, both macos-26-arm64, Python 3.12.10. Interim job 160431697545 was cancelled before execution, not a test failure.
+- Same #378 updated again from final main `4d3c06a` after independent refactor/docs; preserved its test/CI changes. Source SHA exactly matches frozen 1,894/1,894 replay. Merge only after updated head CI fully green. Owner's remaining task: [manual live Claude Code](owner-checklist.md).

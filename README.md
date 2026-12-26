@@ -21,12 +21,12 @@ ERROR TIG002 tests/test_total.py:2: An assertion or expected-exception check was
 Requirements: Python 3.10+, Git, internet access for installation. Run inside your project's Git checkout. The trusted installation lives outside the project; the full SHA pins the reviewed v0.4.1 alpha.
 
 ```sh
-python3 -m venv "$HOME/.venvs/tig"
-"$HOME/.venvs/tig/bin/python" -m pip install "git+https://github.com/nikatose/test-integrity-guard@87e9e81645d5d3e91d5c0bb57fd8767d1a00adc6"
-"$HOME/.venvs/tig/bin/tig-install" --scanner-ref 87e9e81645d5d3e91d5c0bb57fd8767d1a00adc6 --hook-command "$HOME/.venvs/tig/bin/tig-claude-hook" --apply
+python3 -I -m venv "$HOME/.venvs/tig"
+"$HOME/.venvs/tig/bin/python" -I -m pip install "git+https://github.com/nikatose/test-integrity-guard@87e9e81645d5d3e91d5c0bb57fd8767d1a00adc6"
+"$HOME/.venvs/tig/bin/python" -I -m test_integrity_guard.install --scanner-ref 87e9e81645d5d3e91d5c0bb57fd8767d1a00adc6 --hook-command "$HOME/.venvs/tig/bin/tig-claude-hook" --apply
 ```
 
-Omit `--apply` on the third command to preview instead. Existing settings are never overwritten. Review and commit the generated GitHub workflow; it scans future PRs and updates a single bot comment (forks: CI log only). If you use Claude Code, inspect the optional local Stop hook in `/hooks`; it needs a known base (`origin/main` by default; choose `--base-ref` if different). For CI only, add `--target ci`; for local hook only, `--target claude`. See [the installer guide](docs/install-integrations.md).
+The third command invokes the same installer as `tig-install`, with isolated Python imports. Omit `--apply` to preview instead. Existing settings are never overwritten. Review and commit the generated GitHub workflow; it scans future PRs and updates a single bot comment (forks: CI log only). If you use Claude Code, inspect the optional local Stop hook in `/hooks`; it needs a known base (`origin/main` by default; choose `--base-ref` if different). For CI only, add `--target ci`; for local hook only, `--target claude`. See [the installer guide](docs/install-integrations.md).
 
 Scan a saved diff locally:
 
@@ -41,6 +41,7 @@ Use the example in a TIG checkout, or substitute your own diff file. Exit 1 mean
 - **Alpha, not a reviewer replacement.** TIG can miss real problems or wrongly block intentional changes. It cannot establish intent or verify semantic equivalence. Never disable human review solely because TIG is green.
 - Quiet does not treat every removed test or check as blocking. v0.4.1 makes recognized explicit assertion weakenings (TIG004) red by owner decision. Narrower tolerances are not TIG004. See [rule coverage](docs/rule-reference.md) and [detailed mode limits](docs/usage-and-limitations.md#quiet-mode-coverage-and-limits).
 - [v0.4.0 evaluation](evaluation/v040-holdout-report.md), AI-only labels: targeted quiet found 13/46 clear positives red, 20 yellow, 13 missed; 12/97 clean false red. General quiet: 2/4 red, 2 yellow; 5/84 clean false red. These are convenience samples, not production accuracy.
+- **Release vs development:** the pin above is immutable v0.4.1; post-release robustness and security fixes are on main, not in that tag. [Security review](docs/security-review.md).
 - **The hook has not been tested in a real Claude Code session.** Хук не проверен в настоящей сессии Claude Code. Keep separately protected, pinned CI as the second lock. [Hook limitations](docs/claude-code-hook.md).
 
 ## More
