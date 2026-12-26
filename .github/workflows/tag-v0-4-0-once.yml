@@ -1,0 +1,32 @@
+name: Create verified v0.4.0 tag once
+on:
+  pull_request:
+    types: [opened]
+    branches: [main]
+    paths:
+      - .github/workflows/tag-v0-4-0-once.yml
+permissions:
+  contents: write
+jobs:
+  tag:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'release/tag-v0.4.0-once'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create exact release tag without force
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          TARGET_SHA: d7ee5e02a74f326a11a3d1850fff9ab89a3d8313
+        shell: bash
+        run: |
+          set -euo pipefail
+          main_sha="$(gh api "repos/${REPOSITORY}/git/ref/heads/main" --jq '.object.sha')"
+          test "${main_sha}" = "${TARGET_SHA}"
+          if existing="$(gh api "repos/${REPOSITORY}/git/ref/tags/v0.4.0" --jq '.object.sha' 2>/dev/null)"; then
+            test "${existing}" = "${TARGET_SHA}"
+          else
+            gh api --method POST "repos/${REPOSITORY}/git/refs" -f ref=refs/tags/v0.4.0 -f sha="${TARGET_SHA}"
+          fi
+          verified="$(gh api "repos/${REPOSITORY}/git/ref/tags/v0.4.0" --jq '.object.sha')"
+          test "${verified}" = "${TARGET_SHA}"
+          echo "Verified v0.4.0 resolves to ${verified}"
