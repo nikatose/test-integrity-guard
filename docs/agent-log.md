@@ -275,3 +275,4 @@
 
 - Two issue templates for false alert and missed problem, no requests for private code. Optional synthetic safe repro only; private credentials and data explicitly disallowed.
 - [Three first users](first-user-feedback.ru.md): same 10–15 minute trial and exactly three feedback questions. No outreach or external publication by agent. Ready for the owner following alpha release.
+- #369 merged `b0d9b709`: launch PNG visually checked, actual clean control exit 0 on v0.4.0 and development source; latest PR CI 51874163297/51874163293/51874163300 and main CI 51874240096/51874240124 green. No open PR left from material preparation. No existing tests, frozen files or workflow weakened. Pause at owner-dependent release gates; all independent deliverables are available.
