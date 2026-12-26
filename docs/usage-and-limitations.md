@@ -156,12 +156,12 @@ python -m unittest discover -s tests -v
 
 ## Project status
 
-Alpha release v0.4.0. The project is pre-1.0.0; rules and output formats may change between minor releases.
+Alpha release v0.4.1. The project is pre-1.0.0; rules and output formats may change between minor releases.
 
 
 ### Quiet-mode coverage and limits
 
-The following describes the development branch for v0.4.1. By the [owner decision](owner-policy-20261226.md), TIG004 is the only additional red family relative to v0.4.0; strict and all other quiet rules remain unchanged. A genuinely narrower numeric tolerance is not a TIG004 weakening. The older pinned v0.4.0 still treats TIG004 as yellow.
+The following describes the v0.4.1 alpha release. By the [owner decision](owner-policy-20261226.md), TIG004 is the only additional red family relative to v0.4.0; strict and all other quiet rules remain unchanged. A genuinely narrower numeric tolerance is not a TIG004 weakening. The older pinned v0.4.0 still treats TIG004 as yellow.
 
 Quiet mode blocks the high-risk rules TIG003, TIG004, TIG005, TIG006, TIG008, and TIG009, plus whole-test-source-file deletion without a meaningful replacement. The synthetic whole-file TIG001 fallback is limited to recognized test paths with supported source extensions; deleting a non-code fixture (e.g. JSON or TOML) by itself does not trigger that fallback.
 
