@@ -290,3 +290,4 @@
 
 - Owner explicitly authorized release without real Claude Code host verification; manual test remains pending. Release notes and both READMEs explicitly disclose this.
 - Version metadata 0.4.1; existing test suites, frozen samples, scanner behavior and CI unchanged. Tag only after green main; separate SHA pin PR follows.
+- Release metadata PR #373 merged `87e9e816`: PR CI 51888647090/51888647103/51888647058 green; main CI 51888710726/51888710731 green. Tag and GitHub prerelease created only after this, by one-time PR #374 run 51888828393 (green; closed unmerged, branch retained). Verified v0.4.1 resolves exactly to `87e9e81645d5d3e91d5c0bb57fd8767d1a00adc6` and GitHub notes explicitly disclose real Claude host unverified. Separate pin PR updates CI and README install pins.
