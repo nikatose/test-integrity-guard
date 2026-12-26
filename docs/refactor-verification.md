@@ -55,3 +55,10 @@ to obtain a match.
 | Extract lexical masking from analyzers to lexical.py | 1,894/1,894 | identical |
 | Extract language patterns and preservation matching into signals.py/matching.py | 1,894/1,894 | identical |
 | Extract CI shared patterns, command identity and job scopes into ci_common/ci_commands/ci_scope | 1,894/1,894 | identical |
+| Extract quiet policy and text/GitHub rendering from cli.py | 1,894/1,894 | identical |
+
+All 75 original top-level function ASTs across analyzers.py (20), config_rules.py
+(34) and cli.py (21) match the extracted functions exactly. Cumulative source
+SHA-256 (sorted module names and bytes, NUL-separated):
+`3120a38a9bfeb39c2028fcf1b8025a537a3b69548f6897a9488b70cdcec38c3e`.
+No existing test changes or moved expectations.
