@@ -22,6 +22,13 @@ runs:
         SCANNER: ${{ github.action_path }}/src
       run: |
         set -o pipefail
-        # -P keeps the checked-out pull request out of the import path.
-        git diff --no-ext-diff --no-textconv -M --unified=10 "$BASE...HEAD" |
-          PYTHONPATH="$SCANNER" python3 -P -m test_integrity_guard --format github --mode "$MODE" --fail-on "$FAIL_ON"
+        # Resolve an untrusted option-looking ref before passing it to diff.
+        BASE_SHA="$(git -c core.fsmonitor=false rev-parse --verify --end-of-options "${BASE}^{commit}")"
+        if [[ ! "$BASE_SHA" =~ ^([0-9a-f]{40}|[0-9a-f]{64})$ ]]; then
+          echo "Invalid base commit; review required." >&2
+          exit 2
+        fi
+        # -I excludes cwd, user-site and inherited PYTHONPATH (also Python 3.10).
+        # Add only the explicitly pinned action's source directory.
+        git -c core.fsmonitor=false diff --no-ext-diff --no-textconv -M --unified=10 "$BASE_SHA...HEAD" -- |
+          python3 -I -c 'import sys, runpy; sys.path.insert(0, sys.argv.pop(1)); runpy.run_module("test_integrity_guard", run_name="__main__")' "$SCANNER" --format github --mode "$MODE" --fail-on "$FAIL_ON"

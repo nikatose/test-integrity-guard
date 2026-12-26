@@ -300,3 +300,11 @@
 - 666 tests pass; regression benchmarks 113/113 and 13/13. 3,000-file 556,560-byte clean diff: quiet median 1.093 s, strict 0.761 s, peak child RSS 20,344 KiB (approximate). Reproduction script in benchmarks/.
 - Legacy isolated rename metadata intentionally remains non-attributed, per existing expected result; binary assets skipped explicitly in CLI notice; process/OS resource limits remain. Next: security review.
 - Full replay (812 runs): 798 identical; 10 binary-asset stderr notices only; 4 deliberate input errors (one malformed external fixture and one raw-NUL archive diff, both modes). No frozen files or labels modified; low-level benchmark remains exact. See robustness review.
+- Robustness PR #376 merged `d1c18f4`: PR CI 51889462008/51889462015/51889462053 and main 51889746386/51889746447 green.
+
+## Task 3 — stage 3: security review
+
+- [Security review](security-review.md): confirmed option-looking base ref redirects Git diff output, fixed with resolved immutable commit/option terminator; isolated Python imports in action, workflow and standard installed venv hook.
+- POSIX installer/retry marker use exclusive no-follow directory-handle traversal; verified synthetic symlink swap refusal. Static PR/hook guidance omits raw patch and labels filenames untrusted; GitHub API token stays on HTTPS GitHub API.
+- Retired legacy Stage 6 write-enabled sampler trigger replaced with a read-only frozen-manifest guard; no changes to frozen data, labels or existing evaluation gate. External evaluation log commands disabled around untrusted evidence. No settings changed.
+- 674 local tests pass. Residual: same-user/host changes, custom hook environments, Windows race fallback, model interpretation, live Claude host not verified. Release tag unchanged. Next: macOS CI and integration tests.

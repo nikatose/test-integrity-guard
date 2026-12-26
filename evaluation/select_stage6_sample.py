@@ -13,6 +13,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+from github_http import open_api
 
 # The checked-in Stage 6 manifest is frozen before any paired-mode scan.
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,7 +35,7 @@ def api_json(url: str, token: str) -> dict:
     error = "unknown error"
     for attempt in range(7):
         try:
-            with urllib.request.urlopen(request, timeout=60) as response:
+            with open_api(request, timeout=60) as response:
                 return json.loads(response.read().decode("utf-8"))
         except urllib.error.HTTPError as exc:
             error = f"HTTP {exc.code}: {exc.read(500).decode('utf-8', errors='replace')}"

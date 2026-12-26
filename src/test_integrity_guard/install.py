@@ -6,9 +6,11 @@ import json
 import os
 import re
 import shutil
+import sys
 from pathlib import Path
 
 from .claude_hook import _git_text, ReviewRequired
+from .safe_paths import exclusive_create
 
 
 def github_workflow(scanner_ref: str, lang: str) -> str:
@@ -43,7 +45,7 @@ jobs:
           python-version: '3.12'
       - name: Install pinned TIG outside project checkout
         working-directory: ${{ runner.temp }}
-        run: python -m pip install --disable-pip-version-check "git+https://github.com/nikatose/test-integrity-guard@SCANNER_SHA"
+        run: python -I -m pip install --disable-pip-version-check "git+https://github.com/nikatose/test-integrity-guard@SCANNER_SHA"
       - name: Scan and update one bot comment (forks use log only)
         working-directory: ${{ runner.temp }}
         env:
@@ -53,14 +55,20 @@ jobs:
     return template.replace("SCANNER_SHA", scanner_ref).replace("REVIEW_LANGUAGE", lang)
 
 
-def claude_settings(command: str, base_ref: str, lang: str) -> str:
+def claude_settings(command: str, base_ref: str, lang: str, *, isolated_python: str | None = None) -> str:
     if not Path(command).is_absolute() or not base_ref or base_ref.startswith("-") or "\x00" in base_ref:
         raise ValueError("Use an absolute trusted hook executable and a valid base ref.")
     if lang not in {"ru", "en"}:
         raise ValueError("Unsupported language.")
+    args = ["--base-ref", base_ref, "--lang", lang]
+    if isolated_python is not None:
+        if not Path(isolated_python).is_absolute():
+            raise ValueError("Use an absolute trusted Python interpreter.")
+        command = isolated_python
+        args = ["-I", "-m", "test_integrity_guard.claude_hook", *args]
     return json.dumps({"hooks": {"Stop": [{"hooks": [{
         "type": "command", "command": command,
-        "args": ["--base-ref", base_ref, "--lang", lang], "timeout": 90,
+        "args": args, "timeout": 90,
     }]}]}}, indent=2, ensure_ascii=False) + "\n"
 
 
@@ -93,7 +101,19 @@ def _make_plan(root: Path, target: str, scanner_ref: str | None,
             raise ValueError("Hook command is not an installed executable.")
         if executable.is_relative_to(root):
             raise ValueError("Use a trusted executable outside the coding agent's project checkout.")
-        plan[".claude/settings.local.json"] = claude_settings(str(executable), base_ref, lang)
+        # The normal venv installation can invoke its own trusted module
+        # with isolated imports, even if a coding agent sets PYTHONPATH.
+        # Keep explicitly supplied other executables as direct argv commands.
+        python = Path(sys.executable).absolute()
+        sibling = python.parent / ("tig-claude-hook.exe" if os.name == "nt" else "tig-claude-hook")
+        isolated = (
+            str(python) if sibling.resolve() == executable and python.is_file()
+            and not python.is_relative_to(root) and not python.resolve().is_relative_to(root)
+            else None
+        )
+        plan[".claude/settings.local.json"] = claude_settings(
+            str(executable), base_ref, lang, isolated_python=isolated
+        )
     if target in {"both", "ci"}:
         plan[".github/workflows/test-integrity-guard.yml"] = github_workflow(scanner_ref or "", lang)
     return plan
@@ -131,12 +151,8 @@ def main(argv: list[str] | None = None) -> int:
     created = []
     try:
         for relative, content in plan.items():
-            path = _target(root, relative)
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path = _target(root, relative)
-            # Exclusive creation refuses concurrent creation and final symlinks.
-            with path.open("x", encoding="utf-8", newline="\n") as stream:
-                stream.write(content)
+            _target(root, relative)
+            exclusive_create(root, relative, content)
             created.append(relative)
     except (OSError, ValueError):
         print("Installation stopped: a target could not be created exclusively.")
