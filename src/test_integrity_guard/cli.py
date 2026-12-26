@@ -14,6 +14,7 @@ from .config_rules import find_disabled_workflows
 from .diff_parser import _decode_path, _DIFF_HEADER_RE, has_malformed_hunk, parse_unified_diff
 from .models import Finding
 from .explanations import explanation_for
+from .simple_output import render_simple
 
 
 from .rendering import (
@@ -41,26 +42,25 @@ from .quiet_mode import (
 )
 
 
-def _parser() -> argparse.ArgumentParser:
+def _parser(*, local: bool = False) -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="test-integrity-guard",
-        description="Find suspicious test changes in a unified diff.",
+        prog="tig check" if local else "test-integrity-guard",
+        description="Check current Git changes against HEAD." if local else "Find suspicious test changes in a unified diff.",
     )
     parser.add_argument(
         "--version",
         action="version",
         version=f"%(prog)s {__version__}",
     )
-    parser.add_argument(
-        "diff",
-        nargs="?",
-        default="-",
-        help="Path to a unified diff file, or '-' to read stdin (default).",
-    )
+    if not local:
+        parser.add_argument(
+            "diff", nargs="?", default="-",
+            help="Path to a unified diff file, or '-' to read stdin (default).",
+        )
     parser.add_argument(
         "--mode",
         choices=("strict", "quiet"),
-        default="strict",
+        default="quiet" if local else "strict",
         help="strict reports all findings as before; quiet blocks only high-risk changes.",
     )
     parser.add_argument(
@@ -79,9 +79,11 @@ def _parser() -> argparse.ArgumentParser:
         "--explain", action="store_true",
         help="Add plain-language review guidance (does not change findings or exit status).",
     )
+    parser.add_argument("--simple", action="store_true", default=local,
+                        help="Short human-readable output (text format only).")
     parser.add_argument(
         "--lang", choices=("ru", "en"), default="en",
-        help="Language for --explain (default: en).",
+        help="Language for text output and --explain (default: en).",
     )
     return parser
 
@@ -140,17 +142,25 @@ def main(argv: list[str] | None = None) -> int:
         else:
             diff_text = Path(args.diff).read_text(encoding="utf-8")
     except (OSError, UnicodeError) as exc:
-        print(f"error: cannot read diff: {exc}", file=sys.stderr)
+        print("ОШИБКА: не удалось прочитать изменения." if args.lang == "ru" and args.format == "text" else f"error: cannot read diff: {exc}", file=sys.stderr)
         return 2
 
+    return _run_scan(args, diff_text)
+
+
+def _run_scan(args: argparse.Namespace, diff_text: str, staged_diff: str = "") -> int:
     try:
         findings = scan_diff(diff_text, args.mode)
+        if staged_diff and staged_diff != diff_text:
+            # Compare the staged snapshot independently: a worktree edit can
+            # undo a staged weakening that would still enter the next commit.
+            findings = list(dict.fromkeys(findings + scan_diff(staged_diff, args.mode)))
     except (ValueError, RecursionError, OverflowError) as exc:
-        print(f"error: {exc}", file=sys.stderr)
+        print("ОШИБКА: изменения не удалось проверить; нужна ручная проверка." if args.lang == "ru" and args.format == "text" else f"error: {exc}", file=sys.stderr)
         return 2
 
-    if re.search(r"(?m)^(?:Binary files .* differ\r?$|GIT binary patch\r?$)", diff_text):
-        print("note: binary assets were not analyzed as text.", file=sys.stderr)
+    if re.search(r"(?m)^(?:Binary files .* differ\r?$|GIT binary patch\r?$)", diff_text + "\n" + staged_diff):
+        print("Примечание: двоичные файлы не проверялись как текст." if args.lang == "ru" and args.format == "text" else "note: binary assets were not analyzed as text.", file=sys.stderr)
 
     if args.format == "json":
         by_rule: dict[str, int] = {}
@@ -177,6 +187,8 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(report, indent=2, ensure_ascii=not args.explain))
     elif args.format == "github":
         _render_github(findings, sys.stdout, args.explain, args.lang)
+    elif args.simple:
+        render_simple(findings, sys.stdout, args.lang)
     else:
         _render_text(findings, sys.stdout, args.explain, args.lang)
 

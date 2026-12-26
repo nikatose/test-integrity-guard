@@ -29,6 +29,7 @@ jobs:
       - name: Smoke-test installed wheel command
         run: |
           .venv/bin/test-integrity-guard --version
+          .venv/bin/tig --version
           printf '' | .venv/bin/test-integrity-guard --format json
       - name: Install source distribution in a clean virtual environment
         run: |
@@ -37,4 +38,5 @@ jobs:
       - name: Smoke-test installed source distribution command
         run: |
           .venv-sdist/bin/test-integrity-guard --version
+          .venv-sdist/bin/tig --version
           printf '' | .venv-sdist/bin/test-integrity-guard --format json

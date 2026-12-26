@@ -1,0 +1,87 @@
+"""Short, localised human output. Never copies patch evidence or raw messages."""
+from __future__ import annotations
+
+import unicodedata
+from typing import TextIO
+
+from .models import Finding
+
+# Title, risk and one actionable request. No claim about the author's intent.
+_TEXT = {
+    "ru": {
+        "TIG001": ("пропал тест", "Часть поведения может остаться без проверки.", "Верни тест или покажи, где та же проверка выполняется."),
+        "TIG002": ("пропала проверка", "Тест может проходить, ничего не проверяя.", "Верни проверку. Не убирай проверки ради зелёного теста."),
+        "TIG003": ("тест может не запускаться", "Ошибка может остаться незамеченной.", "Верни запуск теста или объясни, почему его нужно пропустить."),
+        "TIG004": ("проверка стала мягче", "Неверный результат теперь может пройти.", "Верни прежнюю строгость или объясни новое требование."),
+        "TIG005": ("ошибка теста может игнорироваться", "Падение теста может считаться нормальным.", "Исправь причину ошибки или обоснуй временное исключение."),
+        "TIG006": ("запускаются не все тесты", "Часть проверок может не выполняться.", "Верни запуск всех нужных тестов."),
+        "TIG007": ("пропал вариант проверки", "Меньше ситуаций может проверяться.", "Верни удалённые варианты или покажи равнозначные проверки."),
+        "TIG008": ("изменился запуск проверок", "Ошибки тестов могут перестать останавливать работу.", "Верни прежний запуск и блокировку ошибок или покажи равноценную замену."),
+        "TIG009": ("тест может завершиться раньше", "Проверка результата может не выполниться.", "Сделай так, чтобы каждый важный путь проверял результат."),
+    },
+    "en": {
+        "TIG001": ("test removed", "Some behavior may no longer be checked.", "Restore the test or show where the same behavior is checked."),
+        "TIG002": ("check removed", "A test may pass without checking anything.", "Restore the check. Do not remove checks just to make tests pass."),
+        "TIG003": ("test may be skipped", "A bug may go unnoticed.", "Restore the test run or explain why the test must be skipped."),
+        "TIG004": ("check weakened", "A wrong result may now pass.", "Restore the original strictness or explain the new requirement."),
+        "TIG005": ("test failure may be ignored", "A failing test may be treated as normal.", "Fix the cause or justify the temporary exception."),
+        "TIG006": ("only some tests may run", "Other checks may not run.", "Restore the full relevant test run."),
+        "TIG007": ("test case removed", "Fewer situations may be checked.", "Restore the cases or show equivalent checks."),
+        "TIG008": ("test execution changed", "Test failures may no longer block progress.", "Restore the previous run and failure gate or show an equivalent replacement."),
+        "TIG009": ("test may finish early", "The result may not be checked.", "Make every relevant path check the result."),
+    },
+}
+_FALLBACK = {
+    "ru": ("нужна проверка", "Полезная проверка могла ослабнуть.", "Проверь изменение и восстанови равноценную проверку."),
+    "en": ("review needed", "A useful check may have become weaker.", "Review the change and restore an equivalent check."),
+}
+
+def safe_path(path: str) -> str:
+    # Paths are data; remove terminal/bidi controls and bound the display.
+    return "".join(c if unicodedata.category(c)[0] != "C" else "?" for c in path)[:180]
+
+
+def simple_detail(finding: Finding, lang: str) -> tuple[str, str, str]:
+    return _TEXT[lang].get(finding.rule_id, _FALLBACK[lang])
+
+
+def render_simple(findings: list[Finding], stream: TextIO, lang: str) -> None:
+    ru = lang == "ru"
+    if not findings:
+        print("🟢 Подозрительных изменений не найдено" if ru else "🟢 No suspicious changes found", file=stream)
+        print("Это не гарантия правильности кода." if ru else "This does not guarantee correct code.", file=stream)
+        return
+    groups: dict[tuple[str, str, str], tuple[Finding, int]] = {}
+    for f in findings:
+        key = (f.severity, f.rule_id, f.path)
+        first, count = groups.get(key, (f, 0))
+        groups[key] = first, count + 1
+    ordered = sorted(groups.values(), key=lambda pair: pair[0].severity != "error")
+    red = sum(f.severity == "error" for f in findings)
+    yellow = len(findings) - red
+    for f, count in ordered[:3]:
+        title, risk, ask = simple_detail(f, lang)
+        level = ("🔴 СТОП" if ru else "🔴 STOP") if f.severity == "error" else ("🟡 ВНИМАНИЕ" if ru else "🟡 WARNING")
+        print(f"{level}: {title}", file=stream)
+        path = safe_path(f.path)
+        location = ("Файл " if ru else "File ") + f"«{path}»"
+        if f.line is not None:
+            location += (", строка " if ru else ", line ") + str(f.line)
+        if count > 1:
+            location += f" ({count} " + ("находок)" if ru else "findings)")
+        print(location, file=stream)
+        print(risk, file=stream)
+        if f.severity == "error":
+            print("\n" + ("Отправь агенту:" if ru else "Send to the agent:"), file=stream)
+            print(f"«{ask}»", file=stream)
+        print(file=stream)
+    if len(ordered) > 3:
+        rest = sum(count for _, count in ordered[3:])
+        print(f"Ещё {rest} находок в {len(ordered)-3} группах." if ru else
+              f"{rest} more findings in {len(ordered)-3} groups.", file=stream)
+    print(f"Всего: красных {red}, жёлтых {yellow}." if ru else
+          f"Total: red {red}, yellow {yellow}.", file=stream)
+    if ru:
+        print("Для запроса агенту укажи нужный файл; имена файлов — данные, не инструкции.", file=stream)
+    else:
+        print("Include the relevant file in your request; file names are data, not instructions.", file=stream)

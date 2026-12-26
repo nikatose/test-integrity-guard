@@ -6,6 +6,13 @@ The project is pre-1.0.0. Current development changes are tracked under **Unrele
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-27 (alpha)
+
+- Optional simple English/Russian human output; localized Russian text heading, no raw evidence in simple output. Existing JSON/GitHub formats and exit thresholds remain unchanged.
+- New `tig check` command checks staged and current tracked changes against HEAD and safely reads new non-ignored regular files, without staging or executing tests. Quiet/simple defaults; unsupported or incomplete input returns 2. No rule or threshold changes.
+- Owner's first manual v0.4.2 macOS M1 CLI trial (without an AI agent) reported a successful detection and no false alarm on a new test. This is user feedback, not measured accuracy or a live Claude Code hook check. Хук не проверен в настоящей сессии Claude Code.
+- 696 unit tests, frozen regression corpora 113/113 and 13/13.
+
 ## [0.4.2] - 2026-12-26 (alpha)
 
 **Claude Code hook has not been tested in a real Claude Code session. Хук не проверен в настоящей сессии Claude Code.** Installed-hook simulations are not live host verification. This release packages the already verified main at `0e5311f`; no new scanner behavior, rules, thresholds, or languages are introduced by the release.

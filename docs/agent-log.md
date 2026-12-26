@@ -347,3 +347,10 @@
 - Exact tag v0.4.2 and GitHub alpha prerelease verified at `dc802aee28e5d3410e385994b98dcdb66cc8c84b`; one-time #386 release run 52006200478 succeeded; closed unmerged, branch retained.
 - Updated workflow and current install docs to the tagged SHA in a separate PR. Executed updated owner-checklist section 2 in a fresh isolated Linux venv/local synthetic repository: pip resolved exact commit, CLI printed `test-integrity-guard 0.4.2`, local baseline and `.claude/settings.local.json` created; isolated Python Stop command and base verified. No live Claude session, no new remote repository.
 - Remaining: merge pin PR only after all CI is green. Live Claude Code host check remains with owner; stop after this release task.
+
+## v0.5.0 — simpler first use
+
+- Owner reported manual v0.4.2 M1 CLI trial (without agent): weakening detected, new-test control clean; output and installation felt too complex. Live Claude Code hook still untested.
+- Add short bilingual text, grouped red-first top three, clean caveat and localized Russian heading; machine formats and exit thresholds preserved. Add read-only tig check for staged/worktree HEAD comparisons and bounded safe untracked files; report incomplete scan as error.
+- Local 696 tests PASS; regression corpora 113/113 + 13/13. No rules, severities, thresholds, existing tests or frozen expectations weakened; new installed command smoke added.
+- Tag only after green main CI; separate pin and actual quiet install verification to follow.

@@ -70,6 +70,9 @@ def main():
             if stop() != {}:
                 raise RuntimeError("Clean installed hook did not allow stop")
             demo.write_text("def test_total():\n    pass\n", encoding="utf-8")
+            local = command([BIN / "tig", "check", "--lang", "ru"], cwd=project, expected=1)
+            if "🔴 СТОП" not in local or "TIG002" in local or "assert 2 + 3" in local:
+                raise RuntimeError("Installed tig check did not show simple red output")
             first = stop()
             if first.get("decision") != "block" or "TIG002" not in first.get("reason", ""):
                 raise RuntimeError("Installed hook did not block the removed assertion")
@@ -85,6 +88,12 @@ def main():
             demo.write_text("def test_total():\n    assert 2 + 3 == 5\n", encoding="utf-8")
             if stop() != {}:
                 raise RuntimeError("Restored test did not allow stop")
+            new_test = project / "tests" / "test_tig_new_synthetic.py"
+            new_test.write_text("def test_new():\n    assert 1 + 1 == 2\n", encoding="utf-8")
+            clean = command([BIN / "tig", "check", "--lang", "ru"], cwd=project)
+            if "🟢 Подозрительных изменений не найдено" not in clean:
+                raise RuntimeError("Installed tig check did not accept a clean new test")
+            print("Installed tig check clean/red and untracked-file control: PASS")
             print("Installed CLI, non-overwrite installer, clean/red/retry/restored Stop simulation: PASS")
             print("Actual Claude Code host session: NOT TESTED")
         finally:
