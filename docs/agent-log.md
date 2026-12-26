@@ -264,3 +264,14 @@
 - 652 unit tests (16 new), benchmark 113/113 and 13/13. Exact 280-case [development replay](../evaluation/v041-development-replay.json): general unchanged; targeted 15/46 red, 21/46 yellow, 10/46 missed, 11/97 clean false red. Only five PRs changed, no new clean blocker; not fresh accuracy.
 - Owner recommendation: TIG004 red would add 3 true red, 0 false red on this development data (baseline 1/0); keep general deletion yellow. No threshold change before explicit answer. Proposed owner-controlled base allowlist, changes themselves red TIG008; no automatic directory exemptions or implementation.
 - Remaining semantic or incomplete-context causes documented; next prepare launch/feedback materials while awaiting threshold and actual host test.
+- Stage-3 #368 merged `662defb4`; PR CI 51873729219/51873729217/51873729196/51873729201 and main CI 51873915670/51873915685 green. Diff versus starting main contains only new tests/evaluation artifacts; no existing test, frozen file or workflow changed.
+
+## v0.4.1 roadmap — stage 4: launch materials ready; release gated
+
+- [Launch drafts](launch.md): three English posts, explicit alpha, reproducible example illustration, no X publication, no unsupported claim. [Branch candidates](branch-cleanup-candidates.md): 65 exact merged-PR tip matches out of 100 snapshot refs; 35 preserved/unproven; no branch/tag deletion. Recheck before any owner-approved cleanup.
+- Changelog Unreleased records the verified changes. No version bump or v0.4.1 tag yet: pending explicit threshold answer and live Claude Code result/owner decision to proceed without it. Final tag only on green main, separate pin PR after tag.
+
+## v0.4.1 roadmap — stage 5: feedback preparation (independent of release)
+
+- Two issue templates for false alert and missed problem, no requests for private code. Optional synthetic safe repro only; private credentials and data explicitly disallowed.
+- [Three first users](first-user-feedback.ru.md): same 10–15 minute trial and exactly three feedback questions. No outreach or external publication by agent. Ready for the owner following alpha release.
