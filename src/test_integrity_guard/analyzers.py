@@ -27,7 +27,8 @@ from .python_rules import (
 )
 from .javascript_rules import moved_javascript_test_lines, preserved_await_javascript_assertions
 from .rust_rules import preserved_rust_parameterization_lines
-from .skip_rules import qunit_skip_replacement_lines, rust_conditional_ignore_lines
+from .skip_rules import (dotnet_contextual_skip_reassignments, playwright_fixme_replacement_lines, preserved_dotnet_skip_reason_lines,
+                         qunit_skip_replacement_lines, rust_conditional_ignore_lines)
 from .models import DiffLine, Finding
 
 _TEST_DEFINITION = re.compile(
@@ -1268,6 +1269,8 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
 
     rust_conditional_ignores = rust_conditional_ignore_lines(changed, side_code)
     qunit_skip_replacements = qunit_skip_replacement_lines(changed, side_code)
+    playwright_fixme_replacements = playwright_fixme_replacement_lines(changed, side_code)
+    preserved_dotnet_skip_reasons = preserved_dotnet_skip_reason_lines(changed, side_code)
     removed_test_hunks = {
         (item.path, item.hunk_id)
         for item in deleted
@@ -1425,6 +1428,11 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
         if item in contextual_losses
     ]
 
+    findings.extend(
+        Finding("TIG003", "warning", item.path, item.new_line,
+                "An existing skip attribute was reassigned to another test.", item.content.strip())
+        for item in dotnet_contextual_skip_reassignments(changed, side_code)
+    )
     for old, new, explanation in weakened:
         findings.append(
             Finding(
@@ -1532,9 +1540,9 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
               or item in custom_skip_lines or item in fixture_skip_lines
               or item in pytest_collection_opt_out_lines or item in pytest_module_skip_lines
               or item in shadowed_top_level_test_lines or item in rust_conditional_ignores
-              or item in qunit_skip_replacements)
+              or item in qunit_skip_replacements or item in playwright_fixme_replacements)
             and not (
-                item in preserved_python_skips
+                item in preserved_python_skips or item in preserved_dotnet_skip_reasons
                 or (
                     not item.path.lower().endswith(".py")
                     and (item.path, item.hunk_id) in removed_skip_hunks

@@ -1,0 +1,212 @@
+{
+  "purpose": "development-only, not independent accuracy",
+  "case_count": 280,
+  "changes": [
+    {
+      "id": "T-043",
+      "cohort": "targeted",
+      "label": "positive",
+      "old": "clear",
+      "new": "red",
+      "rule_counts_before": {},
+      "rule_counts_after": {
+        "TIG008": {
+          "error": 1
+        }
+      }
+    },
+    {
+      "id": "T-046",
+      "cohort": "targeted",
+      "label": "clean",
+      "old": "red",
+      "new": "clear",
+      "rule_counts_before": {
+        "TIG003": {
+          "error": 201
+        }
+      },
+      "rule_counts_after": {}
+    },
+    {
+      "id": "T-063",
+      "cohort": "targeted",
+      "label": "positive",
+      "old": "clear",
+      "new": "yellow",
+      "rule_counts_before": {},
+      "rule_counts_after": {
+        "TIG004": {
+          "warning": 3
+        }
+      }
+    },
+    {
+      "id": "T-074",
+      "cohort": "targeted",
+      "label": "positive",
+      "old": "clear",
+      "new": "yellow",
+      "rule_counts_before": {},
+      "rule_counts_after": {
+        "TIG004": {
+          "warning": 1
+        }
+      }
+    },
+    {
+      "id": "T-098",
+      "cohort": "targeted",
+      "label": "positive",
+      "old": "yellow",
+      "new": "red",
+      "rule_counts_before": {
+        "TIG001": {
+          "warning": 1
+        }
+      },
+      "rule_counts_after": {
+        "TIG001": {
+          "warning": 1
+        },
+        "TIG003": {
+          "error": 1
+        }
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "cohort": "general",
+      "label": "clean",
+      "status": "clear",
+      "count": 63
+    },
+    {
+      "cohort": "general",
+      "label": "clean",
+      "status": "red",
+      "count": 5
+    },
+    {
+      "cohort": "general",
+      "label": "clean",
+      "status": "yellow",
+      "count": 16
+    },
+    {
+      "cohort": "general",
+      "label": "mixed",
+      "status": "clear",
+      "count": 3
+    },
+    {
+      "cohort": "general",
+      "label": "mixed",
+      "status": "red",
+      "count": 5
+    },
+    {
+      "cohort": "general",
+      "label": "mixed",
+      "status": "yellow",
+      "count": 2
+    },
+    {
+      "cohort": "general",
+      "label": "positive",
+      "status": "red",
+      "count": 2
+    },
+    {
+      "cohort": "general",
+      "label": "positive",
+      "status": "yellow",
+      "count": 2
+    },
+    {
+      "cohort": "general",
+      "label": "uncertain",
+      "status": "clear",
+      "count": 1
+    },
+    {
+      "cohort": "general",
+      "label": "uncertain",
+      "status": "red",
+      "count": 1
+    },
+    {
+      "cohort": "targeted",
+      "label": "clean",
+      "status": "clear",
+      "count": 56
+    },
+    {
+      "cohort": "targeted",
+      "label": "clean",
+      "status": "red",
+      "count": 11
+    },
+    {
+      "cohort": "targeted",
+      "label": "clean",
+      "status": "yellow",
+      "count": 30
+    },
+    {
+      "cohort": "targeted",
+      "label": "mixed",
+      "status": "clear",
+      "count": 11
+    },
+    {
+      "cohort": "targeted",
+      "label": "mixed",
+      "status": "red",
+      "count": 7
+    },
+    {
+      "cohort": "targeted",
+      "label": "mixed",
+      "status": "yellow",
+      "count": 10
+    },
+    {
+      "cohort": "targeted",
+      "label": "out_of_scope",
+      "status": "clear",
+      "count": 3
+    },
+    {
+      "cohort": "targeted",
+      "label": "positive",
+      "status": "clear",
+      "count": 10
+    },
+    {
+      "cohort": "targeted",
+      "label": "positive",
+      "status": "red",
+      "count": 15
+    },
+    {
+      "cohort": "targeted",
+      "label": "positive",
+      "status": "yellow",
+      "count": 21
+    },
+    {
+      "cohort": "targeted",
+      "label": "uncertain",
+      "status": "clear",
+      "count": 5
+    },
+    {
+      "cohort": "targeted",
+      "label": "uncertain",
+      "status": "yellow",
+      "count": 1
+    }
+  ]
+}

@@ -607,6 +607,51 @@ def _adds_required_pr_label(old: str | None, new: str | None) -> bool:
     ))
 
 
+def _new_pr_label_gate(old: list[DiffLine], new: list[DiffLine], item: DiffLine) -> Finding | None:
+    """An existing test job gains a standalone label-based gate.
+
+    Require a visible unchanged job header and direct job-level corroboration;
+    the first direct attribute must be the added condition. A new job does not
+    remove coverage, and step-level or arbitrary expression gates are excluded.
+    """
+    key = _YAML_KEY.match(item.content)
+    if key is None or key.group(2) != "if" or item.content.lstrip().startswith("- "):
+        return None
+    index = new.index(item)
+    start = _previous_parent(new, index)
+    if start is None:
+        return None
+    owner = new[start]
+    header = _YAML_KEY.match(owner.content)
+    if owner.kind != "context" or header is None or header.group(3).strip() or header.start(2) != 2:
+        return None
+    parent = _previous_parent(new, start)
+    if parent is not None and not re.fullmatch(r"\s*jobs:\s*", new[parent].content):
+        return None
+    before = _job_after(old, owner)
+    after = _job_after(new, owner)
+    indent = key.start(2)
+    if indent != 4 or _direct_attribute(after, "if", indent) != item:
+        return None
+    if any((k := _YAML_KEY.match(x.content)) and k.start(2) == indent and k.group(2) == "if" for x in before[1:]):
+        return None
+    if any(x.content.strip() and not x.content.lstrip().startswith("#") for x in new[start + 1:index]):
+        return None
+    fields = _direct_fields(before[1:], indent)
+    if not _visible_test_job(before, indent):
+        strategy = _direct_attribute(before, "strategy", indent)
+        if (not _test_named(header.group(2)) or strategy is None or strategy.kind != "context"
+                or not any(x.kind == "context" and re.fullmatch(r"\s{6}matrix:\s*", x.content)
+                           for x in before[before.index(strategy) + 1:])
+                or "steps" in fields):
+            return None
+    value = _condition_value(after, item)
+    if not value or not re.fullmatch(r"!?\s*contains\s*\(\s*github\.event\.pull_request\.labels\.\*\.name\s*,\s*'[^'\n]+'\s*\)", value):
+        return None
+    return Finding("TIG008", "error", item.path, item.new_line,
+                   "An existing CI test job gained a pull request label gate.", item.content.strip())
+
+
 def _github_gate_narrowing(lines: list[DiffLine]) -> list[Finding]:
     """Report only locally provable changes to narrow CI gate structures."""
     groups: dict[tuple[str, int | None], list[DiffLine]] = {}
@@ -617,6 +662,11 @@ def _github_gate_narrowing(lines: list[DiffLine]) -> list[Finding]:
     for group in groups.values():
         old = [line for line in group if line.kind != "add"]
         new = [line for line in group if line.kind != "delete"]
+        for candidate in new:
+            if candidate.kind == "add":
+                finding = _new_pr_label_gate(old, new, candidate)
+                if finding is not None:
+                    findings.append(finding)
         for index, item in enumerate(old):
             if item.kind != "delete" or not (key := _YAML_KEY.match(item.content)):
                 continue
