@@ -248,3 +248,10 @@
 - Installed CLI produced TIG002/exit 1 and Russian explanation on a synthetic local test. `tig-install` preview, exclusive creation/refusal and direct hook clean/red/one-retry handoff checked; no test weakening pushed.
 - Temporary same-repo #365 created comment 8080481605 (run 51872828361) then updated it in place (51872967704); all eight PR runs green, closed unmerged and branch retained. No external repository or fork-host claim.
 - [Verification and friction](v041-install-verification.md): pin, trusted executable/PATH, existing files, local base and CI commit steps need clarity. Claude host unavailable; owner sent isolated Mac M1 instructions, actual result pending. Continue independent stage 2; do not claim live hook verification.
+- Stage-1 report #366 merged `fad53339`; PR CI 51873148278/51873148401/51873148270 and main CI 51873273114/51873273071 green.
+
+## v0.4.1 roadmap — stage 2: first-run simplification
+
+- Replaced README opening with three plain-language sentences, actual red output, 3-command pinned installation and connection, and alpha limitations up front; full prior reference moved to `docs/usage-and-limitations.md` with updated links. Russian quick-start `README.ru.md`.
+- `examples/weakened-test.diff` generated with Git from two synthetic files; actual v0.4.0 CLI output saved in EN/RU, both exit 1; repeated byte-for-byte. No claim of a live agent session. No source, existing tests, expected answers or CI changes in this PR.
+- Explained preview vs apply, trusted executable path, choosing CI or Claude only, manually reviewing/committing the workflow, and fork/host limits. Next: stage 3 development-only diagnosis and narrow rule fixes, pending explicit owner threshold decision.
