@@ -234,3 +234,10 @@
 - Tag v0.4.0 Alpha created by one-time workflow 51868934837 after green main, verified exact Git ref. #359 closed unmerged; branch retained. No PyPI/Marketplace or repository settings changes.
 - Separate pin #360 merged `325682ad5f683e56533e8e97edc216c6f801c68d`; PR CI 51869006386/51869006397/51869006387 green (installed exactly tag SHA and version 0.4.0); main 51869102699/51869102673 green.
 - Next: stage 6 Russian owner review packet, ten red cases, simple setup and three verified X facts. Remains alpha; fresh results do not establish production precision or human truth.
+
+## v0.4.0 roadmap — stage 6: owner packet (complete)
+
+- #362 merged `2c15ab1e61087f58813072f5ab455b44ea1e581a`: [Russian owner review](owner-review.md) contains ten actual Quiet red cases from the new frozen holdouts (verified distinct IDs/PR URLs and red status), neutral descriptions, yes/no/uncertain answers left blank, pinned installation steps and three verifiable X facts.
+- No human judgment fabricated; answer collection is optional follow-up by owner. Live Claude Code and fork-host behavior explicitly not verified in another repository; tests and same-repository PR comment verification are documented.
+- PR CI 51869589150/51869589117/51869589107 and main 51869662429/51869662454 green. Stage-5 journal merge main 51869288558/51869288552 green.
+- All stages 0–6 done. v0.4.0 Alpha remains deliberately limited, 636 tests and independently frozen AI-only results; no old expected answers/labels/CI weakened, no external repos created/changed, no force push, no branch/tag deletion, no repository setting change, no PyPI/Marketplace or X posting.
