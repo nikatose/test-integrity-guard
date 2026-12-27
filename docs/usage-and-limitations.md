@@ -136,12 +136,12 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: "3.12"
-      - uses: nikatose/test-integrity-guard@614938cdba681d1d5cdc8b8fab4b8894075a0973
+      - uses: nikatose/test-integrity-guard@ced9bfc42993516a6280a4ef325f865b2ed9ae98
         with:
           mode: quiet # optional; strict is the default
 ```
 
-The example pins the reviewed v0.5.0 release commit `614938c`. This hardened action supports Python 3.10 or newer. Never use a mutable branch or an action supplied by the PR being checked.
+The example pins the reviewed v0.6.0 release commit `ced9bfc`. This hardened action supports Python 3.10 or newer. Never use a mutable branch or an action supplied by the PR being checked.
 
 The CLI and composite action have different strict-mode defaults: running the CLI directly fails on warnings by default, whereas the action's `fail-on` input defaults to `error`. Set `fail-on: warning` in the action's `with:` block for the same strict exit threshold as the CLI. Quiet mode always fails only on errors, regardless of `fail-on`.
 
@@ -166,12 +166,12 @@ python -m unittest discover -s tests -v
 
 ## Project status
 
-Alpha release v0.5.0 includes the robustness/security fixes made after v0.4.1. The older immutable tag remains unchanged. The project is pre-1.0.0; rules and output formats may change between minor releases.
+Alpha release v0.6.0 includes the robustness/security fixes made after v0.4.1. The older immutable tag remains unchanged. The project is pre-1.0.0; rules and output formats may change between minor releases.
 
 
 ### Quiet-mode coverage and limits
 
-The following describes the quiet-mode policy introduced in v0.4.1 and retained in v0.5.0. By the [owner decision](owner-policy-20261226.md), TIG004 is the only additional red family relative to v0.4.0; strict and all other quiet rules remain unchanged. A genuinely narrower numeric tolerance is not a TIG004 weakening. The older pinned v0.4.0 still treats TIG004 as yellow.
+The following describes the quiet-mode policy introduced in v0.4.1 and retained in v0.6.0. By the [owner decision](owner-policy-20261226.md), TIG004 is the only additional red family relative to v0.4.0; strict and all other quiet rules remain unchanged. A genuinely narrower numeric tolerance is not a TIG004 weakening. The older pinned v0.4.0 still treats TIG004 as yellow.
 
 Quiet mode blocks the high-risk rules TIG003, TIG004, TIG005, TIG006, TIG008, and TIG009, plus whole-test-source-file deletion without a meaningful replacement. The synthetic whole-file TIG001 fallback is limited to recognized test paths with supported source extensions; deleting a non-code fixture (e.g. JSON or TOML) by itself does not trigger that fallback.
 

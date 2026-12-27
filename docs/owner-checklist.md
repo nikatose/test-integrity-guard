@@ -1,8 +1,7 @@
 # Ручная проверка TIG на MacBook M1
 
 Сначала попробуй сам сканер без агента. Затем Codex с имеющейся подпиской ChatGPT; проверка Claude Code остаётся необязательной. Ничего покупать дополнительно не нужно.
-Хук не проверен в настоящей сессии Claude Code. Симуляция в CI — не замена
-этой проверке.
+Хуки не проверены в настоящих сессиях Codex и Claude Code. Симуляция в CI — не замена живой проверке.
 
 **Безопасность:** работаем только с новой временной папкой и вымышленным
 тестом. Не размещай там ключи, кошельки, токены, приватный код или личные
@@ -13,11 +12,11 @@
 Если uv уже установлен, выполни:
 
 ```sh
-uv tool install -q --python 3.12 'git+https://github.com/nikatose/test-integrity-guard@614938cdba681d1d5cdc8b8fab4b8894075a0973'
+uv tool install --reinstall -q --python 3.12 'git+https://github.com/nikatose/test-integrity-guard@ced9bfc42993516a6280a4ef325f865b2ed9ae98'
 tig --version
 ```
 
-Ожидается `tig 0.5.0`. Если uv нет, см. [установку](../README.ru.md#установка). Если Python ниже 3.10, uv может скачать Python 3.12; это не требует замены системного Python.
+Ожидается `tig 0.6.0`. Если uv нет, см. [установку](../README.ru.md#установка). Если Python ниже 3.10, uv может скачать Python 3.12; это не требует замены системного Python.
 
 Затем вставь этот блок, он создаст только временную папку:
 
@@ -32,16 +31,18 @@ tig check --lang ru
 printf 'def test_new():\n    assert 1 + 1 == 2\n' > test_new.py
 tig check --lang ru
 printf 'def test_total():\n    pass\n' > test_total.py
-tig check --lang ru
+tig check --lang ru --copy
 ```
 
-Первые два результата должны быть зелёными; последний красный: «СТОП: пропала проверка». Он не должен показывать код проверки или номер правила. Это CLI-проверка, не проверка Claude Code.
+Первые два результата должны быть зелёными; последний красный: «СТОП: пропала проверка». Он не должен показывать код проверки или номер правила. Если TIG сообщил, что сообщение скопировано, вставь его в пустой текстовый редактор и сравни с блоком «Отправь агенту». Если копирование не сработало, скопируй вручную. Это CLI-проверка, не живая проверка Codex или Claude Code.
 
 ## Проверка Codex
 
 macOS 14, M1. Нужен установленный Codex CLI с поддержкой Stop и команды `/hooks`. Проверь `codex --version`. Если команды нет, установи CLI по [официальной инструкции](https://developers.openai.com/codex/cli/). Войди через имеющуюся подписку ChatGPT, не создавай API-ключи. Не включай режим без подтверждений.
 
 Если uv отсутствует, используй [официальный установщик без Homebrew](https://docs.astral.sh/uv/getting-started/installation/) (он ставит готовый бинарник), либо Python 3.10+ с [venv](install-integrations.md#installation-without-uv). При старом системном Python uv может скачать 3.12. Никакого `brew install uv`.
+
+Если ставил TIG через venv, сначала активируй его: `source "$HOME/.venvs/tig/bin/activate"` (при другом пути используй свой). Не устанавливай TIG внутри учебного Git-проекта.
 
 1. После установки v0.6.0 (проверить `tig --version`) создай **новую** учебную папку:
 
@@ -103,7 +104,7 @@ claude --version
 ```sh
 DEMO=$(mktemp -d)
 python3 -I -m venv "$DEMO/venv"
-"$DEMO/venv/bin/python" -I -m pip install -q --disable-pip-version-check 'git+https://github.com/nikatose/test-integrity-guard@614938cdba681d1d5cdc8b8fab4b8894075a0973'
+"$DEMO/venv/bin/python" -I -m pip install -q --disable-pip-version-check 'git+https://github.com/nikatose/test-integrity-guard@ced9bfc42993516a6280a4ef325f865b2ed9ae98'
 "$DEMO/venv/bin/test-integrity-guard" --version
 mkdir "$DEMO/project" && cd "$DEMO/project"
 git init
@@ -114,7 +115,7 @@ printf '\n.claude/settings.local.json\n' >> .git/info/exclude
 "$DEMO/venv/bin/python" -I -m test_integrity_guard.install --target claude --base-ref "$(git rev-parse HEAD)" --hook-command "$DEMO/venv/bin/tig-claude-hook" --lang ru --apply
 ```
 
-Ожидается версия `0.5.0`, один локальный коммит и сообщение о создании
+Ожидается версия `0.6.0`, один локальный коммит и сообщение о создании
 `.claude/settings.local.json`. Этот Git-проект существует только во временной
 папке на Mac; ничего не отправляется на GitHub.
 
@@ -152,5 +153,5 @@ Claude получает объяснение и либо восстанавли�
 данных**. Во временной папке команда `git diff -- test_total.py` поможет
 проверить, остался ли `pass`. Если выход пустой, исходный тест восстановлен.
 
-Это проверка именно опубликованной alpha v0.5.0 по её неизменяемому SHA,
+Это проверка именно опубликованной alpha v0.6.0 по её неизменяемому SHA,
 не будущих изменений main. Хук не проверен в настоящей сессии Claude Code.
