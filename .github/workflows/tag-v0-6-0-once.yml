@@ -1,0 +1,40 @@
+name: Publish verified v0.6.0 alpha once
+on:
+  pull_request:
+    types: [opened]
+    branches: [main]
+    paths:
+      - .github/workflows/tag-v0-6-0-once.yml
+permissions:
+  contents: write
+  actions: read
+jobs:
+  release:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'release/tag-v0.6.0-once'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create exact tag and alpha release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          TARGET_SHA: ced9bfc42993516a6280a4ef325f865b2ed9ae98
+        shell: bash
+        run: |
+          set -euo pipefail
+          main_sha="$(gh api "repos/${REPOSITORY}/git/ref/heads/main" --jq '.object.sha')"
+          test "${main_sha}" = "${TARGET_SHA}"
+          for run in 52038148858 52038148863; do
+            test "$(gh api "repos/${REPOSITORY}/actions/runs/${run}" --jq '.head_sha')" = "${TARGET_SHA}"
+            test "$(gh api "repos/${REPOSITORY}/actions/runs/${run}" --jq '.conclusion')" = "success"
+          done
+          if existing="$(gh api "repos/${REPOSITORY}/git/ref/tags/v0.6.0" --jq '.object.sha' 2>/dev/null)"; then
+            test "${existing}" = "${TARGET_SHA}"
+          else
+            gh api --method POST "repos/${REPOSITORY}/git/refs" -f ref=refs/tags/v0.6.0 -f sha="${TARGET_SHA}"
+          fi
+          verified="$(gh api "repos/${REPOSITORY}/git/ref/tags/v0.6.0" --jq '.object.sha')"
+          test "${verified}" = "${TARGET_SHA}"
+          if ! gh release view v0.6.0 --repo "${REPOSITORY}" >/dev/null 2>&1; then
+            gh release create v0.6.0 --repo "${REPOSITORY}" --verify-tag --prerelease --title "v0.6.0 alpha" --notes 'Alpha: one bounded bilingual request, macOS clipboard, Codex Stop simulation with two retries and human handoff. Rules and thresholds unchanged. 706 tests and frozen benchmarks 113/113 and 13/13. Real Codex and Claude Code sessions and live clipboard on the owner’s Mac are not verified. See CHANGELOG.md and docs/owner-checklist.md.'
+          fi
+          echo "Verified v0.6.0 resolves to ${verified}"
