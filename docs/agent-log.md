@@ -369,3 +369,10 @@
 - #391 merged ced9bfc after all PR CI green (52032988811/52032988825/52032988846; macOS ARM64 job 160883658876). Main push CI 52038148858/52038148863 green; macOS job 160900380692 passed 706 tests and installed Codex/Claude simulations. Both frozen benchmarks 113/113 + 13/13; live agent sessions and owner's clipboard remain untested.
 - v0.6.0 exact tag and alpha prerelease published at `ced9bfc42993516a6280a4ef325f865b2ed9ae98`, one-time release job 52038795262 green; #392 closed unmerged, branch retained. Tag verified via connector; no PyPI publication.
 - Separate pin PR updates workflow, current installation examples and macOS owner checklist to the exact tagged SHA; clipboard check and no-Homebrew install guidance; merge only with green CI.
+
+## Precision work after v0.6.0 — development step 1
+
+- Starting main `14bdc24`; historical nine-family diagnosis and prospective 250-PR protocol in `evaluation/precision-v060-plan.md`; fresh selection, comparison and AI experiment not yet run.
+- Reproduced five value-to-length replacements without TIG004 (three Python yellow, two JS/TS clear); limited fix recognizes isolated exact-length replacement of nonempty literal sequences. Current Quiet TIG004 policy unchanged.
+- Five positive regressions and 13 controls pass; local current test subset 51/51. Historical 583-test snapshot 581/583 before and after (same two obsolete version/policy assertions); no expectations edited. Historical corpora 113/113 + 13/13 before and after. Full current CI required.
+- No rule-wide promotion/suppression, no changed old tests/labels, no new languages, no external AI/API. Results are development-only.
