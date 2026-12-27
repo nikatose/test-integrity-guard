@@ -1,4 +1,4 @@
-# Test Integrity Guard (TIG) · v0.5.0 alpha
+# Test Integrity Guard (TIG) · v0.6.0 alpha
 
 [Русская версия](README.ru.md) · [Detailed reference](docs/usage-and-limitations.md)
 
@@ -9,10 +9,10 @@ TIG helps people who delegate coding to AI notice when a change weakens their te
 If [uv](https://docs.astral.sh/uv/getting-started/installation/) is installed, use one command:
 
 ```sh
-uv tool install -q --python 3.12 'git+https://github.com/nikatose/test-integrity-guard@614938cdba681d1d5cdc8b8fab4b8894075a0973'
+uv tool install --reinstall -q --python 3.12 'git+https://github.com/nikatose/test-integrity-guard@ced9bfc42993516a6280a4ef325f865b2ed9ae98'
 ```
 
-This pins v0.5.0 in an isolated environment. On macOS without uv, use the [official standalone installer](https://docs.astral.sh/uv/getting-started/installation/) or the Python venv alternative. uv can download a compatible Python 3.12 if your existing Python is below 3.10. If `tig` is not found, run `uv tool update-shell` and reopen your terminal. Git is required; [install without uv](docs/install-integrations.md#installation-without-uv).
+This pins v0.6.0 in an isolated environment. On macOS without uv, use the [official standalone installer](https://docs.astral.sh/uv/getting-started/installation/) or the Python venv alternative. uv can download a compatible Python 3.12 if your existing Python is below 3.10. If `tig` is not found, run `uv tool update-shell` and reopen your terminal. Git is required; [install without uv](docs/install-integrations.md#installation-without-uv).
 
 ## Check your changes
 
@@ -53,14 +53,14 @@ Exit codes: 0 (no blocking finding), 1 (blocking finding), 2 (scan error). Quiet
 
 On macOS, `tig check --copy` copies the single red-findings request. Clean and yellow-only results leave the clipboard unchanged.
 
-Codex: preview with `tig-install --target codex`, then repeat with `--apply` after review and trust the hook in `/hooks`. [Setup, removal and limitations](docs/codex-hook.md). These features are in v0.6.0; the existing pin is updated separately after publication.
+Codex: preview with `tig-install --target codex`, then repeat with `--apply` after review and trust the hook in `/hooks`. [Setup, removal and limitations](docs/codex-hook.md).
 
 ## Limitations: read before relying on TIG
 
 - **Alpha, not a reviewer replacement.** TIG can miss real problems or wrongly block intentional changes. It cannot establish intent or verify semantic equivalence. Never disable human review solely because TIG is green.
 - Quiet does not treat every removed test or check as blocking. v0.4.1 makes recognized explicit assertion weakenings (TIG004) red by owner decision. Narrower tolerances are not TIG004. See [rule coverage](docs/rule-reference.md) and [detailed mode limits](docs/usage-and-limitations.md#quiet-mode-coverage-and-limits).
 - [v0.4.0 evaluation](evaluation/v040-holdout-report.md), AI-only labels: targeted quiet found 13/46 clear positives red, 20 yellow, 13 missed; 12/97 clean false red. General quiet: 2/4 red, 2 yellow; 5/84 clean false red. These are convenience samples, not production accuracy.
-- **Release:** the pin above is immutable v0.5.0, with unchanged rules and thresholds, retaining the previous fixes. [Security review](docs/security-review.md).
+- **Release:** the pin above is immutable v0.6.0, with unchanged rules and thresholds, retaining the previous fixes. [Security review](docs/security-review.md).
 - **Neither hook has been tested in a real Codex or Claude Code session.** Keep separately protected, pinned CI as the second lock. [Hook limitations](docs/claude-code-hook.md).
 
 ## More

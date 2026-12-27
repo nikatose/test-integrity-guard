@@ -1,4 +1,4 @@
-# Test Integrity Guard (TIG) · v0.5.0 alpha
+# Test Integrity Guard (TIG) · v0.6.0 alpha
 
 [English](README.md)
 
@@ -9,10 +9,10 @@ TIG — сторож для тех, кто поручает программир
 Если на Mac уже есть [uv](https://docs.astral.sh/uv/getting-started/installation/), достаточно одной команды:
 
 ```sh
-uv tool install -q --python 3.12 'git+https://github.com/nikatose/test-integrity-guard@614938cdba681d1d5cdc8b8fab4b8894075a0973'
+uv tool install --reinstall -q --python 3.12 'git+https://github.com/nikatose/test-integrity-guard@ced9bfc42993516a6280a4ef325f865b2ed9ae98'
 ```
 
-Это установка именно v0.5.0 в отдельное окружение, без лишнего вывода. Если uv нет, используй [официальный установщик uv](https://docs.astral.sh/uv/getting-started/installation/) без Homebrew или вариант с уже установленным Python 3.10+. Если Python старее 3.10, uv сам скачает совместимый Python 3.12. Если команда `tig` не найдена после установки, выполни `uv tool update-shell` и открой новый Terminal. Нужен Git; [вариант без uv](docs/install-integrations.md#installation-without-uv).
+Это установка именно v0.6.0 в отдельное окружение, без лишнего вывода. Если uv нет, используй [официальный установщик uv](https://docs.astral.sh/uv/getting-started/installation/) без Homebrew или вариант с уже установленным Python 3.10+. Если Python старее 3.10, uv сам скачает совместимый Python 3.12. Если команда `tig` не найдена после установки, выполни `uv tool update-shell` и открой новый Terminal. Нужен Git; [вариант без uv](docs/install-integrations.md#installation-without-uv).
 
 ## Проверить изменения
 
@@ -53,7 +53,7 @@ TIG проверяет подготовленные к коммиту измен
 
 На Mac: `tig check --lang ru --copy`. Если есть красные сигналы, TIG копирует готовое сообщение; жёлтый и зелёный результаты не меняют буфер.
 
-Для Codex (подписка ChatGPT, без Claude): `tig-install --target codex --lang ru` покажет будущую настройку. После проверки повтори с `--apply`, перезапусти Codex и подтверди хук через `/hooks`. [Пошаговая проба и удаление](docs/owner-checklist.md#проверка-codex). Эти функции входят в v0.6.0; старый pin будет обновлён отдельным PR после публикации.
+Для Codex (подписка ChatGPT, без Claude): `tig-install --target codex --lang ru` покажет будущую настройку. После проверки повтори с `--apply`, перезапусти Codex и подтверди хук через `/hooks`. [Пошаговая проба и удаление](docs/owner-checklist.md#проверка-codex).
 
 ## Что TIG пока не умеет
 
@@ -61,7 +61,7 @@ TIG проверяет подготовленные к коммиту измен
 - Замер v0.4.0 с ИИ-разметкой: в целевой выборке 13/46 настоящих проблем красные, 20 жёлтые, 13 пропущены; 12/97 чистых PR ошибочно заблокированы. В общей выборке 2/4 красные, 2 жёлтые, 5/84 ложных блокировок. [Полные результаты](evaluation/v040-holdout-report.md). Это не человеческая оценка точности и не случайная выборка всех проектов.
 - По решению владельца в v0.4.1 явное ослабление проверки TIG004 красное в quiet, а сужение допуска не является TIG004. Остальные пороги и strict не меняются.
 - Не все языки и виды проверок одинаково хорошо распознаются. [Правила и ограничения](docs/rule-reference.md).
-- Фиксированный SHA выше относится к неизменяемому релизу v0.5.0. Правила и пороги не изменились; прежние исправления сохранены. [Отчёт](docs/security-review.md).
-- **Хуки не проверены в настоящих сессиях Codex или Claude Code**; его можно обойти. Оставляй отдельно защищённый CI вторым замком.
+- Фиксированный SHA выше относится к неизменяемому релизу v0.6.0. Правила и пороги не изменились; прежние исправления сохранены. [Отчёт](docs/security-review.md).
+- **Хуки не проверены в настоящих сессиях Codex или Claude Code**; их можно обойти. Оставляй отдельно защищённый CI вторым замком.
 
 [Подробное руководство](docs/usage-and-limitations.md) · [История изменений](CHANGELOG.md) · [Лицензия MIT](LICENSE)

@@ -8,29 +8,29 @@ If your Python is 3.10 or newer, use a trusted virtual environment outside the c
 
 ```sh
 python3 -I -m venv "$HOME/.venvs/tig"
-"$HOME/.venvs/tig/bin/python" -I -m pip install -q --disable-pip-version-check 'git+https://github.com/nikatose/test-integrity-guard@614938cdba681d1d5cdc8b8fab4b8894075a0973'
+"$HOME/.venvs/tig/bin/python" -I -m pip install -q --disable-pip-version-check 'git+https://github.com/nikatose/test-integrity-guard@ced9bfc42993516a6280a4ef325f865b2ed9ae98'
 "$HOME/.venvs/tig/bin/tig" --version
 ```
 
-Expected version: 0.5.0. If Python is older, install uv using the [official instructions](https://docs.astral.sh/uv/getting-started/installation/) and use the pinned command in the README. Use only trusted local Git configuration and Python environment; never run an installed command with untrusted PYTHONPATH/PYTHONHOME. For the venv above, use its absolute executables (or activate it) in the commands below.
+Expected version: 0.6.0. If Python is older, install uv using the [official instructions](https://docs.astral.sh/uv/getting-started/installation/) and use the pinned command in the README. Use only trusted local Git configuration and Python environment; never run an installed command with untrusted PYTHONPATH/PYTHONHOME. For the venv above, use its absolute executables (or activate it) in the commands below.
 
 ## Preview first
 
 Open the target Git project. Use a full 40-character reviewed TIG commit SHA (not a mutable branch or tag). This is the scanner source that the generated workflow will install.
 
 ```sh
-tig-install --scanner-ref 614938cdba681d1d5cdc8b8fab4b8894075a0973 --lang ru
+tig-install --scanner-ref ced9bfc42993516a6280a4ef325f865b2ed9ae98 --lang ru
 ```
 
 It prints the target project and the exact proposed new files; no changes by default. To create them:
 
 ```sh
-tig-install --scanner-ref 614938cdba681d1d5cdc8b8fab4b8894075a0973 --lang ru --apply
+tig-install --scanner-ref ced9bfc42993516a6280a4ef325f865b2ed9ae98 --lang ru --apply
 ```
 
-The example pins the published v0.5.0 alpha; use a different full SHA only after reviewing that exact commit. Choose `--target ci` for only GitHub or `--target claude` for only the Claude Code hook (the latter needs no scanner-ref). Optional `--base-ref` controls Claude's local comparison. The default is `origin/main`. If the installed trusted hook executable is not on PATH, specify `--hook-command /absolute/trusted/venv/bin/tig-claude-hook`. The v0.5.0 standard venv installation generates an isolated Python module invocation, so a project-provided PYTHONPATH cannot shadow TIG. Other explicitly selected executables and the v0.4.1 tagged installer use direct structured arguments; trust their environment and remove untrusted PYTHONPATH/PYTHONHOME before launching Claude.
+The example pins the published v0.6.0 alpha; use a different full SHA only after reviewing that exact commit. Choose `--target ci` for only GitHub or `--target claude` for only the Claude Code hook (the latter needs no scanner-ref). Optional `--base-ref` controls Claude's local comparison. The default is `origin/main`. If the installed trusted hook executable is not on PATH, specify `--hook-command /absolute/trusted/venv/bin/tig-claude-hook`. The v0.6.0 standard venv installation generates an isolated Python module invocation, so a project-provided PYTHONPATH cannot shadow TIG. Other explicitly selected executables and the v0.4.1 tagged installer use direct structured arguments; trust their environment and remove untrusted PYTHONPATH/PYTHONHOME before launching Claude.
 
-The installer creates only `.github/workflows/test-integrity-guard.yml` and/or `.claude/settings.local.json`. It refuses existing files and symlink targets/parents; if any requested file exists, **none** are written. You can inspect the exact preview and merge existing settings manually. On unexpected concurrent creation or I/O failure, it stops without replacing any existing file and lists completed creations. It does not commit, push, change repository settings, install dependencies, or edit branches. Inspect the files yourself, enable the hook in Claude if appropriate, and commit the CI workflow.
+The default installer creates only `.github/workflows/test-integrity-guard.yml` and/or `.claude/settings.local.json`. The separate `--target codex` creates only a dedicated `.codex/hooks.json`; see [Codex installation, verification and removal](codex-hook.md). It refuses existing files and symlink targets/parents; if any requested file exists, **none** are written. You can inspect the exact preview and merge existing settings manually. On unexpected concurrent creation or I/O failure, it stops without replacing any existing file and lists completed creations. It does not commit, push, change repository settings, install dependencies, or edit branches. Inspect the files yourself, enable the hook in Claude if appropriate, and commit the CI workflow.
 
 ## One PR comment, red first
 
@@ -39,5 +39,7 @@ The generated GitHub workflow uses `pull_request`, pinned checkout/setup actions
 Permissions: job-level `contents: read` to obtain Git objects and `pull-requests: write` for PR issue comments only. Everything else is unspecified/none. No custom tokens or secrets are needed, checkout credentials are not persisted, and the REST client uses the fixed GitHub API host without following redirects. The comment path is limited to the workflow event's PR. Do not enable write access for forks or use a privileged PR-target event. Configure required CI checks and protect the installed workflow/pinned SHA yourself: a local hook or workflow editable by the same coding agent is not an independent trust boundary.
 
 References: [GitHub workflow permissions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#permissions), [PR issue-comment API](https://docs.github.com/en/rest/issues/comments), and [fork workflow behavior](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request).
+
+For Codex, see the [local Stop hook guide](codex-hook.md) and [macOS owner checklist](owner-checklist.md#проверка-codex). Neither hook has been live-tested.
 
 For Claude Code, see the [local hook setup and limitations](claude-code-hook.md).

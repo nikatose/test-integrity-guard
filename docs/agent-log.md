@@ -366,3 +366,6 @@
 - Codex project-only new hook file, preview/apply/verify/remove; pinned baseline and installed source digest, two atomic retry slots per worktree/session. Local tampering is detectable only while the guard still runs.
 - New simulations: red/clean/yellow, committed/staged/new changes, retry limit, hostile names, clipboard, config/digest checks and installer refusal. Live Codex/Claude sessions remain unverified.
 - Release only after green CI; separate immutable pin PR. Owner macOS 14 M1 checklist uses ChatGPT sign-in, no API key, no permission bypass.
+- #391 merged ced9bfc after all PR CI green (52032988811/52032988825/52032988846; macOS ARM64 job 160883658876). Main push CI 52038148858/52038148863 green; macOS job 160900380692 passed 706 tests and installed Codex/Claude simulations. Both frozen benchmarks 113/113 + 13/13; live agent sessions and owner's clipboard remain untested.
+- v0.6.0 exact tag and alpha prerelease published at `ced9bfc42993516a6280a4ef325f865b2ed9ae98`, one-time release job 52038795262 green; #392 closed unmerged, branch retained. Tag verified via connector; no PyPI publication.
+- Separate pin PR updates workflow, current installation examples and macOS owner checklist to the exact tagged SHA; clipboard check and no-Homebrew install guidance; merge only with green CI.

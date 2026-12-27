@@ -16,7 +16,7 @@ The real Git diff [clean-test.diff](clean-test.diff) adds a comment and retains 
 
 ## v0.6.0 simple local check
 
-Run the following after installing the v0.6.0 source/release, in a new
+Run the following after installing the pinned v0.6.0 release, in a new
 temporary folder. No external Git repository is created and no test code runs.
 
 ```sh
