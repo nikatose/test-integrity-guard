@@ -1,0 +1,632 @@
+[
+  {
+    "rank": 98,
+    "url": "https://github.com/Mewrilah-Momiji/claude-sparetime/pull/18",
+    "repo": "Mewrilah-Momiji/claude-sparetime",
+    "number": 18,
+    "title": "Pronunciation in IPA, and seven more words (71)",
+    "merged_at": "2026-12-24T23:58:20Z",
+    "created_at": "2026-12-24T23:58:17Z"
+  },
+  {
+    "rank": 100,
+    "url": "https://github.com/pako1989/jrpgSoccer/pull/8",
+    "repo": "pako1989/jrpgSoccer",
+    "number": 8,
+    "title": "Versione 0.11.0: Slancio e quattro incarichi nuovi",
+    "merged_at": "2026-12-24T23:58:21Z",
+    "created_at": "2026-12-24T23:58:15Z"
+  },
+  {
+    "rank": 93,
+    "url": "https://github.com/bglandolt/immersive-vehicles/pull/18",
+    "repo": "bglandolt/immersive-vehicles",
+    "number": 18,
+    "title": "Wheel uses answer with a sound, not a status line (board row 15)",
+    "merged_at": "2026-12-24T23:58:28Z",
+    "created_at": "2026-12-24T23:58:22Z"
+  },
+  {
+    "rank": 76,
+    "url": "https://github.com/faBolus-app/faBolusGarmin/pull/61",
+    "repo": "faBolus-app/faBolusGarmin",
+    "number": 61,
+    "title": "Ask for readings missed while the phone was out of reach",
+    "merged_at": "2026-12-24T23:58:32Z",
+    "created_at": "2026-12-24T23:58:30Z"
+  },
+  {
+    "rank": 85,
+    "url": "https://github.com/kesavbonthu/kesavbonthu.github.io/pull/19",
+    "repo": "kesavbonthu/kesavbonthu.github.io",
+    "number": 19,
+    "title": "Publish Genesis and tailor Ask Kesav for product management",
+    "merged_at": "2026-12-24T23:58:36Z",
+    "created_at": "2026-12-24T23:58:25Z"
+  },
+  {
+    "rank": 69,
+    "url": "https://github.com/charlesbingaman/charlesbingaman/pull/9",
+    "repo": "charlesbingaman/charlesbingaman",
+    "number": 9,
+    "title": "Clickstop: a test count that stays right",
+    "merged_at": "2026-12-24T23:58:42Z",
+    "created_at": "2026-12-24T23:58:35Z"
+  },
+  {
+    "rank": 67,
+    "url": "https://github.com/Mxxchxi/My-Roblox-Hub/pull/72",
+    "repo": "Mxxchxi/My-Roblox-Hub",
+    "number": 72,
+    "title": "V7.9.82: skip unavailable PLAY click fallback",
+    "merged_at": "2026-12-24T23:58:43Z",
+    "created_at": "2026-12-24T23:58:37Z"
+  },
+  {
+    "rank": 68,
+    "url": "https://github.com/moebiusmania/photos-development/pull/3",
+    "repo": "moebiusmania/photos-development",
+    "number": 3,
+    "title": "Introduce Fotino and rebuild the site as a soft 3D world",
+    "merged_at": "2026-12-24T23:58:44Z",
+    "created_at": "2026-12-24T23:58:36Z"
+  },
+  {
+    "rank": 65,
+    "url": "https://github.com/ferraroroberto/overmark/pull/187",
+    "repo": "ferraroroberto/overmark",
+    "number": 187,
+    "title": "chore: security ratchet 3.0.0 with gitleaks, findings fixed",
+    "merged_at": "2026-12-24T23:58:48Z",
+    "created_at": "2026-12-24T23:58:40Z"
+  },
+  {
+    "rank": 61,
+    "url": "https://github.com/erskingardner/agent-tools/pull/3",
+    "repo": "erskingardner/agent-tools",
+    "number": 3,
+    "title": "Add a close-out skill for finished work",
+    "merged_at": "2026-12-24T23:58:51Z",
+    "created_at": "2026-12-24T23:58:43Z"
+  },
+  {
+    "rank": 62,
+    "url": "https://github.com/tgorka/keeper/pull/895",
+    "repo": "tgorka/keeper",
+    "number": 895,
+    "title": "Rooms with an agent, live files, and proposals from workflows (6.4, 6.6, 6.7, 5.5b)",
+    "merged_at": "2026-12-24T23:58:51Z",
+    "created_at": "2026-12-24T23:58:41Z"
+  },
+  {
+    "rank": 70,
+    "url": "https://github.com/vkondepati/nexamap/pull/48",
+    "repo": "vkondepati/nexamap",
+    "number": 48,
+    "title": "Remove committed user data and unused deploy workflow",
+    "merged_at": "2026-12-24T23:58:55Z",
+    "created_at": "2026-12-24T23:58:35Z"
+  },
+  {
+    "rank": 74,
+    "url": "https://github.com/p0sull02/tacheo-site/pull/59",
+    "repo": "p0sull02/tacheo-site",
+    "number": 59,
+    "title": "Add a 3-D viewer to the product pictures",
+    "merged_at": "2026-12-24T23:58:57Z",
+    "created_at": "2026-12-24T23:58:31Z"
+  },
+  {
+    "rank": 46,
+    "url": "https://github.com/takos-inc/takosumi/pull/1458",
+    "repo": "takos-inc/takosumi",
+    "number": 1458,
+    "title": "fix(dashboard,accounts): remove late install pop-ins and hide failed unapplied apps from lists",
+    "merged_at": "2026-12-24T23:58:57Z",
+    "created_at": "2026-12-24T23:58:54Z"
+  },
+  {
+    "rank": 49,
+    "url": "https://github.com/YYC-Cube/YYC3-AI-Intelligent-Calling/pull/45",
+    "repo": "YYC-Cube/YYC3-AI-Intelligent-Calling",
+    "number": 45,
+    "title": "test(integration): 放宽 CI 偶发越界的性能阈值（初始化 5s / 堆 200MB）",
+    "merged_at": "2026-12-24T23:58:57Z",
+    "created_at": "2026-12-24T23:58:52Z"
+  },
+  {
+    "rank": 50,
+    "url": "https://github.com/bglandolt/immersive-library/pull/25",
+    "repo": "bglandolt/immersive-library",
+    "number": 25,
+    "title": "Board: row 15 merged (Vehicles #18)",
+    "merged_at": "2026-12-24T23:58:58Z",
+    "created_at": "2026-12-24T23:58:52Z"
+  },
+  {
+    "rank": 48,
+    "url": "https://github.com/craigheadwilliamj-design/kaiju-arcade/pull/218",
+    "repo": "craigheadwilliamj-design/kaiju-arcade",
+    "number": 218,
+    "title": "Fix the artifact build for modules with a hyphen in their name",
+    "merged_at": "2026-12-24T23:58:59Z",
+    "created_at": "2026-12-24T23:58:53Z"
+  },
+  {
+    "rank": 90,
+    "url": "https://github.com/matejkrenek/game-slopforge-engine/pull/156",
+    "repo": "matejkrenek/game-slopforge-engine",
+    "number": 156,
+    "title": "A view through a scope",
+    "merged_at": "2026-12-24T23:58:59Z",
+    "created_at": "2026-12-24T23:58:23Z"
+  },
+  {
+    "rank": 84,
+    "url": "https://github.com/mikomanczak/Augmented-Search-for-Semantic-Scholar/pull/55",
+    "repo": "mikomanczak/Augmented-Search-for-Semantic-Scholar",
+    "number": 55,
+    "title": "Simplify the results overview and prevent layout shifts",
+    "merged_at": "2026-12-24T23:58:59Z",
+    "created_at": "2026-12-24T23:58:25Z"
+  },
+  {
+    "rank": 59,
+    "url": "https://github.com/jscheffey/smash-clone/pull/88",
+    "repo": "jscheffey/smash-clone",
+    "number": 88,
+    "title": "Napoleon: John's sculpt as his 3D model",
+    "merged_at": "2026-12-24T23:59:00Z",
+    "created_at": "2026-12-24T23:58:46Z"
+  },
+  {
+    "rank": 82,
+    "url": "https://github.com/luckywenapere/urganize/pull/1796",
+    "repo": "luckywenapere/urganize",
+    "number": 1796,
+    "title": "fix(settings): the switch to turn Google for voice off shows in Settings",
+    "merged_at": "2026-12-24T23:59:00Z",
+    "created_at": "2026-12-24T23:58:26Z"
+  },
+  {
+    "rank": 47,
+    "url": "https://github.com/Royaume-Labs/pixel-siege/pull/245",
+    "repo": "Royaume-Labs/pixel-siege",
+    "number": 245,
+    "title": "feat(character): camouflage variants, dressed weapon arms and neck gaiter",
+    "merged_at": "2026-12-24T23:59:00Z",
+    "created_at": "2026-12-24T23:58:54Z"
+  },
+  {
+    "rank": 56,
+    "url": "https://github.com/egao1980/cli-protocol/pull/32",
+    "repo": "egao1980/cli-protocol",
+    "number": 32,
+    "title": "Completion: hide options already given (bash, pwsh)",
+    "merged_at": "2026-12-24T23:59:01Z",
+    "created_at": "2026-12-24T23:58:47Z"
+  },
+  {
+    "rank": 42,
+    "url": "https://github.com/abahvictor360-sketch/Vifug-app/pull/71",
+    "repo": "abahvictor360-sketch/Vifug-app",
+    "number": 71,
+    "title": "Port from vifug-lyrics: Media tab keeps flyers and backgrounds apart",
+    "merged_at": "2026-12-24T23:59:04Z",
+    "created_at": "2026-12-24T23:58:57Z"
+  },
+  {
+    "rank": 38,
+    "url": "https://github.com/Pschmetzer/deploy-center/pull/2865",
+    "repo": "Pschmetzer/deploy-center",
+    "number": 2865,
+    "title": "iPhone app and widgets: 156 roadmap items",
+    "merged_at": "2026-12-24T23:59:04Z",
+    "created_at": "2026-12-24T23:59:01Z"
+  },
+  {
+    "rank": 97,
+    "url": "https://github.com/kirklandsig/halo2-decompiled/pull/2371",
+    "repo": "kirklandsig/halo2-decompiled",
+    "number": 2371,
+    "title": "A clean-up of port/library and port/compat",
+    "merged_at": "2026-12-24T23:59:05Z",
+    "created_at": "2026-12-24T23:58:17Z"
+  },
+  {
+    "rank": 57,
+    "url": "https://github.com/astrojams1/skills/pull/613",
+    "repo": "astrojams1/skills",
+    "number": 613,
+    "title": "app-marketing 1.58.11: close a no that a run reads in other words",
+    "merged_at": "2026-12-24T23:59:07Z",
+    "created_at": "2026-12-24T23:58:46Z"
+  },
+  {
+    "rank": 77,
+    "url": "https://github.com/martinusboomuc/ai-infrastructure-lab/pull/43",
+    "repo": "martinusboomuc/ai-infrastructure-lab",
+    "number": 43,
+    "title": "Open the homelab and list every service in Nexus",
+    "merged_at": "2026-12-24T23:59:08Z",
+    "created_at": "2026-12-24T23:58:30Z"
+  },
+  {
+    "rank": 99,
+    "url": "https://github.com/daggerok/Goldman-Sachs/pull/142",
+    "repo": "daggerok/Goldman-Sachs",
+    "number": 142,
+    "title": "ci(data): leave tickers published from TradingView alone for an hour",
+    "merged_at": "2026-12-24T23:59:09Z",
+    "created_at": "2026-12-24T23:58:16Z"
+  },
+  {
+    "rank": 58,
+    "url": "https://github.com/writfold-dev/writfold/pull/1432",
+    "repo": "writfold-dev/writfold",
+    "number": 1432,
+    "title": "The status line in one row on a short terminal, and the other rows of keys",
+    "merged_at": "2026-12-24T23:59:11Z",
+    "created_at": "2026-12-24T23:58:46Z"
+  },
+  {
+    "rank": 43,
+    "url": "https://github.com/Rana-X/focuslocker.app/pull/2",
+    "repo": "Rana-X/focuslocker.app",
+    "number": 2,
+    "title": "Remove Mac account lockdown feature",
+    "merged_at": "2026-12-24T23:59:12Z",
+    "created_at": "2026-12-24T23:58:56Z"
+  },
+  {
+    "rank": 27,
+    "url": "https://github.com/yakubilik/divan/pull/210",
+    "repo": "yakubilik/divan",
+    "number": 210,
+    "title": "Phone: opening a ticket row in a chat no longer closes the app",
+    "merged_at": "2026-12-24T23:59:13Z",
+    "created_at": "2026-12-24T23:59:10Z"
+  },
+  {
+    "rank": 55,
+    "url": "https://github.com/jacker6877-for-mag/MAG-flow/pull/11",
+    "repo": "jacker6877-for-mag/MAG-flow",
+    "number": 11,
+    "title": "메인 감독 에이전트(main) 구현, spec 계약 v6(기능 목록)",
+    "merged_at": "2026-12-24T23:59:14Z",
+    "created_at": "2026-12-24T23:58:48Z"
+  },
+  {
+    "rank": 26,
+    "url": "https://github.com/indexable-inc/blaze/pull/5622",
+    "repo": "indexable-inc/blaze",
+    "number": 5622,
+    "title": "Keep gallery drops and automatic restarts in sync with the original preview",
+    "merged_at": "2026-12-24T23:59:16Z",
+    "created_at": "2026-12-24T23:59:11Z"
+  },
+  {
+    "rank": 81,
+    "url": "https://github.com/matheusmartin/ghostreader/pull/37",
+    "repo": "matheusmartin/ghostreader",
+    "number": 37,
+    "title": "refactor: follow the rules of CLAUDE.md in all files",
+    "merged_at": "2026-12-24T23:59:16Z",
+    "created_at": "2026-12-24T23:58:27Z"
+  },
+  {
+    "rank": 22,
+    "url": "https://github.com/rahmed12/socialMediaHarvester/pull/242",
+    "repo": "rahmed12/socialMediaHarvester",
+    "number": 242,
+    "title": "Flow test, ignore: ticket A",
+    "merged_at": "2026-12-24T23:59:19Z",
+    "created_at": "2026-12-24T23:59:13Z"
+  },
+  {
+    "rank": 25,
+    "url": "https://github.com/amine-elhanine/nexus-code/pull/51",
+    "repo": "amine-elhanine/nexus-code",
+    "number": 51,
+    "title": "good",
+    "merged_at": "2026-12-24T23:59:20Z",
+    "created_at": "2026-12-24T23:59:11Z"
+  },
+  {
+    "rank": 80,
+    "url": "https://github.com/pri17m/detection-as-code/pull/186",
+    "repo": "pri17m/detection-as-code",
+    "number": 186,
+    "title": "review(DAC-WIN-0014): add pwsh/certutil/bitsadmin children and OriginalFileName rename coverage",
+    "merged_at": "2026-12-24T23:59:21Z",
+    "created_at": "2026-12-24T23:58:28Z"
+  },
+  {
+    "rank": 60,
+    "url": "https://github.com/toviszsolt/qar/pull/33",
+    "repo": "toviszsolt/qar",
+    "number": 33,
+    "title": "fix(aggregate): validate stage specs like MongoDB; make $range memory bound direction-aware",
+    "merged_at": "2026-12-24T23:59:21Z",
+    "created_at": "2026-12-24T23:58:46Z"
+  },
+  {
+    "rank": 31,
+    "url": "https://github.com/BartN0TSimpson392/family-score-keeper/pull/14",
+    "repo": "BartN0TSimpson392/family-score-keeper",
+    "number": 14,
+    "title": "Optional selfie, keep shared sign-in on delete, protect the family creator",
+    "merged_at": "2026-12-24T23:59:22Z",
+    "created_at": "2026-12-24T23:59:05Z"
+  },
+  {
+    "rank": 52,
+    "url": "https://github.com/ThatOrJohn/austin-311/pull/7",
+    "repo": "ThatOrJohn/austin-311",
+    "number": 7,
+    "title": "Redesign the site around one shared layout and an easier map",
+    "merged_at": "2026-12-24T23:59:22Z",
+    "created_at": "2026-12-24T23:58:50Z"
+  },
+  {
+    "rank": 89,
+    "url": "https://github.com/rullina/assets/pull/36",
+    "repo": "rullina/assets",
+    "number": 36,
+    "title": "docs: translate the demo coordinator prompt and Physics Lab procedures",
+    "merged_at": "2026-12-24T23:59:24Z",
+    "created_at": "2026-12-24T23:58:23Z"
+  },
+  {
+    "rank": 73,
+    "url": "https://github.com/ASCoding11/ASCoding11.github.io/pull/1219",
+    "repo": "ASCoding11/ASCoding11.github.io",
+    "number": 1219,
+    "title": "Game sound comes back after you leave the app and return",
+    "merged_at": "2026-12-24T23:59:26Z",
+    "created_at": "2026-12-24T23:58:31Z"
+  },
+  {
+    "rank": 12,
+    "url": "https://github.com/guseoh/insight-log/pull/4",
+    "repo": "guseoh/insight-log",
+    "number": 4,
+    "title": "feat: Step 5 360px 반응형·키보드 접근성 폴리싱 및 7개 E2E 검증 완료",
+    "merged_at": "2026-12-24T23:59:27Z",
+    "created_at": "2026-12-24T23:59:23Z"
+  },
+  {
+    "rank": 39,
+    "url": "https://github.com/mobaby1214/heistbrain.com/pull/103",
+    "repo": "mobaby1214/heistbrain.com",
+    "number": 103,
+    "title": "Add a free checker: Is it just me?",
+    "merged_at": "2026-12-24T23:59:27Z",
+    "created_at": "2026-12-24T23:59:01Z"
+  },
+  {
+    "rank": 88,
+    "url": "https://github.com/franprince/stitch-orchestrator/pull/225",
+    "repo": "franprince/stitch-orchestrator",
+    "number": 225,
+    "title": "fix(loops): recover repaired PRs when GitHub still targets the old base",
+    "merged_at": "2026-12-24T23:59:28Z",
+    "created_at": "2026-12-24T23:58:24Z"
+  },
+  {
+    "rank": 30,
+    "url": "https://github.com/andyko18/devfsd-merge-check-test/pull/1",
+    "repo": "andyko18/devfsd-merge-check-test",
+    "number": 1,
+    "title": "test: passing change",
+    "merged_at": "2026-12-24T23:59:31Z",
+    "created_at": "2026-12-24T23:59:06Z"
+  },
+  {
+    "rank": 35,
+    "url": "https://github.com/Zahinize/pokeworld/pull/29",
+    "repo": "Zahinize/pokeworld",
+    "number": 29,
+    "title": "Beta polish 7: jaw-bite clips and special KOs for the giants, Wailord as the terror of the reef, companion berries in percentages, item info cards",
+    "merged_at": "2026-12-24T23:59:31Z",
+    "created_at": "2026-12-24T23:59:03Z"
+  },
+  {
+    "rank": 36,
+    "url": "https://github.com/kind-hydra/ccenter/pull/8",
+    "repo": "kind-hydra/ccenter",
+    "number": 8,
+    "title": "Remove retry separator dot",
+    "merged_at": "2026-12-24T23:59:35Z",
+    "created_at": "2026-12-24T23:59:02Z"
+  },
+  {
+    "rank": 21,
+    "url": "https://github.com/rahmed12/socialMediaHarvester/pull/243",
+    "repo": "rahmed12/socialMediaHarvester",
+    "number": 243,
+    "title": "Flow test, ignore: ticket G, unlinked",
+    "merged_at": "2026-12-24T23:59:35Z",
+    "created_at": "2026-12-24T23:59:15Z"
+  },
+  {
+    "rank": 75,
+    "url": "https://github.com/Mr-milky-way/Drone-Racing-League-Community-Server/pull/69",
+    "repo": "Mr-milky-way/Drone-Racing-League-Community-Server",
+    "number": 69,
+    "title": "Bump axios from 1.20.0 to 1.22.0 in the npm_and_yarn group across 1 directory",
+    "merged_at": "2026-12-24T23:59:37Z",
+    "created_at": "2026-12-24T23:58:31Z"
+  },
+  {
+    "rank": 78,
+    "url": "https://github.com/matheusmartin/trackula/pull/62",
+    "repo": "matheusmartin/trackula",
+    "number": 62,
+    "title": "refactor: follow the rules of CLAUDE.md in all files",
+    "merged_at": "2026-12-24T23:59:38Z",
+    "created_at": "2026-12-24T23:58:28Z"
+  },
+  {
+    "rank": 54,
+    "url": "https://github.com/MortenHoustonLudvigsen/Kea/pull/6",
+    "repo": "MortenHoustonLudvigsen/Kea",
+    "number": 6,
+    "title": "Add Gmail reverse conversation as a Settings option",
+    "merged_at": "2026-12-24T23:59:41Z",
+    "created_at": "2026-12-24T23:58:49Z"
+  },
+  {
+    "rank": 79,
+    "url": "https://github.com/vietpro1800/vietstock-terminal/pull/639",
+    "repo": "vietpro1800/vietstock-terminal",
+    "number": 639,
+    "title": "Tử vi: Kết luận tổng như thầy luận",
+    "merged_at": "2026-12-24T23:59:41Z",
+    "created_at": "2026-12-24T23:58:28Z"
+  },
+  {
+    "rank": 72,
+    "url": "https://github.com/Cerolazkto/Fichas-OP-II/pull/7",
+    "repo": "Cerolazkto/Fichas-OP-II",
+    "number": 7,
+    "title": "Arsenal oficial do playtest no lugar do catálogo antigo",
+    "merged_at": "2026-12-24T23:59:42Z",
+    "created_at": "2026-12-24T23:58:34Z"
+  },
+  {
+    "rank": 96,
+    "url": "https://github.com/nuxt-layers/infrastructure/pull/63",
+    "repo": "nuxt-layers/infrastructure",
+    "number": 63,
+    "title": "docs: record Logistics contract faults in the plan [skip ci]",
+    "merged_at": "2026-12-24T23:59:42Z",
+    "created_at": "2026-12-24T23:58:18Z"
+  },
+  {
+    "rank": 18,
+    "url": "https://github.com/rahmed12/socialMediaHarvester/pull/244",
+    "repo": "rahmed12/socialMediaHarvester",
+    "number": 244,
+    "title": "Flow test, ignore: tiny ticket",
+    "merged_at": "2026-12-24T23:59:42Z",
+    "created_at": "2026-12-24T23:59:17Z"
+  },
+  {
+    "rank": 45,
+    "url": "https://github.com/SAMOU2/MyPortfolio/pull/72",
+    "repo": "SAMOU2/MyPortfolio",
+    "number": 72,
+    "title": "Photo 3D : qualité, bords nets et photos terne qui refusaient de faire un relief",
+    "merged_at": "2026-12-24T23:59:42Z",
+    "created_at": "2026-12-24T23:58:55Z"
+  },
+  {
+    "rank": 10,
+    "url": "https://github.com/jeantian-au/Remp.Solution/pull/13",
+    "repo": "jeantian-au/Remp.Solution",
+    "number": 13,
+    "title": "feat(RECAM-102): add MongoDB audit logging for registration and login",
+    "merged_at": "2026-12-24T23:59:46Z",
+    "created_at": "2026-12-24T23:59:33Z"
+  },
+  {
+    "rank": 11,
+    "url": "https://github.com/Mr-Mittt/sportconnect/pull/590",
+    "repo": "Mr-Mittt/sportconnect",
+    "number": 590,
+    "title": "docs: file MEDIA-5, B13, A21 and CLIENT-MEDIA-4 (pictures on posts)",
+    "merged_at": "2026-12-24T23:59:50Z",
+    "created_at": "2026-12-24T23:59:32Z"
+  },
+  {
+    "rank": 14,
+    "url": "https://github.com/andymbala23/lift-rehab/pull/23",
+    "repo": "andymbala23/lift-rehab",
+    "number": 23,
+    "title": "Swap the chest fly and lateral raise for cable versions",
+    "merged_at": "2026-12-24T23:59:51Z",
+    "created_at": "2026-12-24T23:59:22Z"
+  },
+  {
+    "rank": 28,
+    "url": "https://github.com/famiglio/famiglio/pull/35",
+    "repo": "famiglio/famiglio",
+    "number": 35,
+    "title": "refactor: keep one function in each file, without barrels",
+    "merged_at": "2026-12-24T23:59:51Z",
+    "created_at": "2026-12-24T23:59:10Z"
+  },
+  {
+    "rank": 51,
+    "url": "https://github.com/DM-AU/ha-overwatch/pull/176",
+    "repo": "DM-AU/ha-overwatch",
+    "number": 176,
+    "title": "Detection Report email: remove the line about its settings (0.05.37.02)",
+    "merged_at": "2026-12-24T23:59:52Z",
+    "created_at": "2026-12-24T23:58:51Z"
+  },
+  {
+    "rank": 15,
+    "url": "https://github.com/FoggyFreek/premium/pull/3",
+    "repo": "FoggyFreek/premium",
+    "number": 3,
+    "title": "Restructure the daily simulation, isolate household claims and verify ranked scores",
+    "merged_at": "2026-12-24T23:59:52Z",
+    "created_at": "2026-12-24T23:59:21Z"
+  },
+  {
+    "rank": 23,
+    "url": "https://github.com/joelbeukelman/bucketbattle/pull/36",
+    "repo": "joelbeukelman/bucketbattle",
+    "number": 36,
+    "title": "Layouts for iPad and iPhone Duo",
+    "merged_at": "2026-12-24T23:59:56Z",
+    "created_at": "2026-12-24T23:59:12Z"
+  },
+  {
+    "rank": 3,
+    "url": "https://github.com/eigen-hq/eigen-platform/pull/971",
+    "repo": "eigen-hq/eigen-platform",
+    "number": 971,
+    "title": "fix(catalog): Eigen Service 0.1.3 works with newer Claude models",
+    "merged_at": "2026-12-24T23:59:57Z",
+    "created_at": "2026-12-24T23:59:50Z"
+  },
+  {
+    "rank": 4,
+    "url": "https://github.com/SiderealEmu/FLINT-MC-PLUGINS/pull/190",
+    "repo": "SiderealEmu/FLINT-MC-PLUGINS",
+    "number": 190,
+    "title": "Daybreak 0.1.6: diving gear and night vision clear the water on Bedrock",
+    "merged_at": "2026-12-24T23:59:57Z",
+    "created_at": "2026-12-24T23:59:46Z"
+  },
+  {
+    "rank": 1,
+    "url": "https://github.com/ghlmaziz-gr8/ebizmatrix-site/pull/18",
+    "repo": "ghlmaziz-gr8/ebizmatrix-site",
+    "number": 18,
+    "title": "Add ethical hacking practice and AI CoE section",
+    "merged_at": "2026-12-24T23:59:58Z",
+    "created_at": "2026-12-24T23:59:56Z"
+  },
+  {
+    "rank": 53,
+    "url": "https://github.com/vasiledraguta/played/pull/9",
+    "repo": "vasiledraguta/played",
+    "number": 9,
+    "title": "chore(deps): bump @draguta/keepcase to 0.1.2",
+    "merged_at": "2026-12-24T23:59:58Z",
+    "created_at": "2026-12-24T23:58:49Z"
+  },
+  {
+    "rank": 5,
+    "url": "https://github.com/tsag89-ops/gaintrack-legal/pull/3",
+    "repo": "tsag89-ops/gaintrack-legal",
+    "number": 3,
+    "title": "Polish real screenshot cards and accessibility",
+    "merged_at": "2026-12-24T23:59:59Z",
+    "created_at": "2026-12-24T23:59:45Z"
+  }
+]

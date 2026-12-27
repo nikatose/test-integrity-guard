@@ -1,0 +1,902 @@
+[
+  {
+    "rank": 1,
+    "url": "https://github.com/anomalyco/opencode/pull/76032",
+    "repo": "anomalyco/opencode",
+    "number": 76032,
+    "title": "test(ai): add TS and Rust parity guards and shared conformance vectors",
+    "merged_at": "2026-12-24T23:58:49Z",
+    "created_at": "2026-12-24T23:51:11Z"
+  },
+  {
+    "rank": 2,
+    "url": "https://github.com/Yusuprozimemet/agentic-workflow-driver/pull/434",
+    "repo": "Yusuprozimemet/agentic-workflow-driver",
+    "number": 434,
+    "title": "Short spec: the reviewer is held to floors, and a lost test is refused",
+    "merged_at": "2026-12-24T23:51:33Z",
+    "created_at": "2026-12-24T23:40:56Z"
+  },
+  {
+    "rank": 3,
+    "url": "https://github.com/n33miaz/uniover/pull/2110",
+    "repo": "n33miaz/uniover",
+    "number": 2110,
+    "title": "fix(agent): ignore unknown adb permission state",
+    "merged_at": "2026-12-24T23:42:06Z",
+    "created_at": "2026-12-24T23:38:08Z"
+  },
+  {
+    "rank": 4,
+    "url": "https://github.com/constellation-works/orbit/pull/16282",
+    "repo": "constellation-works/orbit",
+    "number": 16282,
+    "title": "[code-review] orbit-engine admission_audit tests: trusted-host tests that cannot fail, and 3 nits",
+    "merged_at": "2026-12-24T23:45:16Z",
+    "created_at": "2026-12-24T23:37:20Z"
+  },
+  {
+    "rank": 5,
+    "url": "https://github.com/mshall/kiorly-marketplace/pull/549",
+    "repo": "mshall/kiorly-marketplace",
+    "number": 549,
+    "title": "test(boundary): S12 private-list prohibitions, cache register, two-organisation continuity isolation (G01 s12a, W406)",
+    "merged_at": "2026-12-24T23:55:36Z",
+    "created_at": "2026-12-24T23:37:14Z"
+  },
+  {
+    "rank": 6,
+    "url": "https://github.com/xmeta/LogiStream/pull/487",
+    "repo": "xmeta/LogiStream",
+    "number": 487,
+    "title": "Require assertions at compiler evaluation CLI startup (refs #104)",
+    "merged_at": "2026-12-24T23:41:24Z",
+    "created_at": "2026-12-24T23:25:33Z"
+  },
+  {
+    "rank": 7,
+    "url": "https://github.com/cheex0r/SteamBeautifier/pull/14",
+    "repo": "cheex0r/SteamBeautifier",
+    "number": 14,
+    "title": "Replace the settings form with a sidebar settings window",
+    "merged_at": "2026-12-24T23:25:13Z",
+    "created_at": "2026-12-24T23:24:57Z"
+  },
+  {
+    "rank": 8,
+    "url": "https://github.com/multistable/firstorder/pull/204",
+    "repo": "multistable/firstorder",
+    "number": 204,
+    "title": "test: make each test's id from a number with numbered",
+    "merged_at": "2026-12-24T23:55:52Z",
+    "created_at": "2026-12-24T23:21:12Z"
+  },
+  {
+    "rank": 9,
+    "url": "https://github.com/andrikck2005/Messenger-Web/pull/31",
+    "repo": "andrikck2005/Messenger-Web",
+    "number": 31,
+    "title": "test: align deletion tests with permanent removal",
+    "merged_at": "2026-12-24T23:20:30Z",
+    "created_at": "2026-12-24T23:20:23Z"
+  },
+  {
+    "rank": 10,
+    "url": "https://github.com/dommango/basis-for-a-database-site/pull/98",
+    "repo": "dommango/basis-for-a-database-site",
+    "number": 98,
+    "title": "feat(hub): rework the phone player bar and cut the install hint to one line",
+    "merged_at": "2026-12-24T23:23:39Z",
+    "created_at": "2026-12-24T23:18:58Z"
+  },
+  {
+    "rank": 11,
+    "url": "https://github.com/docker-mailserver/docker-mailserver/pull/4980",
+    "repo": "docker-mailserver/docker-mailserver",
+    "number": 4980,
+    "title": "tests: wait for the Dovecot reload after adding an account",
+    "merged_at": "2026-12-24T23:19:26Z",
+    "created_at": "2026-12-24T23:17:35Z"
+  },
+  {
+    "rank": 12,
+    "url": "https://github.com/Kaleaon/Linkpoint-Android/pull/4545",
+    "repo": "Kaleaon/Linkpoint-Android",
+    "number": 4545,
+    "title": "Calibrate Orbital HUD rail dividers and align wide rail pills",
+    "merged_at": "2026-12-24T23:49:48Z",
+    "created_at": "2026-12-24T23:09:34Z"
+  },
+  {
+    "rank": 13,
+    "url": "https://github.com/biggestbinary/docbank/pull/57",
+    "repo": "biggestbinary/docbank",
+    "number": 57,
+    "title": "fix(ci): clear fork main CI failures after the upstream merge",
+    "merged_at": "2026-12-24T23:39:32Z",
+    "created_at": "2026-12-24T23:08:02Z"
+  },
+  {
+    "rank": 14,
+    "url": "https://github.com/rakaarwaky/psd-timelapse/pull/682",
+    "repo": "rakaarwaky/psd-timelapse",
+    "number": 682,
+    "title": "fix: remove trailing annotation from job status output (DS-CLI-005)",
+    "merged_at": "2026-12-24T23:20:12Z",
+    "created_at": "2026-12-24T23:07:30Z"
+  },
+  {
+    "rank": 15,
+    "url": "https://github.com/anomalyco/blood/pull/4713",
+    "repo": "anomalyco/blood",
+    "number": 4713,
+    "title": "test(bitmap): consolidate roaring_tests with seeded oracles, fixture tables, and @budget guards",
+    "merged_at": "2026-12-24T23:24:31Z",
+    "created_at": "2026-12-24T23:04:58Z"
+  },
+  {
+    "rank": 16,
+    "url": "https://github.com/rmeyer1/cota-tracker/pull/88",
+    "repo": "rmeyer1/cota-tracker",
+    "number": 88,
+    "title": "test(qa): regenerate SEP-07 route/stop fixtures and enforce route parity (Refs #82)",
+    "merged_at": "2026-12-24T23:02:44Z",
+    "created_at": "2026-12-24T22:59:26Z"
+  },
+  {
+    "rank": 17,
+    "url": "https://github.com/mw10013/astryx-effect/pull/340",
+    "repo": "mw10013/astryx-effect",
+    "number": 340,
+    "title": "feat(Calendar, DateInput, Timestamp, Tooltip): follow Astryx 0.7.35",
+    "merged_at": "2026-12-24T22:56:52Z",
+    "created_at": "2026-12-24T22:56:08Z"
+  },
+  {
+    "rank": 18,
+    "url": "https://github.com/allenporter/ical/pull/1029",
+    "repo": "allenporter/ical",
+    "number": 1029,
+    "title": "refactor(spec): remove merge-conflict magnets in test_invariants.py",
+    "merged_at": "2026-12-24T23:23:59Z",
+    "created_at": "2026-12-24T22:53:14Z"
+  },
+  {
+    "rank": 19,
+    "url": "https://github.com/iamkayleb/splitwise/pull/45",
+    "repo": "iamkayleb/splitwise",
+    "number": 45,
+    "title": "Claude bootstrap for #29",
+    "merged_at": "2026-12-24T23:25:50Z",
+    "created_at": "2026-12-24T22:52:24Z"
+  },
+  {
+    "rank": 20,
+    "url": "https://github.com/mv97hub/aitutor-mvp/pull/324",
+    "repo": "mv97hub/aitutor-mvp",
+    "number": 324,
+    "title": "Move Next steps into ComposerPills dropdown menu",
+    "merged_at": "2026-12-24T22:55:13Z",
+    "created_at": "2026-12-24T22:51:06Z"
+  },
+  {
+    "rank": 21,
+    "url": "https://github.com/kylewaldner/bongos/pull/1728",
+    "repo": "kylewaldner/bongos",
+    "number": 1728,
+    "title": "File and close flaky tests the same for project runs",
+    "merged_at": "2026-12-24T22:54:10Z",
+    "created_at": "2026-12-24T22:46:27Z"
+  },
+  {
+    "rank": 22,
+    "url": "https://github.com/Ordinality-Labs/ordinality/pull/1759",
+    "repo": "Ordinality-Labs/ordinality",
+    "number": 1759,
+    "title": "fix(git): strip Windows verbatim prefix from linked worktree Git paths",
+    "merged_at": "2026-12-24T23:19:01Z",
+    "created_at": "2026-12-24T22:45:44Z"
+  },
+  {
+    "rank": 23,
+    "url": "https://github.com/RocketsAreNostalgic/ran-booster/pull/2287",
+    "repo": "RocketsAreNostalgic/ran-booster",
+    "number": 2287,
+    "title": "test(uninstall): consolidate local data remover test fixtures",
+    "merged_at": "2026-12-24T23:48:51Z",
+    "created_at": "2026-12-24T22:44:56Z"
+  },
+  {
+    "rank": 24,
+    "url": "https://github.com/huuhungn/sims4-translation-hub/pull/241",
+    "repo": "huuhungn/sims4-translation-hub",
+    "number": 241,
+    "title": "Remove export from names that only their own file uses.",
+    "merged_at": "2026-12-24T22:48:23Z",
+    "created_at": "2026-12-24T22:38:28Z"
+  },
+  {
+    "rank": 25,
+    "url": "https://github.com/PhilJordan18/Tied/pull/193",
+    "repo": "PhilJordan18/Tied",
+    "number": 193,
+    "title": "fix: tell a blocked account it has no access, prove the dead links (#18)",
+    "merged_at": "2026-12-24T23:17:38Z",
+    "created_at": "2026-12-24T22:37:34Z"
+  },
+  {
+    "rank": 26,
+    "url": "https://github.com/Kaleaon/Linkpoint-Android/pull/4511",
+    "repo": "Kaleaon/Linkpoint-Android",
+    "number": 4511,
+    "title": "Preserve staged and partially paid single-asset uploads during memory trim",
+    "merged_at": "2026-12-24T22:36:07Z",
+    "created_at": "2026-12-24T22:32:08Z"
+  },
+  {
+    "rank": 27,
+    "url": "https://github.com/voxelwright/voxelwright/pull/2706",
+    "repo": "voxelwright/voxelwright",
+    "number": 2706,
+    "title": "[#2590] A blast takes only its own part of a shopfront, and rubble slides off the player",
+    "merged_at": "2026-12-24T22:50:17Z",
+    "created_at": "2026-12-24T22:31:42Z"
+  },
+  {
+    "rank": 28,
+    "url": "https://github.com/hbmartin/gitx/pull/244",
+    "repo": "hbmartin/gitx",
+    "number": 244,
+    "title": "Cover a missing stage-zero image after the B2 preview migration",
+    "merged_at": "2026-12-24T22:51:11Z",
+    "created_at": "2026-12-24T22:31:20Z"
+  },
+  {
+    "rank": 29,
+    "url": "https://github.com/deadronos/webgame-rust/pull/30",
+    "repo": "deadronos/webgame-rust",
+    "number": 30,
+    "title": "test: add automated test suites and CI gates (#11)",
+    "merged_at": "2026-12-24T22:41:19Z",
+    "created_at": "2026-12-24T22:26:44Z"
+  },
+  {
+    "rank": 30,
+    "url": "https://github.com/flex-connect/flex-odbc/pull/988",
+    "repo": "flex-connect/flex-odbc",
+    "number": 988,
+    "title": "WinHTTP: GH-runner-only real-TLS 307 no-resend tier",
+    "merged_at": "2026-12-24T22:34:37Z",
+    "created_at": "2026-12-24T22:15:49Z"
+  },
+  {
+    "rank": 31,
+    "url": "https://github.com/huuhungn/sims4-translation-hub/pull/238",
+    "repo": "huuhungn/sims4-translation-hub",
+    "number": 238,
+    "title": "Delete the unused read functions of the translation and suggestion services",
+    "merged_at": "2026-12-24T22:24:14Z",
+    "created_at": "2026-12-24T22:13:33Z"
+  },
+  {
+    "rank": 32,
+    "url": "https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/pull/2732",
+    "repo": "eltonaguiar/findtorontoevents_antigravity.ca",
+    "number": 2732,
+    "title": "fix(safe_commit_push): generalise hub vintage guard to caller-supplied JSON publishers",
+    "merged_at": "2026-12-24T22:39:38Z",
+    "created_at": "2026-12-24T22:10:39Z"
+  },
+  {
+    "rank": 33,
+    "url": "https://github.com/huuhungn/sims4-translation-hub/pull/236",
+    "repo": "huuhungn/sims4-translation-hub",
+    "number": 236,
+    "title": "Delete dead exports from the dictionary, context, RAG, lib and schema modules",
+    "merged_at": "2026-12-24T22:19:21Z",
+    "created_at": "2026-12-24T22:09:21Z"
+  },
+  {
+    "rank": 34,
+    "url": "https://github.com/RojhatToptamus/task-monki/pull/57",
+    "repo": "RojhatToptamus/task-monki",
+    "number": 57,
+    "title": "Make the checks faster",
+    "merged_at": "2026-12-24T22:14:01Z",
+    "created_at": "2026-12-24T22:07:43Z"
+  },
+  {
+    "rank": 35,
+    "url": "https://github.com/tinkertanker/bamboobot-cert-generator/pull/99",
+    "repo": "tinkertanker/bamboobot-cert-generator",
+    "number": 99,
+    "title": "ci: parallelise test (22.x) and purge tests that cannot fail",
+    "merged_at": "2026-12-24T22:41:37Z",
+    "created_at": "2026-12-24T22:05:50Z"
+  },
+  {
+    "rank": 36,
+    "url": "https://github.com/StationBreak/stationbreaktv/pull/1737",
+    "repo": "StationBreak/stationbreaktv",
+    "number": 1737,
+    "title": "chore: small code and test follow-ups from the selection reviews (#654)",
+    "merged_at": "2026-12-24T23:01:49Z",
+    "created_at": "2026-12-24T22:03:59Z"
+  },
+  {
+    "rank": 37,
+    "url": "https://github.com/COG-Projects/Tycoon3D/pull/389",
+    "repo": "COG-Projects/Tycoon3D",
+    "number": 389,
+    "title": "Charge road upkeep on day rollover in the live tick",
+    "merged_at": "2026-12-24T22:12:28Z",
+    "created_at": "2026-12-24T22:01:55Z"
+  },
+  {
+    "rank": 38,
+    "url": "https://github.com/Andersseen/volt-ui/pull/353",
+    "repo": "Andersseen/volt-ui",
+    "number": 353,
+    "title": "feat(site): shorter landing, honest accessibility and roadmap texts",
+    "merged_at": "2026-12-24T22:34:19Z",
+    "created_at": "2026-12-24T21:54:43Z"
+  },
+  {
+    "rank": 39,
+    "url": "https://github.com/aljam/nixlab/pull/1328",
+    "repo": "aljam/nixlab",
+    "number": 1328,
+    "title": "Fix UPS and HAProxy Prometheus alert rules",
+    "merged_at": "2026-12-24T21:57:13Z",
+    "created_at": "2026-12-24T21:54:41Z"
+  },
+  {
+    "rank": 40,
+    "url": "https://github.com/not-so-fat/agent-runner/pull/91",
+    "repo": "not-so-fat/agent-runner",
+    "number": 91,
+    "title": "NOT-1436: agent-runner: Remove the per-node Deck key file",
+    "merged_at": "2026-12-24T22:57:00Z",
+    "created_at": "2026-12-24T21:52:45Z"
+  },
+  {
+    "rank": 41,
+    "url": "https://github.com/vamseeachanta/digitalmodel/pull/7038",
+    "repo": "vamseeachanta/digitalmodel",
+    "number": 7038,
+    "title": "fix(mooring): route mooring_tension_iteration and restore test inputs",
+    "merged_at": "2026-12-24T22:08:34Z",
+    "created_at": "2026-12-24T21:52:08Z"
+  },
+  {
+    "rank": 42,
+    "url": "https://github.com/anomalyco/blood/pull/4639",
+    "repo": "anomalyco/blood",
+    "number": 4639,
+    "title": "fix(ui,web): clip overflowing text runs instead of squeezing with maxWidth",
+    "merged_at": "2026-12-24T22:23:11Z",
+    "created_at": "2026-12-24T21:49:44Z"
+  },
+  {
+    "rank": 43,
+    "url": "https://github.com/tehomio/lotan/pull/830",
+    "repo": "tehomio/lotan",
+    "number": 830,
+    "title": "fix(supervisorflows): never auto-drain a no-auto blocker",
+    "merged_at": "2026-12-24T21:52:44Z",
+    "created_at": "2026-12-24T21:46:08Z"
+  },
+  {
+    "rank": 44,
+    "url": "https://github.com/oxface/gloaming/pull/637",
+    "repo": "oxface/gloaming",
+    "number": 637,
+    "title": "test(eventsourcing): wait for the retry delay, not for a fixed time",
+    "merged_at": "2026-12-24T23:07:14Z",
+    "created_at": "2026-12-24T21:44:45Z"
+  },
+  {
+    "rank": 45,
+    "url": "https://github.com/richard-whittemore/TrendInvesting/pull/1656",
+    "repo": "richard-whittemore/TrendInvesting",
+    "number": 1656,
+    "title": "#1654: journal-query fractional-share tests check the cells, not the path",
+    "merged_at": "2026-12-24T22:32:30Z",
+    "created_at": "2026-12-24T21:43:02Z"
+  },
+  {
+    "rank": 46,
+    "url": "https://github.com/itsjustFred/trading-platform/pull/924",
+    "repo": "itsjustFred/trading-platform",
+    "number": 924,
+    "title": "fix(parity): match MT5 and native entries at most one bar apart",
+    "merged_at": "2026-12-24T21:55:03Z",
+    "created_at": "2026-12-24T21:41:53Z"
+  },
+  {
+    "rank": 47,
+    "url": "https://github.com/huuhungn/sims4-translation-hub/pull/232",
+    "repo": "huuhungn/sims4-translation-hub",
+    "number": 232,
+    "title": "Delete the unused CSV upload page and its helper.",
+    "merged_at": "2026-12-24T21:45:41Z",
+    "created_at": "2026-12-24T21:36:09Z"
+  },
+  {
+    "rank": 48,
+    "url": "https://github.com/baksohyeon/mogui-ADE-orchestrator/pull/566",
+    "repo": "baksohyeon/mogui-ADE-orchestrator",
+    "number": 566,
+    "title": "test: pin property helper chaining and the record write's sync and cleanup",
+    "merged_at": "2026-12-24T22:32:30Z",
+    "created_at": "2026-12-24T21:29:45Z"
+  },
+  {
+    "rank": 49,
+    "url": "https://github.com/aws-solutions-library-samples/accelerated-intelligent-document-processing-on-aws/pull/3068",
+    "repo": "aws-solutions-library-samples/accelerated-intelligent-document-processing-on-aws",
+    "number": 3068,
+    "title": "Pin the self-assume grant the AI reviewer's session renewal relies on",
+    "merged_at": "2026-12-24T22:17:11Z",
+    "created_at": "2026-12-24T21:28:55Z"
+  },
+  {
+    "rank": 50,
+    "url": "https://github.com/ncmlabs/forge/pull/694",
+    "repo": "ncmlabs/forge",
+    "number": 694,
+    "title": "Restart lineage and ward_action identity (#680)",
+    "merged_at": "2026-12-24T22:36:18Z",
+    "created_at": "2026-12-24T21:22:20Z"
+  },
+  {
+    "rank": 51,
+    "url": "https://github.com/muyiwaomosa/crevant-prototype/pull/434",
+    "repo": "muyiwaomosa/crevant-prototype",
+    "number": 434,
+    "title": "design_v3: header icons on phones, Support button with financial-first sheet, three profile tabs",
+    "merged_at": "2026-12-24T22:11:58Z",
+    "created_at": "2026-12-24T21:19:43Z"
+  },
+  {
+    "rank": 52,
+    "url": "https://github.com/huuhungn/sims4-translation-hub/pull/228",
+    "repo": "huuhungn/sims4-translation-hub",
+    "number": 228,
+    "title": "Delete the remaining small dead files and add knip as an informational CI report.",
+    "merged_at": "2026-12-24T21:25:33Z",
+    "created_at": "2026-12-24T21:18:59Z"
+  },
+  {
+    "rank": 53,
+    "url": "https://github.com/sammFFX/Pathflow/pull/1",
+    "repo": "sammFFX/Pathflow",
+    "number": 1,
+    "title": "Bump the test-libraries group with 2 updates",
+    "merged_at": "2026-12-24T21:11:16Z",
+    "created_at": "2026-12-24T21:10:31Z"
+  },
+  {
+    "rank": 54,
+    "url": "https://github.com/HarvardMadSys/cloud-agent/pull/2513",
+    "repo": "HarvardMadSys/cloud-agent",
+    "number": 2513,
+    "title": "fix(hosts): let a removal wait for the host's environment runs",
+    "merged_at": "2026-12-24T22:07:40Z",
+    "created_at": "2026-12-24T21:08:46Z"
+  },
+  {
+    "rank": 55,
+    "url": "https://github.com/braveneworg/boudreaux/pull/1021",
+    "repo": "braveneworg/boudreaux",
+    "number": 1021,
+    "title": "fix(board): 🐛 one module owns the draft",
+    "merged_at": "2026-12-24T21:49:59Z",
+    "created_at": "2026-12-24T21:07:58Z"
+  },
+  {
+    "rank": 56,
+    "url": "https://github.com/cwhit-io/fireman/pull/120",
+    "repo": "cwhit-io/fireman",
+    "number": 120,
+    "title": "Fix 5 stale failing tests on main",
+    "merged_at": "2026-12-24T21:12:19Z",
+    "created_at": "2026-12-24T21:07:01Z"
+  },
+  {
+    "rank": 57,
+    "url": "https://github.com/agustealo/AI-Karen/pull/1682",
+    "repo": "agustealo/AI-Karen",
+    "number": 1682,
+    "title": "feat(search-ui): KIS-UX-12C three-region investigation workspace",
+    "merged_at": "2026-12-24T21:25:40Z",
+    "created_at": "2026-12-24T21:04:29Z"
+  },
+  {
+    "rank": 58,
+    "url": "https://github.com/Consiliency/pmcp/pull/588",
+    "repo": "Consiliency/pmcp",
+    "number": 588,
+    "title": "test: clean up after the pytest runner when it is killed or exec'd",
+    "merged_at": "2026-12-24T21:45:48Z",
+    "created_at": "2026-12-24T20:59:10Z"
+  },
+  {
+    "rank": 59,
+    "url": "https://github.com/alxkm/java-concurrency-patterns/pull/151",
+    "repo": "alxkm/java-concurrency-patterns",
+    "number": 151,
+    "title": "fix: show that one call on a CopyOnWriteArrayList sees one array and two calls may see two",
+    "merged_at": "2026-12-24T21:06:32Z",
+    "created_at": "2026-12-24T20:59:08Z"
+  },
+  {
+    "rank": 60,
+    "url": "https://github.com/Yusuprozimemet/agentic-workflow-driver/pull/432",
+    "repo": "Yusuprozimemet/agentic-workflow-driver",
+    "number": 432,
+    "title": "Short spec: the reviewer's floors, and a lost test refused",
+    "merged_at": "2026-12-24T21:09:18Z",
+    "created_at": "2026-12-24T20:57:50Z"
+  },
+  {
+    "rank": 61,
+    "url": "https://github.com/msinghbs-ai/Coursefinder-Pilot/pull/2553",
+    "repo": "msinghbs-ai/Coursefinder-Pilot",
+    "number": 2553,
+    "title": "Untether-Equivalence: T12 (supersession and rollback)",
+    "merged_at": "2026-12-24T23:38:41Z",
+    "created_at": "2026-12-24T20:57:31Z"
+  },
+  {
+    "rank": 62,
+    "url": "https://github.com/Controlvar/controlvar/pull/2648",
+    "repo": "Controlvar/controlvar",
+    "number": 2648,
+    "title": "feat(results): an experiment with decision criteria is decided from them, with every check",
+    "merged_at": "2026-12-24T22:57:08Z",
+    "created_at": "2026-12-24T20:55:55Z"
+  },
+  {
+    "rank": 63,
+    "url": "https://github.com/yomi202703/jev-radar/pull/67",
+    "repo": "yomi202703/jev-radar",
+    "number": 67,
+    "title": "source-coverage (dff4c495-1)",
+    "merged_at": "2026-12-24T21:15:23Z",
+    "created_at": "2026-12-24T20:53:12Z"
+  },
+  {
+    "rank": 64,
+    "url": "https://github.com/trig-point/tare/pull/435",
+    "repo": "trig-point/tare",
+    "number": 435,
+    "title": "MHA-560 Settings: list, add, change and remove ways to pay",
+    "merged_at": "2026-12-24T21:29:48Z",
+    "created_at": "2026-12-24T20:53:01Z"
+  },
+  {
+    "rank": 65,
+    "url": "https://github.com/objectstack-ai/objectstack/pull/45152",
+    "repo": "objectstack-ai/objectstack",
+    "number": 45152,
+    "title": "docs: take the last ruling mentions and test-file citations out of the body text",
+    "merged_at": "2026-12-24T23:59:07Z",
+    "created_at": "2026-12-24T20:49:51Z"
+  },
+  {
+    "rank": 66,
+    "url": "https://github.com/satishbabariya/realm-rust/pull/141",
+    "repo": "satishbabariya/realm-rust",
+    "number": 141,
+    "title": "Port object-store/impl/transact_log_handler.cpp to Rust (unit 127)",
+    "merged_at": "2026-12-24T20:57:13Z",
+    "created_at": "2026-12-24T20:47:55Z"
+  },
+  {
+    "rank": 67,
+    "url": "https://github.com/Performant-Web/performant-internal-linking/pull/132",
+    "repo": "Performant-Web/performant-internal-linking",
+    "number": 132,
+    "title": "Tests: undo 403 for subscriber and editor; plain-permalink undo asserts stored URL (#109)",
+    "merged_at": "2026-12-24T20:48:05Z",
+    "created_at": "2026-12-24T20:43:05Z"
+  },
+  {
+    "rank": 68,
+    "url": "https://github.com/crow50/libraryassembler/pull/162",
+    "repo": "crow50/libraryassembler",
+    "number": 162,
+    "title": "Slice 5: removed members in History, and restoring one (#159, #115, #116)",
+    "merged_at": "2026-12-24T20:55:30Z",
+    "created_at": "2026-12-24T20:42:48Z"
+  },
+  {
+    "rank": 69,
+    "url": "https://github.com/luisfe-mt/weg/pull/129",
+    "repo": "luisfe-mt/weg",
+    "number": 129,
+    "title": "Settings: approved privacy text, empty key message and small fixes",
+    "merged_at": "2026-12-24T20:57:28Z",
+    "created_at": "2026-12-24T20:42:07Z"
+  },
+  {
+    "rank": 70,
+    "url": "https://github.com/paperclipai/paperclip/pull/27171",
+    "repo": "paperclipai/paperclip",
+    "number": 27171,
+    "title": "chore(scripts): remove orphaned one-off scripts and stale shard durations",
+    "merged_at": "2026-12-24T23:03:56Z",
+    "created_at": "2026-12-24T20:40:08Z"
+  },
+  {
+    "rank": 71,
+    "url": "https://github.com/Spyderwell-Systems/aisiststudio-site/pull/10",
+    "repo": "Spyderwell-Systems/aisiststudio-site",
+    "number": 10,
+    "title": "Release candidate: independent AIsist Studio homepage",
+    "merged_at": "2026-12-24T20:52:50Z",
+    "created_at": "2026-12-24T20:39:08Z"
+  },
+  {
+    "rank": 72,
+    "url": "https://github.com/sa8650/IoTClub/pull/4",
+    "repo": "sa8650/IoTClub",
+    "number": 4,
+    "title": "Marketplace improvements and bug fixes: seller promotions, reply-to email, category expansion",
+    "merged_at": "2026-12-24T20:53:13Z",
+    "created_at": "2026-12-24T20:39:05Z"
+  },
+  {
+    "rank": 73,
+    "url": "https://github.com/otl-labs/ontheloop/pull/3513",
+    "repo": "otl-labs/ontheloop",
+    "number": 3513,
+    "title": "feat(prod-lambda-names-two-way): the prod Lambda name check compares both ways",
+    "merged_at": "2026-12-24T21:00:56Z",
+    "created_at": "2026-12-24T20:38:59Z"
+  },
+  {
+    "rank": 74,
+    "url": "https://github.com/krl22tosh/starfall-descent-protocol/pull/28",
+    "repo": "krl22tosh/starfall-descent-protocol",
+    "number": 28,
+    "title": "12.25: ENGAGE attacks, First Voyage, TV shared-view repair",
+    "merged_at": "2026-12-24T20:37:54Z",
+    "created_at": "2026-12-24T20:37:46Z"
+  },
+  {
+    "rank": 75,
+    "url": "https://github.com/rajanmaghera/riscv-analysis/pull/278",
+    "repo": "rajanmaghera/riscv-analysis",
+    "number": 278,
+    "title": "Resolve the TODO comments or move them to issues",
+    "merged_at": "2026-12-24T21:20:25Z",
+    "created_at": "2026-12-24T20:37:41Z"
+  },
+  {
+    "rank": 76,
+    "url": "https://github.com/adamcurtiswarner-crypto/Closer/pull/14",
+    "repo": "adamcurtiswarner-crypto/Closer",
+    "number": 14,
+    "title": "Pre-submit revenue gates, paywall, terms, and metadata",
+    "merged_at": "2026-12-24T21:07:05Z",
+    "created_at": "2026-12-24T20:34:13Z"
+  },
+  {
+    "rank": 77,
+    "url": "https://github.com/huuhungn/sims4-translation-hub/pull/223",
+    "repo": "huuhungn/sims4-translation-hub",
+    "number": 223,
+    "title": "Delete the dead glossary candidates CSV and uninstall csv-parse.",
+    "merged_at": "2026-12-24T20:46:17Z",
+    "created_at": "2026-12-24T20:33:31Z"
+  },
+  {
+    "rank": 78,
+    "url": "https://github.com/UpperMoon0/CreateHorsePower-CE/pull/45",
+    "repo": "UpperMoon0/CreateHorsePower-CE",
+    "number": 45,
+    "title": "Fix native GameTest fixture isolation before 1.3.1 release",
+    "merged_at": "2026-12-24T21:58:36Z",
+    "created_at": "2026-12-24T20:33:23Z"
+  },
+  {
+    "rank": 79,
+    "url": "https://github.com/eouzoe/personal-site/pull/44",
+    "repo": "eouzoe/personal-site",
+    "number": 44,
+    "title": "test(site): pin workflow-lint job in ci structure",
+    "merged_at": "2026-12-24T20:40:14Z",
+    "created_at": "2026-12-24T20:33:21Z"
+  },
+  {
+    "rank": 80,
+    "url": "https://github.com/hcuk94/phurl-ng/pull/120",
+    "repo": "hcuk94/phurl-ng",
+    "number": 120,
+    "title": "Promote qualified Alpine PHP-FPM/Nginx runtime and strict supported security gates",
+    "merged_at": "2026-12-24T20:41:40Z",
+    "created_at": "2026-12-24T20:33:13Z"
+  },
+  {
+    "rank": 81,
+    "url": "https://github.com/rust-works/succinctly/pull/9702",
+    "repo": "rust-works/succinctly",
+    "number": 9702,
+    "title": "fix(yq): accept -o=json under --front-matter=process",
+    "merged_at": "2026-12-24T21:25:52Z",
+    "created_at": "2026-12-24T20:25:30Z"
+  },
+  {
+    "rank": 82,
+    "url": "https://github.com/Iskandarus/autopilot-kit/pull/577",
+    "repo": "Iskandarus/autopilot-kit",
+    "number": 577,
+    "title": "Ask for no repeat of a card the service refuses for good",
+    "merged_at": "2026-12-24T21:10:39Z",
+    "created_at": "2026-12-24T20:25:23Z"
+  },
+  {
+    "rank": 83,
+    "url": "https://github.com/signal-slot/yakogl/pull/32880",
+    "repo": "signal-slot/yakogl",
+    "number": 32880,
+    "title": "shaderc nir: random.all_features.fragment.16 translates on the shader NIR path to Mesa's words (triage-ledger contract …",
+    "merged_at": "2026-12-24T21:44:41Z",
+    "created_at": "2026-12-24T20:20:45Z"
+  },
+  {
+    "rank": 84,
+    "url": "https://github.com/Gaboxqc/statpitch-ml-service/pull/57",
+    "repo": "Gaboxqc/statpitch-ml-service",
+    "number": 57,
+    "title": "Stop forcing a daily pick when nothing qualifies",
+    "merged_at": "2026-12-24T20:23:29Z",
+    "created_at": "2026-12-24T20:20:12Z"
+  },
+  {
+    "rank": 85,
+    "url": "https://github.com/bloque-app/rutent/pull/736",
+    "repo": "bloque-app/rutent",
+    "number": 736,
+    "title": "T-030-02: let a standalone deployment run real providers (v3, on #732; replaces #734 and #735)",
+    "merged_at": "2026-12-24T21:51:06Z",
+    "created_at": "2026-12-24T20:18:06Z"
+  },
+  {
+    "rank": 86,
+    "url": "https://github.com/intact-software-systems/ar-eye-hunter/pull/1354",
+    "repo": "intact-software-systems/ar-eye-hunter",
+    "number": 1354,
+    "title": "Let a session with the maintainer's go-ahead merge a green, settled pull request (TOOL2)",
+    "merged_at": "2026-12-24T23:50:48Z",
+    "created_at": "2026-12-24T20:17:35Z"
+  },
+  {
+    "rank": 87,
+    "url": "https://github.com/eribertocz/menura/pull/1051",
+    "repo": "eribertocz/menura",
+    "number": 1051,
+    "title": "feat(sql): SQL-form join forms: USING, commas and parenthesized joins (#995)",
+    "merged_at": "2026-12-24T22:28:37Z",
+    "created_at": "2026-12-24T20:16:07Z"
+  },
+  {
+    "rank": 88,
+    "url": "https://github.com/viktor1vasilevski/eShopCleanArchitecture/pull/33",
+    "repo": "viktor1vasilevski/eShopCleanArchitecture",
+    "number": 33,
+    "title": "Bump Microsoft.NET.Test.Sdk from 17.14.2 to 18.13.0",
+    "merged_at": "2026-12-24T22:35:37Z",
+    "created_at": "2026-12-24T20:15:16Z"
+  },
+  {
+    "rank": 89,
+    "url": "https://github.com/multistable/firstorder/pull/191",
+    "repo": "multistable/firstorder",
+    "number": 191,
+    "title": "test(flow): make the store's test database through the test database of pg alone",
+    "merged_at": "2026-12-24T21:10:34Z",
+    "created_at": "2026-12-24T20:15:13Z"
+  },
+  {
+    "rank": 90,
+    "url": "https://github.com/sfoulad/sedra/pull/449",
+    "repo": "sfoulad/sedra",
+    "number": 449,
+    "title": "test(account): account deletion acceptance script (synthetic accounts only)",
+    "merged_at": "2026-12-24T21:11:39Z",
+    "created_at": "2026-12-24T20:09:15Z"
+  },
+  {
+    "rank": 91,
+    "url": "https://github.com/melodic-software/claude-code-plugins/pull/24010",
+    "repo": "melodic-software/claude-code-plugins",
+    "number": 24010,
+    "title": "test(source-control): share setup in the babysit-prs merge and trust suites",
+    "merged_at": "2026-12-24T20:21:52Z",
+    "created_at": "2026-12-24T20:07:17Z"
+  },
+  {
+    "rank": 92,
+    "url": "https://github.com/shopbite-de/order-printer/pull/102",
+    "repo": "shopbite-de/order-printer",
+    "number": 102,
+    "title": "Real mbstring in the image, tests on its PHP version, working commands in the docs",
+    "merged_at": "2026-12-24T20:23:06Z",
+    "created_at": "2026-12-24T20:05:25Z"
+  },
+  {
+    "rank": 93,
+    "url": "https://github.com/2AMLogic/sg13g2-pa/pull/383",
+    "repo": "2AMLogic/sg13g2-pa",
+    "number": 383,
+    "title": "refactor(sim): drop the repo's corner-id collision screen",
+    "merged_at": "2026-12-24T20:19:29Z",
+    "created_at": "2026-12-24T20:04:10Z"
+  },
+  {
+    "rank": 94,
+    "url": "https://github.com/roymcfarland/workflow-blueprint/pull/321",
+    "repo": "roymcfarland/workflow-blueprint",
+    "number": 321,
+    "title": "fix(data): retry task and board deletion on deadlock; shuffle test runs",
+    "merged_at": "2026-12-24T21:07:30Z",
+    "created_at": "2026-12-24T20:03:36Z"
+  },
+  {
+    "rank": 95,
+    "url": "https://github.com/Mamoussa1966/free-chat-app/pull/463",
+    "repo": "Mamoussa1966/free-chat-app",
+    "number": 463,
+    "title": "fix(ui): keep send progress visible beside composer button",
+    "merged_at": "2026-12-24T20:21:33Z",
+    "created_at": "2026-12-24T19:59:51Z"
+  },
+  {
+    "rank": 96,
+    "url": "https://github.com/hey-proxie/atomaut/pull/2753",
+    "repo": "hey-proxie/atomaut",
+    "number": 2753,
+    "title": "fix(tests): page timing holds round trips, bytes and waits, not a clock",
+    "merged_at": "2026-12-24T20:17:56Z",
+    "created_at": "2026-12-24T19:55:36Z"
+  },
+  {
+    "rank": 97,
+    "url": "https://github.com/nonagenticai/strata_rag/pull/179",
+    "repo": "nonagenticai/strata_rag",
+    "number": 179,
+    "title": "ask: restore the v3 synthesis prompt (keep the abstention-scan rule)",
+    "merged_at": "2026-12-24T20:07:31Z",
+    "created_at": "2026-12-24T19:55:30Z"
+  },
+  {
+    "rank": 98,
+    "url": "https://github.com/BaryoDev/barakoCMS/pull/1688",
+    "repo": "BaryoDev/barakoCMS",
+    "number": 1688,
+    "title": "test: keep workflow tests' runs away from the hosted runner",
+    "merged_at": "2026-12-24T21:11:57Z",
+    "created_at": "2026-12-24T19:53:40Z"
+  },
+  {
+    "rank": 99,
+    "url": "https://github.com/Kilo-Org/cloud/pull/21308",
+    "repo": "Kilo-Org/cloud",
+    "number": 21308,
+    "title": "fix(web): redact email addresses from PostHog autocapture text and attributes",
+    "merged_at": "2026-12-24T21:39:08Z",
+    "created_at": "2026-12-24T19:52:54Z"
+  },
+  {
+    "rank": 100,
+    "url": "https://github.com/wxxb789/ghcp/pull/31",
+    "repo": "wxxb789/ghcp",
+    "number": 31,
+    "title": "docs: fix goal 0007d contract after review r3",
+    "merged_at": "2026-12-24T20:40:56Z",
+    "created_at": "2026-12-24T19:49:20Z"
+  }
+]

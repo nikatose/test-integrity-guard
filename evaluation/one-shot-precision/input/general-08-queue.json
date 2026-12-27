@@ -1,0 +1,803 @@
+[
+  {
+    "rank": 94,
+    "url": "https://github.com/jaylamping/market-mate/pull/116",
+    "repo": "jaylamping/market-mate",
+    "number": 116,
+    "title": "Add Incubator substrate with Engine-lite and Sentinel (WU-39)",
+    "merged_at": "2026-08-31T23:56:13Z",
+    "created_at": "2026-08-31T23:56:10Z"
+  },
+  {
+    "rank": 97,
+    "url": "https://github.com/marmuzzi/therugbypanda/pull/336",
+    "repo": "marmuzzi/therugbypanda",
+    "number": 336,
+    "title": "P0: repair generic watch headings in same-day recovery",
+    "merged_at": "2026-08-31T23:56:14Z",
+    "created_at": "2026-08-31T23:56:08Z"
+  },
+  {
+    "rank": 92,
+    "url": "https://github.com/benjaminseoww/shopping-copilot-techjam/pull/43",
+    "repo": "benjaminseoww/shopping-copilot-techjam",
+    "number": 43,
+    "title": "Report a single public-set MiniLM score",
+    "merged_at": "2026-08-31T23:56:20Z",
+    "created_at": "2026-08-31T23:56:14Z"
+  },
+  {
+    "rank": 83,
+    "url": "https://github.com/cyrex562/lexmechanic/pull/417",
+    "repo": "cyrex562/lexmechanic",
+    "number": 417,
+    "title": "docs: add issue-splitting policy to the porting workflow",
+    "merged_at": "2026-08-31T23:56:33Z",
+    "created_at": "2026-08-31T23:56:26Z"
+  },
+  {
+    "rank": 68,
+    "url": "https://github.com/dnfmeod1139/taam-app/pull/504",
+    "repo": "dnfmeod1139/taam-app",
+    "number": 504,
+    "title": "어드민의 첫 화면은 대시보드다 — 앱을 켜면 바로 (BUILD 2026.09.01-l)",
+    "merged_at": "2026-08-31T23:56:47Z",
+    "created_at": "2026-08-31T23:56:41Z"
+  },
+  {
+    "rank": 62,
+    "url": "https://github.com/artur-henrique/RatingFlix/pull/28",
+    "repo": "artur-henrique/RatingFlix",
+    "number": 28,
+    "title": "style(frontend): navy blue/black color palette, gold gradient star",
+    "merged_at": "2026-08-31T23:56:55Z",
+    "created_at": "2026-08-31T23:56:48Z"
+  },
+  {
+    "rank": 88,
+    "url": "https://github.com/red-hat-data-services/RHOAI-Build-Config/pull/31167",
+    "repo": "red-hat-data-services/RHOAI-Build-Config",
+    "number": 31167,
+    "title": "chore(deps): update odh-operator-v2-25 to e225b26",
+    "merged_at": "2026-08-31T23:56:55Z",
+    "created_at": "2026-08-31T23:56:20Z"
+  },
+  {
+    "rank": 61,
+    "url": "https://github.com/camoa/claude-skills/pull/292",
+    "repo": "camoa/claude-skills",
+    "number": 292,
+    "title": "Accept-verdict decisions become callable functions (aida 5.42.1)",
+    "merged_at": "2026-08-31T23:57:02Z",
+    "created_at": "2026-08-31T23:56:49Z"
+  },
+  {
+    "rank": 66,
+    "url": "https://github.com/Pathologic/DocLister/pull/404",
+    "repo": "Pathologic/DocLister",
+    "number": 404,
+    "title": "Document DocLister stabilization report",
+    "merged_at": "2026-08-31T23:57:02Z",
+    "created_at": "2026-08-31T23:56:43Z"
+  },
+  {
+    "rank": 56,
+    "url": "https://github.com/squid-protocol/gitgalaxy/pull/2624",
+    "repo": "squid-protocol/gitgalaxy",
+    "number": 2624,
+    "title": "docs: auto-update tri-comparison data",
+    "merged_at": "2026-08-31T23:57:02Z",
+    "created_at": "2026-08-31T23:56:58Z"
+  },
+  {
+    "rank": 65,
+    "url": "https://github.com/jack-pearcy/FITT/pull/31",
+    "repo": "jack-pearcy/FITT",
+    "number": 31,
+    "title": "fix: enforce and surface request validation across write endpoints",
+    "merged_at": "2026-08-31T23:57:04Z",
+    "created_at": "2026-08-31T23:56:43Z"
+  },
+  {
+    "rank": 55,
+    "url": "https://github.com/tmheo/predicting-smartphone-addiction/pull/535",
+    "repo": "tmheo/predicting-smartphone-addiction",
+    "number": 535,
+    "title": "pipeline.sealed: 봉인 기록 module 승격",
+    "merged_at": "2026-08-31T23:57:07Z",
+    "created_at": "2026-08-31T23:57:00Z"
+  },
+  {
+    "rank": 54,
+    "url": "https://github.com/JaneCapiberibe/teste/pull/15",
+    "repo": "JaneCapiberibe/teste",
+    "number": 15,
+    "title": "Corrige jira_backlog.json: concluídos usava updated (vazava entre meses)",
+    "merged_at": "2026-08-31T23:57:08Z",
+    "created_at": "2026-08-31T23:57:02Z"
+  },
+  {
+    "rank": 76,
+    "url": "https://github.com/seanbrasse/glossed/pull/458",
+    "repo": "seanbrasse/glossed",
+    "number": 458,
+    "title": "feat(datakit): the swap write and the description, batch 2's data layer (GLO-272)",
+    "merged_at": "2026-08-31T23:57:08Z",
+    "created_at": "2026-08-31T23:56:28Z"
+  },
+  {
+    "rank": 89,
+    "url": "https://github.com/alfredmouelle/cv-ui/pull/24",
+    "repo": "alfredmouelle/cv-ui",
+    "number": 24,
+    "title": "Add V1 implementation specification",
+    "merged_at": "2026-08-31T23:57:12Z",
+    "created_at": "2026-08-31T23:56:17Z"
+  },
+  {
+    "rank": 79,
+    "url": "https://github.com/mosherpe-max/s/pull/21",
+    "repo": "mosherpe-max/s",
+    "number": 21,
+    "title": "Wire up the venue admin's Add/Edit Product dialog",
+    "merged_at": "2026-08-31T23:57:13Z",
+    "created_at": "2026-08-31T23:56:28Z"
+  },
+  {
+    "rank": 47,
+    "url": "https://github.com/metrics-odr/lp-metodo-odr/pull/13",
+    "repo": "metrics-odr/lp-metodo-odr",
+    "number": 13,
+    "title": "Simplifica lista de itens do card de oferta",
+    "merged_at": "2026-08-31T23:57:18Z",
+    "created_at": "2026-08-31T23:57:14Z"
+  },
+  {
+    "rank": 51,
+    "url": "https://github.com/the-codetrane/social_media_automator/pull/193",
+    "repo": "the-codetrane/social_media_automator",
+    "number": 193,
+    "title": "Bump selenium-webdriver from 4.47.0 to 4.48.0",
+    "merged_at": "2026-08-31T23:57:23Z",
+    "created_at": "2026-08-31T23:57:07Z"
+  },
+  {
+    "rank": 96,
+    "url": "https://github.com/remarkablemark/npm-org-checker/pull/194",
+    "repo": "remarkablemark/npm-org-checker",
+    "number": 194,
+    "title": "chore(deps-dev): bump @testing-library/react from 16.3.2 to 16.3.3",
+    "merged_at": "2026-08-31T23:57:24Z",
+    "created_at": "2026-08-31T23:56:08Z"
+  },
+  {
+    "rank": 80,
+    "url": "https://github.com/Paaaddy/apiario/pull/95",
+    "repo": "Paaaddy/apiario",
+    "number": 95,
+    "title": "fix(deps-dev): bump the dev-dependencies group with 5 updates",
+    "merged_at": "2026-08-31T23:57:25Z",
+    "created_at": "2026-08-31T23:56:27Z"
+  },
+  {
+    "rank": 58,
+    "url": "https://github.com/Nattentia/cueprecise/pull/50",
+    "repo": "Nattentia/cueprecise",
+    "number": 50,
+    "title": "docs: prepare v0.1.0 prerelease",
+    "merged_at": "2026-08-31T23:57:28Z",
+    "created_at": "2026-08-31T23:56:53Z"
+  },
+  {
+    "rank": 45,
+    "url": "https://github.com/TuckerTucker/tkr-breeze-tts/pull/2",
+    "repo": "TuckerTucker/tkr-breeze-tts",
+    "number": 2,
+    "title": "Apply approval review: plan corrections, wiring territory, credential setup",
+    "merged_at": "2026-08-31T23:57:28Z",
+    "created_at": "2026-08-31T23:57:16Z"
+  },
+  {
+    "rank": 85,
+    "url": "https://github.com/danielastone/Global-Urban-Growth-Lab/pull/90",
+    "repo": "danielastone/Global-Urban-Growth-Lab",
+    "number": 90,
+    "title": "Add Mexico acquisition preflight gate",
+    "merged_at": "2026-08-31T23:57:29Z",
+    "created_at": "2026-08-31T23:56:25Z"
+  },
+  {
+    "rank": 59,
+    "url": "https://github.com/mark-mcdermott/mm.coffee/pull/39",
+    "repo": "mark-mcdermott/mm.coffee",
+    "number": 39,
+    "title": "fix(press): fact-check the three published posts",
+    "merged_at": "2026-08-31T23:57:32Z",
+    "created_at": "2026-08-31T23:56:52Z"
+  },
+  {
+    "rank": 93,
+    "url": "https://github.com/mdanderson978/ascend-site-admin/pull/38",
+    "repo": "mdanderson978/ascend-site-admin",
+    "number": 38,
+    "title": "Put + New <X> first in a dynamic collection's sidebar list (2.9.2)",
+    "merged_at": "2026-08-31T23:57:36Z",
+    "created_at": "2026-08-31T23:56:13Z"
+  },
+  {
+    "rank": 87,
+    "url": "https://github.com/iain-kirkham/astro-portfolio/pull/15",
+    "repo": "iain-kirkham/astro-portfolio",
+    "number": 15,
+    "title": "Blog content and styling improvements",
+    "merged_at": "2026-08-31T23:57:40Z",
+    "created_at": "2026-08-31T23:56:21Z"
+  },
+  {
+    "rank": 84,
+    "url": "https://github.com/dov-max/narge-spec/pull/54",
+    "repo": "dov-max/narge-spec",
+    "number": 54,
+    "title": "Fix visionOS app icon: use 2x scale with 1024x1024 images",
+    "merged_at": "2026-08-31T23:57:45Z",
+    "created_at": "2026-08-31T23:56:26Z"
+  },
+  {
+    "rank": 52,
+    "url": "https://github.com/VITA2aishu/gridpulse-lab/pull/17",
+    "repo": "VITA2aishu/gridpulse-lab",
+    "number": 17,
+    "title": "Add Prometheus example and Grafana telemetry-health dashboard",
+    "merged_at": "2026-08-31T23:57:46Z",
+    "created_at": "2026-08-31T23:57:06Z"
+  },
+  {
+    "rank": 70,
+    "url": "https://github.com/DamodaraBarbosa/camara-senado-data-ingestion/pull/54",
+    "repo": "DamodaraBarbosa/camara-senado-data-ingestion",
+    "number": 54,
+    "title": "fix: defer ECS waits to a triggerer instead of holding executor forks",
+    "merged_at": "2026-08-31T23:57:47Z",
+    "created_at": "2026-08-31T23:56:38Z"
+  },
+  {
+    "rank": 69,
+    "url": "https://github.com/ksazid/product-engineering-starter-v2/pull/3",
+    "repo": "ksazid/product-engineering-starter-v2",
+    "number": 3,
+    "title": "VS-03: Implement durable Graph Memory",
+    "merged_at": "2026-08-31T23:57:48Z",
+    "created_at": "2026-08-31T23:56:40Z"
+  },
+  {
+    "rank": 71,
+    "url": "https://github.com/SkyportalAi/skyportalai/pull/57",
+    "repo": "SkyportalAi/skyportalai",
+    "number": 57,
+    "title": "feat(cli)!: unify the CLI and rename the surface to skyportalai",
+    "merged_at": "2026-08-31T23:57:50Z",
+    "created_at": "2026-08-31T23:56:37Z"
+  },
+  {
+    "rank": 46,
+    "url": "https://github.com/marcdavison/currency-convertor/pull/4",
+    "repo": "marcdavison/currency-convertor",
+    "number": 4,
+    "title": "Update tests",
+    "merged_at": "2026-08-31T23:57:52Z",
+    "created_at": "2026-08-31T23:57:14Z"
+  },
+  {
+    "rank": 35,
+    "url": "https://github.com/MelbourneMama-CreativeSpace/Trending-Topics/pull/6",
+    "repo": "MelbourneMama-CreativeSpace/Trending-Topics",
+    "number": 6,
+    "title": "Phase 5: global and niche ranking engines",
+    "merged_at": "2026-08-31T23:57:55Z",
+    "created_at": "2026-08-31T23:57:41Z"
+  },
+  {
+    "rank": 31,
+    "url": "https://github.com/cuongluv92/jp-go/pull/151",
+    "repo": "cuongluv92/jp-go",
+    "number": 151,
+    "title": "Thêm Từ vựng N4 課49 (25 từ)",
+    "merged_at": "2026-08-31T23:57:58Z",
+    "created_at": "2026-08-31T23:57:50Z"
+  },
+  {
+    "rank": 48,
+    "url": "https://github.com/neuriplo/neuriplo-infer/pull/40",
+    "repo": "neuriplo/neuriplo-infer",
+    "number": 40,
+    "title": "feat(cli): add per-inference timings and headless mode",
+    "merged_at": "2026-08-31T23:57:58Z",
+    "created_at": "2026-08-31T23:57:13Z"
+  },
+  {
+    "rank": 50,
+    "url": "https://github.com/kou88/my_harness/pull/82",
+    "repo": "kou88/my_harness",
+    "number": 82,
+    "title": "AIチャットにMermaid図とコード色分けを追加",
+    "merged_at": "2026-08-31T23:58:08Z",
+    "created_at": "2026-08-31T23:57:09Z"
+  },
+  {
+    "rank": 64,
+    "url": "https://github.com/ricky0601/React_LostArk/pull/64",
+    "repo": "ricky0601/React_LostArk",
+    "number": 64,
+    "title": "비공개 배포 PWA manifest 인증 오류 수정",
+    "merged_at": "2026-08-31T23:58:10Z",
+    "created_at": "2026-08-31T23:56:43Z"
+  },
+  {
+    "rank": 37,
+    "url": "https://github.com/jlapenna/repo-tools/pull/41",
+    "repo": "jlapenna/repo-tools",
+    "number": 41,
+    "title": "chore: release repo-tools plugin 1.2.2",
+    "merged_at": "2026-08-31T23:58:13Z",
+    "created_at": "2026-08-31T23:57:36Z"
+  },
+  {
+    "rank": 39,
+    "url": "https://github.com/jenniferlynparsons/lunastationquarterly/pull/214",
+    "repo": "jenniferlynparsons/lunastationquarterly",
+    "number": 214,
+    "title": "feat: publish Issue 067",
+    "merged_at": "2026-08-31T23:58:19Z",
+    "created_at": "2026-08-31T23:57:33Z"
+  },
+  {
+    "rank": 34,
+    "url": "https://github.com/red-hat-data-services/rhods-operator/pull/42121",
+    "repo": "red-hat-data-services/rhods-operator",
+    "number": 42121,
+    "title": "chore(deps): update odh-model-registry-v3-4 to 4036b0e",
+    "merged_at": "2026-08-31T23:58:20Z",
+    "created_at": "2026-08-31T23:57:42Z"
+  },
+  {
+    "rank": 36,
+    "url": "https://github.com/alexists/ai-for-developers-project-386/pull/5",
+    "repo": "alexists/ai-for-developers-project-386",
+    "number": 5,
+    "title": "Игнорировать отчёты Playwright в корне репозитория",
+    "merged_at": "2026-08-31T23:58:21Z",
+    "created_at": "2026-08-31T23:57:40Z"
+  },
+  {
+    "rank": 29,
+    "url": "https://github.com/mentifaber/mentifaber.github.io/pull/4",
+    "repo": "mentifaber/mentifaber.github.io",
+    "number": 4,
+    "title": "Re-theme the site black and gold, rename Worm Crawler and SONIC",
+    "merged_at": "2026-08-31T23:58:22Z",
+    "created_at": "2026-08-31T23:57:56Z"
+  },
+  {
+    "rank": 73,
+    "url": "https://github.com/dreamjorge/StockStreamDB/pull/99",
+    "repo": "dreamjorge/StockStreamDB",
+    "number": 99,
+    "title": "fix: build mock price series on the date index in trading_algorithms tests",
+    "merged_at": "2026-08-31T23:58:26Z",
+    "created_at": "2026-08-31T23:56:34Z"
+  },
+  {
+    "rank": 22,
+    "url": "https://github.com/sebastian946/NemesisProtocol/pull/4",
+    "repo": "sebastian946/NemesisProtocol",
+    "number": 4,
+    "title": "Weapon and test",
+    "merged_at": "2026-08-31T23:58:27Z",
+    "created_at": "2026-08-31T23:58:19Z"
+  },
+  {
+    "rank": 32,
+    "url": "https://github.com/tony-j-white/changes/pull/24",
+    "repo": "tony-j-white/changes",
+    "number": 24,
+    "title": "Create Change Requests “image-test” +1",
+    "merged_at": "2026-08-31T23:58:28Z",
+    "created_at": "2026-08-31T23:57:46Z"
+  },
+  {
+    "rank": 30,
+    "url": "https://github.com/yashodhank/whmcs-free-resellerclubmods/pull/2",
+    "repo": "yashodhank/whmcs-free-resellerclubmods",
+    "number": 2,
+    "title": "feat: PHP 7.4-8.4 compat and v2.19.2 release",
+    "merged_at": "2026-08-31T23:58:32Z",
+    "created_at": "2026-08-31T23:57:50Z"
+  },
+  {
+    "rank": 18,
+    "url": "https://github.com/chewtoo22-rgb/RUKUS/pull/112",
+    "repo": "chewtoo22-rgb/RUKUS",
+    "number": 112,
+    "title": "Core: verify brightness settings writes",
+    "merged_at": "2026-08-31T23:58:33Z",
+    "created_at": "2026-08-31T23:58:24Z"
+  },
+  {
+    "rank": 27,
+    "url": "https://github.com/JohnFilhmar/pera-plano/pull/32",
+    "repo": "JohnFilhmar/pera-plano",
+    "number": 32,
+    "title": "Give each EAS build profile an update channel",
+    "merged_at": "2026-08-31T23:58:33Z",
+    "created_at": "2026-08-31T23:58:03Z"
+  },
+  {
+    "rank": 28,
+    "url": "https://github.com/scottchu/orca-slicer-mcp/pull/53",
+    "repo": "scottchu/orca-slicer-mcp",
+    "number": 53,
+    "title": "feat(u1): add compact overview widget",
+    "merged_at": "2026-08-31T23:58:34Z",
+    "created_at": "2026-08-31T23:58:02Z"
+  },
+  {
+    "rank": 74,
+    "url": "https://github.com/LuizFelipeBarbosa/earplug/pull/22",
+    "repo": "LuizFelipeBarbosa/earplug",
+    "number": 22,
+    "title": "Keep past RSVPs out of upcoming shows",
+    "merged_at": "2026-08-31T23:58:38Z",
+    "created_at": "2026-08-31T23:56:32Z"
+  },
+  {
+    "rank": 57,
+    "url": "https://github.com/richardparslow-commits/LifeChat/pull/28",
+    "repo": "richardparslow-commits/LifeChat",
+    "number": 28,
+    "title": "Warn when encrypted records cannot be decoded with the configured key",
+    "merged_at": "2026-08-31T23:58:42Z",
+    "created_at": "2026-08-31T23:56:53Z"
+  },
+  {
+    "rank": 100,
+    "url": "https://github.com/maureenCindy/controlled-multi-agent-loop/pull/15",
+    "repo": "maureenCindy/controlled-multi-agent-loop",
+    "number": 15,
+    "title": "Fix JaCoCo coverage verification regex bug",
+    "merged_at": "2026-08-31T23:58:46Z",
+    "created_at": "2026-08-31T23:56:01Z"
+  },
+  {
+    "rank": 99,
+    "url": "https://github.com/ai-newsday/core/pull/129",
+    "repo": "ai-newsday/core",
+    "number": 129,
+    "title": "feat(publish): generated article title, bounded digest, and no score line",
+    "merged_at": "2026-08-31T23:58:51Z",
+    "created_at": "2026-08-31T23:56:07Z"
+  },
+  {
+    "rank": 90,
+    "url": "https://github.com/silovar-uk/myessays/pull/74",
+    "repo": "silovar-uk/myessays",
+    "number": 74,
+    "title": "Prompt Caller解説: 小さなWindowsアプリの裏側を学ぶ",
+    "merged_at": "2026-08-31T23:58:52Z",
+    "created_at": "2026-08-31T23:56:16Z"
+  },
+  {
+    "rank": 53,
+    "url": "https://github.com/ryyppy-net/ryyppy.net/pull/40",
+    "repo": "ryyppy-net/ryyppy.net",
+    "number": 40,
+    "title": "Bump org.hibernate.orm:hibernate-maven-plugin from 7.4.5.Final to 7.4.6.Final",
+    "merged_at": "2026-08-31T23:58:55Z",
+    "created_at": "2026-08-31T23:57:03Z"
+  },
+  {
+    "rank": 21,
+    "url": "https://github.com/thristyares2468/Orbit-Ops-Subdivision/pull/4",
+    "repo": "thristyares2468/Orbit-Ops-Subdivision",
+    "number": 4,
+    "title": "Tune the C4 blast up 35% and the barricade up 30%",
+    "merged_at": "2026-08-31T23:58:56Z",
+    "created_at": "2026-08-31T23:58:20Z"
+  },
+  {
+    "rank": 14,
+    "url": "https://github.com/C4103M/carToon/pull/13",
+    "repo": "C4103M/carToon",
+    "number": 13,
+    "title": "docs: atualização visao, historias de usuario e planilha de controle",
+    "merged_at": "2026-08-31T23:58:58Z",
+    "created_at": "2026-08-31T23:58:47Z"
+  },
+  {
+    "rank": 43,
+    "url": "https://github.com/aditiaggrwal/streamly/pull/6",
+    "repo": "aditiaggrwal/streamly",
+    "number": 6,
+    "title": "Replace geometric badges with recognizable streaming marks",
+    "merged_at": "2026-08-31T23:58:59Z",
+    "created_at": "2026-08-31T23:57:19Z"
+  },
+  {
+    "rank": 72,
+    "url": "https://github.com/borlafu/pathweaver/pull/102",
+    "repo": "borlafu/pathweaver",
+    "number": 102,
+    "title": "feat: a help screen, reachable from the menu and from a paused board",
+    "merged_at": "2026-08-31T23:59:03Z",
+    "created_at": "2026-08-31T23:56:37Z"
+  },
+  {
+    "rank": 40,
+    "url": "https://github.com/StephenSook/manifest/pull/32",
+    "repo": "StephenSook/manifest",
+    "number": 32,
+    "title": "ask: stop shipping Guardian prompt scaffolding in the abstention reason",
+    "merged_at": "2026-08-31T23:59:03Z",
+    "created_at": "2026-08-31T23:57:29Z"
+  },
+  {
+    "rank": 19,
+    "url": "https://github.com/Nossimonov/Chartdown/pull/403",
+    "repo": "Nossimonov/Chartdown",
+    "number": 403,
+    "title": "Let the facet decide whether a barrier occludes (#396)",
+    "merged_at": "2026-08-31T23:59:05Z",
+    "created_at": "2026-08-31T23:58:22Z"
+  },
+  {
+    "rank": 42,
+    "url": "https://github.com/raspudic/watchlist/pull/52",
+    "repo": "raspudic/watchlist",
+    "number": 52,
+    "title": "feat: preserve watch history",
+    "merged_at": "2026-08-31T23:59:06Z",
+    "created_at": "2026-08-31T23:57:19Z"
+  },
+  {
+    "rank": 49,
+    "url": "https://github.com/cj-yeu/smart_fuel_station_innovation/pull/22",
+    "repo": "cj-yeu/smart_fuel_station_innovation",
+    "number": 22,
+    "title": "chore(deno): enforce LF line endings",
+    "merged_at": "2026-08-31T23:59:09Z",
+    "created_at": "2026-08-31T23:57:09Z"
+  },
+  {
+    "rank": 38,
+    "url": "https://github.com/Extra-Chill/homeboy/pull/14140",
+    "repo": "Extra-Chill/homeboy",
+    "number": 14140,
+    "title": "Migrate external check resolvers to Extension API v1",
+    "merged_at": "2026-08-31T23:59:09Z",
+    "created_at": "2026-08-31T23:57:35Z"
+  },
+  {
+    "rank": 17,
+    "url": "https://github.com/nathanmcnulty/app-isolation-workbench/pull/57",
+    "repo": "nathanmcnulty/app-isolation-workbench",
+    "number": 57,
+    "title": "W2: add protected MSI and EXE source import",
+    "merged_at": "2026-08-31T23:59:11Z",
+    "created_at": "2026-08-31T23:58:28Z"
+  },
+  {
+    "rank": 8,
+    "url": "https://github.com/BADIUDragos/annedora-ts/pull/10",
+    "repo": "BADIUDragos/annedora-ts",
+    "number": 10,
+    "title": "Fix Resend send failure from inline logo CID",
+    "merged_at": "2026-08-31T23:59:13Z",
+    "created_at": "2026-08-31T23:59:00Z"
+  },
+  {
+    "rank": 78,
+    "url": "https://github.com/thiago-fischer/unifecaf-modus-project/pull/10",
+    "repo": "thiago-fischer/unifecaf-modus-project",
+    "number": 10,
+    "title": "#1 Define proposta, problema e público-alvo",
+    "merged_at": "2026-08-31T23:59:13Z",
+    "created_at": "2026-08-31T23:56:28Z"
+  },
+  {
+    "rank": 16,
+    "url": "https://github.com/seanbrasse/glossed/pull/459",
+    "repo": "seanbrasse/glossed",
+    "number": 459,
+    "title": "feat(design): the save mark and the camera, two primitives (GLO-272 batch 2)",
+    "merged_at": "2026-08-31T23:59:15Z",
+    "created_at": "2026-08-31T23:58:36Z"
+  },
+  {
+    "rank": 24,
+    "url": "https://github.com/therealityreport/trr-workspace/pull/74",
+    "repo": "therealityreport/trr-workspace",
+    "number": 74,
+    "title": "docs(architecture): publish exact release evidence and preview baseline",
+    "merged_at": "2026-08-31T23:59:15Z",
+    "created_at": "2026-08-31T23:58:17Z"
+  },
+  {
+    "rank": 9,
+    "url": "https://github.com/MSilb7/fantasy_football/pull/5",
+    "repo": "MSilb7/fantasy_football",
+    "number": 5,
+    "title": "Add live ESPN draft companion",
+    "merged_at": "2026-08-31T23:59:16Z",
+    "created_at": "2026-08-31T23:59:00Z"
+  },
+  {
+    "rank": 6,
+    "url": "https://github.com/chrischriscris/gitten/pull/37",
+    "repo": "chrischriscris/gitten",
+    "number": 37,
+    "title": "Plan 049: The wheel scrolls without taking the keyboard",
+    "merged_at": "2026-08-31T23:59:17Z",
+    "created_at": "2026-08-31T23:59:05Z"
+  },
+  {
+    "rank": 4,
+    "url": "https://github.com/JaneCapiberibe/teste/pull/16",
+    "repo": "JaneCapiberibe/teste",
+    "number": 16,
+    "title": "Remove print de diagnóstico do fix de jira_backlog.json",
+    "merged_at": "2026-08-31T23:59:18Z",
+    "created_at": "2026-08-31T23:59:14Z"
+  },
+  {
+    "rank": 11,
+    "url": "https://github.com/sejacreate-agencia/ERP_SejaCreate/pull/19",
+    "repo": "sejacreate-agencia/ERP_SejaCreate",
+    "number": 19,
+    "title": "feat(agenda): integracao com Google Agenda e ditado de compromisso",
+    "merged_at": "2026-08-31T23:59:20Z",
+    "created_at": "2026-08-31T23:58:51Z"
+  },
+  {
+    "rank": 25,
+    "url": "https://github.com/Healthy-Rivers-and-Landscapes-Science/hrl-restoration-map/pull/6",
+    "repo": "Healthy-Rivers-and-Landscapes-Science/hrl-restoration-map",
+    "number": 6,
+    "title": "Activate the public snapshot in production",
+    "merged_at": "2026-08-31T23:59:23Z",
+    "created_at": "2026-08-31T23:58:15Z"
+  },
+  {
+    "rank": 23,
+    "url": "https://github.com/Miyotch/fluxringapp/pull/104",
+    "repo": "Miyotch/fluxringapp",
+    "number": 104,
+    "title": "ホーム画面の縦位置揃えと起動フェードインの黒フラッシュを修正",
+    "merged_at": "2026-08-31T23:59:27Z",
+    "created_at": "2026-08-31T23:58:19Z"
+  },
+  {
+    "rank": 13,
+    "url": "https://github.com/maithanhduyan/agent-team/pull/28",
+    "repo": "maithanhduyan/agent-team",
+    "number": 28,
+    "title": "TASK-7805: [bug][T04] search_memory searchable-L2 pool — observation-only + provenance_missing audit code (Redmine #42)",
+    "merged_at": "2026-08-31T23:59:29Z",
+    "created_at": "2026-08-31T23:58:48Z"
+  },
+  {
+    "rank": 3,
+    "url": "https://github.com/mikeygabmiller/twillowdashbored/pull/140",
+    "repo": "mikeygabmiller/twillowdashbored",
+    "number": 140,
+    "title": "Let the good model write the texts, inside a budget",
+    "merged_at": "2026-08-31T23:59:29Z",
+    "created_at": "2026-08-31T23:59:20Z"
+  },
+  {
+    "rank": 33,
+    "url": "https://github.com/stuthedew/open-anesthesia-sim/pull/125",
+    "repo": "stuthedew/open-anesthesia-sim",
+    "number": 125,
+    "title": "PL-1CYR: ask where the branch stands as a command, not once at session start",
+    "merged_at": "2026-08-31T23:59:30Z",
+    "created_at": "2026-08-31T23:57:45Z"
+  },
+  {
+    "rank": 26,
+    "url": "https://github.com/WillianVagner123/NutEV-Evidence-Engine/pull/1171",
+    "repo": "WillianVagner123/NutEV-Evidence-Engine",
+    "number": 1171,
+    "title": "feat(web): add fail-closed Review Control Center",
+    "merged_at": "2026-08-31T23:59:32Z",
+    "created_at": "2026-08-31T23:58:14Z"
+  },
+  {
+    "rank": 44,
+    "url": "https://github.com/troyhokanson/tjh-resume-cover-cv/pull/52",
+    "repo": "troyhokanson/tjh-resume-cover-cv",
+    "number": 52,
+    "title": "Correct wire-fraud evidence attribution and STAR case sources",
+    "merged_at": "2026-08-31T23:59:35Z",
+    "created_at": "2026-08-31T23:57:16Z"
+  },
+  {
+    "rank": 86,
+    "url": "https://github.com/JungHoonGhae/odeduck/pull/15",
+    "repo": "JungHoonGhae/odeduck",
+    "number": 15,
+    "title": "v0.11.0 feat: make LINK datasets actionable and safe",
+    "merged_at": "2026-08-31T23:59:36Z",
+    "created_at": "2026-08-31T23:56:24Z"
+  },
+  {
+    "rank": 5,
+    "url": "https://github.com/kenny-io/flagpole-api/pull/23",
+    "repo": "kenny-io/flagpole-api",
+    "number": 23,
+    "title": "feat: add a readiness probe",
+    "merged_at": "2026-08-31T23:59:44Z",
+    "created_at": "2026-08-31T23:59:10Z"
+  },
+  {
+    "rank": 7,
+    "url": "https://github.com/V-Sekai-archive/request-for-discussion/pull/137",
+    "repo": "V-Sekai-archive/request-for-discussion",
+    "number": 137,
+    "title": "Collapse serials and working agreements onto one Register page",
+    "merged_at": "2026-08-31T23:59:45Z",
+    "created_at": "2026-08-31T23:59:04Z"
+  },
+  {
+    "rank": 10,
+    "url": "https://github.com/concentrator/claude-dev/pull/470",
+    "repo": "concentrator/claude-dev",
+    "number": 470,
+    "title": "Plan R070-T001: archival gate branch plan",
+    "merged_at": "2026-08-31T23:59:47Z",
+    "created_at": "2026-08-31T23:58:56Z"
+  },
+  {
+    "rank": 41,
+    "url": "https://github.com/eugnel-ltd/apple-stores-tracker/pull/19",
+    "repo": "eugnel-ltd/apple-stores-tracker",
+    "number": 19,
+    "title": "One shape for every market",
+    "merged_at": "2026-08-31T23:59:48Z",
+    "created_at": "2026-08-31T23:57:26Z"
+  },
+  {
+    "rank": 12,
+    "url": "https://github.com/jacobdean66/jumpingjax-site/pull/99",
+    "repo": "jacobdean66/jumpingjax-site",
+    "number": 99,
+    "title": "Expose safe Booking follow-up review",
+    "merged_at": "2026-08-31T23:59:48Z",
+    "created_at": "2026-08-31T23:58:49Z"
+  },
+  {
+    "rank": 20,
+    "url": "https://github.com/iamtanmay21/Carpe/pull/16",
+    "repo": "iamtanmay21/Carpe",
+    "number": 16,
+    "title": "Fix native DB writes: read nested Telecom extras, use flutter dir, and enable WAL",
+    "merged_at": "2026-08-31T23:59:50Z",
+    "created_at": "2026-08-31T23:58:21Z"
+  },
+  {
+    "rank": 1,
+    "url": "https://github.com/muneebelahimalik/SeeWeed3D/pull/140",
+    "repo": "muneebelahimalik/SeeWeed3D",
+    "number": 140,
+    "title": "Make the hand-annotated contact batch usable, and hold it out",
+    "merged_at": "2026-08-31T23:59:50Z",
+    "created_at": "2026-08-31T23:59:45Z"
+  },
+  {
+    "rank": 2,
+    "url": "https://github.com/EliosNieto/payroll/pull/2",
+    "repo": "EliosNieto/payroll",
+    "number": 2,
+    "title": "feat(contract): add contract CRUD use cases (create, get by id, update)",
+    "merged_at": "2026-08-31T23:59:54Z",
+    "created_at": "2026-08-31T23:59:44Z"
+  }
+]

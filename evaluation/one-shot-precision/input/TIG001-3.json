@@ -1,0 +1,902 @@
+[
+  {
+    "rank": 1,
+    "url": "https://github.com/awebai/aweb/pull/869",
+    "repo": "awebai/aweb",
+    "number": 869,
+    "title": "Every messaging route declares its grant scope",
+    "merged_at": "2026-12-24T23:57:59Z",
+    "created_at": "2026-12-24T23:57:56Z"
+  },
+  {
+    "rank": 2,
+    "url": "https://github.com/kadragon/opendata-proxy/pull/84",
+    "repo": "kadragon/opendata-proxy",
+    "number": 84,
+    "title": "[REFACTOR] Give Upstream the data.go.kr host and trim retry and routing copies",
+    "merged_at": "2026-12-24T23:59:37Z",
+    "created_at": "2026-12-24T23:57:37Z"
+  },
+  {
+    "rank": 3,
+    "url": "https://github.com/emberyard/idx/pull/2037",
+    "repo": "emberyard/idx",
+    "number": 2037,
+    "title": "IDX-1982: release tests, chat and Details group (r-chat)",
+    "merged_at": "2026-12-24T23:59:58Z",
+    "created_at": "2026-12-24T23:56:32Z"
+  },
+  {
+    "rank": 4,
+    "url": "https://github.com/devsdotio/norte/pull/124",
+    "repo": "devsdotio/norte",
+    "number": 124,
+    "title": "feat(F1.16): remove rider KYC 12 months after deactivation",
+    "merged_at": "2026-12-24T23:57:33Z",
+    "created_at": "2026-12-24T23:56:28Z"
+  },
+  {
+    "rank": 5,
+    "url": "https://github.com/HarleyCoops/Qwen3-RailroadEngineer1959-RL/pull/88",
+    "repo": "HarleyCoops/Qwen3-RailroadEngineer1959-RL",
+    "number": 88,
+    "title": "Bump the all-dependencies group with 10 updates",
+    "merged_at": "2026-12-24T23:55:54Z",
+    "created_at": "2026-12-24T23:55:35Z"
+  },
+  {
+    "rank": 6,
+    "url": "https://github.com/sadensmol/game_gladius/pull/85",
+    "repo": "sadensmol/game_gladius",
+    "number": 85,
+    "title": "TECH-203: Movement lags a little since the move to the Cloudflare edge: make other players…",
+    "merged_at": "2026-12-24T23:55:38Z",
+    "created_at": "2026-12-24T23:55:24Z"
+  },
+  {
+    "rank": 7,
+    "url": "https://github.com/Mason-Levyy/myfitnesspal-mcp/pull/77",
+    "repo": "Mason-Levyy/myfitnesspal-mcp",
+    "number": 77,
+    "title": "Handle expired logins and long meal lists in the custom item tools",
+    "merged_at": "2026-12-24T23:59:06Z",
+    "created_at": "2026-12-24T23:55:21Z"
+  },
+  {
+    "rank": 8,
+    "url": "https://github.com/GuildBotics/GuildBotics/pull/1522",
+    "repo": "GuildBotics/GuildBotics",
+    "number": 1522,
+    "title": "Keep shared-file replacements and removals inside the allowed directories",
+    "merged_at": "2026-12-24T23:57:26Z",
+    "created_at": "2026-12-24T23:55:16Z"
+  },
+  {
+    "rank": 9,
+    "url": "https://github.com/MarcusXavierr/pote/pull/17",
+    "repo": "MarcusXavierr/pote",
+    "number": 17,
+    "title": "chore: test the shared components with vitest in a real browser",
+    "merged_at": "2026-12-24T23:59:36Z",
+    "created_at": "2026-12-24T23:55:03Z"
+  },
+  {
+    "rank": 10,
+    "url": "https://github.com/atomantic/PortOS/pull/26892",
+    "repo": "atomantic/PortOS",
+    "number": 26892,
+    "title": "test: settle commission form before checking unsaved-leave guard (#26891)",
+    "merged_at": "2026-12-24T23:56:12Z",
+    "created_at": "2026-12-24T23:54:34Z"
+  },
+  {
+    "rank": 11,
+    "url": "https://github.com/mentat-hq/mentat/pull/1092",
+    "repo": "mentat-hq/mentat",
+    "number": 1092,
+    "title": "What the Qwen4 test taught us, and its speed plan goes",
+    "merged_at": "2026-12-24T23:59:03Z",
+    "created_at": "2026-12-24T23:54:24Z"
+  },
+  {
+    "rank": 12,
+    "url": "https://github.com/eduardosilveiradev/gaithano-speak/pull/9",
+    "repo": "eduardosilveiradev/gaithano-speak",
+    "number": 9,
+    "title": "Recording stability: lost dictations, cut text, stuck states and agent crashes",
+    "merged_at": "2026-12-24T23:55:31Z",
+    "created_at": "2026-12-24T23:53:16Z"
+  },
+  {
+    "rank": 13,
+    "url": "https://github.com/Hootywhooo86/bookmagic/pull/53",
+    "repo": "Hootywhooo86/bookmagic",
+    "number": 53,
+    "title": "Timeline: add, edit and drag moments, and order questions you can answer",
+    "merged_at": "2026-12-24T23:52:49Z",
+    "created_at": "2026-12-24T23:52:45Z"
+  },
+  {
+    "rank": 14,
+    "url": "https://github.com/malston/coderay/pull/270",
+    "repo": "malston/coderay",
+    "number": 270,
+    "title": "Blank a default value inside a reference in a config file (agent-projects-h4ns)",
+    "merged_at": "2026-12-24T23:55:18Z",
+    "created_at": "2026-12-24T23:52:02Z"
+  },
+  {
+    "rank": 15,
+    "url": "https://github.com/f7ly/luka-website/pull/499",
+    "repo": "f7ly/luka-website",
+    "number": 499,
+    "title": "Waves, stories and comments, looked after from the app",
+    "merged_at": "2026-12-24T23:57:38Z",
+    "created_at": "2026-12-24T23:51:29Z"
+  },
+  {
+    "rank": 16,
+    "url": "https://github.com/kovati-project/beta-forge-workstation/pull/373",
+    "repo": "kovati-project/beta-forge-workstation",
+    "number": 373,
+    "title": "fix(security): bind dify-web to loopback (#369)",
+    "merged_at": "2026-12-24T23:56:01Z",
+    "created_at": "2026-12-24T23:51:21Z"
+  },
+  {
+    "rank": 17,
+    "url": "https://github.com/SHUKE-LABS/baton/pull/458",
+    "repo": "SHUKE-LABS/baton",
+    "number": 458,
+    "title": "fix(release): push branch and tag atomically and skip orphan tags (#445)",
+    "merged_at": "2026-12-24T23:56:14Z",
+    "created_at": "2026-12-24T23:50:19Z"
+  },
+  {
+    "rank": 18,
+    "url": "https://github.com/bbinoy/ted-personal-assistant/pull/47",
+    "repo": "bbinoy/ted-personal-assistant",
+    "number": 47,
+    "title": "Offline task page app; cards can be archived again",
+    "merged_at": "2026-12-24T23:51:48Z",
+    "created_at": "2026-12-24T23:50:13Z"
+  },
+  {
+    "rank": 19,
+    "url": "https://github.com/PedroMosquera/squadai/pull/31",
+    "repo": "PedroMosquera/squadai",
+    "number": 31,
+    "title": "test(cli): keep the suite out of the developer's home folder",
+    "merged_at": "2026-12-24T23:59:58Z",
+    "created_at": "2026-12-24T23:50:10Z"
+  },
+  {
+    "rank": 20,
+    "url": "https://github.com/Moshe-Victor/order-fullfillment-system/pull/14",
+    "repo": "Moshe-Victor/order-fullfillment-system",
+    "number": 14,
+    "title": "Stage 11: users and roles",
+    "merged_at": "2026-12-24T23:56:53Z",
+    "created_at": "2026-12-24T23:49:38Z"
+  },
+  {
+    "rank": 21,
+    "url": "https://github.com/elhamamini1/FYNX-web/pull/1459",
+    "repo": "elhamamini1/FYNX-web",
+    "number": 1459,
+    "title": "Create the growth functions without the billing API",
+    "merged_at": "2026-12-24T23:55:08Z",
+    "created_at": "2026-12-24T23:49:29Z"
+  },
+  {
+    "rank": 22,
+    "url": "https://github.com/CosmioBeans/cosmiocraft-modpack/pull/14",
+    "repo": "CosmioBeans/cosmiocraft-modpack",
+    "number": 14,
+    "title": "Pack 1.8.0",
+    "merged_at": "2026-12-24T23:52:44Z",
+    "created_at": "2026-12-24T23:48:53Z"
+  },
+  {
+    "rank": 23,
+    "url": "https://github.com/biskwida/site-manager/pull/66",
+    "repo": "biskwida/site-manager",
+    "number": 66,
+    "title": "WordPress one-tap: edit Elementor texts, shop currency, readable photo previews",
+    "merged_at": "2026-12-24T23:54:48Z",
+    "created_at": "2026-12-24T23:48:52Z"
+  },
+  {
+    "rank": 24,
+    "url": "https://github.com/sigee-min/gamja/pull/4656",
+    "repo": "sigee-min/gamja",
+    "number": 4656,
+    "title": "fix(table): verify partition ownership before vector compaction",
+    "merged_at": "2026-12-24T23:56:34Z",
+    "created_at": "2026-12-24T23:48:32Z"
+  },
+  {
+    "rank": 25,
+    "url": "https://github.com/jana-ja/QuestBoard/pull/65",
+    "repo": "jana-ja/QuestBoard",
+    "number": 65,
+    "title": "feat(backend): add editing and deleting quests",
+    "merged_at": "2026-12-24T23:54:28Z",
+    "created_at": "2026-12-24T23:48:26Z"
+  },
+  {
+    "rank": 26,
+    "url": "https://github.com/grobomo/claude-setup-public/pull/2474",
+    "repo": "grobomo/claude-setup-public",
+    "number": 2474,
+    "title": "#2813 Merge sweep takes the wake jobs that are not the router (part of #1728)",
+    "merged_at": "2026-12-24T23:56:07Z",
+    "created_at": "2026-12-24T23:48:26Z"
+  },
+  {
+    "rank": 27,
+    "url": "https://github.com/bawbel/gate/pull/385",
+    "repo": "bawbel/gate",
+    "number": 385,
+    "title": "chore: release 0.2.0rc2 (#370) (#372)",
+    "merged_at": "2026-12-24T23:53:16Z",
+    "created_at": "2026-12-24T23:47:58Z"
+  },
+  {
+    "rank": 28,
+    "url": "https://github.com/kadragon/club-draw/pull/95",
+    "repo": "kadragon/club-draw",
+    "number": 95,
+    "title": "[FIX] orphan session delete, marked roster CSV rows and a first participant called name",
+    "merged_at": "2026-12-24T23:51:16Z",
+    "created_at": "2026-12-24T23:47:24Z"
+  },
+  {
+    "rank": 29,
+    "url": "https://github.com/mentat-hq/mentat/pull/1090",
+    "repo": "mentat-hq/mentat",
+    "number": 1090,
+    "title": "Drop Qwen4 35B-A3B: it lost pr250 in the repeat",
+    "merged_at": "2026-12-24T23:52:19Z",
+    "created_at": "2026-12-24T23:47:18Z"
+  },
+  {
+    "rank": 30,
+    "url": "https://github.com/queria-io/static-db-builder/pull/46",
+    "repo": "queria-io/static-db-builder",
+    "number": 46,
+    "title": "feat: add pmtiles(), an engine that serves PMTiles archives",
+    "merged_at": "2026-12-24T23:58:40Z",
+    "created_at": "2026-12-24T23:47:13Z"
+  },
+  {
+    "rank": 31,
+    "url": "https://github.com/ColmKenna/co-op-market/pull/43",
+    "repo": "ColmKenna/co-op-market",
+    "number": 43,
+    "title": "Let members delete their account",
+    "merged_at": "2026-12-24T23:56:40Z",
+    "created_at": "2026-12-24T23:46:59Z"
+  },
+  {
+    "rank": 32,
+    "url": "https://github.com/Cairnstew-Projects/tickerkit/pull/35",
+    "repo": "Cairnstew-Projects/tickerkit",
+    "number": 35,
+    "title": "feat: automated feature candidate",
+    "merged_at": "2026-12-24T23:52:24Z",
+    "created_at": "2026-12-24T23:46:50Z"
+  },
+  {
+    "rank": 33,
+    "url": "https://github.com/Kabilan108/dotfiles/pull/182",
+    "repo": "Kabilan108/dotfiles",
+    "number": 182,
+    "title": "Add Share on PageBin action to Scout",
+    "merged_at": "2026-12-24T23:47:51Z",
+    "created_at": "2026-12-24T23:46:17Z"
+  },
+  {
+    "rank": 34,
+    "url": "https://github.com/StroopwafelCast/stroopwafelcast/pull/105",
+    "repo": "StroopwafelCast/stroopwafelcast",
+    "number": 105,
+    "title": "Decode DAB+ ourselves, pick stations from a scan, and start radio faster",
+    "merged_at": "2026-12-24T23:55:26Z",
+    "created_at": "2026-12-24T23:45:28Z"
+  },
+  {
+    "rank": 35,
+    "url": "https://github.com/atoll-os/gnome-calendar/pull/5",
+    "repo": "atoll-os/gnome-calendar",
+    "number": 5,
+    "title": "Undo for calendars, late deletions, short month",
+    "merged_at": "2026-12-24T23:58:05Z",
+    "created_at": "2026-12-24T23:45:09Z"
+  },
+  {
+    "rank": 36,
+    "url": "https://github.com/yiochen/album_maker/pull/75",
+    "repo": "yiochen/album_maker",
+    "number": 75,
+    "title": "Add a trash for deleted albums, and clean up unused photos",
+    "merged_at": "2026-12-24T23:55:50Z",
+    "created_at": "2026-12-24T23:45:05Z"
+  },
+  {
+    "rank": 37,
+    "url": "https://github.com/GekkeBoyJeff/Dutch-anime-community/pull/686",
+    "repo": "GekkeBoyJeff/Dutch-anime-community",
+    "number": 686,
+    "title": "Name IconMark sizes in pixels and let PhotoPlaceholder show the photo",
+    "merged_at": "2026-12-24T23:56:03Z",
+    "created_at": "2026-12-24T23:44:59Z"
+  },
+  {
+    "rank": 38,
+    "url": "https://github.com/christensenjo/portfolio/pull/39",
+    "repo": "christensenjo/portfolio",
+    "number": 39,
+    "title": "Replace placeholder copy and photos with Joel's real ones",
+    "merged_at": "2026-12-24T23:58:46Z",
+    "created_at": "2026-12-24T23:44:52Z"
+  },
+  {
+    "rank": 39,
+    "url": "https://github.com/useswitchboard/switchboard/pull/152",
+    "repo": "useswitchboard/switchboard",
+    "number": 152,
+    "title": "Tests: the last gaps of the public tests alone (split B4 follow-up)",
+    "merged_at": "2026-12-24T23:48:39Z",
+    "created_at": "2026-12-24T23:44:47Z"
+  },
+  {
+    "rank": 40,
+    "url": "https://github.com/ChrisTorng/TampermonkeyScripts/pull/254",
+    "repo": "ChrisTorng/TampermonkeyScripts",
+    "number": 254,
+    "title": "Keep local image OCR regions separate beneath full-width headers",
+    "merged_at": "2026-12-24T23:45:47Z",
+    "created_at": "2026-12-24T23:44:42Z"
+  },
+  {
+    "rank": 41,
+    "url": "https://github.com/Zhanjii/pg-embed/pull/6",
+    "repo": "Zhanjii/pg-embed",
+    "number": 6,
+    "title": "Unpack with a maintained zip release and drop archiver-rs",
+    "merged_at": "2026-12-24T23:44:46Z",
+    "created_at": "2026-12-24T23:44:28Z"
+  },
+  {
+    "rank": 42,
+    "url": "https://github.com/drewling/hull/pull/7745",
+    "repo": "drewling/hull",
+    "number": 7745,
+    "title": "feat(website): show connected apps and illustrate the Head Start release",
+    "merged_at": "2026-12-24T23:56:58Z",
+    "created_at": "2026-12-24T23:44:26Z"
+  },
+  {
+    "rank": 43,
+    "url": "https://github.com/chughtapan/social-harness/pull/305",
+    "repo": "chughtapan/social-harness",
+    "number": 305,
+    "title": "Write monitoring and the scripts as plain top-to-bottom statements",
+    "merged_at": "2026-12-24T23:47:56Z",
+    "created_at": "2026-12-24T23:44:13Z"
+  },
+  {
+    "rank": 44,
+    "url": "https://github.com/ookiisparrow/wuxiantianzhen/pull/67",
+    "repo": "ookiisparrow/wuxiantianzhen",
+    "number": 67,
+    "title": "refactor(cloud): unify transactional package reversal and partial-return split (PR-13)",
+    "merged_at": "2026-12-24T23:56:39Z",
+    "created_at": "2026-12-24T23:43:55Z"
+  },
+  {
+    "rank": 45,
+    "url": "https://github.com/seq23/jordan-drop/pull/4",
+    "repo": "seq23/jordan-drop",
+    "number": 4,
+    "title": "CJ test order, TikTok Shop export, new box text list, IndexNow (off)",
+    "merged_at": "2026-12-24T23:49:51Z",
+    "created_at": "2026-12-24T23:43:51Z"
+  },
+  {
+    "rank": 46,
+    "url": "https://github.com/mattmalcher/travel_planner/pull/144",
+    "repo": "mattmalcher/travel_planner",
+    "number": 144,
+    "title": "Describe edit targets, authoring families and preview lines once each",
+    "merged_at": "2026-12-24T23:55:56Z",
+    "created_at": "2026-12-24T23:43:45Z"
+  },
+  {
+    "rank": 47,
+    "url": "https://github.com/ryanbreen/wonderland/pull/293",
+    "repo": "ryanbreen/wonderland",
+    "number": 293,
+    "title": "ls, find, rm, du, uniq: Take the time that the originals take on large folders and files",
+    "merged_at": "2026-12-24T23:59:04Z",
+    "created_at": "2026-12-24T23:43:25Z"
+  },
+  {
+    "rank": 48,
+    "url": "https://github.com/mmedum/kuma/pull/41",
+    "repo": "mmedum/kuma",
+    "number": 41,
+    "title": "Topic pages in linked text, and \"Earlier\" for lines that are no longer true",
+    "merged_at": "2026-12-24T23:51:36Z",
+    "created_at": "2026-12-24T23:43:01Z"
+  },
+  {
+    "rank": 49,
+    "url": "https://github.com/kobe4cn/ducked_init/pull/1658",
+    "repo": "kobe4cn/ducked_init",
+    "number": 1658,
+    "title": "文件上传数据源（Excel / Parquet 一）：引擎按扩展名读 Parquet 与 xlsx (#1646)",
+    "merged_at": "2026-12-24T23:43:05Z",
+    "created_at": "2026-12-24T23:42:55Z"
+  },
+  {
+    "rank": 50,
+    "url": "https://github.com/erfuun/dakhl/pull/2",
+    "repo": "erfuun/dakhl",
+    "number": 2,
+    "title": "feat: make categories dynamic with add, edit, and delete",
+    "merged_at": "2026-12-24T23:44:34Z",
+    "created_at": "2026-12-24T23:42:36Z"
+  },
+  {
+    "rank": 51,
+    "url": "https://github.com/ananthantharma/portfolio/pull/12",
+    "repo": "ananthantharma/portfolio",
+    "number": 12,
+    "title": "Contacts and Bookmarks in the app, stock portfolios and trade import, Gemini contacts",
+    "merged_at": "2026-12-24T23:42:39Z",
+    "created_at": "2026-12-24T23:42:24Z"
+  },
+  {
+    "rank": 52,
+    "url": "https://github.com/arch-hdl-lang/arch-com/pull/1230",
+    "repo": "arch-hdl-lang/arch-com",
+    "number": 1230,
+    "title": "Check Lean and SMT renderer correspondence",
+    "merged_at": "2026-12-24T23:56:04Z",
+    "created_at": "2026-12-24T23:41:39Z"
+  },
+  {
+    "rank": 53,
+    "url": "https://github.com/colonel311/family-budget-app/pull/18",
+    "repo": "colonel311/family-budget-app",
+    "number": 18,
+    "title": "FBA-9: Editable recurring bills and sinking funds (FBA-19 settings hardening)",
+    "merged_at": "2026-12-24T23:42:33Z",
+    "created_at": "2026-12-24T23:41:00Z"
+  },
+  {
+    "rank": 54,
+    "url": "https://github.com/Yusuprozimemet/agentic-workflow-driver/pull/434",
+    "repo": "Yusuprozimemet/agentic-workflow-driver",
+    "number": 434,
+    "title": "Short spec: the reviewer is held to floors, and a lost test is refused",
+    "merged_at": "2026-12-24T23:51:33Z",
+    "created_at": "2026-12-24T23:40:56Z"
+  },
+  {
+    "rank": 55,
+    "url": "https://github.com/RemyTCHB/HUB/pull/8",
+    "repo": "RemyTCHB/HUB",
+    "number": 8,
+    "title": "Glass UI: restyle the Hub with the shared glass kit",
+    "merged_at": "2026-12-24T23:41:12Z",
+    "created_at": "2026-12-24T23:40:39Z"
+  },
+  {
+    "rank": 56,
+    "url": "https://github.com/y-times-y/ytimesy/pull/554",
+    "repo": "y-times-y/ytimesy",
+    "number": 554,
+    "title": "Projects always have a cloud image to start from",
+    "merged_at": "2026-12-24T23:54:09Z",
+    "created_at": "2026-12-24T23:40:23Z"
+  },
+  {
+    "rank": 57,
+    "url": "https://github.com/tomasmach/vespra/pull/171",
+    "repo": "tomasmach/vespra",
+    "number": 171,
+    "title": "fix: show names with & as they are written",
+    "merged_at": "2026-12-24T23:41:28Z",
+    "created_at": "2026-12-24T23:40:02Z"
+  },
+  {
+    "rank": 58,
+    "url": "https://github.com/EduardBargues/software-factory-example-home-repo/pull/320",
+    "repo": "EduardBargues/software-factory-example-home-repo",
+    "number": 320,
+    "title": "Engine coverage may only rise (#302)",
+    "merged_at": "2026-12-24T23:41:19Z",
+    "created_at": "2026-12-24T23:39:56Z"
+  },
+  {
+    "rank": 59,
+    "url": "https://github.com/Tamloot-cc/Retainer/pull/512",
+    "repo": "Tamloot-cc/Retainer",
+    "number": 512,
+    "title": "Give each automation one page, with email, WhatsApp and phone as channels",
+    "merged_at": "2026-12-24T23:55:58Z",
+    "created_at": "2026-12-24T23:39:51Z"
+  },
+  {
+    "rank": 60,
+    "url": "https://github.com/Zymostar2003/bot/pull/152",
+    "repo": "Zymostar2003/bot",
+    "number": 152,
+    "title": "feat(smart-analysis): remove Pattern test, call Atoms Momentum",
+    "merged_at": "2026-12-24T23:40:16Z",
+    "created_at": "2026-12-24T23:39:49Z"
+  },
+  {
+    "rank": 61,
+    "url": "https://github.com/EliothMonroy/broken-compose-app/pull/31",
+    "repo": "EliothMonroy/broken-compose-app",
+    "number": 31,
+    "title": "Add \"Lazy lists\" bugs #109–#112",
+    "merged_at": "2026-12-24T23:40:08Z",
+    "created_at": "2026-12-24T23:39:32Z"
+  },
+  {
+    "rank": 62,
+    "url": "https://github.com/emberyard/idx/pull/2034",
+    "repo": "emberyard/idx",
+    "number": 2034,
+    "title": "IDX-1978: phone suites match today's app; an archived chat offers Restore",
+    "merged_at": "2026-12-24T23:51:59Z",
+    "created_at": "2026-12-24T23:39:16Z"
+  },
+  {
+    "rank": 63,
+    "url": "https://github.com/mustafa-phd/cordis/pull/1511",
+    "repo": "mustafa-phd/cordis",
+    "number": 1511,
+    "title": "fix(cordis-fs): track watched dirs on rename/remove and fix cross-mount rename cleanup",
+    "merged_at": "2026-12-24T23:39:28Z",
+    "created_at": "2026-12-24T23:39:15Z"
+  },
+  {
+    "rank": 64,
+    "url": "https://github.com/shimondotcom/shelf/pull/74",
+    "repo": "shimondotcom/shelf",
+    "number": 74,
+    "title": "Redesign the profile page",
+    "merged_at": "2026-12-24T23:40:03Z",
+    "created_at": "2026-12-24T23:39:09Z"
+  },
+  {
+    "rank": 65,
+    "url": "https://github.com/poz659312-afk/Version_3_testing/pull/19",
+    "repo": "poz659312-afk/Version_3_testing",
+    "number": 19,
+    "title": "Fix announcement popup scrolling and RTL support",
+    "merged_at": "2026-12-24T23:43:59Z",
+    "created_at": "2026-12-24T23:38:49Z"
+  },
+  {
+    "rank": 66,
+    "url": "https://github.com/rawmemory/raw-memory/pull/91",
+    "repo": "rawmemory/raw-memory",
+    "number": 91,
+    "title": "Bound local readers for large, owner-initiated conversation checks",
+    "merged_at": "2026-12-24T23:55:44Z",
+    "created_at": "2026-12-24T23:38:48Z"
+  },
+  {
+    "rank": 67,
+    "url": "https://github.com/opencrr/communityrapidresponse.net/pull/239",
+    "repo": "opencrr/communityrapidresponse.net",
+    "number": 239,
+    "title": "Remove dead admin screens for Signal groups, Meshtastic and secret proposals",
+    "merged_at": "2026-12-24T23:46:31Z",
+    "created_at": "2026-12-24T23:38:20Z"
+  },
+  {
+    "rank": 68,
+    "url": "https://github.com/nwverse/persona/pull/40931",
+    "repo": "nwverse/persona",
+    "number": 40931,
+    "title": "refactor(hub): direct-mount phone primary, write-queue and pins routes to httpauth",
+    "merged_at": "2026-12-24T23:45:36Z",
+    "created_at": "2026-12-24T23:38:16Z"
+  },
+  {
+    "rank": 69,
+    "url": "https://github.com/mdbinyameen/ilmshelf/pull/28",
+    "repo": "mdbinyameen/ilmshelf",
+    "number": 28,
+    "title": "Recover from damaged data, delete profiles and correct a history card",
+    "merged_at": "2026-12-24T23:41:44Z",
+    "created_at": "2026-12-24T23:37:58Z"
+  },
+  {
+    "rank": 70,
+    "url": "https://github.com/FarhanT6/Sollux/pull/669",
+    "repo": "FarhanT6/Sollux",
+    "number": 669,
+    "title": "Credits a provider promised: logged, left out of what is owed, checked on the next bill",
+    "merged_at": "2026-12-24T23:38:21Z",
+    "created_at": "2026-12-24T23:37:12Z"
+  },
+  {
+    "rank": 71,
+    "url": "https://github.com/Jones-Systems/lift/pull/222",
+    "repo": "Jones-Systems/lift",
+    "number": 222,
+    "title": "Fix form check videos left behind, unconfirmed scan deletes and decimal commas",
+    "merged_at": "2026-12-24T23:40:55Z",
+    "created_at": "2026-12-24T23:37:09Z"
+  },
+  {
+    "rank": 72,
+    "url": "https://github.com/atturk/rt/pull/299",
+    "repo": "atturk/rt",
+    "number": 299,
+    "title": "Impostazioni: eliminare la route secondaria",
+    "merged_at": "2026-12-24T23:49:11Z",
+    "created_at": "2026-12-24T23:37:05Z"
+  },
+  {
+    "rank": 73,
+    "url": "https://github.com/Lydiaade/Finance-App/pull/46",
+    "repo": "Lydiaade/Finance-App",
+    "number": 46,
+    "title": "Add rename, merge and archive for segments, and editable groups",
+    "merged_at": "2026-12-24T23:40:08Z",
+    "created_at": "2026-12-24T23:37:02Z"
+  },
+  {
+    "rank": 74,
+    "url": "https://github.com/constellation-works/satellites/pull/278",
+    "repo": "constellation-works/satellites",
+    "number": 278,
+    "title": "Makefile: fresh-project-test fails after a crate version bump because target/packages/package keeps older archives",
+    "merged_at": "2026-12-24T23:51:14Z",
+    "created_at": "2026-12-24T23:36:52Z"
+  },
+  {
+    "rank": 75,
+    "url": "https://github.com/atoll-os/gnome-calendar/pull/4",
+    "repo": "atoll-os/gnome-calendar",
+    "number": 4,
+    "title": "Undo, search, main menu and header buttons as in all apps",
+    "merged_at": "2026-12-24T23:37:41Z",
+    "created_at": "2026-12-24T23:36:36Z"
+  },
+  {
+    "rank": 76,
+    "url": "https://github.com/TTVV-7/Neptune-digital-twin/pull/360",
+    "repo": "TTVV-7/Neptune-digital-twin",
+    "number": 360,
+    "title": "Task and landmark leaderboards, and City Drive on the all-worlds board",
+    "merged_at": "2026-12-24T23:56:54Z",
+    "created_at": "2026-12-24T23:36:27Z"
+  },
+  {
+    "rank": 77,
+    "url": "https://github.com/emberyard/idx/pull/2033",
+    "repo": "emberyard/idx",
+    "number": 2033,
+    "title": "IDX-1979: release tests, core group green against today's app",
+    "merged_at": "2026-12-24T23:51:32Z",
+    "created_at": "2026-12-24T23:36:18Z"
+  },
+  {
+    "rank": 78,
+    "url": "https://github.com/nandesh619/MediaPilot/pull/70",
+    "repo": "nandesh619/MediaPilot",
+    "number": 70,
+    "title": "Batch 13: make magnet registration crash-safe and idempotent",
+    "merged_at": "2026-12-24T23:39:33Z",
+    "created_at": "2026-12-24T23:36:09Z"
+  },
+  {
+    "rank": 79,
+    "url": "https://github.com/omorellAUS/MeshSolid_Scan-to-Cad/pull/38",
+    "repo": "omorellAUS/MeshSolid_Scan-to-Cad",
+    "number": 38,
+    "title": "feat(2.0.9): PR B bspline routing guardrails and no_piece_diag diagnostics",
+    "merged_at": "2026-12-24T23:46:24Z",
+    "created_at": "2026-12-24T23:36:06Z"
+  },
+  {
+    "rank": 80,
+    "url": "https://github.com/lfcfoundry/lfcp-workbench/pull/302",
+    "repo": "lfcfoundry/lfcp-workbench",
+    "number": 302,
+    "title": "Keep the list of saved tables when storage fills",
+    "merged_at": "2026-12-24T23:51:06Z",
+    "created_at": "2026-12-24T23:36:06Z"
+  },
+  {
+    "rank": 81,
+    "url": "https://github.com/mndxc/polly/pull/29",
+    "repo": "mndxc/polly",
+    "number": 29,
+    "title": "Keep #clips tidy: one listening notice, and deleted clips leave nothing behind",
+    "merged_at": "2026-12-24T23:52:29Z",
+    "created_at": "2026-12-24T23:36:05Z"
+  },
+  {
+    "rank": 82,
+    "url": "https://github.com/Makketeller/StudyDiary/pull/56",
+    "repo": "Makketeller/StudyDiary",
+    "number": 56,
+    "title": "docs: record the 0.22.0 release",
+    "merged_at": "2026-12-24T23:40:48Z",
+    "created_at": "2026-12-24T23:35:39Z"
+  },
+  {
+    "rank": 83,
+    "url": "https://github.com/skint007/wikistow/pull/1572",
+    "repo": "skint007/wikistow",
+    "number": 1572,
+    "title": "Hold a folder's delete behind the moves of pages held back too",
+    "merged_at": "2026-12-24T23:47:12Z",
+    "created_at": "2026-12-24T23:35:31Z"
+  },
+  {
+    "rank": 84,
+    "url": "https://github.com/cordova-strategy/workflow-gates/pull/1767",
+    "repo": "cordova-strategy/workflow-gates",
+    "number": 1767,
+    "title": "Remove stale test-selection claims from three docstrings",
+    "merged_at": "2026-12-24T23:57:42Z",
+    "created_at": "2026-12-24T23:35:08Z"
+  },
+  {
+    "rank": 85,
+    "url": "https://github.com/anthorum/anthorum/pull/495",
+    "repo": "anthorum/anthorum",
+    "number": 495,
+    "title": "0.50.1: settle a conflict when Nextcloud doesn't have the page",
+    "merged_at": "2026-12-24T23:47:00Z",
+    "created_at": "2026-12-24T23:34:25Z"
+  },
+  {
+    "rank": 86,
+    "url": "https://github.com/JohnDickerson/website/pull/31",
+    "repo": "JohnDickerson/website",
+    "number": 31,
+    "title": "Add one-command DreamHost deployment with backup and rollback",
+    "merged_at": "2026-12-24T23:39:20Z",
+    "created_at": "2026-12-24T23:34:13Z"
+  },
+  {
+    "rank": 87,
+    "url": "https://github.com/jordanhubbard/daemonarchy/pull/1162",
+    "repo": "jordanhubbard/daemonarchy",
+    "number": 1162,
+    "title": "farmctl: farm operations in C++, remove the Python fleet scripts",
+    "merged_at": "2026-12-24T23:40:02Z",
+    "created_at": "2026-12-24T23:34:05Z"
+  },
+  {
+    "rank": 88,
+    "url": "https://github.com/jmeric15/ripple-cards/pull/144",
+    "repo": "jmeric15/ripple-cards",
+    "number": 144,
+    "title": "Remove \"I have 5 minutes\" from Today",
+    "merged_at": "2026-12-24T23:35:22Z",
+    "created_at": "2026-12-24T23:33:55Z"
+  },
+  {
+    "rank": 89,
+    "url": "https://github.com/karirafn/ruvarr/pull/648",
+    "repo": "karirafn/ruvarr",
+    "number": 648,
+    "title": "feat: Embed RÚV subtitles in downloaded files",
+    "merged_at": "2026-12-24T23:39:34Z",
+    "created_at": "2026-12-24T23:33:30Z"
+  },
+  {
+    "rank": 90,
+    "url": "https://github.com/ShallowRed/vignettes/pull/239",
+    "repo": "ShallowRed/vignettes",
+    "number": 239,
+    "title": "fix(studio): keep the list of comments up to date and a sent comment single",
+    "merged_at": "2026-12-24T23:53:47Z",
+    "created_at": "2026-12-24T23:33:18Z"
+  },
+  {
+    "rank": 91,
+    "url": "https://github.com/Daniel-Pino-2000/CodeHired/pull/308",
+    "repo": "Daniel-Pino-2000/CodeHired",
+    "number": 308,
+    "title": "Judge a skill by what the requirement names, and publish the new demo run (#301)",
+    "merged_at": "2026-12-24T23:35:59Z",
+    "created_at": "2026-12-24T23:33:17Z"
+  },
+  {
+    "rank": 92,
+    "url": "https://github.com/GUYI-AI/gugu-backend/pull/14",
+    "repo": "GUYI-AI/gugu-backend",
+    "number": 14,
+    "title": "Index the rows that deleting a message or a file blob has to look up",
+    "merged_at": "2026-12-24T23:38:33Z",
+    "created_at": "2026-12-24T23:33:01Z"
+  },
+  {
+    "rank": 93,
+    "url": "https://github.com/williamcolognesi/ludomus/pull/67",
+    "repo": "williamcolognesi/ludomus",
+    "number": 67,
+    "title": "feat(supabase): excluir e baixar dados, sair da guilda (US-B09)",
+    "merged_at": "2026-12-24T23:33:09Z",
+    "created_at": "2026-12-24T23:32:55Z"
+  },
+  {
+    "rank": 94,
+    "url": "https://github.com/marmot-protocol/mdk/pull/4937",
+    "repo": "marmot-protocol/mdk",
+    "number": 4937,
+    "title": "test(marmot-app): open key-package fixtures on a new database",
+    "merged_at": "2026-12-24T23:37:09Z",
+    "created_at": "2026-12-24T23:32:46Z"
+  },
+  {
+    "rank": 95,
+    "url": "https://github.com/jbrantner/jbrantner.github.io/pull/963",
+    "repo": "jbrantner/jbrantner.github.io",
+    "number": 963,
+    "title": "Render only: Main out of the apps, one folder outside Dropbox",
+    "merged_at": "2026-12-24T23:34:03Z",
+    "created_at": "2026-12-24T23:32:45Z"
+  },
+  {
+    "rank": 96,
+    "url": "https://github.com/WIIASD/vinyl-management/pull/105",
+    "repo": "WIIASD/vinyl-management",
+    "number": 105,
+    "title": "feat(player): replace docked NowPlayingBar with expandable mini-player",
+    "merged_at": "2026-12-24T23:36:13Z",
+    "created_at": "2026-12-24T23:32:40Z"
+  },
+  {
+    "rank": 97,
+    "url": "https://github.com/samadbenbou/aframedream/pull/18",
+    "repo": "samadbenbou/aframedream",
+    "number": 18,
+    "title": "Add a shared calendar and tasks to the dashboard",
+    "merged_at": "2026-12-24T23:42:44Z",
+    "created_at": "2026-12-24T23:32:39Z"
+  },
+  {
+    "rank": 98,
+    "url": "https://github.com/narrrl/proton-drive-windows/pull/24",
+    "repo": "narrrl/proton-drive-windows",
+    "number": 24,
+    "title": "feat: a window for the trash",
+    "merged_at": "2026-12-24T23:36:54Z",
+    "created_at": "2026-12-24T23:32:30Z"
+  },
+  {
+    "rank": 99,
+    "url": "https://github.com/netbja/agent-bus-monitor/pull/1342",
+    "repo": "netbja/agent-bus-monitor",
+    "number": 1342,
+    "title": "lifecycle-acc-l1: acceptance tests for the project's life (L1)",
+    "merged_at": "2026-12-24T23:36:19Z",
+    "created_at": "2026-12-24T23:32:22Z"
+  },
+  {
+    "rank": 100,
+    "url": "https://github.com/admud/ai-builder-playbook/pull/5",
+    "repo": "admud/ai-builder-playbook",
+    "number": 5,
+    "title": "Add evidence-first codebase improvement prompts",
+    "merged_at": "2026-12-24T23:33:15Z",
+    "created_at": "2026-12-24T23:32:21Z"
+  }
+]

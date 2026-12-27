@@ -1,0 +1,902 @@
+[
+  {
+    "rank": 1,
+    "url": "https://github.com/FaserF/ha-phoenixbad/pull/92",
+    "repo": "FaserF/ha-phoenixbad",
+    "number": 92,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T23:59:50Z",
+    "created_at": "2026-12-24T23:44:28Z"
+  },
+  {
+    "rank": 2,
+    "url": "https://github.com/FaserF/ha-drillisch/pull/26",
+    "repo": "FaserF/ha-drillisch",
+    "number": 26,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T23:59:59Z",
+    "created_at": "2026-12-24T23:44:25Z"
+  },
+  {
+    "rank": 3,
+    "url": "https://github.com/Snaptraks/SnapCogs/pull/83",
+    "repo": "Snaptraks/SnapCogs",
+    "number": 83,
+    "title": "Update uv-build requirement from <0.14.0,>=0.12.3 to >=0.12.3,<0.15.0",
+    "merged_at": "2026-12-24T23:42:55Z",
+    "created_at": "2026-12-24T23:42:33Z"
+  },
+  {
+    "rank": 4,
+    "url": "https://github.com/Astheno-sphere/warehouse-management-research/pull/33",
+    "repo": "Astheno-sphere/warehouse-management-research",
+    "number": 33,
+    "title": "Refresh same-tab release status immediately",
+    "merged_at": "2026-12-24T23:39:33Z",
+    "created_at": "2026-12-24T23:39:31Z"
+  },
+  {
+    "rank": 5,
+    "url": "https://github.com/valzargaming/byond-server-manager/pull/56",
+    "repo": "valzargaming/byond-server-manager",
+    "number": 56,
+    "title": "Add opt-in Rigmesh sidecar and build delegation hooks (2.32.0)",
+    "merged_at": "2026-12-24T23:58:49Z",
+    "created_at": "2026-12-24T23:38:40Z"
+  },
+  {
+    "rank": 6,
+    "url": "https://github.com/openrise-hub/www/pull/34",
+    "repo": "openrise-hub/www",
+    "number": 34,
+    "title": "Optimize CSS compositor and SVG",
+    "merged_at": "2026-12-24T23:49:25Z",
+    "created_at": "2026-12-24T23:38:35Z"
+  },
+  {
+    "rank": 7,
+    "url": "https://github.com/Timothy192001/elemental-bastions/pull/275",
+    "repo": "Timothy192001/elemental-bastions",
+    "number": 275,
+    "title": "City emote wheel: bow, salute, meditate, flex and a faction gesture",
+    "merged_at": "2026-12-24T23:57:20Z",
+    "created_at": "2026-12-24T23:37:54Z"
+  },
+  {
+    "rank": 8,
+    "url": "https://github.com/CAWebPublishing/webpack/pull/377",
+    "repo": "CAWebPublishing/webpack",
+    "number": 377,
+    "title": "feat(webpack)!: replace legacy tooling with portable shared configura…",
+    "merged_at": "2026-12-24T23:36:55Z",
+    "created_at": "2026-12-24T23:36:44Z"
+  },
+  {
+    "rank": 9,
+    "url": "https://github.com/andrewoconnor/oconnordev/pull/277",
+    "repo": "andrewoconnor/oconnordev",
+    "number": 277,
+    "title": "Switch oconnordev-resume to separate PRODUCTION plan and apply credentials",
+    "merged_at": "2026-12-24T23:58:22Z",
+    "created_at": "2026-12-24T23:31:57Z"
+  },
+  {
+    "rank": 10,
+    "url": "https://github.com/octadecimal/slotbench/pull/582",
+    "repo": "octadecimal/slotbench",
+    "number": 582,
+    "title": "docs(plans): settle and pick Studio desktop UX slices 14, 15 and 16",
+    "merged_at": "2026-12-24T23:43:42Z",
+    "created_at": "2026-12-24T23:30:22Z"
+  },
+  {
+    "rank": 11,
+    "url": "https://github.com/FaserF/ha-sentinel/pull/299",
+    "repo": "FaserF/ha-sentinel",
+    "number": 299,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T23:42:21Z",
+    "created_at": "2026-12-24T23:28:32Z"
+  },
+  {
+    "rank": 12,
+    "url": "https://github.com/FaserF/ha-openwrt/pull/398",
+    "repo": "FaserF/ha-openwrt",
+    "number": 398,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T23:42:28Z",
+    "created_at": "2026-12-24T23:28:31Z"
+  },
+  {
+    "rank": 13,
+    "url": "https://github.com/FaserF/ha-grocery-deals/pull/81",
+    "repo": "FaserF/ha-grocery-deals",
+    "number": 81,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T23:43:23Z",
+    "created_at": "2026-12-24T23:28:27Z"
+  },
+  {
+    "rank": 14,
+    "url": "https://github.com/FaserF/ha-headscale/pull/78",
+    "repo": "FaserF/ha-headscale",
+    "number": 78,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T23:42:55Z",
+    "created_at": "2026-12-24T23:27:44Z"
+  },
+  {
+    "rank": 15,
+    "url": "https://github.com/FaserF/ha-finance-hub/pull/147",
+    "repo": "FaserF/ha-finance-hub",
+    "number": 147,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T23:42:48Z",
+    "created_at": "2026-12-24T23:27:43Z"
+  },
+  {
+    "rank": 16,
+    "url": "https://github.com/FaserF/ha-phoenixbad/pull/91",
+    "repo": "FaserF/ha-phoenixbad",
+    "number": 91,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T23:43:10Z",
+    "created_at": "2026-12-24T23:27:43Z"
+  },
+  {
+    "rank": 17,
+    "url": "https://github.com/FaserF/ha-aegisbot/pull/94",
+    "repo": "FaserF/ha-aegisbot",
+    "number": 94,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T23:42:35Z",
+    "created_at": "2026-12-24T23:27:42Z"
+  },
+  {
+    "rank": 18,
+    "url": "https://github.com/FaserF/ha-googlehome/pull/110",
+    "repo": "FaserF/ha-googlehome",
+    "number": 110,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T23:42:42Z",
+    "created_at": "2026-12-24T23:27:42Z"
+  },
+  {
+    "rank": 19,
+    "url": "https://github.com/FaserF/ha-foodsharing/pull/85",
+    "repo": "FaserF/ha-foodsharing",
+    "number": 85,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T23:43:02Z",
+    "created_at": "2026-12-24T23:27:42Z"
+  },
+  {
+    "rank": 20,
+    "url": "https://github.com/FaserF/ha-drillisch/pull/25",
+    "repo": "FaserF/ha-drillisch",
+    "number": 25,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T23:43:17Z",
+    "created_at": "2026-12-24T23:27:39Z"
+  },
+  {
+    "rank": 21,
+    "url": "https://github.com/permitio/fastapi_websocket_rpc/pull/75",
+    "repo": "permitio/fastapi_websocket_rpc",
+    "number": 75,
+    "title": "deps: bump the python-minor-and-patch group across 1 directory with 3 updates",
+    "merged_at": "2026-12-24T23:44:09Z",
+    "created_at": "2026-12-24T23:27:01Z"
+  },
+  {
+    "rank": 22,
+    "url": "https://github.com/getmilpa/app-runtime/pull/978",
+    "repo": "getmilpa/app-runtime",
+    "number": 978,
+    "title": "feat(http): add governed http:openapi operation for config/http.php",
+    "merged_at": "2026-12-24T23:27:31Z",
+    "created_at": "2026-12-24T23:23:26Z"
+  },
+  {
+    "rank": 23,
+    "url": "https://github.com/Timothy192001/elemental-bastions/pull/271",
+    "repo": "Timothy192001/elemental-bastions",
+    "number": 271,
+    "title": "Wall cannon upgrades: tiers bought in the War Room, seen on the walls",
+    "merged_at": "2026-12-24T23:36:20Z",
+    "created_at": "2026-12-24T23:21:16Z"
+  },
+  {
+    "rank": 24,
+    "url": "https://github.com/Timothy192001/elemental-bastions/pull/270",
+    "repo": "Timothy192001/elemental-bastions",
+    "number": 270,
+    "title": "Performance guard: the walkable city steps its quality down on slow phones, and back up",
+    "merged_at": "2026-12-24T23:36:12Z",
+    "created_at": "2026-12-24T23:20:16Z"
+  },
+  {
+    "rank": 25,
+    "url": "https://github.com/Timothy192001/elemental-bastions/pull/269",
+    "repo": "Timothy192001/elemental-bastions",
+    "number": 269,
+    "title": "City crowds: citizens and soldiers who stroll, talk and notice you",
+    "merged_at": "2026-12-24T23:36:03Z",
+    "created_at": "2026-12-24T23:19:45Z"
+  },
+  {
+    "rank": 26,
+    "url": "https://github.com/atomantic/PortOS/pull/26880",
+    "repo": "atomantic/PortOS",
+    "number": 26880,
+    "title": "feat(post): add optional executive-control opt-in prompt to launcher and daily mix",
+    "merged_at": "2026-12-24T23:23:52Z",
+    "created_at": "2026-12-24T23:18:07Z"
+  },
+  {
+    "rank": 27,
+    "url": "https://github.com/Timothy192001/elemental-bastions/pull/268",
+    "repo": "Timothy192001/elemental-bastions",
+    "number": 268,
+    "title": "Daily Stall: a livelier Marketplace with new stock every day and a phone-safe shop sheet",
+    "merged_at": "2026-12-24T23:35:55Z",
+    "created_at": "2026-12-24T23:17:15Z"
+  },
+  {
+    "rank": 28,
+    "url": "https://github.com/Timothy192001/elemental-bastions/pull/267",
+    "repo": "Timothy192001/elemental-bastions",
+    "number": 267,
+    "title": "Defense wave preview: a scouts' report before City Defense begins",
+    "merged_at": "2026-12-24T23:35:46Z",
+    "created_at": "2026-12-24T23:16:49Z"
+  },
+  {
+    "rank": 29,
+    "url": "https://github.com/dbmcco/paia-supernote/pull/1",
+    "repo": "dbmcco/paia-supernote",
+    "number": 1,
+    "title": "tasks_sync: with no Linear key, start nothing and say so once",
+    "merged_at": "2026-12-24T23:17:18Z",
+    "created_at": "2026-12-24T23:14:50Z"
+  },
+  {
+    "rank": 30,
+    "url": "https://github.com/Timothy192001/elemental-bastions/pull/266",
+    "repo": "Timothy192001/elemental-bastions",
+    "number": 266,
+    "title": "Achievements and titles: duels, defenses, dojo medals and city building",
+    "merged_at": "2026-12-24T23:35:04Z",
+    "created_at": "2026-12-24T23:14:41Z"
+  },
+  {
+    "rank": 31,
+    "url": "https://github.com/FaserF/ha-aegisbot/pull/93",
+    "repo": "FaserF/ha-aegisbot",
+    "number": 93,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T23:26:17Z",
+    "created_at": "2026-12-24T23:13:48Z"
+  },
+  {
+    "rank": 32,
+    "url": "https://github.com/FaserF/ha-drillisch/pull/24",
+    "repo": "FaserF/ha-drillisch",
+    "number": 24,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T23:26:59Z",
+    "created_at": "2026-12-24T23:12:56Z"
+  },
+  {
+    "rank": 33,
+    "url": "https://github.com/FaserF/ha-phoenixbad/pull/90",
+    "repo": "FaserF/ha-phoenixbad",
+    "number": 90,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T23:26:52Z",
+    "created_at": "2026-12-24T23:12:55Z"
+  },
+  {
+    "rank": 34,
+    "url": "https://github.com/FaserF/ha-grocery-deals/pull/80",
+    "repo": "FaserF/ha-grocery-deals",
+    "number": 80,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T23:27:07Z",
+    "created_at": "2026-12-24T23:12:53Z"
+  },
+  {
+    "rank": 35,
+    "url": "https://github.com/FaserF/ha-openwrt/pull/397",
+    "repo": "FaserF/ha-openwrt",
+    "number": 397,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T23:27:14Z",
+    "created_at": "2026-12-24T23:12:51Z"
+  },
+  {
+    "rank": 36,
+    "url": "https://github.com/jthorare/agentic-workflow/pull/6378",
+    "repo": "jthorare/agentic-workflow",
+    "number": 6378,
+    "title": "feat: the Connections page uses the shared buttons",
+    "merged_at": "2026-12-24T23:54:42Z",
+    "created_at": "2026-12-24T23:12:34Z"
+  },
+  {
+    "rank": 37,
+    "url": "https://github.com/FaserF/ha-googlehome/pull/109",
+    "repo": "FaserF/ha-googlehome",
+    "number": 109,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T23:26:23Z",
+    "created_at": "2026-12-24T23:12:09Z"
+  },
+  {
+    "rank": 38,
+    "url": "https://github.com/FaserF/ha-headscale/pull/77",
+    "repo": "FaserF/ha-headscale",
+    "number": 77,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T23:26:37Z",
+    "created_at": "2026-12-24T23:12:02Z"
+  },
+  {
+    "rank": 39,
+    "url": "https://github.com/FaserF/ha-foodsharing/pull/84",
+    "repo": "FaserF/ha-foodsharing",
+    "number": 84,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T23:26:44Z",
+    "created_at": "2026-12-24T23:12:01Z"
+  },
+  {
+    "rank": 40,
+    "url": "https://github.com/FaserF/ha-finance-hub/pull/146",
+    "repo": "FaserF/ha-finance-hub",
+    "number": 146,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T23:26:30Z",
+    "created_at": "2026-12-24T23:11:57Z"
+  },
+  {
+    "rank": 41,
+    "url": "https://github.com/hsyntax/blood-boiler/pull/6",
+    "repo": "hsyntax/blood-boiler",
+    "number": 6,
+    "title": "Use BOILER_REMOTE as the only override for Blood and Cargo",
+    "merged_at": "2026-12-24T23:16:20Z",
+    "created_at": "2026-12-24T23:11:46Z"
+  },
+  {
+    "rank": 42,
+    "url": "https://github.com/nonkun12/line-bot/pull/2406",
+    "repo": "nonkun12/line-bot",
+    "number": 2406,
+    "title": "fix(orca): use signed catalog mode for three-worker runtime",
+    "merged_at": "2026-12-24T23:14:41Z",
+    "created_at": "2026-12-24T23:10:24Z"
+  },
+  {
+    "rank": 43,
+    "url": "https://github.com/mikevocalz/react-native-qnx/pull/322",
+    "repo": "mikevocalz/react-native-qnx",
+    "number": 322,
+    "title": "security(qnx): run the hardening check on every shipped QNX ELF",
+    "merged_at": "2026-12-24T23:40:27Z",
+    "created_at": "2026-12-24T23:10:24Z"
+  },
+  {
+    "rank": 44,
+    "url": "https://github.com/kb-labs-team/kb-labs/pull/1083",
+    "repo": "kb-labs-team/kb-labs",
+    "number": 1083,
+    "title": "feat(marketplace): platform/project lifecycle, rich adapter metadata, and Discover UX fixes",
+    "merged_at": "2026-12-24T23:54:23Z",
+    "created_at": "2026-12-24T23:09:44Z"
+  },
+  {
+    "rank": 45,
+    "url": "https://github.com/ruxwez/gofetch/pull/2",
+    "repo": "ruxwez/gofetch",
+    "number": 2,
+    "title": "Add retry logic, default headers, and FormData support",
+    "merged_at": "2026-12-24T23:11:23Z",
+    "created_at": "2026-12-24T23:08:50Z"
+  },
+  {
+    "rank": 46,
+    "url": "https://github.com/Kaleaon/Linkpoint-Android/pull/4544",
+    "repo": "Kaleaon/Linkpoint-Android",
+    "number": 4544,
+    "title": "Migrate :world module to linkpoint.android-library convention plugin",
+    "merged_at": "2026-12-24T23:41:17Z",
+    "created_at": "2026-12-24T23:08:04Z"
+  },
+  {
+    "rank": 47,
+    "url": "https://github.com/Timothy192001/elemental-bastions/pull/265",
+    "repo": "Timothy192001/elemental-bastions",
+    "number": 265,
+    "title": "Blacksmith tempering: heat, five blows and a quench for the hero's weapon or gauntlets",
+    "merged_at": "2026-12-24T23:22:30Z",
+    "created_at": "2026-12-24T23:07:14Z"
+  },
+  {
+    "rank": 48,
+    "url": "https://github.com/zealousplabs/DriftChat/pull/1",
+    "repo": "zealousplabs/DriftChat",
+    "number": 1,
+    "title": "Release DriftChat v0.9.1 Beta",
+    "merged_at": "2026-12-24T23:45:37Z",
+    "created_at": "2026-12-24T23:05:35Z"
+  },
+  {
+    "rank": 49,
+    "url": "https://github.com/ahmaddev27/el-professor/pull/584",
+    "repo": "ahmaddev27/el-professor",
+    "number": 584,
+    "title": "fix(reidey-export): review fixes for the trip-export screens (#582 follow-up)",
+    "merged_at": "2026-12-24T23:42:07Z",
+    "created_at": "2026-12-24T23:05:31Z"
+  },
+  {
+    "rank": 50,
+    "url": "https://github.com/arrrrny/kimi-code-sync/pull/213",
+    "repo": "arrrrny/kimi-code-sync",
+    "number": 213,
+    "title": "chore: sync upstream 2026-12-24",
+    "merged_at": "2026-12-24T23:57:21Z",
+    "created_at": "2026-12-24T23:03:21Z"
+  },
+  {
+    "rank": 51,
+    "url": "https://github.com/kafkade/ldgr/pull/448",
+    "repo": "kafkade/ldgr",
+    "number": 448,
+    "title": "ci: run key UI journeys on pull requests and the full UI suite nightly",
+    "merged_at": "2026-12-24T23:19:38Z",
+    "created_at": "2026-12-24T23:03:01Z"
+  },
+  {
+    "rank": 52,
+    "url": "https://github.com/FaserF/ha-foodsharing/pull/83",
+    "repo": "FaserF/ha-foodsharing",
+    "number": 83,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T23:11:17Z",
+    "created_at": "2026-12-24T22:58:28Z"
+  },
+  {
+    "rank": 53,
+    "url": "https://github.com/FaserF/ha-finance-hub/pull/145",
+    "repo": "FaserF/ha-finance-hub",
+    "number": 145,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T23:11:04Z",
+    "created_at": "2026-12-24T22:57:47Z"
+  },
+  {
+    "rank": 54,
+    "url": "https://github.com/FaserF/ha-headscale/pull/76",
+    "repo": "FaserF/ha-headscale",
+    "number": 76,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T23:11:10Z",
+    "created_at": "2026-12-24T22:57:46Z"
+  },
+  {
+    "rank": 55,
+    "url": "https://github.com/DMykhalchenko/FlowOS/pull/13455",
+    "repo": "DMykhalchenko/FlowOS",
+    "number": 13455,
+    "title": "build(net11#13452): move FlowOS to .NET 11",
+    "merged_at": "2026-12-24T23:26:14Z",
+    "created_at": "2026-12-24T22:57:44Z"
+  },
+  {
+    "rank": 56,
+    "url": "https://github.com/FaserF/ha-googlehome/pull/108",
+    "repo": "FaserF/ha-googlehome",
+    "number": 108,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T23:10:56Z",
+    "created_at": "2026-12-24T22:57:43Z"
+  },
+  {
+    "rank": 57,
+    "url": "https://github.com/FaserF/ha-grocery-deals/pull/79",
+    "repo": "FaserF/ha-grocery-deals",
+    "number": 79,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T23:11:48Z",
+    "created_at": "2026-12-24T22:57:00Z"
+  },
+  {
+    "rank": 58,
+    "url": "https://github.com/FaserF/ha-drillisch/pull/23",
+    "repo": "FaserF/ha-drillisch",
+    "number": 23,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T23:11:41Z",
+    "created_at": "2026-12-24T22:56:59Z"
+  },
+  {
+    "rank": 59,
+    "url": "https://github.com/FaserF/ha-openwrt/pull/396",
+    "repo": "FaserF/ha-openwrt",
+    "number": 396,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T23:11:55Z",
+    "created_at": "2026-12-24T22:56:57Z"
+  },
+  {
+    "rank": 60,
+    "url": "https://github.com/FaserF/ha-phoenixbad/pull/89",
+    "repo": "FaserF/ha-phoenixbad",
+    "number": 89,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T23:11:33Z",
+    "created_at": "2026-12-24T22:56:13Z"
+  },
+  {
+    "rank": 61,
+    "url": "https://github.com/LibreEvolve/libreevolve/pull/602",
+    "repo": "LibreEvolve/libreevolve",
+    "number": 602,
+    "title": "[AE-E10] Keep held-out results out of stopping, selection and prompts (#275)",
+    "merged_at": "2026-12-24T23:00:20Z",
+    "created_at": "2026-12-24T22:55:49Z"
+  },
+  {
+    "rank": 62,
+    "url": "https://github.com/TrunkRecorder/trunk-recorder-pro/pull/487",
+    "repo": "TrunkRecorder/trunk-recorder-pro",
+    "number": 487,
+    "title": "Discovered: Download CSV for the signals shown",
+    "merged_at": "2026-12-24T23:24:04Z",
+    "created_at": "2026-12-24T22:53:22Z"
+  },
+  {
+    "rank": 63,
+    "url": "https://github.com/h0wller/brewmate/pull/491",
+    "repo": "h0wller/brewmate",
+    "number": 491,
+    "title": "UX: positive taste goals for the next cup",
+    "merged_at": "2026-12-24T23:20:53Z",
+    "created_at": "2026-12-24T22:52:59Z"
+  },
+  {
+    "rank": 64,
+    "url": "https://github.com/zobeing-sys/fastapi-production-starter/pull/72",
+    "repo": "zobeing-sys/fastapi-production-starter",
+    "number": 72,
+    "title": "Follow a daily trend strategy on paper from 2026-12-25",
+    "merged_at": "2026-12-24T23:03:44Z",
+    "created_at": "2026-12-24T22:52:54Z"
+  },
+  {
+    "rank": 65,
+    "url": "https://github.com/gwenjs/gwen/pull/1820",
+    "repo": "gwenjs/gwen",
+    "number": 1820,
+    "title": "feat(physics2d)!: 2D kinematic body on the actor body",
+    "merged_at": "2026-12-24T23:15:31Z",
+    "created_at": "2026-12-24T22:52:27Z"
+  },
+  {
+    "rank": 66,
+    "url": "https://github.com/AurelienRibon/stripbay/pull/361",
+    "repo": "AurelienRibon/stripbay",
+    "number": 361,
+    "title": "fix: leave no temporary files after a screenshot, a clip or a test run",
+    "merged_at": "2026-12-24T22:53:50Z",
+    "created_at": "2026-12-24T22:51:11Z"
+  },
+  {
+    "rank": 67,
+    "url": "https://github.com/nikatose/test-integrity-guard/pull/262",
+    "repo": "nikatose/test-integrity-guard",
+    "number": 262,
+    "title": "Strengthen analyzer rules and expand real-world coverage",
+    "merged_at": "2026-12-24T23:00:25Z",
+    "created_at": "2026-12-24T22:49:38Z"
+  },
+  {
+    "rank": 68,
+    "url": "https://github.com/asom12048-debug/zawada/pull/203",
+    "repo": "asom12048-debug/zawada",
+    "number": 203,
+    "title": "fix(auth): keep pre-disable staff sessions revoked after re-enable",
+    "merged_at": "2026-12-24T23:46:24Z",
+    "created_at": "2026-12-24T22:48:47Z"
+  },
+  {
+    "rank": 69,
+    "url": "https://github.com/Negative-Star-Innovators/AgentRedactor/pull/113",
+    "repo": "Negative-Star-Innovators/AgentRedactor",
+    "number": 113,
+    "title": "test(macos): open Settings view before password controls in signed auth test",
+    "merged_at": "2026-12-24T23:07:47Z",
+    "created_at": "2026-12-24T22:48:22Z"
+  },
+  {
+    "rank": 70,
+    "url": "https://github.com/daisy/MathCAT/pull/1425",
+    "repo": "daisy/MathCAT",
+    "number": 1425,
+    "title": "Suggest a related open issue on unlinked pull requests",
+    "merged_at": "2026-12-24T22:45:55Z",
+    "created_at": "2026-12-24T22:43:54Z"
+  },
+  {
+    "rank": 71,
+    "url": "https://github.com/JFusco/project-memory/pull/404",
+    "repo": "JFusco/project-memory",
+    "number": 404,
+    "title": "refactor(agents): retire the desktop demo skill",
+    "merged_at": "2026-12-24T22:46:48Z",
+    "created_at": "2026-12-24T22:43:39Z"
+  },
+  {
+    "rank": 72,
+    "url": "https://github.com/potsbo/dotfiles/pull/2329",
+    "repo": "potsbo/dotfiles",
+    "number": 2329,
+    "title": "chore(deps): update dependency openai/codex to v0.180.0",
+    "merged_at": "2026-12-24T22:46:52Z",
+    "created_at": "2026-12-24T22:43:34Z"
+  },
+  {
+    "rank": 73,
+    "url": "https://github.com/mia-cx/Caelestis/pull/1540",
+    "repo": "mia-cx/Caelestis",
+    "number": 1540,
+    "title": "ci: retry the Safari upload when GitHub has no macOS runner",
+    "merged_at": "2026-12-24T22:53:58Z",
+    "created_at": "2026-12-24T22:43:08Z"
+  },
+  {
+    "rank": 74,
+    "url": "https://github.com/Proto-UI/Proto-UI/pull/3231",
+    "repo": "Proto-UI/Proto-UI",
+    "number": 3231,
+    "title": "feat(prototypes): migrate Shadcn Progress/Command wrapper and Duostrap ToggleGroup to 0.4",
+    "merged_at": "2026-12-24T22:53:01Z",
+    "created_at": "2026-12-24T22:42:39Z"
+  },
+  {
+    "rank": 75,
+    "url": "https://github.com/jdx/hk-action/pull/7",
+    "repo": "jdx/hk-action",
+    "number": 7,
+    "title": "fix: keep annotations off when github-annotations is false",
+    "merged_at": "2026-12-24T22:53:37Z",
+    "created_at": "2026-12-24T22:42:30Z"
+  },
+  {
+    "rank": 76,
+    "url": "https://github.com/SamPrimeaux/agentsam-sdk/pull/1401",
+    "repo": "SamPrimeaux/agentsam-sdk",
+    "number": 1401,
+    "title": "fix(rc): per-connection pairing state, truthful disconnect/logout, real remote help",
+    "merged_at": "2026-12-24T22:42:33Z",
+    "created_at": "2026-12-24T22:42:25Z"
+  },
+  {
+    "rank": 77,
+    "url": "https://github.com/FaserF/ha-drillisch/pull/22",
+    "repo": "FaserF/ha-drillisch",
+    "number": 22,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T22:55:48Z",
+    "created_at": "2026-12-24T22:42:15Z"
+  },
+  {
+    "rank": 78,
+    "url": "https://github.com/FaserF/ha-phoenixbad/pull/88",
+    "repo": "FaserF/ha-phoenixbad",
+    "number": 88,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T22:55:41Z",
+    "created_at": "2026-12-24T22:42:15Z"
+  },
+  {
+    "rank": 79,
+    "url": "https://github.com/FaserF/ha-finance-hub/pull/144",
+    "repo": "FaserF/ha-finance-hub",
+    "number": 144,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T22:56:36Z",
+    "created_at": "2026-12-24T22:42:13Z"
+  },
+  {
+    "rank": 80,
+    "url": "https://github.com/FaserF/ha-grocery-deals/pull/78",
+    "repo": "FaserF/ha-grocery-deals",
+    "number": 78,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T22:55:55Z",
+    "created_at": "2026-12-24T22:42:11Z"
+  },
+  {
+    "rank": 81,
+    "url": "https://github.com/FaserF/ha-googlehome/pull/107",
+    "repo": "FaserF/ha-googlehome",
+    "number": 107,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T22:56:28Z",
+    "created_at": "2026-12-24T22:41:23Z"
+  },
+  {
+    "rank": 82,
+    "url": "https://github.com/FaserF/ha-headscale/pull/75",
+    "repo": "FaserF/ha-headscale",
+    "number": 75,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T22:56:22Z",
+    "created_at": "2026-12-24T22:41:19Z"
+  },
+  {
+    "rank": 83,
+    "url": "https://github.com/FaserF/ha-cloudflare/pull/111",
+    "repo": "FaserF/ha-cloudflare",
+    "number": 111,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T22:56:15Z",
+    "created_at": "2026-12-24T22:41:04Z"
+  },
+  {
+    "rank": 84,
+    "url": "https://github.com/intigraph/shantytown/pull/1638",
+    "repo": "intigraph/shantytown",
+    "number": 1638,
+    "title": "fix(macos): tell nested system groups from direct memberships in the job-account check",
+    "merged_at": "2026-12-24T23:30:12Z",
+    "created_at": "2026-12-24T22:40:38Z"
+  },
+  {
+    "rank": 85,
+    "url": "https://github.com/FaserF/ha-openwrt/pull/395",
+    "repo": "FaserF/ha-openwrt",
+    "number": 395,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T22:56:07Z",
+    "created_at": "2026-12-24T22:40:20Z"
+  },
+  {
+    "rank": 86,
+    "url": "https://github.com/weudlll-cyber/seasonal-entertainment/pull/169",
+    "repo": "weudlll-cyber/seasonal-entertainment",
+    "number": 169,
+    "title": "Locking an account ends every earlier session for good",
+    "merged_at": "2026-12-24T22:47:51Z",
+    "created_at": "2026-12-24T22:38:10Z"
+  },
+  {
+    "rank": 87,
+    "url": "https://github.com/b8vipvip/koshop/pull/502",
+    "repo": "b8vipvip/koshop",
+    "number": 502,
+    "title": "Bind self-service TOTP disable and recovery-code regeneration to current credential version",
+    "merged_at": "2026-12-24T23:48:07Z",
+    "created_at": "2026-12-24T22:37:08Z"
+  },
+  {
+    "rank": 88,
+    "url": "https://github.com/HarvardMadSys/hybridInference/pull/2481",
+    "repo": "HarvardMadSys/hybridInference",
+    "number": 2481,
+    "title": "fix(admin): keep a key reserved after its Admin row is disabled",
+    "merged_at": "2026-12-24T22:48:04Z",
+    "created_at": "2026-12-24T22:34:39Z"
+  },
+  {
+    "rank": 89,
+    "url": "https://github.com/benthepythondev00/benthepythondev00.github.io/pull/330",
+    "repo": "benthepythondev00/benthepythondev00.github.io",
+    "number": 330,
+    "title": "docs(seo): record SEC Form D organic SEO/AEO audit and keywords",
+    "merged_at": "2026-12-24T22:35:08Z",
+    "created_at": "2026-12-24T22:34:31Z"
+  },
+  {
+    "rank": 90,
+    "url": "https://github.com/aetheruk/pokeori/pull/1098",
+    "repo": "aetheruk/pokeori",
+    "number": 1098,
+    "title": "Add reusable Pokémon Defence and test encounters",
+    "merged_at": "2026-12-24T23:34:05Z",
+    "created_at": "2026-12-24T22:34:20Z"
+  },
+  {
+    "rank": 91,
+    "url": "https://github.com/tehomio/lotan/pull/831",
+    "repo": "tehomio/lotan",
+    "number": 831,
+    "title": "fix(hubsupervisor): apply the plan's minClientVersion to the dispatcher",
+    "merged_at": "2026-12-24T22:37:43Z",
+    "created_at": "2026-12-24T22:30:23Z"
+  },
+  {
+    "rank": 92,
+    "url": "https://github.com/crewrig/crewrig/pull/2603",
+    "repo": "crewrig/crewrig",
+    "number": 2603,
+    "title": "🐛 Tell skipped checks from passed ones and settle seated brief rules",
+    "merged_at": "2026-12-24T23:41:36Z",
+    "created_at": "2026-12-24T22:29:44Z"
+  },
+  {
+    "rank": 93,
+    "url": "https://github.com/Timothy192001/elemental-bastions/pull/264",
+    "repo": "Timothy192001/elemental-bastions",
+    "number": 264,
+    "title": "City decorations: banners, braziers, crest shields and statues on six pads",
+    "merged_at": "2026-12-24T22:48:13Z",
+    "created_at": "2026-12-24T22:29:27Z"
+  },
+  {
+    "rank": 94,
+    "url": "https://github.com/franchialan/torresmo/pull/18",
+    "repo": "franchialan/torresmo",
+    "number": 18,
+    "title": "feat: re-apply manifests, and delete deployments and services",
+    "merged_at": "2026-12-24T22:31:38Z",
+    "created_at": "2026-12-24T22:28:52Z"
+  },
+  {
+    "rank": 95,
+    "url": "https://github.com/andrew-bierman/cirque/pull/477",
+    "repo": "andrew-bierman/cirque",
+    "number": 477,
+    "title": "✨ Add custom powder alerts to Web and Android",
+    "merged_at": "2026-12-24T23:25:22Z",
+    "created_at": "2026-12-24T22:26:21Z"
+  },
+  {
+    "rank": 96,
+    "url": "https://github.com/MatanBoo/netshift/pull/14",
+    "repo": "MatanBoo/netshift",
+    "number": 14,
+    "title": "Reorganize the Web UI and add five notification channels",
+    "merged_at": "2026-12-24T22:28:35Z",
+    "created_at": "2026-12-24T22:26:03Z"
+  },
+  {
+    "rank": 97,
+    "url": "https://github.com/FaserF/ha-openwrt/pull/394",
+    "repo": "FaserF/ha-openwrt",
+    "number": 394,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T22:39:42Z",
+    "created_at": "2026-12-24T22:25:58Z"
+  },
+  {
+    "rank": 98,
+    "url": "https://github.com/FaserF/ha-finance-hub/pull/143",
+    "repo": "FaserF/ha-finance-hub",
+    "number": 143,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T22:40:20Z",
+    "created_at": "2026-12-24T22:25:17Z"
+  },
+  {
+    "rank": 99,
+    "url": "https://github.com/FaserF/ha-drillisch/pull/21",
+    "repo": "FaserF/ha-drillisch",
+    "number": 21,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T22:40:27Z",
+    "created_at": "2026-12-24T22:25:17Z"
+  },
+  {
+    "rank": 100,
+    "url": "https://github.com/FaserF/ha-phoenixbad/pull/87",
+    "repo": "FaserF/ha-phoenixbad",
+    "number": 87,
+    "title": "chore(deps): update dependency faserf-ha-templates to v8.10.0",
+    "merged_at": "2026-12-24T22:40:34Z",
+    "created_at": "2026-12-24T22:25:11Z"
+  }
+]

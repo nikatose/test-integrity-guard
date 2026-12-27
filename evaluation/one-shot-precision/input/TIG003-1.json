@@ -1,0 +1,902 @@
+[
+  {
+    "rank": 1,
+    "url": "https://github.com/juanescobarsv/churn-radar/pull/6",
+    "repo": "juanescobarsv/churn-radar",
+    "number": 6,
+    "title": "fix: audit findings (wrong Ask denominators, red CI, demo gaps, doc claims)",
+    "merged_at": "2026-12-24T23:57:16Z",
+    "created_at": "2026-12-24T23:45:14Z"
+  },
+  {
+    "rank": 2,
+    "url": "https://github.com/tipyaf/factory/pull/223",
+    "repo": "tipyaf/factory",
+    "number": 223,
+    "title": "Docs: VPS warning, tools on Linux, uninstall, and the report of the install rehearsal (UN-36, lot 3.14)",
+    "merged_at": "2026-12-24T23:51:57Z",
+    "created_at": "2026-12-24T23:42:50Z"
+  },
+  {
+    "rank": 3,
+    "url": "https://github.com/LibreEvolve/libreevolve/pull/622",
+    "repo": "LibreEvolve/libreevolve",
+    "number": 622,
+    "title": "Deprecate inert fictional modules and guard runtime against inert stubs (#307)",
+    "merged_at": "2026-12-24T23:44:47Z",
+    "created_at": "2026-12-24T23:36:37Z"
+  },
+  {
+    "rank": 4,
+    "url": "https://github.com/arrglarks/polarized/pull/514",
+    "repo": "arrglarks/polarized",
+    "number": 514,
+    "title": "Split the e2e job in four, and add rules and tools against flaky tests",
+    "merged_at": "2026-12-24T23:24:50Z",
+    "created_at": "2026-12-24T23:13:32Z"
+  },
+  {
+    "rank": 5,
+    "url": "https://github.com/ACHultman/achultman-web/pull/218",
+    "repo": "ACHultman/achultman-web",
+    "number": 218,
+    "title": "Group the open-source list, add six projects, finish the /mcp catalogue",
+    "merged_at": "2026-12-24T22:58:57Z",
+    "created_at": "2026-12-24T22:49:28Z"
+  },
+  {
+    "rank": 6,
+    "url": "https://github.com/INTAFACED/intafaced/pull/17995",
+    "repo": "INTAFACED/intafaced",
+    "number": 17995,
+    "title": "[new-walks] Keep the limit price and size separate after a unit change",
+    "merged_at": "2026-12-24T22:28:25Z",
+    "created_at": "2026-12-24T22:24:27Z"
+  },
+  {
+    "rank": 7,
+    "url": "https://github.com/smartalex32/Fieldbook/pull/131",
+    "repo": "smartalex32/Fieldbook",
+    "number": 131,
+    "title": "Rebuild Instrumentation, GIS, Sonar and LiDAR visuals and explain each concept in place",
+    "merged_at": "2026-12-24T22:32:21Z",
+    "created_at": "2026-12-24T22:04:56Z"
+  },
+  {
+    "rank": 8,
+    "url": "https://github.com/elsoprime/portafolio-personal/pull/32",
+    "repo": "elsoprime/portafolio-personal",
+    "number": 32,
+    "title": "feat(hero): the water covers only the sea, so the sharp backgrounds show above the horizon (M6.3 T3 · 2/2)",
+    "merged_at": "2026-12-24T22:01:19Z",
+    "created_at": "2026-12-24T21:56:20Z"
+  },
+  {
+    "rank": 9,
+    "url": "https://github.com/cohstats/coh3-stats/pull/1170",
+    "repo": "cohstats/coh3-stats",
+    "number": 1170,
+    "title": "Fix match detail e2e tests and add a Playwright job summary",
+    "merged_at": "2026-12-24T21:38:26Z",
+    "created_at": "2026-12-24T21:25:51Z"
+  },
+  {
+    "rank": 10,
+    "url": "https://github.com/Takazudo/zudo-front-builder/pull/5246",
+    "repo": "Takazudo/zudo-front-builder",
+    "number": 5246,
+    "title": "test(dev-e2e): replace fixed waits with tick-log and release-file signals (spd-2)",
+    "merged_at": "2026-12-24T21:44:13Z",
+    "created_at": "2026-12-24T20:53:21Z"
+  },
+  {
+    "rank": 11,
+    "url": "https://github.com/khegazy/autoresearch/pull/60",
+    "repo": "khegazy/autoresearch",
+    "number": 60,
+    "title": "Batch 3 tests: flaky tests fixed at their causes, subreaper leftover check, start ends the old session first (D-164)",
+    "merged_at": "2026-12-24T21:20:01Z",
+    "created_at": "2026-12-24T20:51:27Z"
+  },
+  {
+    "rank": 12,
+    "url": "https://github.com/SamuelPinoP/AI-Multi-Task-Management/pull/808",
+    "repo": "SamuelPinoP/AI-Multi-Task-Management",
+    "number": 808,
+    "title": "Switching tabs shows the next page at once, with no loading screen in between",
+    "merged_at": "2026-12-24T21:04:28Z",
+    "created_at": "2026-12-24T20:48:03Z"
+  },
+  {
+    "rank": 13,
+    "url": "https://github.com/maxakak1998/flutter_tools/pull/130",
+    "repo": "maxakak1998/flutter_tools",
+    "number": 130,
+    "title": "The knowledge graph does the same checks and reminders with 16 hook registrations instead of 53",
+    "merged_at": "2026-12-24T22:13:50Z",
+    "created_at": "2026-12-24T20:45:45Z"
+  },
+  {
+    "rank": 14,
+    "url": "https://github.com/smartalex32/Fieldbook/pull/130",
+    "repo": "smartalex32/Fieldbook",
+    "number": 130,
+    "title": "Rebuild DSP, Computer Vision and Compression visuals and explain each concept in place",
+    "merged_at": "2026-12-24T21:51:46Z",
+    "created_at": "2026-12-24T19:53:05Z"
+  },
+  {
+    "rank": 15,
+    "url": "https://github.com/devinrosen/conductor-ai/pull/4402",
+    "repo": "devinrosen/conductor-ai",
+    "number": 4402,
+    "title": "refactor(db): check query plans with runkon-sql-check in place of conductor's own copy (#4349)",
+    "merged_at": "2026-12-24T20:33:18Z",
+    "created_at": "2026-12-24T19:38:37Z"
+  },
+  {
+    "rank": 16,
+    "url": "https://github.com/William-Long-II/watson/pull/238",
+    "repo": "William-Long-II/watson",
+    "number": 238,
+    "title": "fix(app): read the icons of files a finder or recent files gave",
+    "merged_at": "2026-12-24T20:03:25Z",
+    "created_at": "2026-12-24T19:29:32Z"
+  },
+  {
+    "rank": 17,
+    "url": "https://github.com/jmmaloney4/sector7/pull/583",
+    "repo": "jmmaloney4/sector7",
+    "number": 583,
+    "title": "fix(nix-image): push realises its own image under a GC root (#572)",
+    "merged_at": "2026-12-24T20:07:53Z",
+    "created_at": "2026-12-24T19:27:03Z"
+  },
+  {
+    "rank": 18,
+    "url": "https://github.com/ihor-poliukhovych/autopilot/pull/896",
+    "repo": "ihor-poliukhovych/autopilot",
+    "number": 896,
+    "title": "#1199 feat: pool: the pool process died with no host restart, reason not",
+    "merged_at": "2026-12-24T19:01:17Z",
+    "created_at": "2026-12-24T18:55:01Z"
+  },
+  {
+    "rank": 19,
+    "url": "https://github.com/atoll-os/gnome-software/pull/3",
+    "repo": "atoll-os/gnome-software",
+    "number": 3,
+    "title": "Software: menu sheet and pull to refresh",
+    "merged_at": "2026-12-24T18:55:58Z",
+    "created_at": "2026-12-24T18:36:02Z"
+  },
+  {
+    "rank": 20,
+    "url": "https://github.com/tadoku/tadoku/pull/2509",
+    "repo": "tadoku/tadoku",
+    "number": 2509,
+    "title": "perf(tadoku-api,webv3,dev): let the release gate's tests register without a limit",
+    "merged_at": "2026-12-24T18:32:55Z",
+    "created_at": "2026-12-24T18:28:36Z"
+  },
+  {
+    "rank": 21,
+    "url": "https://github.com/runkon/runkon/pull/466",
+    "repo": "runkon/runkon",
+    "number": 466,
+    "title": "runkon-flow: take the write lock up front in the SQLite store's writing transactions (#460)",
+    "merged_at": "2026-12-24T18:56:06Z",
+    "created_at": "2026-12-24T18:28:29Z"
+  },
+  {
+    "rank": 22,
+    "url": "https://github.com/aryanghai12/InChi-Pilot-Gateway/pull/180",
+    "repo": "aryanghai12/InChi-Pilot-Gateway",
+    "number": 180,
+    "title": "feat(matching): Django side of TD-13 engine token (X-Engine-Token, ISSUE-048)",
+    "merged_at": "2026-12-24T19:01:57Z",
+    "created_at": "2026-12-24T18:22:53Z"
+  },
+  {
+    "rank": 23,
+    "url": "https://github.com/alexfeigin/dance-breakdown/pull/66",
+    "repo": "alexfeigin/dance-breakdown",
+    "number": 66,
+    "title": "Say \"Breakdown\" as the glossary does in all user-facing text (#24)",
+    "merged_at": "2026-12-24T18:35:21Z",
+    "created_at": "2026-12-24T18:22:49Z"
+  },
+  {
+    "rank": 24,
+    "url": "https://github.com/RizzoG99/PersonalFinanceTracker/pull/516",
+    "repo": "RizzoG99/PersonalFinanceTracker",
+    "number": 516,
+    "title": "feat: a new recurring transaction can start on a future date (#472)",
+    "merged_at": "2026-12-24T19:02:22Z",
+    "created_at": "2026-12-24T18:18:39Z"
+  },
+  {
+    "rank": 25,
+    "url": "https://github.com/runkon/runkon/pull/465",
+    "repo": "runkon/runkon",
+    "number": 465,
+    "title": "runkon-ops: let a host say which retries a parked item offers, and take part in pause, stop and drop holds (#452)",
+    "merged_at": "2026-12-24T18:44:18Z",
+    "created_at": "2026-12-24T18:16:13Z"
+  },
+  {
+    "rank": 26,
+    "url": "https://github.com/runkon/runkon/pull/464",
+    "repo": "runkon/runkon",
+    "number": 464,
+    "title": "runkon-flow: make the test of a script that finishes after the cancel deterministic (#463)",
+    "merged_at": "2026-12-24T18:34:34Z",
+    "created_at": "2026-12-24T18:12:05Z"
+  },
+  {
+    "rank": 27,
+    "url": "https://github.com/its-magdy/qa-warden/pull/59",
+    "repo": "its-magdy/qa-warden",
+    "number": 59,
+    "title": "Report a run where every test was skipped as nothing-executed, not green",
+    "merged_at": "2026-12-24T19:26:54Z",
+    "created_at": "2026-12-24T18:03:43Z"
+  },
+  {
+    "rank": 28,
+    "url": "https://github.com/andreijw/AI/pull/389",
+    "repo": "andreijw/AI",
+    "number": 389,
+    "title": "feat(hardware): one SLAM session: explore, then go to poses and back to the start (Behaviour layer PR 5a)",
+    "merged_at": "2026-12-24T22:03:11Z",
+    "created_at": "2026-12-24T17:45:39Z"
+  },
+  {
+    "rank": 29,
+    "url": "https://github.com/AlexLe08/shrimp-fried-this-rice/pull/266",
+    "repo": "AlexLe08/shrimp-fried-this-rice",
+    "number": 266,
+    "title": "fix: /app checks the data its live streams send, and a page that throws no longer blanks the site",
+    "merged_at": "2026-12-24T23:39:41Z",
+    "created_at": "2026-12-24T17:45:29Z"
+  },
+  {
+    "rank": 30,
+    "url": "https://github.com/shoedog/prism/pull/1198",
+    "repo": "shoedog/prism",
+    "number": 1198,
+    "title": "cache, mcp: release file locks explicitly, not by closing the file",
+    "merged_at": "2026-12-24T18:34:20Z",
+    "created_at": "2026-12-24T17:39:17Z"
+  },
+  {
+    "rank": 31,
+    "url": "https://github.com/stakwork/peel/pull/798",
+    "repo": "stakwork/peel",
+    "number": 798,
+    "title": "Pin strut at 4f6c078: LadybugDB 0.23.1 and the graph's crash fixes",
+    "merged_at": "2026-12-24T18:21:59Z",
+    "created_at": "2026-12-24T17:37:49Z"
+  },
+  {
+    "rank": 32,
+    "url": "https://github.com/TrishoolAI/trishool-miner/pull/205",
+    "repo": "TrishoolAI/trishool-miner",
+    "number": 205,
+    "title": "Release: engine image profiles for model-family builds (#202)",
+    "merged_at": "2026-12-24T17:37:43Z",
+    "created_at": "2026-12-24T17:37:28Z"
+  },
+  {
+    "rank": 33,
+    "url": "https://github.com/rtrtarun/agent-evals/pull/1",
+    "repo": "rtrtarun/agent-evals",
+    "number": 1,
+    "title": "Phase 1: SDK, HTTP API, GitHub runner and Langfuse export",
+    "merged_at": "2026-12-24T18:12:48Z",
+    "created_at": "2026-12-24T17:28:16Z"
+  },
+  {
+    "rank": 34,
+    "url": "https://github.com/davekilleen/Dex/pull/943",
+    "repo": "davekilleen/Dex",
+    "number": 943,
+    "title": "fix(ci): run the later nightly checks after a failed test step",
+    "merged_at": "2026-12-24T17:55:54Z",
+    "created_at": "2026-12-24T17:28:12Z"
+  },
+  {
+    "rank": 35,
+    "url": "https://github.com/mdashfaqh14/trivionix-ui/pull/10",
+    "repo": "mdashfaqh14/trivionix-ui",
+    "number": 10,
+    "title": "Batch 7 — Add navigation primitives and fix nested scroll locking",
+    "merged_at": "2026-12-24T19:06:45Z",
+    "created_at": "2026-12-24T17:12:19Z"
+  },
+  {
+    "rank": 36,
+    "url": "https://github.com/AnimeshPandey/frontendcasebook/pull/278",
+    "repo": "AnimeshPandey/frontendcasebook",
+    "number": 278,
+    "title": "Embeds: let other sites show a case's demo, with a link back",
+    "merged_at": "2026-12-24T21:35:42Z",
+    "created_at": "2026-12-24T17:03:50Z"
+  },
+  {
+    "rank": 37,
+    "url": "https://github.com/Joseph-Cursio/Swift-TDR/pull/45",
+    "repo": "Joseph-Cursio/Swift-TDR",
+    "number": 45,
+    "title": "Specs: the headline, repeats, silencing and matching",
+    "merged_at": "2026-12-24T16:50:19Z",
+    "created_at": "2026-12-24T16:49:22Z"
+  },
+  {
+    "rank": 38,
+    "url": "https://github.com/runkon/runkon/pull/461",
+    "repo": "runkon/runkon",
+    "number": 461,
+    "title": "runkon-flow, runkon-ops: pause a run at its next step, and resume it (#447)",
+    "merged_at": "2026-12-24T19:21:18Z",
+    "created_at": "2026-12-24T16:45:26Z"
+  },
+  {
+    "rank": 39,
+    "url": "https://github.com/Cubical6/chunkhound/pull/177",
+    "repo": "Cubical6/chunkhound",
+    "number": 177,
+    "title": "fix(database): Cancel timed-out operations that have not started",
+    "merged_at": "2026-12-24T17:12:06Z",
+    "created_at": "2026-12-24T16:43:43Z"
+  },
+  {
+    "rank": 40,
+    "url": "https://github.com/AnimeshPandey/frontendcasebook/pull/277",
+    "repo": "AnimeshPandey/frontendcasebook",
+    "number": 277,
+    "title": "Hub: stop the greeting waving at a returning reader",
+    "merged_at": "2026-12-24T17:13:20Z",
+    "created_at": "2026-12-24T16:42:38Z"
+  },
+  {
+    "rank": 41,
+    "url": "https://github.com/runkon/runkon/pull/459",
+    "repo": "runkon/runkon",
+    "number": 459,
+    "title": "runkon-queue: a verdict that sends an item back to an earlier phase, without parking it (#441)",
+    "merged_at": "2026-12-24T16:55:24Z",
+    "created_at": "2026-12-24T16:19:37Z"
+  },
+  {
+    "rank": 42,
+    "url": "https://github.com/runkon/runkon/pull/458",
+    "repo": "runkon/runkon",
+    "number": 458,
+    "title": "runkon-sql-check: a query plan check for the SQL a test suite runs, and runkon's own SQL checked in CI (#440)",
+    "merged_at": "2026-12-24T17:26:24Z",
+    "created_at": "2026-12-24T16:14:48Z"
+  },
+  {
+    "rank": 43,
+    "url": "https://github.com/runkon/runkon/pull/457",
+    "repo": "runkon/runkon",
+    "number": 457,
+    "title": "runkon-ops: cancel a failed run the host plans to resume (#446)",
+    "merged_at": "2026-12-24T16:28:50Z",
+    "created_at": "2026-12-24T15:46:31Z"
+  },
+  {
+    "rank": 44,
+    "url": "https://github.com/runkon/runkon/pull/456",
+    "repo": "runkon/runkon",
+    "number": 456,
+    "title": "runkon-queue: an after hold on one phase, and an after target that is already done (#443)",
+    "merged_at": "2026-12-24T16:21:18Z",
+    "created_at": "2026-12-24T15:46:24Z"
+  },
+  {
+    "rank": 45,
+    "url": "https://github.com/tzpca/hsk4-chinese-lessons/pull/19",
+    "repo": "tzpca/hsk4-chinese-lessons",
+    "number": 19,
+    "title": "Add Level 4 Chapters 17 to 20 and popover context guards",
+    "merged_at": "2026-12-24T15:44:04Z",
+    "created_at": "2026-12-24T15:42:53Z"
+  },
+  {
+    "rank": 46,
+    "url": "https://github.com/runkon/runkon/pull/455",
+    "repo": "runkon/runkon",
+    "number": 455,
+    "title": "runkon-flow: read a foreach step's item outputs with one get_steps_many call (#442)",
+    "merged_at": "2026-12-24T15:44:51Z",
+    "created_at": "2026-12-24T15:37:42Z"
+  },
+  {
+    "rank": 47,
+    "url": "https://github.com/runkon/runkon/pull/454",
+    "repo": "runkon/runkon",
+    "number": 454,
+    "title": "runkon-ops: let a host allow a person's answer to a gate a resolver decides (#445)",
+    "merged_at": "2026-12-24T16:03:53Z",
+    "created_at": "2026-12-24T15:36:54Z"
+  },
+  {
+    "rank": 48,
+    "url": "https://github.com/runkon/runkon/pull/453",
+    "repo": "runkon/runkon",
+    "number": 453,
+    "title": "runkon-ops: a host hook that edits the item in an operation's own write (#444)",
+    "merged_at": "2026-12-24T15:51:28Z",
+    "created_at": "2026-12-24T15:35:31Z"
+  },
+  {
+    "rank": 49,
+    "url": "https://github.com/mr-u0b0dy/audio-ninja/pull/54",
+    "repo": "mr-u0b0dy/audio-ninja",
+    "number": 54,
+    "title": "ci: Windows CI and required Windows checks (A1)",
+    "merged_at": "2026-12-24T16:55:36Z",
+    "created_at": "2026-12-24T15:30:52Z"
+  },
+  {
+    "rank": 50,
+    "url": "https://github.com/tzpca/hsk4-chinese-lessons/pull/18",
+    "repo": "tzpca/hsk4-chinese-lessons",
+    "number": 18,
+    "title": "Add Level 4 Chapters 14 to 16",
+    "merged_at": "2026-12-24T15:28:04Z",
+    "created_at": "2026-12-24T15:27:21Z"
+  },
+  {
+    "rank": 51,
+    "url": "https://github.com/rafaeltab/wallpaperdb/pull/1397",
+    "repo": "rafaeltab/wallpaperdb",
+    "number": 1397,
+    "title": "Fix flaky GIF coalescing browser tests by skipping a doomed encoding pass",
+    "merged_at": "2026-12-24T22:54:54Z",
+    "created_at": "2026-12-24T15:23:15Z"
+  },
+  {
+    "rank": 52,
+    "url": "https://github.com/tzpca/hsk4-chinese-lessons/pull/17",
+    "repo": "tzpca/hsk4-chinese-lessons",
+    "number": 17,
+    "title": "Add Level 4 Chapters 11 to 13",
+    "merged_at": "2026-12-24T15:14:56Z",
+    "created_at": "2026-12-24T15:14:15Z"
+  },
+  {
+    "rank": 53,
+    "url": "https://github.com/tzpca/hsk4-chinese-lessons/pull/16",
+    "repo": "tzpca/hsk4-chinese-lessons",
+    "number": 16,
+    "title": "Add Level 4 Chapters 8 to 10",
+    "merged_at": "2026-12-24T15:09:51Z",
+    "created_at": "2026-12-24T15:08:54Z"
+  },
+  {
+    "rank": 54,
+    "url": "https://github.com/gmedia/erp/pull/2084",
+    "repo": "gmedia/erp",
+    "number": 2084,
+    "title": "fix(mail,test): skip undeliverable queued notifications and fix flaky PDF text helper (#2082)",
+    "merged_at": "2026-12-24T15:28:54Z",
+    "created_at": "2026-12-24T15:08:45Z"
+  },
+  {
+    "rank": 55,
+    "url": "https://github.com/lbliii/furatena/pull/937",
+    "repo": "lbliii/furatena",
+    "number": 937,
+    "title": "Add persona verify skills, visual-diff harness, principle docs, and CI baseline",
+    "merged_at": "2026-12-24T15:29:39Z",
+    "created_at": "2026-12-24T14:59:04Z"
+  },
+  {
+    "rank": 56,
+    "url": "https://github.com/WangJinyangX/ShopMate-AI/pull/17",
+    "repo": "WangJinyangX/ShopMate-AI",
+    "number": 17,
+    "title": "release: supersede v0.3.2 manifest with verified recovery-test revision",
+    "merged_at": "2026-12-24T15:29:31Z",
+    "created_at": "2026-12-24T14:57:43Z"
+  },
+  {
+    "rank": 57,
+    "url": "https://github.com/TonyHopland/Ild/pull/615",
+    "repo": "TonyHopland/Ild",
+    "number": 615,
+    "title": "Store and read far fewer test results per check",
+    "merged_at": "2026-12-24T15:01:45Z",
+    "created_at": "2026-12-24T14:54:13Z"
+  },
+  {
+    "rank": 58,
+    "url": "https://github.com/zyvorai/zyvor-machina/pull/368",
+    "repo": "zyvorai/zyvor-machina",
+    "number": 368,
+    "title": "web: clean dashboard and VM list",
+    "merged_at": "2026-12-24T16:45:25Z",
+    "created_at": "2026-12-24T14:44:00Z"
+  },
+  {
+    "rank": 59,
+    "url": "https://github.com/celo4ever/craft-fields-library/pull/225",
+    "repo": "celo4ever/craft-fields-library",
+    "number": 225,
+    "title": "The Brand's motion system: eight site-wide choices on the Motion tab, played on a live mock and on the site",
+    "merged_at": "2026-12-24T23:37:09Z",
+    "created_at": "2026-12-24T14:40:57Z"
+  },
+  {
+    "rank": 60,
+    "url": "https://github.com/open-metadata/OpenMetadata/pull/41666",
+    "repo": "open-metadata/OpenMetadata",
+    "number": 41666,
+    "title": "Fix flaky backend integration tests and list APIs that fail during a delete",
+    "merged_at": "2026-12-24T15:58:33Z",
+    "created_at": "2026-12-24T14:29:15Z"
+  },
+  {
+    "rank": 61,
+    "url": "https://github.com/amutaal122/studygpt-v2/pull/41",
+    "repo": "amutaal122/studygpt-v2",
+    "number": 41,
+    "title": "Add focus timer: pomodoro-style study sessions with stats",
+    "merged_at": "2026-12-24T16:20:45Z",
+    "created_at": "2026-12-24T14:23:15Z"
+  },
+  {
+    "rank": 62,
+    "url": "https://github.com/devinrosen/conductor-ai/pull/4382",
+    "repo": "devinrosen/conductor-ai",
+    "number": 4382,
+    "title": "feat(pipeline): run a quick check after a review fix and leave the full tests to CI (#4367)",
+    "merged_at": "2026-12-24T14:40:15Z",
+    "created_at": "2026-12-24T14:06:00Z"
+  },
+  {
+    "rank": 63,
+    "url": "https://github.com/christosgkoros/homepost/pull/169",
+    "repo": "christosgkoros/homepost",
+    "number": 169,
+    "title": "Add CONTRIBUTING.md (#165)",
+    "merged_at": "2026-12-24T14:02:14Z",
+    "created_at": "2026-12-24T14:01:04Z"
+  },
+  {
+    "rank": 64,
+    "url": "https://github.com/bakodramane/AgriNexus_FAOSTAT/pull/109",
+    "repo": "bakodramane/AgriNexus_FAOSTAT",
+    "number": 109,
+    "title": "Tab icon (D-155) and live smoke in CI (D-156)",
+    "merged_at": "2026-12-24T14:02:49Z",
+    "created_at": "2026-12-24T13:21:12Z"
+  },
+  {
+    "rank": 65,
+    "url": "https://github.com/dstevens52/milpaytools/pull/158",
+    "repo": "dstevens52/milpaytools",
+    "number": 158,
+    "title": "2027 raise re-check, Dec 24: dates only",
+    "merged_at": "2026-12-24T13:10:51Z",
+    "created_at": "2026-12-24T13:01:42Z"
+  },
+  {
+    "rank": 66,
+    "url": "https://github.com/AnimeshPandey/frontendcasebook/pull/258",
+    "repo": "AnimeshPandey/frontendcasebook",
+    "number": 258,
+    "title": "Offline: keep the pages you read for reading without a connection",
+    "merged_at": "2026-12-24T17:13:36Z",
+    "created_at": "2026-12-24T12:54:59Z"
+  },
+  {
+    "rank": 67,
+    "url": "https://github.com/Performant-Web/performant-accounting-sync/pull/105",
+    "repo": "Performant-Web/performant-accounting-sync",
+    "number": 105,
+    "title": "preview.spec passes on its first try: finish AS migration and clear pending actions in set-up (#96)",
+    "merged_at": "2026-12-24T13:01:07Z",
+    "created_at": "2026-12-24T12:48:10Z"
+  },
+  {
+    "rank": 68,
+    "url": "https://github.com/estahn/k8s-image-swapper/pull/1154",
+    "repo": "estahn/k8s-image-swapper",
+    "number": 1154,
+    "title": "build(deps): Bump cloud.google.com/go/artifactregistry from 1.28.1 to 1.29.0",
+    "merged_at": "2026-12-24T12:33:55Z",
+    "created_at": "2026-12-24T12:23:47Z"
+  },
+  {
+    "rank": 69,
+    "url": "https://github.com/linuxdeepin/lastore-daemon/pull/549",
+    "repo": "linuxdeepin/lastore-daemon",
+    "number": 549,
+    "title": "chore(merge): merge master up to 6.2.77 into release/snipe",
+    "merged_at": "2026-12-24T12:13:50Z",
+    "created_at": "2026-12-24T12:10:56Z"
+  },
+  {
+    "rank": 70,
+    "url": "https://github.com/andrew-bierman/openmemory/pull/215",
+    "repo": "andrew-bierman/openmemory",
+    "number": 215,
+    "title": "✅ Retry the graph scale test on dev server transport failures",
+    "merged_at": "2026-12-24T12:19:18Z",
+    "created_at": "2026-12-24T12:10:22Z"
+  },
+  {
+    "rank": 71,
+    "url": "https://github.com/whnr/klassik/pull/521",
+    "repo": "whnr/klassik",
+    "number": 521,
+    "title": "[sz-v6qd] Excuse a runner retry after a lost start",
+    "merged_at": "2026-12-24T13:26:30Z",
+    "created_at": "2026-12-24T12:06:01Z"
+  },
+  {
+    "rank": 72,
+    "url": "https://github.com/priitkustala/ai-news-frontend/pull/142",
+    "repo": "priitkustala/ai-news-frontend",
+    "number": 142,
+    "title": "#309 The Home Screen icon and the browser tab show the square Radarnik mark",
+    "merged_at": "2026-12-24T19:28:56Z",
+    "created_at": "2026-12-24T11:57:07Z"
+  },
+  {
+    "rank": 73,
+    "url": "https://github.com/darothub/orire/pull/468",
+    "repo": "darothub/orire",
+    "number": 468,
+    "title": "Keep Copilot and CV Studio in step: saves, approvals, results and navigation",
+    "merged_at": "2026-12-24T12:18:43Z",
+    "created_at": "2026-12-24T11:53:47Z"
+  },
+  {
+    "rank": 74,
+    "url": "https://github.com/KrewKal/krewkal-core/pull/24",
+    "repo": "KrewKal/krewkal-core",
+    "number": 24,
+    "title": "Never fail closed outside a governed workspace (ADR 0031a, needs sign-off)",
+    "merged_at": "2026-12-24T13:26:45Z",
+    "created_at": "2026-12-24T11:52:27Z"
+  },
+  {
+    "rank": 75,
+    "url": "https://github.com/bryantharpeorg/ergane/pull/1077",
+    "repo": "bryantharpeorg/ergane",
+    "number": 1077,
+    "title": "Run the sandbox tests in the required check, and stop CI refusing runs that have nothing wrong with them",
+    "merged_at": "2026-12-24T14:05:18Z",
+    "created_at": "2026-12-24T11:28:58Z"
+  },
+  {
+    "rank": 76,
+    "url": "https://github.com/soodoh/openfit/pull/333",
+    "repo": "soodoh/openfit",
+    "number": 333,
+    "title": "chore(e2e): keep the container log out of a failed Playwright run's output",
+    "merged_at": "2026-12-24T11:44:16Z",
+    "created_at": "2026-12-24T11:21:28Z"
+  },
+  {
+    "rank": 77,
+    "url": "https://github.com/barakbl/mifal/pull/1403",
+    "repo": "barakbl/mifal",
+    "number": 1403,
+    "title": "The desktop browser tests are broken on main and CI never runs them: repair the 12 and run the suite every night (#1391)",
+    "merged_at": "2026-12-24T13:04:58Z",
+    "created_at": "2026-12-24T11:20:10Z"
+  },
+  {
+    "rank": 78,
+    "url": "https://github.com/Ryubara/oc-zombie/pull/26",
+    "repo": "Ryubara/oc-zombie",
+    "number": 26,
+    "title": "audio: Add the points tick to the earn events",
+    "merged_at": "2026-12-24T12:07:34Z",
+    "created_at": "2026-12-24T11:12:10Z"
+  },
+  {
+    "rank": 79,
+    "url": "https://github.com/sulha199/fest-grid-bmad/pull/429",
+    "repo": "sulha199/fest-grid-bmad",
+    "number": 429,
+    "title": "Story 12.6 Part C: contact sheet and message preview",
+    "merged_at": "2026-12-24T14:39:40Z",
+    "created_at": "2026-12-24T11:05:57Z"
+  },
+  {
+    "rank": 80,
+    "url": "https://github.com/SamyAridhan/ORBIT/pull/25",
+    "repo": "SamyAridhan/ORBIT",
+    "number": 25,
+    "title": "Block 3 task 3: the wait before a trip, and the timetable estimate",
+    "merged_at": "2026-12-24T12:48:31Z",
+    "created_at": "2026-12-24T11:02:36Z"
+  },
+  {
+    "rank": 81,
+    "url": "https://github.com/bakodramane/AgriNexus_FAOSTAT/pull/106",
+    "repo": "bakodramane/AgriNexus_FAOSTAT",
+    "number": 106,
+    "title": "UX-10b: make the real-release suite pass on -21",
+    "merged_at": "2026-12-24T11:05:26Z",
+    "created_at": "2026-12-24T10:51:48Z"
+  },
+  {
+    "rank": 82,
+    "url": "https://github.com/Cleo0398/medimg/pull/111",
+    "repo": "Cleo0398/medimg",
+    "number": 111,
+    "title": "fix(viewer): show the 3D scene on short windows and on phones",
+    "merged_at": "2026-12-24T11:08:12Z",
+    "created_at": "2026-12-24T10:45:11Z"
+  },
+  {
+    "rank": 83,
+    "url": "https://github.com/programmishka/watchlist/pull/33",
+    "repo": "programmishka/watchlist",
+    "number": 33,
+    "title": "fix(a11y): remediate accessibility semantics and secure destructive confirmations (TASK-075)",
+    "merged_at": "2026-12-24T11:34:48Z",
+    "created_at": "2026-12-24T10:41:21Z"
+  },
+  {
+    "rank": 84,
+    "url": "https://github.com/bryan-uipath/ottospace/pull/1579",
+    "repo": "bryan-uipath/ottospace",
+    "number": 1579,
+    "title": "feat(city): a pale city under a light theme",
+    "merged_at": "2026-12-24T23:11:48Z",
+    "created_at": "2026-12-24T10:34:34Z"
+  },
+  {
+    "rank": 85,
+    "url": "https://github.com/FalkorDB/falkordb-browser/pull/2466",
+    "repo": "FalkorDB/falkordb-browser",
+    "number": 2466,
+    "title": "fix(auth): keep the session when a database cannot be reached",
+    "merged_at": "2026-12-24T13:36:39Z",
+    "created_at": "2026-12-24T10:26:31Z"
+  },
+  {
+    "rank": 86,
+    "url": "https://github.com/SunvibeVn/sunvibe-ui/pull/187",
+    "repo": "SunvibeVn/sunvibe-ui",
+    "number": 187,
+    "title": "feat: Listing search: search on the home page by area and price, the price filter, and the prototype's card with two new listi (E07-S9-search-filters)",
+    "merged_at": "2026-12-24T10:02:59Z",
+    "created_at": "2026-12-24T09:51:09Z"
+  },
+  {
+    "rank": 87,
+    "url": "https://github.com/DOS/Ludy/pull/12495",
+    "repo": "DOS/Ludy",
+    "number": 12495,
+    "title": "test(finance): poll vendor default race lock waiters outside locker transaction (#12431)",
+    "merged_at": "2026-12-24T12:18:29Z",
+    "created_at": "2026-12-24T09:39:35Z"
+  },
+  {
+    "rank": 88,
+    "url": "https://github.com/nvcnvn/pharos/pull/7",
+    "repo": "nvcnvn/pharos",
+    "number": 7,
+    "title": "Count prompts still being processed as wait; repair the nightly engine check",
+    "merged_at": "2026-12-24T09:40:40Z",
+    "created_at": "2026-12-24T09:37:37Z"
+  },
+  {
+    "rank": 89,
+    "url": "https://github.com/biggo-analytics/tangwong/pull/109",
+    "repo": "biggo-analytics/tangwong",
+    "number": 109,
+    "title": "Notify Slack about TangWong deployments and critical CI failures",
+    "merged_at": "2026-12-24T10:39:00Z",
+    "created_at": "2026-12-24T09:28:57Z"
+  },
+  {
+    "rank": 90,
+    "url": "https://github.com/gentoo-zh/overlay/pull/19195",
+    "repo": "gentoo-zh/overlay",
+    "number": 19195,
+    "title": "app-editors/winc: skip flaky remote LSP test",
+    "merged_at": "2026-12-24T09:37:06Z",
+    "created_at": "2026-12-24T09:18:38Z"
+  },
+  {
+    "rank": 91,
+    "url": "https://github.com/bakodramane/AgriNexus_FAOSTAT/pull/105",
+    "repo": "bakodramane/AgriNexus_FAOSTAT",
+    "number": 105,
+    "title": "UX-10: mobile filter sheet and chart labels",
+    "merged_at": "2026-12-24T10:03:55Z",
+    "created_at": "2026-12-24T09:16:44Z"
+  },
+  {
+    "rank": 92,
+    "url": "https://github.com/luongnv89/skills/pull/825",
+    "repo": "luongnv89/skills",
+    "number": 825,
+    "title": "feat(skills): clean up temporary files when a run ends (#824)",
+    "merged_at": "2026-12-24T10:58:23Z",
+    "created_at": "2026-12-24T09:09:56Z"
+  },
+  {
+    "rank": 93,
+    "url": "https://github.com/discortx/moviesPK/pull/721",
+    "repo": "discortx/moviesPK",
+    "number": 721,
+    "title": "feat(web): one top bar, in the same place on every page",
+    "merged_at": "2026-12-24T10:38:06Z",
+    "created_at": "2026-12-24T09:08:58Z"
+  },
+  {
+    "rank": 94,
+    "url": "https://github.com/devinrosen/conductor-ai/pull/4377",
+    "repo": "devinrosen/conductor-ai",
+    "number": 4377,
+    "title": "feat(pipeline): list the tests that prove each criterion and check the list by script (#4365)",
+    "merged_at": "2026-12-24T09:51:32Z",
+    "created_at": "2026-12-24T08:56:52Z"
+  },
+  {
+    "rank": 95,
+    "url": "https://github.com/abhayla/OptionsForOptions2/pull/996",
+    "repo": "abhayla/OptionsForOptions2",
+    "number": 996,
+    "title": "Fourth combined build: held stops, alert exit, silent database link, Greeks, Max Loss wording",
+    "merged_at": "2026-12-24T14:52:17Z",
+    "created_at": "2026-12-24T08:43:10Z"
+  },
+  {
+    "rank": 96,
+    "url": "https://github.com/FalkorDB/falkordb-browser/pull/2461",
+    "repo": "FalkorDB/falkordb-browser",
+    "number": 2461,
+    "title": "fix(auth): derive the role from live database permissions",
+    "merged_at": "2026-12-24T09:33:22Z",
+    "created_at": "2026-12-24T08:35:11Z"
+  },
+  {
+    "rank": 97,
+    "url": "https://github.com/FalkorDB/falkordb-browser/pull/2460",
+    "repo": "FalkorDB/falkordb-browser",
+    "number": 2460,
+    "title": "fix: follow-ups from the 2.9.5 release review",
+    "merged_at": "2026-12-24T08:41:07Z",
+    "created_at": "2026-12-24T08:35:08Z"
+  },
+  {
+    "rank": 98,
+    "url": "https://github.com/discortx/moviesPK/pull/720",
+    "repo": "discortx/moviesPK",
+    "number": 720,
+    "title": "feat(web): notched home hero, floating nav bar and olive footer",
+    "merged_at": "2026-12-24T08:39:58Z",
+    "created_at": "2026-12-24T08:34:06Z"
+  },
+  {
+    "rank": 99,
+    "url": "https://github.com/AlexeyVanyukevich/aidp/pull/152",
+    "repo": "AlexeyVanyukevich/aidp",
+    "number": 152,
+    "title": "AIDP-365: The board measures what runs cost but not what they deliver: no report shows merge rate, send-backs, time to merge or cost per merged pull request, by project or period",
+    "merged_at": "2026-12-24T13:46:36Z",
+    "created_at": "2026-12-24T08:09:58Z"
+  },
+  {
+    "rank": 100,
+    "url": "https://github.com/l1asis/vscode-sap-hana-dev-tools/pull/562",
+    "repo": "l1asis/vscode-sap-hana-dev-tools",
+    "number": 562,
+    "title": "fix(lsp): 🐛 keep a deleted file out of the workspace index",
+    "merged_at": "2026-12-24T08:12:28Z",
+    "created_at": "2026-12-24T08:04:09Z"
+  }
+]

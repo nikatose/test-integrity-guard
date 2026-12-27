@@ -1,0 +1,812 @@
+[
+  {
+    "rank": 95,
+    "url": "https://github.com/wanderinglantern/policydb/pull/192",
+    "repo": "wanderinglantern/policydb",
+    "number": 192,
+    "title": "feat: review slideover — contextual review workspace",
+    "merged_at": "2026-03-31T23:53:14Z",
+    "created_at": "2026-03-31T23:53:08Z"
+  },
+  {
+    "rank": 94,
+    "url": "https://github.com/rishimule/ai-code-review-agent/pull/12",
+    "repo": "rishimule/ai-code-review-agent",
+    "number": 12,
+    "title": "docs(readme): add live demo link and update repo metadata",
+    "merged_at": "2026-03-31T23:53:36Z",
+    "created_at": "2026-03-31T23:53:16Z"
+  },
+  {
+    "rank": 89,
+    "url": "https://github.com/Wave-Engineering/claudecode-workflow/pull/165",
+    "repo": "Wave-Engineering/claudecode-workflow",
+    "number": 165,
+    "title": "feat(discord-bot): debounce wave-status channel messages",
+    "merged_at": "2026-03-31T23:53:44Z",
+    "created_at": "2026-03-31T23:53:35Z"
+  },
+  {
+    "rank": 87,
+    "url": "https://github.com/katherineosella/test/pull/2",
+    "repo": "katherineosella/test",
+    "number": 2,
+    "title": "Add DPS dashboard login and red/black/orange theme",
+    "merged_at": "2026-03-31T23:53:48Z",
+    "created_at": "2026-03-31T23:53:37Z"
+  },
+  {
+    "rank": 88,
+    "url": "https://github.com/TiPunchLabs/time-timer/pull/12",
+    "repo": "TiPunchLabs/time-timer",
+    "number": 12,
+    "title": "feat(picker): step-by-1 minutes with press-and-hold repeat",
+    "merged_at": "2026-03-31T23:54:17Z",
+    "created_at": "2026-03-31T23:53:35Z"
+  },
+  {
+    "rank": 83,
+    "url": "https://github.com/vola-trebla/toad-tunnel-mcp/pull/69",
+    "repo": "vola-trebla/toad-tunnel-mcp",
+    "number": 69,
+    "title": "fix: env var interpolation in config + envEnum empty guard",
+    "merged_at": "2026-03-31T23:54:29Z",
+    "created_at": "2026-03-31T23:53:54Z"
+  },
+  {
+    "rank": 77,
+    "url": "https://github.com/stanchev-dev/diplomen-proekt/pull/13",
+    "repo": "stanchev-dev/diplomen-proekt",
+    "number": 13,
+    "title": "Author page: make download button for diploma placeholder",
+    "merged_at": "2026-03-31T23:54:45Z",
+    "created_at": "2026-03-31T23:54:36Z"
+  },
+  {
+    "rank": 79,
+    "url": "https://github.com/mughalhazy/SME-HRMS/pull/240",
+    "repo": "mughalhazy/SME-HRMS",
+    "number": 240,
+    "title": "Add Pakistan payroll system specification",
+    "merged_at": "2026-03-31T23:54:49Z",
+    "created_at": "2026-03-31T23:54:31Z"
+  },
+  {
+    "rank": 75,
+    "url": "https://github.com/ChiranLK/Quality-Education/pull/67",
+    "repo": "ChiranLK/Quality-Education",
+    "number": 67,
+    "title": "test",
+    "merged_at": "2026-03-31T23:54:51Z",
+    "created_at": "2026-03-31T23:54:41Z"
+  },
+  {
+    "rank": 76,
+    "url": "https://github.com/BintzGavin/helios/pull/2785",
+    "repo": "BintzGavin/helios",
+    "number": 2785,
+    "title": "✨ RENDERER: Precompile dynamic CDP sync logic in CdpTimeDriver.ts",
+    "merged_at": "2026-03-31T23:54:55Z",
+    "created_at": "2026-03-31T23:54:37Z"
+  },
+  {
+    "rank": 72,
+    "url": "https://github.com/rektdie/Eleanor/pull/176",
+    "repo": "rektdie/Eleanor",
+    "number": 176,
+    "title": "low depth se | bench 1398874",
+    "merged_at": "2026-03-31T23:55:05Z",
+    "created_at": "2026-03-31T23:54:59Z"
+  },
+  {
+    "rank": 70,
+    "url": "https://github.com/Herbachino1776/biomech-retro-horror/pull/299",
+    "repo": "Herbachino1776/biomech-retro-horror",
+    "number": 299,
+    "title": "Harden Chamber01→Chamber02 transition and fix Chamber02 boot hardlock",
+    "merged_at": "2026-03-31T23:55:15Z",
+    "created_at": "2026-03-31T23:55:06Z"
+  },
+  {
+    "rank": 67,
+    "url": "https://github.com/YisusChrist/instaloader/pull/394",
+    "repo": "YisusChrist/instaloader",
+    "number": 394,
+    "title": "build(deps-dev): bump pyinstaller-hooks-contrib from 2026.3 to 2026.4",
+    "merged_at": "2026-03-31T23:55:22Z",
+    "created_at": "2026-03-31T23:55:10Z"
+  },
+  {
+    "rank": 96,
+    "url": "https://github.com/sacha-ops/syfrah/pull/995",
+    "repo": "sacha-ops/syfrah",
+    "number": 995,
+    "title": "feat(forge): rename /v1/node/* to /v1/hypervisor/*",
+    "merged_at": "2026-03-31T23:55:23Z",
+    "created_at": "2026-03-31T23:53:05Z"
+  },
+  {
+    "rank": 64,
+    "url": "https://github.com/Nicoivazquez/quill/pull/9",
+    "repo": "Nicoivazquez/quill",
+    "number": 9,
+    "title": "feat: disable pyannote, fix speaker label mismatch after centroid merge",
+    "merged_at": "2026-03-31T23:55:25Z",
+    "created_at": "2026-03-31T23:55:19Z"
+  },
+  {
+    "rank": 69,
+    "url": "https://github.com/red-hat-data-services/rhods-operator/pull/22603",
+    "repo": "red-hat-data-services/rhods-operator",
+    "number": 22603,
+    "title": "chore(deps): update odh-llama-stack-k8s-operator-v3-4 to d96f960",
+    "merged_at": "2026-03-31T23:55:38Z",
+    "created_at": "2026-03-31T23:55:09Z"
+  },
+  {
+    "rank": 60,
+    "url": "https://github.com/werb210/boreal-dialer-ios/pull/90",
+    "repo": "werb210/boreal-dialer-ios",
+    "number": 90,
+    "title": "Fix iOS dialer endpoint and status contract with BF-Server",
+    "merged_at": "2026-03-31T23:55:39Z",
+    "created_at": "2026-03-31T23:55:29Z"
+  },
+  {
+    "rank": 58,
+    "url": "https://github.com/StevenDaggett-LAB/Masters-Golf/pull/29",
+    "repo": "StevenDaggett-LAB/Masters-Golf",
+    "number": 29,
+    "title": "Improve leaderboard auto-refresh smoothness and continuity",
+    "merged_at": "2026-03-31T23:55:45Z",
+    "created_at": "2026-03-31T23:55:32Z"
+  },
+  {
+    "rank": 52,
+    "url": "https://github.com/microsoft/amplifier-bundle-recipes/pull/58",
+    "repo": "microsoft/amplifier-bundle-recipes",
+    "number": 58,
+    "title": "feat: add LLM-enhanced diagram regeneration to recipe validation pipeline",
+    "merged_at": "2026-03-31T23:55:54Z",
+    "created_at": "2026-03-31T23:55:49Z"
+  },
+  {
+    "rank": 59,
+    "url": "https://github.com/red-hat-data-services/rhods-operator/pull/22605",
+    "repo": "red-hat-data-services/rhods-operator",
+    "number": 22605,
+    "title": "chore(deps): update odh-feast-operator-v3-4 to 049885d",
+    "merged_at": "2026-03-31T23:55:58Z",
+    "created_at": "2026-03-31T23:55:30Z"
+  },
+  {
+    "rank": 50,
+    "url": "https://github.com/vivianhuang888/portfolio/pull/13",
+    "repo": "vivianhuang888/portfolio",
+    "number": 13,
+    "title": "Unify branding to \"VivianHuang\" across main HTML pages",
+    "merged_at": "2026-03-31T23:56:09Z",
+    "created_at": "2026-03-31T23:56:00Z"
+  },
+  {
+    "rank": 56,
+    "url": "https://github.com/ddg885/Bonus-App/pull/17",
+    "repo": "ddg885/Bonus-App",
+    "number": 17,
+    "title": "Avoid localStorage quota overflow: keep execution datasets in memory and persist only lightweight metadata",
+    "merged_at": "2026-03-31T23:56:14Z",
+    "created_at": "2026-03-31T23:55:38Z"
+  },
+  {
+    "rank": 51,
+    "url": "https://github.com/chandrasekaransusse-web/testrikoconnector/pull/1",
+    "repo": "chandrasekaransusse-web/testrikoconnector",
+    "number": 1,
+    "title": "Add Windows Tally connector worker with HTTP and ODBC modes",
+    "merged_at": "2026-03-31T23:56:16Z",
+    "created_at": "2026-03-31T23:55:54Z"
+  },
+  {
+    "rank": 66,
+    "url": "https://github.com/sefaertunc/Worclaude/pull/26",
+    "repo": "sefaertunc/Worclaude",
+    "number": 26,
+    "title": "feat: Phase F — fix refactor-clean + worclaude doctor command",
+    "merged_at": "2026-03-31T23:56:16Z",
+    "created_at": "2026-03-31T23:55:14Z"
+  },
+  {
+    "rank": 55,
+    "url": "https://github.com/HomericIntelligence/Hephaestus/pull/228",
+    "repo": "HomericIntelligence/Hephaestus",
+    "number": 228,
+    "title": "feat(config): propagate convert_bools to get_config_value and filter invalid keys in _deep_merge",
+    "merged_at": "2026-03-31T23:56:21Z",
+    "created_at": "2026-03-31T23:55:38Z"
+  },
+  {
+    "rank": 47,
+    "url": "https://github.com/ultimate-dominion/ultimate-dominion/pull/324",
+    "repo": "ultimate-dominion/ultimate-dominion",
+    "number": 324,
+    "title": "fix: marketplace offerer bug, indexer orders SQL, ghost monster eviction",
+    "merged_at": "2026-03-31T23:56:29Z",
+    "created_at": "2026-03-31T23:56:19Z"
+  },
+  {
+    "rank": 78,
+    "url": "https://github.com/horsenuggets/luau-cicd/pull/31",
+    "repo": "horsenuggets/luau-cicd",
+    "number": 31,
+    "title": "Add ServerPackages to default lint ignore patterns",
+    "merged_at": "2026-03-31T23:56:36Z",
+    "created_at": "2026-03-31T23:54:35Z"
+  },
+  {
+    "rank": 74,
+    "url": "https://github.com/opd-ai/wyrm/pull/9",
+    "repo": "opd-ai/wyrm",
+    "number": 9,
+    "title": "Comprehensive UX audit: AUDIT.md, GAPS.md, PLAN.md",
+    "merged_at": "2026-03-31T23:56:36Z",
+    "created_at": "2026-03-31T23:54:48Z"
+  },
+  {
+    "rank": 99,
+    "url": "https://github.com/blockbasti/Audio4Live/pull/4458",
+    "repo": "blockbasti/Audio4Live",
+    "number": 4458,
+    "title": "Bump axios from 1.13.6 to 1.14.0 in /functions",
+    "merged_at": "2026-03-31T23:56:37Z",
+    "created_at": "2026-03-31T23:52:54Z"
+  },
+  {
+    "rank": 73,
+    "url": "https://github.com/horsenuggets/commandline-luau/pull/65",
+    "repo": "horsenuggets/commandline-luau",
+    "number": 65,
+    "title": "Fix unused variable lint warnings in tests",
+    "merged_at": "2026-03-31T23:56:37Z",
+    "created_at": "2026-03-31T23:54:57Z"
+  },
+  {
+    "rank": 68,
+    "url": "https://github.com/horsenuggets/testable/pull/39",
+    "repo": "horsenuggets/testable",
+    "number": 39,
+    "title": "Fix lint errors for dual-platform Roblox/Lune support",
+    "merged_at": "2026-03-31T23:56:38Z",
+    "created_at": "2026-03-31T23:55:09Z"
+  },
+  {
+    "rank": 46,
+    "url": "https://github.com/arun-gupta/repo-pulse/pull/5",
+    "repo": "arun-gupta/repo-pulse",
+    "number": 5,
+    "title": "Implement P1-F04 data fetching",
+    "merged_at": "2026-03-31T23:56:42Z",
+    "created_at": "2026-03-31T23:56:19Z"
+  },
+  {
+    "rank": 44,
+    "url": "https://github.com/TacoRocket/AzureFox/pull/14",
+    "repo": "TacoRocket/AzureFox",
+    "number": 14,
+    "title": "add env-vars slice",
+    "merged_at": "2026-03-31T23:56:45Z",
+    "created_at": "2026-03-31T23:56:34Z"
+  },
+  {
+    "rank": 57,
+    "url": "https://github.com/sgl-project/sglang/pull/21795",
+    "repo": "sgl-project/sglang",
+    "number": 21795,
+    "title": "Fix missing restore_weights_before_loading in CompressedTensorsFusedMoEMethod",
+    "merged_at": "2026-03-31T23:56:47Z",
+    "created_at": "2026-03-31T23:55:34Z"
+  },
+  {
+    "rank": 45,
+    "url": "https://github.com/red-hat-data-services/rhods-operator/pull/22606",
+    "repo": "red-hat-data-services/rhods-operator",
+    "number": 22606,
+    "title": "chore(deps): update odh-cli-v3-4 to 532c8f5",
+    "merged_at": "2026-03-31T23:56:48Z",
+    "created_at": "2026-03-31T23:56:20Z"
+  },
+  {
+    "rank": 53,
+    "url": "https://github.com/Elovvaan/Readable-Writable/pull/18",
+    "repo": "Elovvaan/Readable-Writable",
+    "number": 18,
+    "title": "Follow-up: add Leaflet CSS CDN fallback for resilient map rendering",
+    "merged_at": "2026-03-31T23:56:57Z",
+    "created_at": "2026-03-31T23:55:46Z"
+  },
+  {
+    "rank": 48,
+    "url": "https://github.com/vola-trebla/toad-tunnel-mcp/pull/70",
+    "repo": "vola-trebla/toad-tunnel-mcp",
+    "number": 70,
+    "title": "test: config loader, schema, ConnectionManager, envEnum coverage",
+    "merged_at": "2026-03-31T23:57:00Z",
+    "created_at": "2026-03-31T23:56:15Z"
+  },
+  {
+    "rank": 39,
+    "url": "https://github.com/tmathis720/kryst/pull/557",
+    "repo": "tmathis720/kryst",
+    "number": 557,
+    "title": "Fix complex-scalar type mismatch in GMRES residual regression test",
+    "merged_at": "2026-03-31T23:57:05Z",
+    "created_at": "2026-03-31T23:56:50Z"
+  },
+  {
+    "rank": 62,
+    "url": "https://github.com/Just1k13/awg-tgbot/pull/92",
+    "repo": "Just1k13/awg-tgbot",
+    "number": 92,
+    "title": "Add minimal promo code flow for self-hosted MVP",
+    "merged_at": "2026-03-31T23:57:11Z",
+    "created_at": "2026-03-31T23:55:23Z"
+  },
+  {
+    "rank": 41,
+    "url": "https://github.com/stefanbobrowski/stefan-portfolio/pull/19",
+    "repo": "stefanbobrowski/stefan-portfolio",
+    "number": 19,
+    "title": "Bump flatted from 3.3.3 to 3.4.2 in /backend",
+    "merged_at": "2026-03-31T23:57:12Z",
+    "created_at": "2026-03-31T23:56:43Z"
+  },
+  {
+    "rank": 49,
+    "url": "https://github.com/bssm-oss/CodeAgora/pull/386",
+    "repo": "bssm-oss/CodeAgora",
+    "number": 386,
+    "title": "fix: add missing failOnReject to CLI options type",
+    "merged_at": "2026-03-31T23:57:18Z",
+    "created_at": "2026-03-31T23:56:05Z"
+  },
+  {
+    "rank": 32,
+    "url": "https://github.com/FishGit2020/MyCircle/pull/918",
+    "repo": "FishGit2020/MyCircle",
+    "number": 918,
+    "title": "fix(setup): add refresh button and cache-and-network to analytics",
+    "merged_at": "2026-03-31T23:57:22Z",
+    "created_at": "2026-03-31T23:57:19Z"
+  },
+  {
+    "rank": 33,
+    "url": "https://github.com/omendivil/claude-notifier/pull/4",
+    "repo": "omendivil/claude-notifier",
+    "number": 4,
+    "title": "fix: clean shellcheck across all scripts",
+    "merged_at": "2026-03-31T23:57:25Z",
+    "created_at": "2026-03-31T23:57:15Z"
+  },
+  {
+    "rank": 43,
+    "url": "https://github.com/joshrkay/Vector48-app/pull/37",
+    "repo": "joshrkay/Vector48-app",
+    "number": 37,
+    "title": "Improve GHL webhook handling: parse timing, stricter recipe gates, and robust side-effect processing",
+    "merged_at": "2026-03-31T23:57:34Z",
+    "created_at": "2026-03-31T23:56:38Z"
+  },
+  {
+    "rank": 30,
+    "url": "https://github.com/StevenTEC295/RacketTarea/pull/6",
+    "repo": "StevenTEC295/RacketTarea",
+    "number": 6,
+    "title": "Test",
+    "merged_at": "2026-03-31T23:57:41Z",
+    "created_at": "2026-03-31T23:57:23Z"
+  },
+  {
+    "rank": 29,
+    "url": "https://github.com/sDriskell/java-roguelike/pull/4",
+    "repo": "sDriskell/java-roguelike",
+    "number": 4,
+    "title": "Created junit package in project with basic health test.  Not the ide…",
+    "merged_at": "2026-03-31T23:57:45Z",
+    "created_at": "2026-03-31T23:57:35Z"
+  },
+  {
+    "rank": 27,
+    "url": "https://github.com/TheBennyMac/f1-analytics/pull/2",
+    "repo": "TheBennyMac/f1-analytics",
+    "number": 2,
+    "title": "Release/v0.2.0",
+    "merged_at": "2026-03-31T23:57:51Z",
+    "created_at": "2026-03-31T23:57:44Z"
+  },
+  {
+    "rank": 26,
+    "url": "https://github.com/audiocontrol-org/audiocontrol/pull/123",
+    "repo": "audiocontrol-org/audiocontrol",
+    "number": 123,
+    "title": "feat: 37 E2E tests — select/toggle round-trips, sustain",
+    "merged_at": "2026-03-31T23:57:54Z",
+    "created_at": "2026-03-31T23:57:50Z"
+  },
+  {
+    "rank": 28,
+    "url": "https://github.com/mughalhazy/SME-HRMS/pull/241",
+    "repo": "mughalhazy/SME-HRMS",
+    "number": 241,
+    "title": "Add canonical decision-system spec for AI Payroll Guardian",
+    "merged_at": "2026-03-31T23:57:57Z",
+    "created_at": "2026-03-31T23:57:38Z"
+  },
+  {
+    "rank": 92,
+    "url": "https://github.com/synaptent/aragora/pull/1859",
+    "repo": "synaptent/aragora",
+    "number": 1859,
+    "title": "fix(cli): honor dry-run for tranche harvest queue",
+    "merged_at": "2026-03-31T23:58:02Z",
+    "created_at": "2026-03-31T23:53:23Z"
+  },
+  {
+    "rank": 81,
+    "url": "https://github.com/lanyonm/track-timing-predictor/pull/10",
+    "repo": "lanyonm/track-timing-predictor",
+    "number": 10,
+    "title": "005 daisyui frontend upgrade",
+    "merged_at": "2026-03-31T23:58:07Z",
+    "created_at": "2026-03-31T23:54:12Z"
+  },
+  {
+    "rank": 20,
+    "url": "https://github.com/thisisyoussef/chatbox/pull/31",
+    "repo": "thisisyoussef/chatbox",
+    "number": 31,
+    "title": "Fix Vercel main sync deployment URL capture",
+    "merged_at": "2026-03-31T23:58:17Z",
+    "created_at": "2026-03-31T23:58:06Z"
+  },
+  {
+    "rank": 25,
+    "url": "https://github.com/zacha0dev/zallen-cloud-labs/pull/117",
+    "repo": "zacha0dev/zallen-cloud-labs",
+    "number": 117,
+    "title": "Add Watch-AfdCertPropagation.ps1 + Watch-Endpoint improvements (v0.9.1)",
+    "merged_at": "2026-03-31T23:58:25Z",
+    "created_at": "2026-03-31T23:57:53Z"
+  },
+  {
+    "rank": 38,
+    "url": "https://github.com/renatobardi/the-loop/pull/19",
+    "repo": "renatobardi/the-loop",
+    "number": 19,
+    "title": "test: trigger first SonarCloud analysis",
+    "merged_at": "2026-03-31T23:58:26Z",
+    "created_at": "2026-03-31T23:56:58Z"
+  },
+  {
+    "rank": 24,
+    "url": "https://github.com/red-hat-data-services/rhods-operator/pull/22608",
+    "repo": "red-hat-data-services/rhods-operator",
+    "number": 22608,
+    "title": "chore(deps): update odh-data-science-pipelines-argo-workflowcontroller-v3-4 to 58cb15d",
+    "merged_at": "2026-03-31T23:58:27Z",
+    "created_at": "2026-03-31T23:58:01Z"
+  },
+  {
+    "rank": 14,
+    "url": "https://github.com/nicholas-lonsinger/rss-app/pull/1",
+    "repo": "nicholas-lonsinger/rss-app",
+    "number": 1,
+    "title": "feat: Add article summary with robust content extraction",
+    "merged_at": "2026-03-31T23:58:29Z",
+    "created_at": "2026-03-31T23:58:21Z"
+  },
+  {
+    "rank": 22,
+    "url": "https://github.com/red-hat-data-services/rhods-operator/pull/22609",
+    "repo": "red-hat-data-services/rhods-operator",
+    "number": 22609,
+    "title": "chore(deps): update odh-ml-pipelines-persistenceagent-v2-v3-4 to 8bfa842",
+    "merged_at": "2026-03-31T23:58:29Z",
+    "created_at": "2026-03-31T23:58:06Z"
+  },
+  {
+    "rank": 23,
+    "url": "https://github.com/jamesemilcolton-cloud/novel_ai/pull/98",
+    "repo": "jamesemilcolton-cloud/novel_ai",
+    "number": 98,
+    "title": "Add /inspiration command for structured technique analysis",
+    "merged_at": "2026-03-31T23:58:32Z",
+    "created_at": "2026-03-31T23:58:02Z"
+  },
+  {
+    "rank": 21,
+    "url": "https://github.com/red-hat-data-services/rhods-operator/pull/22610",
+    "repo": "red-hat-data-services/rhods-operator",
+    "number": 22610,
+    "title": "chore(deps): update odh-workload-variant-autoscaler-controller-v3-4 to cccc71d",
+    "merged_at": "2026-03-31T23:58:32Z",
+    "created_at": "2026-03-31T23:58:06Z"
+  },
+  {
+    "rank": 18,
+    "url": "https://github.com/red-hat-data-services/rhods-operator/pull/22611",
+    "repo": "red-hat-data-services/rhods-operator",
+    "number": 22611,
+    "title": "chore(deps): update odh-ml-pipelines-scheduledworkflow-v2-v3-4 to 16780fe",
+    "merged_at": "2026-03-31T23:58:34Z",
+    "created_at": "2026-03-31T23:58:09Z"
+  },
+  {
+    "rank": 65,
+    "url": "https://github.com/awslabs/aurora-dsql-connectors/pull/336",
+    "repo": "awslabs/aurora-dsql-connectors",
+    "number": 336,
+    "title": "Bump @aws-sdk/credential-providers from 3.1017.0 to 3.1021.0 in /node/node-postgres",
+    "merged_at": "2026-03-31T23:58:39Z",
+    "created_at": "2026-03-31T23:55:17Z"
+  },
+  {
+    "rank": 35,
+    "url": "https://github.com/rainonej/profesional_site/pull/102",
+    "repo": "rainonej/profesional_site",
+    "number": 102,
+    "title": "fix(cms): fix blank titles and missing testimonials in Pages CMS list views",
+    "merged_at": "2026-03-31T23:58:44Z",
+    "created_at": "2026-03-31T23:57:06Z"
+  },
+  {
+    "rank": 10,
+    "url": "https://github.com/jbloewencolon/regs-checker/pull/58",
+    "repo": "jbloewencolon/regs-checker",
+    "number": 58,
+    "title": "Restore Docker Compose for local dev and improve start.py",
+    "merged_at": "2026-03-31T23:58:48Z",
+    "created_at": "2026-03-31T23:58:42Z"
+  },
+  {
+    "rank": 16,
+    "url": "https://github.com/lucasgls/360Controller/pull/1",
+    "repo": "lucasgls/360Controller",
+    "number": 1,
+    "title": "Fix Xbox 360 wireless controller HID button mapping",
+    "merged_at": "2026-03-31T23:58:48Z",
+    "created_at": "2026-03-31T23:58:13Z"
+  },
+  {
+    "rank": 13,
+    "url": "https://github.com/rather-not-work-on/platform-planningops/pull/881",
+    "repo": "rather-not-work-on/platform-planningops",
+    "number": 881,
+    "title": "feat(federated-ci): add query engine skeleton",
+    "merged_at": "2026-03-31T23:58:48Z",
+    "created_at": "2026-03-31T23:58:22Z"
+  },
+  {
+    "rank": 15,
+    "url": "https://github.com/red-hat-data-services/rhods-operator/pull/22612",
+    "repo": "red-hat-data-services/rhods-operator",
+    "number": 22612,
+    "title": "chore(deps): update odh-kf-notebook-controller-v3-4 to a8a165b",
+    "merged_at": "2026-03-31T23:58:49Z",
+    "created_at": "2026-03-31T23:58:14Z"
+  },
+  {
+    "rank": 40,
+    "url": "https://github.com/spotify-devs/echostats/pull/32",
+    "repo": "spotify-devs/echostats",
+    "number": 32,
+    "title": "fix: optimize MongoDB usage to prevent OOM pod crashes",
+    "merged_at": "2026-03-31T23:58:49Z",
+    "created_at": "2026-03-31T23:56:50Z"
+  },
+  {
+    "rank": 9,
+    "url": "https://github.com/codebyaires/Leirbag_House/pull/25",
+    "repo": "codebyaires/Leirbag_House",
+    "number": 25,
+    "title": "Foi criado o arquvio \"fatorarf_test.py\" e adicionado a obrigação de p…",
+    "merged_at": "2026-03-31T23:58:52Z",
+    "created_at": "2026-03-31T23:58:42Z"
+  },
+  {
+    "rank": 63,
+    "url": "https://github.com/synaptent/aragora/pull/1861",
+    "repo": "synaptent/aragora",
+    "number": 1861,
+    "title": "feat(swarm): add calibration timestamp_iso",
+    "merged_at": "2026-03-31T23:58:56Z",
+    "created_at": "2026-03-31T23:55:20Z"
+  },
+  {
+    "rank": 4,
+    "url": "https://github.com/Integration-Project-2026-Groep-2/Planning/pull/38",
+    "repo": "Integration-Project-2026-Groep-2/Planning",
+    "number": 38,
+    "title": "feat: add test XML messages for RabbitMQ testing",
+    "merged_at": "2026-03-31T23:58:57Z",
+    "created_at": "2026-03-31T23:58:50Z"
+  },
+  {
+    "rank": 54,
+    "url": "https://github.com/awslabs/aurora-dsql-connectors/pull/339",
+    "repo": "awslabs/aurora-dsql-connectors",
+    "number": 339,
+    "title": "Bump @aws-sdk/dsql-signer from 3.1017.0 to 3.1021.0 in /node/node-postgres",
+    "merged_at": "2026-03-31T23:58:58Z",
+    "created_at": "2026-03-31T23:55:39Z"
+  },
+  {
+    "rank": 12,
+    "url": "https://github.com/red-hat-data-services/rhods-operator/pull/22613",
+    "repo": "red-hat-data-services/rhods-operator",
+    "number": 22613,
+    "title": "chore(deps): update odh-training-operator-v3-4 to 940afa9",
+    "merged_at": "2026-03-31T23:58:59Z",
+    "created_at": "2026-03-31T23:58:33Z"
+  },
+  {
+    "rank": 31,
+    "url": "https://github.com/SoAModTools/SAVOR-legacy/pull/179",
+    "repo": "SoAModTools/SAVOR-legacy",
+    "number": 179,
+    "title": "Fix explorer run results success detection for Victory outcomes",
+    "merged_at": "2026-03-31T23:58:59Z",
+    "created_at": "2026-03-31T23:57:22Z"
+  },
+  {
+    "rank": 19,
+    "url": "https://github.com/tangentproofs/turyn/pull/16",
+    "repo": "tangentproofs/turyn",
+    "number": 16,
+    "title": "GJ elimination, quadratic PB constraints, CaDiCaL feature gap analysis",
+    "merged_at": "2026-03-31T23:59:02Z",
+    "created_at": "2026-03-31T23:58:09Z"
+  },
+  {
+    "rank": 71,
+    "url": "https://github.com/Red-Hat-EnterpriseDB-Testing/EDB_Testing/pull/28",
+    "repo": "Red-Hat-EnterpriseDB-Testing/EDB_Testing",
+    "number": 28,
+    "title": "docs: Fix CloudNativePG operator deployment issues",
+    "merged_at": "2026-03-31T23:59:07Z",
+    "created_at": "2026-03-31T23:54:59Z"
+  },
+  {
+    "rank": 61,
+    "url": "https://github.com/groupsum/markdown_workspace/pull/236",
+    "repo": "groupsum/markdown_workspace",
+    "number": 236,
+    "title": "Prevent duplicate project loads in useApp (fix render-loop/black screen)",
+    "merged_at": "2026-03-31T23:59:17Z",
+    "created_at": "2026-03-31T23:55:24Z"
+  },
+  {
+    "rank": 6,
+    "url": "https://github.com/varriaza/sudoku-llm-benchmark/pull/9",
+    "repo": "varriaza/sudoku-llm-benchmark",
+    "number": 9,
+    "title": "fix: config result paths, gitignore, and COLUMNS.md",
+    "merged_at": "2026-03-31T23:59:18Z",
+    "created_at": "2026-03-31T23:58:49Z"
+  },
+  {
+    "rank": 11,
+    "url": "https://github.com/vola-trebla/toad-tunnel-mcp/pull/71",
+    "repo": "vola-trebla/toad-tunnel-mcp",
+    "number": 71,
+    "title": "fix: changelog dates, blocklist docs, cache invalidation, seed script",
+    "merged_at": "2026-03-31T23:59:18Z",
+    "created_at": "2026-03-31T23:58:41Z"
+  },
+  {
+    "rank": 17,
+    "url": "https://github.com/paratoolz/seed-app-ng-dotnet/pull/127",
+    "repo": "paratoolz/seed-app-ng-dotnet",
+    "number": 127,
+    "title": "fix(ci): reload nginx after deploy to pick up new container IPs",
+    "merged_at": "2026-03-31T23:59:19Z",
+    "created_at": "2026-03-31T23:58:11Z"
+  },
+  {
+    "rank": 7,
+    "url": "https://github.com/Chalupa-Tech/chalupa-infra/pull/222",
+    "repo": "Chalupa-Tech/chalupa-infra",
+    "number": 222,
+    "title": "fix: remove deprecated dimensions_cache_size",
+    "merged_at": "2026-03-31T23:59:28Z",
+    "created_at": "2026-03-31T23:58:49Z"
+  },
+  {
+    "rank": 34,
+    "url": "https://github.com/sacha-ops/syfrah/pull/996",
+    "repo": "sacha-ops/syfrah",
+    "number": 996,
+    "title": "feat(org): add HypervisorReport type for gossip",
+    "merged_at": "2026-03-31T23:59:30Z",
+    "created_at": "2026-03-31T23:57:15Z"
+  },
+  {
+    "rank": 93,
+    "url": "https://github.com/koedame/chordsketch/pull/445",
+    "repo": "koedame/chordsketch",
+    "number": 445,
+    "title": "Fix panic in extract_attribute on unclosed quoted values",
+    "merged_at": "2026-03-31T23:59:32Z",
+    "created_at": "2026-03-31T23:53:22Z"
+  },
+  {
+    "rank": 36,
+    "url": "https://github.com/getsentry/junior/pull/134",
+    "repo": "getsentry/junior",
+    "number": 134,
+    "title": "fix(nitro): Preserve Vercel build metadata",
+    "merged_at": "2026-03-31T23:59:37Z",
+    "created_at": "2026-03-31T23:57:07Z"
+  },
+  {
+    "rank": 37,
+    "url": "https://github.com/natannascimento/spring-boot-rest/pull/4",
+    "repo": "natannascimento/spring-boot-rest",
+    "number": 4,
+    "title": "Improve REST API: validation, error handling, JPA mapping, Flyway, and externalized config",
+    "merged_at": "2026-03-31T23:59:41Z",
+    "created_at": "2026-03-31T23:57:05Z"
+  },
+  {
+    "rank": 2,
+    "url": "https://github.com/red-hat-data-services/rhods-operator/pull/22614",
+    "repo": "red-hat-data-services/rhods-operator",
+    "number": 22614,
+    "title": "chore(deps): update odh-ml-pipelines-driver-v3-4 to b6ce79f",
+    "merged_at": "2026-03-31T23:59:41Z",
+    "created_at": "2026-03-31T23:59:16Z"
+  },
+  {
+    "rank": 3,
+    "url": "https://github.com/destaquesgovbr/portal/pull/147",
+    "repo": "destaquesgovbr/portal",
+    "number": 147,
+    "title": "fix: mostrar badge Webhook no card de clipping",
+    "merged_at": "2026-03-31T23:59:43Z",
+    "created_at": "2026-03-31T23:59:01Z"
+  },
+  {
+    "rank": 5,
+    "url": "https://github.com/ishida-supsys/oretachi/pull/11",
+    "repo": "ishida-supsys/oretachi",
+    "number": 11,
+    "title": "fix: 削除・アーカイブ失敗時のゴースト端末を除去",
+    "merged_at": "2026-03-31T23:59:53Z",
+    "created_at": "2026-03-31T23:58:50Z"
+  },
+  {
+    "rank": 8,
+    "url": "https://github.com/as5566332262/crypto-signal-pro/pull/111",
+    "repo": "as5566332262/crypto-signal-pro",
+    "number": 111,
+    "title": "Fix simulation status panel text wrapping in sidebar",
+    "merged_at": "2026-03-31T23:59:54Z",
+    "created_at": "2026-03-31T23:58:47Z"
+  },
+  {
+    "rank": 42,
+    "url": "https://github.com/LeoDing-Error/saha-care/pull/82",
+    "repo": "LeoDing-Error/saha-care",
+    "number": 82,
+    "title": "fix: use Firestore transaction to prevent duplicate alerts",
+    "merged_at": "2026-03-31T23:59:55Z",
+    "created_at": "2026-03-31T23:56:39Z"
+  },
+  {
+    "rank": 1,
+    "url": "https://github.com/alltuner/factoryfloor/pull/280",
+    "repo": "alltuner/factoryfloor",
+    "number": 280,
+    "title": "fix: use local entitlements to bypass library validation in dev release builds",
+    "merged_at": "2026-03-31T23:59:58Z",
+    "created_at": "2026-03-31T23:59:40Z"
+  }
+]
