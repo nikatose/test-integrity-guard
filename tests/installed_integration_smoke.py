@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import os
 import platform
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -96,6 +97,47 @@ def main():
             print("Installed tig check clean/red and untracked-file control: PASS")
             print("Installed CLI, non-overwrite installer, clean/red/retry/restored Stop simulation: PASS")
             print("Actual Claude Code host session: NOT TESTED")
+            # Exercise the generated Codex command in the installed venv, not
+            # a source-tree import or a real Codex session.
+            codex_args = [BIN / "tig-install", "--target", "codex", "--base-ref", base, "--lang", "ru"]
+            codex_config = project / ".codex/hooks.json"
+            command(codex_args, cwd=project)
+            if codex_config.exists():
+                raise RuntimeError("Codex preview wrote a file")
+            command([*codex_args, "--apply"], cwd=project)
+            command([*codex_args, "--verify"], cwd=project)
+            codex_handler = json.loads(codex_config.read_text())["hooks"]["Stop"][0]["hooks"][0]
+            codex_command = shlex.split(codex_handler["command"])
+            if codex_command[1:4] != ["-I", "-m", "test_integrity_guard.codex_hook"]:
+                raise RuntimeError("Codex command did not isolate imports")
+            def codex_stop(turn):
+                payload = json.dumps({"hook_event_name": "Stop", "cwd": str(project),
+                                      "session_id": "codex-installed-smoke", "turn_id": str(turn),
+                                      "stop_hook_active": turn > 1})
+                return json.loads(command(codex_command, cwd=project, data=payload))
+            if codex_stop(1) != {}:
+                raise RuntimeError("Installed Codex clean control failed")
+            demo.write_text("def test_total():\n    pass\n", encoding="utf-8")
+            local = command([BIN / "tig", "check", "--lang", "ru"], cwd=project, expected=1)
+            request = local.split("Отправь агенту:\n", 1)[1].rstrip("\n")
+            for turn in (1, 2):
+                reply = codex_stop(turn)
+                if reply != {"decision": "block", "reason": request}:
+                    raise RuntimeError("Installed Codex did not return the exact local request")
+            reply = codex_stop(3)
+            if reply.get("continue") is not False or request not in reply.get("systemMessage", ""):
+                raise RuntimeError("Installed Codex did not hand off after two continuations")
+            demo.write_text("def test_total():\n    assert 2 + 3 == 5\n", encoding="utf-8")
+            if codex_stop(4) != {}:
+                raise RuntimeError("Installed Codex did not allow a repaired test")
+            command([*codex_args, "--remove"], cwd=project)
+            if not codex_config.exists():
+                raise RuntimeError("Codex removal preview deleted a file")
+            command([*codex_args, "--remove", "--apply"], cwd=project)
+            if codex_config.exists():
+                raise RuntimeError("Codex removal failed")
+            print("Installed Codex clean/red/two retries/restored/verify/remove simulation: PASS")
+            print("Actual Codex host session: NOT TESTED")
         finally:
             # Delete only this disposable local worktree, not any branch/tag.
             command(["git", "worktree", "remove", "--force", project])

@@ -6,6 +6,12 @@ The project is pre-1.0.0. Current development changes are tracked under **Unrele
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-27 (alpha)
+
+- One bounded bilingual red-findings request with escaped file names, shared between simple output, macOS clipboard and Codex Stop feedback.
+- Project-local Codex hook: preview/create/verify/remove exact TIG-only settings; immutable baseline, source fingerprint, at most two automatic continuations per local session/worktree. Existing settings are not replaced.
+- Codex Stop behavior simulated using real disposable Git projects; actual Codex and Claude Code sessions remain unverified. Scanner rules, thresholds and machine output unchanged.
+
 ## [0.5.0] - 2026-12-27 (alpha)
 
 - Optional simple English/Russian human output; localized Russian text heading, no raw evidence in simple output. Existing JSON/GitHub formats and exit thresholds remain unchanged.

@@ -86,12 +86,12 @@ def _new_patch(path: str, data: bytes) -> str:
     return patch
 
 
-def working_diff(cwd: Path) -> tuple[str, str]:
+def working_diff(cwd: Path, baseline: str = "HEAD") -> tuple[str, str]:
     root_bytes = _git(cwd, "rev-parse", "--show-toplevel")
     if not root_bytes.endswith(b"\n"):
         raise LocalCheckError("Git did not identify a repository.")
     root = Path(os.fsdecode(root_bytes[:-1])).resolve()
-    head = _git(root, "rev-parse", "--verify", "HEAD^{commit}").decode("ascii").strip()
+    head = _git(root, "rev-parse", "--verify", "--end-of-options", baseline + "^{commit}").decode("ascii").strip()
     if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", head):
         raise LocalCheckError("No committed baseline is available.")
     raw = _git(root, "diff", "--no-ext-diff", "--no-textconv", "--no-color",
@@ -121,19 +121,38 @@ def working_diff(cwd: Path) -> tuple[str, str]:
     return "".join(chunks), staged.decode("utf-8")
 
 
+def copy_message(message: str, lang: str) -> None:
+    if not message:
+        return
+    try:
+        if sys.platform != "darwin":
+            raise OSError("macOS only")
+        subprocess.run(["/usr/bin/pbcopy"], input=message.encode("utf-8"),
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                       timeout=5, check=True)
+    except (OSError, subprocess.SubprocessError):
+        print("Не удалось скопировать сообщение; скопируй его вручную." if lang == "ru"
+              else "Could not copy the message; copy it manually.", file=sys.stderr)
+    else:
+        print("Сообщение скопировано." if lang == "ru" else "Message copied.", file=sys.stderr)
+
+
 def main(argv: list[str] | None = None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
     if args == ["--version"]:
         print(f"tig {__version__}")
         return 0
     if args in ([], ["--help"], ["-h"]):
-        print("Usage: tig check [--lang ru|en] [--mode quiet|strict] [--format text|json|github]")
+        print("Usage: tig check [--lang ru|en] [--mode quiet|strict] [--format text|json|github] [--copy]")
         print("Checks staged and current Git worktree changes against HEAD, including safe new non-ignored files.")
         return 0
     if args[0] != "check":
         print("Usage: tig check [options]", file=sys.stderr)
         return 2
     parsed = _parser(local=True).parse_args(args[1:])
+    if parsed.copy and parsed.format != "text":
+        print("--copy requires text output.", file=sys.stderr)
+        return 2
     try:
         diff, staged = working_diff(Path.cwd())
     except (LocalCheckError, OSError, UnicodeError, ValueError, OverflowError, RecursionError):

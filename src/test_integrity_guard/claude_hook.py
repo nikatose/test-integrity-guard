@@ -101,21 +101,22 @@ def _working_diff(root: Path, base_ref: str) -> tuple[str, bool]:
     return diff, untracked
 
 
-def _claim_retry(root: Path, session: str) -> bool:
-    """At most one automatic continuation in this local worktree/session."""
+def _claim_retry(root: Path, session: str, *, limit: int = 1, namespace: str = "tig-stop-hook") -> bool:
+    """Atomically claim one of a bounded number of local session slots."""
     git_dir = Path(_git_text(root, "rev-parse", "--absolute-git-dir"))
     if not git_dir.is_absolute() or not git_dir.is_dir():
         raise ReviewRequired("Git metadata directory is unavailable.")
-    marker = "tig-stop-hook/" + hashlib.sha256(session.encode("utf-8")).hexdigest()
-    try:
-        # Pin directory handles and refuse symlink traversal where supported.
-        # No session transcript, raw input, or credential is stored.
-        exclusive_create(git_dir, marker, "", directory_mode=0o700, file_mode=0o600)
-        return True
-    except FileExistsError:
-        return False
-    except OSError as exc:
-        raise ReviewRequired("Could not persist the bounded retry state.") from exc
+    digest = hashlib.sha256(session.encode("utf-8")).hexdigest()
+    for index in range(limit):
+        marker = f"{namespace}/{digest}" + (f"-{index}" if index else "")
+        try:
+            exclusive_create(git_dir, marker, "", directory_mode=0o700, file_mode=0o600)
+            return True
+        except FileExistsError:
+            continue
+        except OSError as exc:
+            raise ReviewRequired("Could not persist the bounded retry state.") from exc
+    return False
 
 
 def _location(finding: Finding) -> str:
