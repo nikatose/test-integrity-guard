@@ -369,3 +369,12 @@
 - #391 merged ced9bfc after all PR CI green (52032988811/52032988825/52032988846; macOS ARM64 job 160883658876). Main push CI 52038148858/52038148863 green; macOS job 160900380692 passed 706 tests and installed Codex/Claude simulations. Both frozen benchmarks 113/113 + 13/13; live agent sessions and owner's clipboard remain untested.
 - v0.6.0 exact tag and alpha prerelease published at `ced9bfc42993516a6280a4ef325f865b2ed9ae98`, one-time release job 52038795262 green; #392 closed unmerged, branch retained. Tag verified via connector; no PyPI publication.
 - Separate pin PR updates workflow, current installation examples and macOS owner checklist to the exact tagged SHA; clipboard check and no-Homebrew install guidance; merge only with green CI.
+
+## 2026-12-28 — independent 250-PR v0.6.0 precision assessment
+- Read-only collector finished: 100 general + 150 targeted, 250 distinct repos; exact raw hashes and structural hunks verified.
+- Frozen main `14bdc246` vs open PR #394 `cb88d1ff`; 60/60 file blobs verified, 250 blind AI primary labels and 37 independently overlapped PRs, no human review.
+- General Strict: 17/74 clean red; positives 2 red/0 yellow/0 missed. Quiet: 2/74 clean red; positives 1 red/1 yellow/0 missed.
+- Targeted Strict: 50/113 clean red; positives 2 red/0 yellow/2 missed. Quiet: 12/113 clean red; positives 1 red/1 yellow/2 missed.
+- 1000 CLI invocations, no input errors; both scanners' outputs identical. 6 confirmed positives are too few for release accuracy claims; targeted searches under-enriched.
+- Report, machine-readable metrics and 91-case owner review packet: `evaluation/precision-v060-holdout-250-*.{md,json}`.
+- No rules, thresholds, tests, old external CI or release changed. Three original input PRs still return HTTP 404; #394 remains unmerged.
