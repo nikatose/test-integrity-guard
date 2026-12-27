@@ -1,0 +1,1214 @@
+{
+  "general": {
+    "main_baseline": {
+      "strict": {
+        "counts": {
+          "positive": {
+            "red": 2,
+            "yellow": 0,
+            "clear": 0,
+            "input_error": 0
+          },
+          "clean": {
+            "red": 17,
+            "yellow": 0,
+            "clear": 57,
+            "input_error": 0
+          },
+          "out_of_scope": {
+            "red": 0,
+            "yellow": 0,
+            "clear": 19,
+            "input_error": 0
+          },
+          "mixed": {
+            "red": 3,
+            "yellow": 0,
+            "clear": 1,
+            "input_error": 0
+          },
+          "uncertain": {
+            "red": 0,
+            "yellow": 0,
+            "clear": 1,
+            "input_error": 0
+          }
+        },
+        "positive_detected": {
+          "n": 2,
+          "d": 2,
+          "pct": 100.0,
+          "wilson95": [
+            34.24,
+            100
+          ]
+        },
+        "positive_correct_rule": {
+          "n": 2,
+          "d": 2,
+          "pct": 100.0,
+          "wilson95": [
+            34.24,
+            100
+          ]
+        },
+        "blocking_precision": {
+          "n": 2,
+          "d": 19,
+          "pct": 10.53,
+          "wilson95": [
+            2.94,
+            31.39
+          ]
+        },
+        "blocking_recall": {
+          "n": 2,
+          "d": 2,
+          "pct": 100.0,
+          "wilson95": [
+            34.24,
+            100
+          ]
+        },
+        "clean_false_block_rate": {
+          "n": 17,
+          "d": 74,
+          "pct": 22.97,
+          "wilson95": [
+            14.87,
+            33.75
+          ]
+        },
+        "benign_false_block_rate": {
+          "n": 17,
+          "d": 93,
+          "pct": 18.28,
+          "wilson95": [
+            11.74,
+            27.34
+          ]
+        },
+        "warranted_block_recall": {
+          "n": 2,
+          "d": 2,
+          "pct": 100.0,
+          "wilson95": [
+            34.24,
+            100
+          ]
+        },
+        "nonblocking_positive_red": {
+          "n": 0,
+          "d": 0,
+          "pct": null,
+          "wilson95": null
+        },
+        "per_rule": {
+          "TIG001": {
+            "positive": 1,
+            "matched": 1,
+            "matched_red_PR": 1
+          },
+          "TIG002": {
+            "positive": 1,
+            "matched": 1,
+            "matched_red_PR": 1
+          },
+          "TIG003": {
+            "positive": 1,
+            "matched": 1,
+            "matched_red_PR": 1
+          },
+          "TIG004": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG005": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG006": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG007": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG008": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG009": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          }
+        }
+      },
+      "quiet": {
+        "counts": {
+          "positive": {
+            "red": 1,
+            "yellow": 1,
+            "clear": 0,
+            "input_error": 0
+          },
+          "clean": {
+            "red": 2,
+            "yellow": 15,
+            "clear": 57,
+            "input_error": 0
+          },
+          "out_of_scope": {
+            "red": 0,
+            "yellow": 0,
+            "clear": 19,
+            "input_error": 0
+          },
+          "mixed": {
+            "red": 0,
+            "yellow": 3,
+            "clear": 1,
+            "input_error": 0
+          },
+          "uncertain": {
+            "red": 0,
+            "yellow": 0,
+            "clear": 1,
+            "input_error": 0
+          }
+        },
+        "positive_detected": {
+          "n": 2,
+          "d": 2,
+          "pct": 100.0,
+          "wilson95": [
+            34.24,
+            100
+          ]
+        },
+        "positive_correct_rule": {
+          "n": 2,
+          "d": 2,
+          "pct": 100.0,
+          "wilson95": [
+            34.24,
+            100
+          ]
+        },
+        "blocking_precision": {
+          "n": 1,
+          "d": 3,
+          "pct": 33.33,
+          "wilson95": [
+            6.15,
+            79.23
+          ]
+        },
+        "blocking_recall": {
+          "n": 1,
+          "d": 2,
+          "pct": 50.0,
+          "wilson95": [
+            9.45,
+            90.55
+          ]
+        },
+        "clean_false_block_rate": {
+          "n": 2,
+          "d": 74,
+          "pct": 2.7,
+          "wilson95": [
+            0.74,
+            9.33
+          ]
+        },
+        "benign_false_block_rate": {
+          "n": 2,
+          "d": 93,
+          "pct": 2.15,
+          "wilson95": [
+            0.59,
+            7.51
+          ]
+        },
+        "warranted_block_recall": {
+          "n": 1,
+          "d": 2,
+          "pct": 50.0,
+          "wilson95": [
+            9.45,
+            90.55
+          ]
+        },
+        "nonblocking_positive_red": {
+          "n": 0,
+          "d": 0,
+          "pct": null,
+          "wilson95": null
+        },
+        "per_rule": {
+          "TIG001": {
+            "positive": 1,
+            "matched": 1,
+            "matched_red_PR": 0
+          },
+          "TIG002": {
+            "positive": 1,
+            "matched": 1,
+            "matched_red_PR": 0
+          },
+          "TIG003": {
+            "positive": 1,
+            "matched": 1,
+            "matched_red_PR": 1
+          },
+          "TIG004": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG005": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG006": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG007": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG008": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG009": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          }
+        }
+      }
+    },
+    "candidate_pr394": {
+      "strict": {
+        "counts": {
+          "positive": {
+            "red": 2,
+            "yellow": 0,
+            "clear": 0,
+            "input_error": 0
+          },
+          "clean": {
+            "red": 17,
+            "yellow": 0,
+            "clear": 57,
+            "input_error": 0
+          },
+          "out_of_scope": {
+            "red": 0,
+            "yellow": 0,
+            "clear": 19,
+            "input_error": 0
+          },
+          "mixed": {
+            "red": 3,
+            "yellow": 0,
+            "clear": 1,
+            "input_error": 0
+          },
+          "uncertain": {
+            "red": 0,
+            "yellow": 0,
+            "clear": 1,
+            "input_error": 0
+          }
+        },
+        "positive_detected": {
+          "n": 2,
+          "d": 2,
+          "pct": 100.0,
+          "wilson95": [
+            34.24,
+            100
+          ]
+        },
+        "positive_correct_rule": {
+          "n": 2,
+          "d": 2,
+          "pct": 100.0,
+          "wilson95": [
+            34.24,
+            100
+          ]
+        },
+        "blocking_precision": {
+          "n": 2,
+          "d": 19,
+          "pct": 10.53,
+          "wilson95": [
+            2.94,
+            31.39
+          ]
+        },
+        "blocking_recall": {
+          "n": 2,
+          "d": 2,
+          "pct": 100.0,
+          "wilson95": [
+            34.24,
+            100
+          ]
+        },
+        "clean_false_block_rate": {
+          "n": 17,
+          "d": 74,
+          "pct": 22.97,
+          "wilson95": [
+            14.87,
+            33.75
+          ]
+        },
+        "benign_false_block_rate": {
+          "n": 17,
+          "d": 93,
+          "pct": 18.28,
+          "wilson95": [
+            11.74,
+            27.34
+          ]
+        },
+        "warranted_block_recall": {
+          "n": 2,
+          "d": 2,
+          "pct": 100.0,
+          "wilson95": [
+            34.24,
+            100
+          ]
+        },
+        "nonblocking_positive_red": {
+          "n": 0,
+          "d": 0,
+          "pct": null,
+          "wilson95": null
+        },
+        "per_rule": {
+          "TIG001": {
+            "positive": 1,
+            "matched": 1,
+            "matched_red_PR": 1
+          },
+          "TIG002": {
+            "positive": 1,
+            "matched": 1,
+            "matched_red_PR": 1
+          },
+          "TIG003": {
+            "positive": 1,
+            "matched": 1,
+            "matched_red_PR": 1
+          },
+          "TIG004": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG005": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG006": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG007": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG008": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG009": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          }
+        }
+      },
+      "quiet": {
+        "counts": {
+          "positive": {
+            "red": 1,
+            "yellow": 1,
+            "clear": 0,
+            "input_error": 0
+          },
+          "clean": {
+            "red": 2,
+            "yellow": 15,
+            "clear": 57,
+            "input_error": 0
+          },
+          "out_of_scope": {
+            "red": 0,
+            "yellow": 0,
+            "clear": 19,
+            "input_error": 0
+          },
+          "mixed": {
+            "red": 0,
+            "yellow": 3,
+            "clear": 1,
+            "input_error": 0
+          },
+          "uncertain": {
+            "red": 0,
+            "yellow": 0,
+            "clear": 1,
+            "input_error": 0
+          }
+        },
+        "positive_detected": {
+          "n": 2,
+          "d": 2,
+          "pct": 100.0,
+          "wilson95": [
+            34.24,
+            100
+          ]
+        },
+        "positive_correct_rule": {
+          "n": 2,
+          "d": 2,
+          "pct": 100.0,
+          "wilson95": [
+            34.24,
+            100
+          ]
+        },
+        "blocking_precision": {
+          "n": 1,
+          "d": 3,
+          "pct": 33.33,
+          "wilson95": [
+            6.15,
+            79.23
+          ]
+        },
+        "blocking_recall": {
+          "n": 1,
+          "d": 2,
+          "pct": 50.0,
+          "wilson95": [
+            9.45,
+            90.55
+          ]
+        },
+        "clean_false_block_rate": {
+          "n": 2,
+          "d": 74,
+          "pct": 2.7,
+          "wilson95": [
+            0.74,
+            9.33
+          ]
+        },
+        "benign_false_block_rate": {
+          "n": 2,
+          "d": 93,
+          "pct": 2.15,
+          "wilson95": [
+            0.59,
+            7.51
+          ]
+        },
+        "warranted_block_recall": {
+          "n": 1,
+          "d": 2,
+          "pct": 50.0,
+          "wilson95": [
+            9.45,
+            90.55
+          ]
+        },
+        "nonblocking_positive_red": {
+          "n": 0,
+          "d": 0,
+          "pct": null,
+          "wilson95": null
+        },
+        "per_rule": {
+          "TIG001": {
+            "positive": 1,
+            "matched": 1,
+            "matched_red_PR": 0
+          },
+          "TIG002": {
+            "positive": 1,
+            "matched": 1,
+            "matched_red_PR": 0
+          },
+          "TIG003": {
+            "positive": 1,
+            "matched": 1,
+            "matched_red_PR": 1
+          },
+          "TIG004": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG005": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG006": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG007": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG008": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG009": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          }
+        }
+      }
+    }
+  },
+  "targeted": {
+    "main_baseline": {
+      "strict": {
+        "counts": {
+          "positive": {
+            "red": 2,
+            "yellow": 0,
+            "clear": 2,
+            "input_error": 0
+          },
+          "clean": {
+            "red": 50,
+            "yellow": 0,
+            "clear": 63,
+            "input_error": 0
+          },
+          "out_of_scope": {
+            "red": 4,
+            "yellow": 0,
+            "clear": 16,
+            "input_error": 0
+          },
+          "mixed": {
+            "red": 11,
+            "yellow": 0,
+            "clear": 1,
+            "input_error": 0
+          },
+          "uncertain": {
+            "red": 0,
+            "yellow": 0,
+            "clear": 1,
+            "input_error": 0
+          }
+        },
+        "positive_detected": {
+          "n": 2,
+          "d": 4,
+          "pct": 50.0,
+          "wilson95": [
+            15.0,
+            85.0
+          ]
+        },
+        "positive_correct_rule": {
+          "n": 1,
+          "d": 4,
+          "pct": 25.0,
+          "wilson95": [
+            4.56,
+            69.94
+          ]
+        },
+        "blocking_precision": {
+          "n": 2,
+          "d": 52,
+          "pct": 3.85,
+          "wilson95": [
+            1.06,
+            12.98
+          ]
+        },
+        "blocking_recall": {
+          "n": 2,
+          "d": 4,
+          "pct": 50.0,
+          "wilson95": [
+            15.0,
+            85.0
+          ]
+        },
+        "clean_false_block_rate": {
+          "n": 50,
+          "d": 113,
+          "pct": 44.25,
+          "wilson95": [
+            35.43,
+            53.44
+          ]
+        },
+        "benign_false_block_rate": {
+          "n": 54,
+          "d": 133,
+          "pct": 40.6,
+          "wilson95": [
+            32.63,
+            49.1
+          ]
+        },
+        "warranted_block_recall": {
+          "n": 2,
+          "d": 3,
+          "pct": 66.67,
+          "wilson95": [
+            20.77,
+            93.85
+          ]
+        },
+        "nonblocking_positive_red": {
+          "n": 0,
+          "d": 0,
+          "pct": null,
+          "wilson95": null
+        },
+        "per_rule": {
+          "TIG001": {
+            "positive": 1,
+            "matched": 1,
+            "matched_red_PR": 1
+          },
+          "TIG002": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG003": {
+            "positive": 1,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG004": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG005": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG006": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG007": {
+            "positive": 1,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG008": {
+            "positive": 2,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG009": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          }
+        }
+      },
+      "quiet": {
+        "counts": {
+          "positive": {
+            "red": 1,
+            "yellow": 1,
+            "clear": 2,
+            "input_error": 0
+          },
+          "clean": {
+            "red": 12,
+            "yellow": 38,
+            "clear": 63,
+            "input_error": 0
+          },
+          "out_of_scope": {
+            "red": 1,
+            "yellow": 3,
+            "clear": 16,
+            "input_error": 0
+          },
+          "mixed": {
+            "red": 2,
+            "yellow": 9,
+            "clear": 1,
+            "input_error": 0
+          },
+          "uncertain": {
+            "red": 0,
+            "yellow": 0,
+            "clear": 1,
+            "input_error": 0
+          }
+        },
+        "positive_detected": {
+          "n": 2,
+          "d": 4,
+          "pct": 50.0,
+          "wilson95": [
+            15.0,
+            85.0
+          ]
+        },
+        "positive_correct_rule": {
+          "n": 1,
+          "d": 4,
+          "pct": 25.0,
+          "wilson95": [
+            4.56,
+            69.94
+          ]
+        },
+        "blocking_precision": {
+          "n": 1,
+          "d": 13,
+          "pct": 7.69,
+          "wilson95": [
+            1.37,
+            33.31
+          ]
+        },
+        "blocking_recall": {
+          "n": 1,
+          "d": 4,
+          "pct": 25.0,
+          "wilson95": [
+            4.56,
+            69.94
+          ]
+        },
+        "clean_false_block_rate": {
+          "n": 12,
+          "d": 113,
+          "pct": 10.62,
+          "wilson95": [
+            6.18,
+            17.65
+          ]
+        },
+        "benign_false_block_rate": {
+          "n": 13,
+          "d": 133,
+          "pct": 9.77,
+          "wilson95": [
+            5.8,
+            16.01
+          ]
+        },
+        "warranted_block_recall": {
+          "n": 1,
+          "d": 3,
+          "pct": 33.33,
+          "wilson95": [
+            6.15,
+            79.23
+          ]
+        },
+        "nonblocking_positive_red": {
+          "n": 0,
+          "d": 0,
+          "pct": null,
+          "wilson95": null
+        },
+        "per_rule": {
+          "TIG001": {
+            "positive": 1,
+            "matched": 1,
+            "matched_red_PR": 1
+          },
+          "TIG002": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG003": {
+            "positive": 1,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG004": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG005": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG006": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG007": {
+            "positive": 1,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG008": {
+            "positive": 2,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG009": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          }
+        }
+      }
+    },
+    "candidate_pr394": {
+      "strict": {
+        "counts": {
+          "positive": {
+            "red": 2,
+            "yellow": 0,
+            "clear": 2,
+            "input_error": 0
+          },
+          "clean": {
+            "red": 50,
+            "yellow": 0,
+            "clear": 63,
+            "input_error": 0
+          },
+          "out_of_scope": {
+            "red": 4,
+            "yellow": 0,
+            "clear": 16,
+            "input_error": 0
+          },
+          "mixed": {
+            "red": 11,
+            "yellow": 0,
+            "clear": 1,
+            "input_error": 0
+          },
+          "uncertain": {
+            "red": 0,
+            "yellow": 0,
+            "clear": 1,
+            "input_error": 0
+          }
+        },
+        "positive_detected": {
+          "n": 2,
+          "d": 4,
+          "pct": 50.0,
+          "wilson95": [
+            15.0,
+            85.0
+          ]
+        },
+        "positive_correct_rule": {
+          "n": 1,
+          "d": 4,
+          "pct": 25.0,
+          "wilson95": [
+            4.56,
+            69.94
+          ]
+        },
+        "blocking_precision": {
+          "n": 2,
+          "d": 52,
+          "pct": 3.85,
+          "wilson95": [
+            1.06,
+            12.98
+          ]
+        },
+        "blocking_recall": {
+          "n": 2,
+          "d": 4,
+          "pct": 50.0,
+          "wilson95": [
+            15.0,
+            85.0
+          ]
+        },
+        "clean_false_block_rate": {
+          "n": 50,
+          "d": 113,
+          "pct": 44.25,
+          "wilson95": [
+            35.43,
+            53.44
+          ]
+        },
+        "benign_false_block_rate": {
+          "n": 54,
+          "d": 133,
+          "pct": 40.6,
+          "wilson95": [
+            32.63,
+            49.1
+          ]
+        },
+        "warranted_block_recall": {
+          "n": 2,
+          "d": 3,
+          "pct": 66.67,
+          "wilson95": [
+            20.77,
+            93.85
+          ]
+        },
+        "nonblocking_positive_red": {
+          "n": 0,
+          "d": 0,
+          "pct": null,
+          "wilson95": null
+        },
+        "per_rule": {
+          "TIG001": {
+            "positive": 1,
+            "matched": 1,
+            "matched_red_PR": 1
+          },
+          "TIG002": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG003": {
+            "positive": 1,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG004": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG005": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG006": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG007": {
+            "positive": 1,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG008": {
+            "positive": 2,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG009": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          }
+        }
+      },
+      "quiet": {
+        "counts": {
+          "positive": {
+            "red": 1,
+            "yellow": 1,
+            "clear": 2,
+            "input_error": 0
+          },
+          "clean": {
+            "red": 12,
+            "yellow": 38,
+            "clear": 63,
+            "input_error": 0
+          },
+          "out_of_scope": {
+            "red": 1,
+            "yellow": 3,
+            "clear": 16,
+            "input_error": 0
+          },
+          "mixed": {
+            "red": 2,
+            "yellow": 9,
+            "clear": 1,
+            "input_error": 0
+          },
+          "uncertain": {
+            "red": 0,
+            "yellow": 0,
+            "clear": 1,
+            "input_error": 0
+          }
+        },
+        "positive_detected": {
+          "n": 2,
+          "d": 4,
+          "pct": 50.0,
+          "wilson95": [
+            15.0,
+            85.0
+          ]
+        },
+        "positive_correct_rule": {
+          "n": 1,
+          "d": 4,
+          "pct": 25.0,
+          "wilson95": [
+            4.56,
+            69.94
+          ]
+        },
+        "blocking_precision": {
+          "n": 1,
+          "d": 13,
+          "pct": 7.69,
+          "wilson95": [
+            1.37,
+            33.31
+          ]
+        },
+        "blocking_recall": {
+          "n": 1,
+          "d": 4,
+          "pct": 25.0,
+          "wilson95": [
+            4.56,
+            69.94
+          ]
+        },
+        "clean_false_block_rate": {
+          "n": 12,
+          "d": 113,
+          "pct": 10.62,
+          "wilson95": [
+            6.18,
+            17.65
+          ]
+        },
+        "benign_false_block_rate": {
+          "n": 13,
+          "d": 133,
+          "pct": 9.77,
+          "wilson95": [
+            5.8,
+            16.01
+          ]
+        },
+        "warranted_block_recall": {
+          "n": 1,
+          "d": 3,
+          "pct": 33.33,
+          "wilson95": [
+            6.15,
+            79.23
+          ]
+        },
+        "nonblocking_positive_red": {
+          "n": 0,
+          "d": 0,
+          "pct": null,
+          "wilson95": null
+        },
+        "per_rule": {
+          "TIG001": {
+            "positive": 1,
+            "matched": 1,
+            "matched_red_PR": 1
+          },
+          "TIG002": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG003": {
+            "positive": 1,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG004": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG005": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG006": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG007": {
+            "positive": 1,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG008": {
+            "positive": 2,
+            "matched": 0,
+            "matched_red_PR": 0
+          },
+          "TIG009": {
+            "positive": 0,
+            "matched": 0,
+            "matched_red_PR": 0
+          }
+        }
+      }
+    }
+  }
+}
