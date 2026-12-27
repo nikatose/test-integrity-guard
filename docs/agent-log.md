@@ -376,3 +376,6 @@
 - Reproduced five value-to-length replacements without TIG004 (three Python yellow, two JS/TS clear); limited fix recognizes isolated exact-length replacement of nonempty literal sequences. Current Quiet TIG004 policy unchanged.
 - Five positive regressions and 13 controls pass; local current test subset 51/51. Historical 583-test snapshot 581/583 before and after (same two obsolete version/policy assertions); no expectations edited. Historical corpora 113/113 + 13/13 before and after. Full current CI required.
 - No rule-wide promotion/suppression, no changed old tests/labels, no new languages, no external AI/API. Results are development-only.
+- TIG003 scope correction: six baseline false reds (comment, string, docstring, trailing comment, sibling helper/fixture) now clear; six real requested-fixture skip controls remain red. Local 55/55; historical benchmarks unchanged.
+- #394 initial 708 unit tests on Linux, benchmark and package passed; Tests passed after rerun of cancelled macOS. Frozen v0.2.0 external evaluation failed twice on three HTTP 404 inputs, so merge remains blocked. No changes to its checks or input manifest.
+- Candidate collection: 1,200 general search records, 957 distinct non-excluded repositories; targeted queries rate-limited. No new candidate diffs scanned or labeled yet.

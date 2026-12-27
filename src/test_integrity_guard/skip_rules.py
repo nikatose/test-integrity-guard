@@ -25,6 +25,88 @@ def _hunks(lines: Iterable[DiffLine]) -> dict[tuple[str, int | None], list[DiffL
     return groups
 
 
+def pytest_fixture_skip_names(lines: Iterable[DiffLine], code: Code) -> set[str]:
+    """Attribute a newly added literal skip to its visible decorated fixture.
+
+    Work with masked new-side lines, not raw string/comment content. A sibling
+    function or decorator at the same indentation ends the fixture body.
+    This is diff-local evidence, not a pytest dependency resolver.
+    """
+    names: set[str] = set()
+
+    def indentation(source: str) -> int:
+        expanded = source.expandtabs(8)
+        return len(expanded) - len(expanded.lstrip())
+
+    def balance(source: str) -> int:
+        return sum(source.count(c) for c in "([{") - sum(source.count(c) for c in ")]}")
+
+    skip_call = re.compile(r"\bpytest\.skip\s*\(")
+    for group in _hunks(line for line in lines if line.kind != "delete"
+                        and line.path.lower().endswith(".py")).values():
+        group.sort(key=lambda item: item.new_line or 0)
+        masked = [code(item, "add") for item in group]
+        for index, decorator in enumerate(masked):
+            if not re.match(r"^\s*@pytest\.fixture\b", decorator):
+                continue
+            indent = indentation(decorator)
+            depth = balance(decorator)
+            # Walk any multiline decorator and additional stacked decorators
+            # before the function at the same indentation.
+            for def_index in range(index + 1, len(group)):
+                source = masked[def_index]
+                if not source.strip():
+                    continue
+                if depth > 0 or (indentation(source) == indent and source.lstrip().startswith("@")):
+                    depth += balance(source)
+                    continue
+                match = re.match(r"^\s*(?:async\s+)?def\s+([A-Za-z_]\w*)\s*\(", source)
+                if not match or indentation(source) != indent:
+                    break
+                # The function signature may span lines. Skip calls in its
+                # defaults are not evidence of a skip in the fixture body.
+                # Find the closing parameter parenthesis before looking at a
+                # possible one-line body. The body may itself open a call.
+                header_depth = 1
+                header_end = def_index
+                end_match = None
+                for header_index in range(def_index, len(group)):
+                    header = masked[header_index]
+                    start = match.end() if header_index == def_index else 0
+                    for offset in range(start, len(header)):
+                        char = header[offset]
+                        if char == "(":
+                            header_depth += 1
+                        elif char == ")":
+                            header_depth -= 1
+                            if header_depth == 0:
+                                header_end = header_index
+                                end_match = re.match(r"\s*(?:->[^:]+)?\s*:", header[offset + 1:])
+                                if end_match:
+                                    body_start = offset + 1 + end_match.end()
+                                break
+                    if header_depth == 0:
+                        break
+                if not end_match:
+                    break
+                end_source = masked[header_end][body_start:]
+                if group[header_end].kind == "add" and skip_call.search(end_source):
+                    names.add(match.group(1))
+                body_depth = max(0, balance(end_source))
+                for body_index in range(header_end + 1, len(group)):
+                    body = masked[body_index]
+                    if not body.strip():
+                        continue
+                    if body_depth == 0 and indentation(body) <= indent:
+                        break
+                    if group[body_index].kind == "add" and skip_call.search(body):
+                        names.add(match.group(1))
+                        break
+                    body_depth = max(0, body_depth + balance(body))
+                break
+    return names
+
+
 def _regions(group: list[DiffLine]) -> Iterable[list[DiffLine]]:
     region: list[DiffLine] = []
     for item in [*group, None]:
