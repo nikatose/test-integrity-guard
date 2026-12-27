@@ -354,3 +354,7 @@
 - Add short bilingual text, grouped red-first top three, clean caveat and localized Russian heading; machine formats and exit thresholds preserved. Add read-only tig check for staged/worktree HEAD comparisons and bounded safe untracked files; report incomplete scan as error.
 - Local 696 tests PASS; regression corpora 113/113 + 13/13. No rules, severities, thresholds, existing tests or frozen expectations weakened; new installed command smoke added.
 - Tag only after green main CI; separate pin and actual quiet install verification to follow.
+- #388 merged `614938c` after PR CI 52022740067/52022739975/52022740073 green (macOS job 160850632014); main CI 52022891130/52022891153 green (macOS job 160851119400).
+- Exact tag v0.5.0 at `614938cdba681d1d5cdc8b8fab4b8894075a0973` verified via Git and connector; alpha release job 52025300156 green; #389 closed unmerged, branch retained. Notes disclose live Claude session not tested.
+- Actual isolated Linux `uv tool install -q --python 3.12` from tagged SHA completed in 9.8 s with no install output; `tig 0.5.0`. Clean baseline and new test exit 0, weakened test exit 1; actual EN/RU outputs in examples and README. Quiet pip venv fallback and generated isolated Stop settings also passed; no real agent session, no new remote repo, no PyPI publication.
+- Separate workflow pin/current docs PR; README and checklist use exact tag and clarify scope, setup and remaining limits. Merge only after all CI green.

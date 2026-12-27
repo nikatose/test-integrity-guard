@@ -20,6 +20,13 @@ The scanner applies these rules only to paths that follow recognized test-file c
 
 It does not execute changed code, install project dependencies, contact external services, or upload source code.
 
+## Local check
+
+`tig check --lang ru` automatically compares the whole current Git worktree (even when launched from a subdirectory) and staged snapshot against HEAD, with the existing quiet rules and short text output. The staged snapshot is checked separately so an unstaged restoration cannot hide a staged weakening; identical findings are deduplicated. New non-ignored regular files are included on POSIX by refusing symlink traversal. No Git staging, writes, network operations or test execution are requested. Use trusted local Git configuration and environment (Git may use locally configured filters). Run with `--mode strict` if desired; the explicit legacy diff CLI retains strict as its default. The `--simple` switch applies to text only, not machine formats.
+
+Not checked: ignored files, committed history, nested Git repository contents or binary assets as text. An unborn repository, unresolved conflict, unsafe new file, invalid UTF-8 or review limits (12 MiB of combined patch data, 1,000 new files, Git command timeout) fail with exit 2 rather than claim clean; on platforms without secure POSIX file access, stage new files and retry. No guarantee that a green check means correct code. This is a local check, not a substitute for CI or human review.
+
+
 ## Project documentation
 
 - [Changelog](../CHANGELOG.md) — notable changes, including unreleased work.
@@ -129,12 +136,12 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: "3.12"
-      - uses: nikatose/test-integrity-guard@dc802aee28e5d3410e385994b98dcdb66cc8c84b
+      - uses: nikatose/test-integrity-guard@614938cdba681d1d5cdc8b8fab4b8894075a0973
         with:
           mode: quiet # optional; strict is the default
 ```
 
-The example pins the reviewed v0.4.2 release commit `dc802ae`. This hardened action supports Python 3.10 or newer. Never use a mutable branch or an action supplied by the PR being checked.
+The example pins the reviewed v0.5.0 release commit `614938c`. This hardened action supports Python 3.10 or newer. Never use a mutable branch or an action supplied by the PR being checked.
 
 The CLI and composite action have different strict-mode defaults: running the CLI directly fails on warnings by default, whereas the action's `fail-on` input defaults to `error`. Set `fail-on: warning` in the action's `with:` block for the same strict exit threshold as the CLI. Quiet mode always fails only on errors, regardless of `fail-on`.
 
@@ -159,12 +166,12 @@ python -m unittest discover -s tests -v
 
 ## Project status
 
-Alpha release v0.4.2 includes the robustness/security fixes made after v0.4.1. The older immutable tag remains unchanged. The project is pre-1.0.0; rules and output formats may change between minor releases.
+Alpha release v0.5.0 includes the robustness/security fixes made after v0.4.1. The older immutable tag remains unchanged. The project is pre-1.0.0; rules and output formats may change between minor releases.
 
 
 ### Quiet-mode coverage and limits
 
-The following describes the quiet-mode policy introduced in v0.4.1 and retained in v0.4.2. By the [owner decision](owner-policy-20261226.md), TIG004 is the only additional red family relative to v0.4.0; strict and all other quiet rules remain unchanged. A genuinely narrower numeric tolerance is not a TIG004 weakening. The older pinned v0.4.0 still treats TIG004 as yellow.
+The following describes the quiet-mode policy introduced in v0.4.1 and retained in v0.5.0. By the [owner decision](owner-policy-20261226.md), TIG004 is the only additional red family relative to v0.4.0; strict and all other quiet rules remain unchanged. A genuinely narrower numeric tolerance is not a TIG004 weakening. The older pinned v0.4.0 still treats TIG004 as yellow.
 
 Quiet mode blocks the high-risk rules TIG003, TIG004, TIG005, TIG006, TIG008, and TIG009, plus whole-test-source-file deletion without a meaningful replacement. The synthetic whole-file TIG001 fallback is limited to recognized test paths with supported source extensions; deleting a non-code fixture (e.g. JSON or TOML) by itself does not trigger that fallback.
 
