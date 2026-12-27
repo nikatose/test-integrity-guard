@@ -14,9 +14,9 @@ The actual v0.4.0 output, verified byte-for-byte with installed v0.4.1, is saved
 
 The real Git diff [clean-test.diff](clean-test.diff) adds a comment and retains the assertion. Run the same command with this file; actual output is `No test-integrity issues detected.` and exit code **0** (verified on v0.4.0 and released v0.4.1).
 
-## v0.5.0 simple local check
+## v0.6.0 simple local check
 
-Run the following after installing the pinned v0.5.0 release, in a new
+Run the following after installing the v0.6.0 source/release, in a new
 temporary folder. No external Git repository is created and no test code runs.
 
 ```sh
@@ -33,10 +33,10 @@ printf 'def test_total():\n    pass\n' > test_total.py
 tig check --lang ru
 ```
 
-Actual output from installed v0.5.0: [clean RU](simple-clean.ru.txt),
+Actual output reproduced from v0.6.0 source: [clean RU](simple-clean.ru.txt),
 [clean EN](simple-clean.en.txt), [red RU](simple-red.ru.txt),
 [red EN](simple-red.en.txt). Both the clean baseline and the new test
 returned 0, the weakened check returned 1. English uses `tig check`.
-The original detailed examples above remain historical output, not v0.5.0
+The original detailed examples above remain historical output, not current
 Russian text formatting. This is a local synthetic CLI trial, not a live agent
 session or an accuracy estimate.

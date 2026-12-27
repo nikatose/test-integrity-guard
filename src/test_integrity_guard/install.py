@@ -6,11 +6,13 @@ import json
 import os
 import re
 import shutil
+import shlex
 import sys
 from pathlib import Path
 
 from .claude_hook import _git_text, ReviewRequired
 from .safe_paths import exclusive_create
+from .codex_hook import scanner_digest
 
 
 def github_workflow(scanner_ref: str, lang: str) -> str:
@@ -72,6 +74,53 @@ def claude_settings(command: str, base_ref: str, lang: str, *, isolated_python: 
     }]}]}}, indent=2, ensure_ascii=False) + "\n"
 
 
+def codex_settings(root: Path, base: str, lang: str) -> str:
+    python = Path(sys.executable).absolute()
+    if os.name != "posix" or not python.is_file():
+        raise ValueError("Codex installation currently requires POSIX and a trusted Python environment.")
+    if (python.is_relative_to(root) or python.resolve().is_relative_to(root)
+            or Path(__file__).resolve().is_relative_to(root)):
+        raise ValueError("Install TIG outside the agent's checkout first.")
+    if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", base):
+        raise ValueError("Codex requires an immutable baseline commit.")
+    command = shlex.join([str(python), "-I", "-m", "test_integrity_guard.codex_hook",
+                          "--project-root", str(root), "--base", base,
+                          "--digest", scanner_digest(), "--lang", lang])
+    return json.dumps({"hooks": {"Stop": [{"hooks": [{
+        "type": "command", "command": command, "timeout": 180,
+        "statusMessage": "TIG: test integrity review",
+    }]}]}}, indent=2, ensure_ascii=False) + "\n"
+
+
+def _codex_existing(root: Path, relative: str, content: str, *, remove: bool, apply: bool) -> int:
+    """Only verify or remove an exact TIG-only configuration; never merge user settings."""
+    target = _target(root, relative)
+    if not target.is_file() or target.read_bytes() != content.encode("utf-8"):
+        print("TIG hook differs from the preview or is missing. No settings changed; inspect it manually.")
+        return 2
+    print(f"--- Existing TIG-only file: {relative} ---")
+    print(content, end="")
+    if not remove:
+        print("Configuration matches the installed TIG and pinned baseline.")
+        return 0
+    if not apply:
+        print("Removal preview only. Repeat with --remove --apply to remove this exact file.")
+        return 0
+    # Use a pinned directory and do not follow a swapped symlink. A local
+    # concurrent writer with the same permissions is outside the threat model.
+    parent = os.open(target.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        fd = os.open(target.name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=parent)
+        with os.fdopen(fd, "rb") as stream:
+            if stream.read(len(content.encode("utf-8")) + 1) != content.encode("utf-8"):
+                raise ValueError("Hook changed during removal.")
+        os.unlink(target.name, dir_fd=parent)
+    finally:
+        os.close(parent)
+    print("Removed only the displayed TIG hook. Restart Codex and inspect /hooks.")
+    return 0
+
+
 def _project_root(path: Path) -> Path:
     return Path(_git_text(path.resolve(), "rev-parse", "--show-toplevel")).resolve()
 
@@ -92,6 +141,11 @@ def _target(root: Path, relative: str) -> Path:
 def _make_plan(root: Path, target: str, scanner_ref: str | None,
                base_ref: str, lang: str, hook_command: str | None) -> dict[str, str]:
     plan: dict[str, str] = {}
+    if target == "codex":
+        if hook_command:
+            raise ValueError("Codex uses the installed TIG Python environment, not --hook-command.")
+        base = _git_text(root, "rev-parse", "--verify", "--end-of-options", base_ref + "^{commit}")
+        plan[".codex/hooks.json"] = codex_settings(root, base, lang)
     if target in {"both", "claude"}:
         command = hook_command or shutil.which("tig-claude-hook")
         if not command or not Path(command).is_absolute():
@@ -122,16 +176,24 @@ def _make_plan(root: Path, target: str, scanner_ref: str | None,
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="tig-install", description="Preview TIG integration files; use --apply to create new files only.")
     parser.add_argument("--project", type=Path, default=Path.cwd())
-    parser.add_argument("--target", choices=("both", "claude", "ci"), default="both")
+    parser.add_argument("--target", choices=("both", "claude", "ci", "codex"), default="both")
     parser.add_argument("--scanner-ref", help="Exact reviewed TIG commit SHA required for CI.")
     parser.add_argument("--hook-command", help="Absolute trusted installed hook executable.")
-    parser.add_argument("--base-ref", default="origin/main")
+    parser.add_argument("--base-ref", help="Defaults to HEAD for Codex, origin/main for Claude.")
+    parser.add_argument("--remove", action="store_true", help="Preview removal of an exact TIG-only Codex hook.")
+    parser.add_argument("--verify", action="store_true", help="Compare the existing Codex hook to the current installed scanner and baseline.")
     parser.add_argument("--lang", choices=("en", "ru"), default="en")
     parser.add_argument("--apply", action="store_true", help="Create the displayed files exclusively; never replace existing files.")
     args = parser.parse_args(argv)
     try:
         root = _project_root(args.project)
-        plan = _make_plan(root, args.target, args.scanner_ref, args.base_ref, args.lang, args.hook_command)
+        if (args.remove or args.verify) and (args.target != "codex" or (args.remove and args.verify) or (args.verify and args.apply)):
+            raise ValueError("Use --target codex with either --remove or --verify.")
+        base_ref = args.base_ref or ("HEAD" if args.target == "codex" else "origin/main")
+        plan = _make_plan(root, args.target, args.scanner_ref, base_ref, args.lang, args.hook_command)
+        if args.remove or args.verify:
+            relative, content = next(iter(plan.items()))
+            return _codex_existing(root, relative, content, remove=args.remove, apply=args.apply)
         targets = {relative: _target(root, relative) for relative in plan}
     except (ValueError, OSError, ReviewRequired) as exc:
         print(f"TIG installation not performed: {exc}")
@@ -160,7 +222,10 @@ def main(argv: list[str] | None = None) -> int:
         print("No existing file was replaced. Inspect the listed paths before retrying.")
         return 2
     print("Created:", ", ".join(created))
-    print("Review and commit the CI workflow; inspect the Claude hook in /hooks. No repository settings were changed.")
+    if args.target == "codex":
+        print("Restart Codex, inspect /hooks and trust only the displayed hook. Existing settings were not replaced.")
+    else:
+        print("Review and commit the CI workflow; inspect the Claude hook in /hooks. No repository settings were changed.")
     return 0
 
 

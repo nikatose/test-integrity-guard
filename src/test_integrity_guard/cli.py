@@ -14,7 +14,7 @@ from .config_rules import find_disabled_workflows
 from .diff_parser import _decode_path, _DIFF_HEADER_RE, has_malformed_hunk, parse_unified_diff
 from .models import Finding
 from .explanations import explanation_for
-from .simple_output import render_simple
+from .simple_output import agent_message, render_simple
 
 
 from .rendering import (
@@ -85,6 +85,8 @@ def _parser(*, local: bool = False) -> argparse.ArgumentParser:
         "--lang", choices=("ru", "en"), default="en",
         help="Language for text output and --explain (default: en).",
     )
+    if local:
+        parser.add_argument("--copy", action="store_true", help="Copy the red-findings request on macOS (text output only).")
     return parser
 
 
@@ -148,13 +150,16 @@ def main(argv: list[str] | None = None) -> int:
     return _run_scan(args, diff_text)
 
 
+def scan_snapshots(diff_text: str, staged_diff: str, mode: str) -> list[Finding]:
+    findings = scan_diff(diff_text, mode)
+    if staged_diff and staged_diff != diff_text:
+        findings = list(dict.fromkeys(findings + scan_diff(staged_diff, mode)))
+    return findings
+
+
 def _run_scan(args: argparse.Namespace, diff_text: str, staged_diff: str = "") -> int:
     try:
-        findings = scan_diff(diff_text, args.mode)
-        if staged_diff and staged_diff != diff_text:
-            # Compare the staged snapshot independently: a worktree edit can
-            # undo a staged weakening that would still enter the next commit.
-            findings = list(dict.fromkeys(findings + scan_diff(staged_diff, args.mode)))
+        findings = scan_snapshots(diff_text, staged_diff, args.mode)
     except (ValueError, RecursionError, OverflowError) as exc:
         print("ОШИБКА: изменения не удалось проверить; нужна ручная проверка." if args.lang == "ru" and args.format == "text" else f"error: {exc}", file=sys.stderr)
         return 2
@@ -189,6 +194,9 @@ def _run_scan(args: argparse.Namespace, diff_text: str, staged_diff: str = "") -
         _render_github(findings, sys.stdout, args.explain, args.lang)
     elif args.simple:
         render_simple(findings, sys.stdout, args.lang)
+        if getattr(args, "copy", False):
+            from .local_check import copy_message
+            copy_message(agent_message(findings, args.lang), args.lang)
     else:
         _render_text(findings, sys.stdout, args.explain, args.lang)
 

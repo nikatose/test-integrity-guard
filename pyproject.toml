@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "test-integrity-guard"
-version = "0.5.0"
+version = "0.6.0"
 description = "Detect weakened tests in unified diffs."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -33,6 +33,7 @@ Issues = "https://github.com/nikatose/test-integrity-guard/issues"
 test-integrity-guard = "test_integrity_guard.cli:main"
 tig = "test_integrity_guard.local_check:main"
 tig-claude-hook = "test_integrity_guard.claude_hook:main"
+tig-codex-hook = "test_integrity_guard.codex_hook:main"
 tig-pr-review = "test_integrity_guard.pr_review:main"
 tig-install = "test_integrity_guard.install:main"
 

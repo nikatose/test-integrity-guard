@@ -358,3 +358,11 @@
 - Exact tag v0.5.0 at `614938cdba681d1d5cdc8b8fab4b8894075a0973` verified via Git and connector; alpha release job 52025300156 green; #389 closed unmerged, branch retained. Notes disclose live Claude session not tested.
 - Actual isolated Linux `uv tool install -q --python 3.12` from tagged SHA completed in 9.8 s with no install output; `tig 0.5.0`. Clean baseline and new test exit 0, weakened test exit 1; actual EN/RU outputs in examples and README. Quiet pip venv fallback and generated isolated Stop settings also passed; no real agent session, no new remote repo, no PyPI publication.
 - Separate workflow pin/current docs PR; README and checklist use exact tag and clarify scope, setup and remaining limits. Merge only after all CI green.
+
+## v0.6.0 — one request and Codex Stop
+
+- Starting main 8cf8b1c, v0.5.0, 696 tests; no rule/threshold changes. Shared red request for simple output, clipboard and Codex; escaped bounded paths, grouped red-first summary.
+- Official Codex hooks guide (2026-12-27): Stop decision=block continues with reason; continue=false hands off, project hooks need trust. No unattended approval bypass.
+- Codex project-only new hook file, preview/apply/verify/remove; pinned baseline and installed source digest, two atomic retry slots per worktree/session. Local tampering is detectable only while the guard still runs.
+- New simulations: red/clean/yellow, committed/staged/new changes, retry limit, hostile names, clipboard, config/digest checks and installer refusal. Live Codex/Claude sessions remain unverified.
+- Release only after green CI; separate immutable pin PR. Owner macOS 14 M1 checklist uses ChatGPT sign-in, no API key, no permission bypass.
