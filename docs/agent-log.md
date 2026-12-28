@@ -369,3 +369,10 @@
 - #391 merged ced9bfc after all PR CI green (52032988811/52032988825/52032988846; macOS ARM64 job 160883658876). Main push CI 52038148858/52038148863 green; macOS job 160900380692 passed 706 tests and installed Codex/Claude simulations. Both frozen benchmarks 113/113 + 13/13; live agent sessions and owner's clipboard remain untested.
 - v0.6.0 exact tag and alpha prerelease published at `ced9bfc42993516a6280a4ef325f865b2ed9ae98`, one-time release job 52038795262 green; #392 closed unmerged, branch retained. Tag verified via connector; no PyPI publication.
 - Separate pin PR updates workflow, current installation examples and macOS owner checklist to the exact tagged SHA; clipboard check and no-Homebrew install guidance; merge only with green CI.
+
+## Post-v0.6.0 precision — automatic CI gate
+
+- Fix TIG008 for an existing automatic test job newly restricted to manual dispatch; require an existing job, event evidence and test scope. No global severity, existing test or frozen CI changes.
+- 11 new unittest cases and 62 archived CI regression tests pass locally. Development replay of the published 250-PR set: 500 strict/quiet runs, only T-129 changed (clear to red in both); this is not an independent accuracy estimate.
+- Keep mandatory old external CI unchanged; no merge until its missing inputs are restored and all required checks pass. TIG003 and ambiguous matrix exclusions remain follow-up work.
+- Owner-approved later portfolio benchmark: larger real PR corpus, provenance and frozen diffs/commit IDs, independently adjudicated labels, distinct calibration and untouched evaluation sets, per-rule precision/recall and false-block counts with denominators; comparative runs use identical inputs and pinned competitors. Do not tune on the final evaluation or advertise production accuracy from the development corpus.
