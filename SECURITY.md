@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Latest published release: **v0.6.0 alpha** (pre-1.0.0). This release includes the post-v0.4.1 security fixes documented in [Security review](docs/security-review.md); the older v0.4.1 tag is unchanged. Use only reviewed, fully pinned commits. TIG is not a security boundary or production-ready certification.
+Latest published release: **v0.7.0 alpha** (pre-1.0.0). This release includes the post-v0.4.1 security fixes documented in [Security review](docs/security-review.md); the older v0.4.1 tag is unchanged. Use only reviewed, fully pinned commits. TIG is not a security boundary or production-ready certification.
 
 ## Reporting a vulnerability
 
