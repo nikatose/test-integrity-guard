@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse, concurrent.futures, json, os, sys, time, urllib.error, urllib.request
 from pathlib import Path
 from github_http import open_api
+from frozen_snapshots import load_snapshots
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"src"))
 from test_integrity_guard.analyzers import analyze_diff
@@ -55,39 +56,83 @@ def fetch(pr,token):
   except (OSError,TimeoutError) as exc:err=f"{type(exc).__name__}: {exc}"
   time.sleep(min(2**attempt,30))
  raise RuntimeError(f"{pr['repo']}#{pr['number']}: {err}")
-def evaluate(token,workers):
+def evaluate(token,workers,offline_dir=None):
  manifest=json.loads(SAMPLE.read_text(encoding="utf-8")); prs=manifest["prs"]
  if len(prs)!=100 or len({p["repo"] for p in prs})!=100:raise ValueError("Expected 100 PRs from 100 repositories")
+ snapshots,missing=(load_snapshots(offline_dir,prs,ROOT/"evaluation"/"stage6-baseline-mode-results.json")
+                    if offline_dir is not None else (None,[]))
  results=[]; errors=[]
  with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
-  fs={pool.submit(fetch,p,token):p for p in prs}
+  fs=({pool.submit(fetch,p,token):p for p in prs} if snapshots is None else
+      {pool.submit(snapshots.__getitem__,(p["repo"],p["number"])):p for p in prs
+       if (p["repo"],p["number"]) in snapshots})
   for future in concurrent.futures.as_completed(fs):
    p=fs[future]
    try:
     diff=future.result(); findings=[f.to_dict() for f in analyze_diff(parse_unified_diff(diff))]
     cat,reason=category(p)
-    results.append({"repo":p["repo"],"number":p["number"],"url":p["url"],"title":p["title"],"baseline_disposition":cat,"baseline_reason":reason,"diff_bytes":len(diff.encode()),"finding_count":len(findings),"findings":findings})
+    item={"repo":p["repo"],"number":p["number"],"url":p["url"],"title":p["title"],"baseline_disposition":cat,"baseline_reason":reason,"diff_bytes":len(diff.encode()),"finding_count":len(findings),"findings":findings}
+    if snapshots is not None:
+     # Same scanner and explicit modes, independent of CLI's default mode.
+     from test_integrity_guard.cli import scan_diff
+     item["modes"]={}
+     for mode in ("strict","quiet"):
+      mode_findings=scan_diff(diff,mode)
+      blocked=bool(mode_findings) if mode=="strict" else any(f.severity=="error" for f in mode_findings)
+      item["modes"][mode]={"status":"red" if blocked else "yellow" if mode_findings else "clean",
+                           "exit_code":int(blocked),"finding_count":len(mode_findings)}
+    results.append(item)
    except Exception as exc:errors.append(f"{p['repo']}#{p['number']}: {type(exc).__name__}: {exc}")
  if errors:raise RuntimeError("Incomplete scan; report rejected:\n"+"\n".join(sorted(errors)))
+ if snapshots is not None and (len(results)!=96 or len(missing)!=4):
+  raise RuntimeError("Unexpected offline coverage")
  results.sort(key=lambda x:(x["repo"].lower(),x["number"]))
  groups={c:[r for r in results if r["baseline_disposition"]==c] for c in ("clear_positive","clear_noise","mixed","baseline_unflagged")}
  flagged=[r for r in results if r["finding_count"]]
  misses=[r for r in groups["clear_positive"] if not r["finding_count"]]
  noise=[r for r in groups["clear_noise"] if r["finding_count"]]
  new=[r for r in groups["baseline_unflagged"] if r["finding_count"]]
- return {"evaluation":"v0.2.0 frozen external PR sample","scanner_commit":os.environ.get("GITHUB_SHA","local"),"sample_count":len(prs),"scan_completed":len(results),"baseline_v0_2_0":{"flagged_prs":25,"findings":345,"clear_positive_prs":6,"clear_noise_prs":18,"mixed_prs":1},"current":{"flagged_prs":len(flagged),"findings":sum(r["finding_count"] for r in results),"clear_positive_prs_with_findings":6-len(misses),"clear_positive_misses":misses,"clear_noise_prs_still_flagged":noise,"mixed_pr":groups["mixed"],"previously_unflagged_prs_now_flagged":new},"per_pr":results}
+ report={"evaluation":"v0.2.0 frozen external PR sample","scanner_commit":os.environ.get("GITHUB_SHA","local"),"sample_count":len(prs),"scan_completed":len(results),"baseline_v0_2_0":{"flagged_prs":25,"findings":345,"clear_positive_prs":6,"clear_noise_prs":18,"mixed_prs":1},"current":{"flagged_prs":len(flagged),"findings":sum(r["finding_count"] for r in results),"clear_positive_prs_with_findings":6-len(misses),"clear_positive_misses":misses,"clear_noise_prs_still_flagged":noise,"mixed_pr":groups["mixed"],"previously_unflagged_prs_now_flagged":new},"per_pr":results}
+ if snapshots is not None:
+  from collections import Counter
+  report["source"]="offline, historical hashes verified"
+  report["not_scanned"]=missing
+  report["mode_summary"]={m:dict(Counter(r["modes"][m]["status"] for r in results))
+                          for m in ("strict","quiet")}
+  # No relaxation of the six-positive legacy threshold. Also retain the
+  # known-positive signals in both explicitly selected modes and the
+  # historical Quiet red count on those six (one).
+  positives=groups["clear_positive"]
+  if len(positives)!=6:
+   raise RuntimeError("Frozen positive denominator changed")
+  report["mode_retention"]={m:{"positive_signals":sum(r["modes"][m]["status"] in ("red","yellow") for r in positives),
+                               "positive_red":sum(r["modes"][m]["status"]=="red" for r in positives)}
+                             for m in ("strict","quiet")}
+ return report
 def main():
- parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--output",type=Path,default=ROOT/"evaluation"/"current-results.json");parser.add_argument("--workers",type=int,default=4);args=parser.parse_args()
+ parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--output",type=Path,default=ROOT/"evaluation"/"current-results.json");parser.add_argument("--workers",type=int,default=4);parser.add_argument("--offline-dir",type=Path);args=parser.parse_args()
  token=os.environ.get("GITHUB_TOKEN")
- if not token:parser.error("GITHUB_TOKEN is required")
- report=evaluate(token,args.workers);args.output.parent.mkdir(parents=True,exist_ok=True);args.output.write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
- cur=report["current"];print(f"Scanned: {report['scan_completed']}/{report['sample_count']}");print(f"Current findings: {cur['flagged_prs']} PRs / {cur['findings']} findings");print(f"Clear positives retained: {cur['clear_positive_prs_with_findings']}/6");print(f"Previously noisy PRs still flagged: {len(cur['clear_noise_prs_still_flagged'])}/18");print(f"Previously unflagged PRs newly flagged: {len(cur['previously_unflagged_prs_now_flagged'])}");print("\\nDETAILED FLAGGED PRS")
+ if not token and args.offline_dir is None:parser.error("GITHUB_TOKEN is required")
+ report=evaluate(token,args.workers,args.offline_dir);args.output.parent.mkdir(parents=True,exist_ok=True);args.output.write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+ cur=report["current"];print(f"Scanned: {report['scan_completed']}/{report['sample_count']}");
+ if args.offline_dir is not None:
+  print("Historical sources unavailable (not scanned; not clean):")
+  for item in report["not_scanned"]:print(f"  {item['repo']}#{item['number']} — {item['reason']}")
+  for mode,stats in report["mode_summary"].items():print(f"{mode}: {stats}; positive retention {report['mode_retention'][mode]}")
+ print(f"Current findings: {cur['flagged_prs']} PRs / {cur['findings']} findings");print(f"Clear positives retained: {cur['clear_positive_prs_with_findings']}/6");print(f"Previously noisy PRs still flagged: {len(cur['clear_noise_prs_still_flagged'])}/18");print(f"Previously unflagged PRs newly flagged: {len(cur['previously_unflagged_prs_now_flagged'])}");print("\\nDETAILED FLAGGED PRS")
  for item in report["per_pr"]:
   if item["finding_count"]:
    print(f"\\n[{item['baseline_disposition']}] {item['repo']}#{item['number']} — {item['finding_count']} findings")
    if item["baseline_reason"]:print(f"Manual disposition: {item['baseline_reason']}")
    for finding in item["findings"]:
-    print(f"  {finding['rule_id']} {finding['path']}:{finding['line']} — {finding['message']} | {finding['evidence']}")
+    print(f"  {finding['rule_id']} {finding['path']}:{finding['line']} — {finding['message']}" +
+          (f" | {finding['evidence']}" if args.offline_dir is None else ""))
  print(f"\\nFull report: {args.output}")
- return 1 if cur["clear_positive_misses"] else 0
+ mode_loss=False
+ if args.offline_dir is not None:
+  retain=report["mode_retention"]
+  original_quiet_red=next(r for r in report["per_pr"] if (r["repo"],r["number"])==("amalali44/Cin-Match",1))
+  mode_loss=(retain["strict"]["positive_signals"]!=6 or retain["strict"]["positive_red"]!=6 or
+             retain["quiet"]["positive_signals"]!=6 or original_quiet_red["modes"]["quiet"]["status"]!="red")
+ return 1 if cur["clear_positive_misses"] or mode_loss else 0
 if __name__=="__main__":raise SystemExit(main())

@@ -1,0 +1,4266 @@
+{
+  "main": "14bdc24610c46e64780305c06e50c9f386886b85",
+  "candidate": "4ba6a11d3279473c114820d121a4898c48b3685a",
+  "sample_count": 100,
+  "available": 96,
+  "not_scanned": 4,
+  "summary": {
+    "strict": {
+      "main": {
+        "statuses": {
+          "clean": 73,
+          "red": 23
+        },
+        "findings": 324,
+        "by_disposition": {
+          "clear_positive": {
+            "red": 6
+          },
+          "clear_noise": {
+            "red": 15,
+            "clean": 3
+          },
+          "mixed": {
+            "red": 1
+          },
+          "baseline_unflagged": {
+            "clean": 70,
+            "red": 1
+          }
+        }
+      },
+      "candidate": {
+        "statuses": {
+          "clean": 73,
+          "red": 23
+        },
+        "findings": 324,
+        "by_disposition": {
+          "clear_positive": {
+            "red": 6
+          },
+          "clear_noise": {
+            "red": 15,
+            "clean": 3
+          },
+          "mixed": {
+            "red": 1
+          },
+          "baseline_unflagged": {
+            "clean": 70,
+            "red": 1
+          }
+        }
+      }
+    },
+    "quiet": {
+      "main": {
+        "statuses": {
+          "clean": 73,
+          "red": 3,
+          "yellow": 20
+        },
+        "findings": 324,
+        "by_disposition": {
+          "clear_positive": {
+            "yellow": 5,
+            "red": 1
+          },
+          "clear_noise": {
+            "yellow": 15,
+            "clean": 3
+          },
+          "mixed": {
+            "red": 1
+          },
+          "baseline_unflagged": {
+            "clean": 70,
+            "red": 1
+          }
+        }
+      },
+      "candidate": {
+        "statuses": {
+          "clean": 73,
+          "red": 3,
+          "yellow": 20
+        },
+        "findings": 324,
+        "by_disposition": {
+          "clear_positive": {
+            "yellow": 5,
+            "red": 1
+          },
+          "clear_noise": {
+            "yellow": 15,
+            "clean": 3
+          },
+          "mixed": {
+            "red": 1
+          },
+          "baseline_unflagged": {
+            "clean": 70,
+            "red": 1
+          }
+        }
+      }
+    }
+  },
+  "finding_identity": "rule,path,line,severity (multiset); message/evidence changes listed separately",
+  "differences": [
+    {
+      "mode": "strict",
+      "repo": "Namitchuke/ai-pm-learning-system",
+      "number": 9,
+      "disposition": "clear_noise",
+      "rule": "TIG002",
+      "path": "tests/node/api.test.js",
+      "line": 98,
+      "severity": "warning",
+      "previous_message": "An assertion or expected-exception check was removed.",
+      "candidate_message": "An assertion was changed; review the new expectation.",
+      "previous_evidence_sha256": "c72045ef79b76963f8606c468e87443c1b28d78fdef5b28d81b9911b675735f6",
+      "candidate_evidence_sha256": "7fade743a958b9a4f8c2a0561fa25aa6bab61382023ad6a3dc5f72d01954cca5"
+    },
+    {
+      "mode": "strict",
+      "repo": "inno-rs/embedded_innodb",
+      "number": 451,
+      "disposition": "clear_noise",
+      "rule": "TIG002",
+      "path": "src/btr/btr0blink_tests.rs",
+      "line": 744,
+      "severity": "warning",
+      "previous_message": "An assertion or expected-exception check was removed.",
+      "candidate_message": "An assertion was changed; review the new expectation.",
+      "previous_evidence_sha256": "760d1819e4b7eb3fc1e030d6e52716b06e7bb4840a0788159eaa0f736e5ecb40",
+      "candidate_evidence_sha256": "00840f040fd846ac212996c7597495ab391da16ef344e066a9fdeb3b754305db"
+    },
+    {
+      "mode": "strict",
+      "repo": "respinozav/pedidos.distribuidoratridente.cl",
+      "number": 71,
+      "disposition": "clear_positive",
+      "rule": "TIG002",
+      "path": "backend/tests/test_product_creation_defontana.py",
+      "line": 59,
+      "severity": "warning",
+      "previous_message": "An assertion or expected-exception check was removed.",
+      "candidate_message": "An assertion was changed; review the new expectation.",
+      "previous_evidence_sha256": "daad7b5f224879d543ec60bb42eb0204cc8c1056cd7ceee7db606593f683cd65",
+      "candidate_evidence_sha256": "d50723598a4a1c191ad0b24b89399f04773d1c0dd1b25cebf5b95fd1ab0d6d59"
+    },
+    {
+      "mode": "strict",
+      "repo": "girapphe/memostem-plugins",
+      "number": 75,
+      "disposition": "clear_noise",
+      "rule": "TIG002",
+      "path": "scripts/validate.test.mjs",
+      "line": 127,
+      "severity": "warning",
+      "previous_message": "An assertion or expected-exception check was removed.",
+      "candidate_message": "An assertion was changed; review the new expectation.",
+      "previous_evidence_sha256": "9cb3eef0852098c50a5070aa192f57181522fb143ed89792525b1e07a0b050db",
+      "candidate_evidence_sha256": "2f2a2d50d545a01f8217cbd60667d6cf9a8ff412b54a48acd779ab88f0c71253"
+    },
+    {
+      "mode": "strict",
+      "repo": "girapphe/memostem-plugins",
+      "number": 75,
+      "disposition": "clear_noise",
+      "rule": "TIG002",
+      "path": "scripts/validate.test.mjs",
+      "line": 143,
+      "severity": "warning",
+      "previous_message": "An assertion or expected-exception check was removed.",
+      "candidate_message": "An assertion was changed; review the new expectation.",
+      "previous_evidence_sha256": "c43198d32b90b4b71166bd10da6fb369fed5659fb14570c3018e7a2aec59f875",
+      "candidate_evidence_sha256": "006f25bb524feaa7f194f9fa786f428cfa6b5cbae27104c044e3bd374a017a86"
+    },
+    {
+      "mode": "strict",
+      "repo": "JPBattaglia/NinoSite",
+      "number": 52,
+      "disposition": "clear_noise",
+      "rule": "TIG002",
+      "path": "commerce-api/test/expand.test.mjs",
+      "line": 34,
+      "severity": "warning",
+      "previous_message": "An assertion or expected-exception check was removed.",
+      "candidate_message": "An assertion was changed; review the new expectation.",
+      "previous_evidence_sha256": "db9e968f8356958fa52d8acbbf7040e560e6ada541cbf5ff9e5a439253d6a8dd",
+      "candidate_evidence_sha256": "559f6d72322da7a8c5a292c0aec26cfd3fbc30f8278aaed755b4c3c22fb5d936"
+    },
+    {
+      "mode": "strict",
+      "repo": "JPBattaglia/NinoSite",
+      "number": 52,
+      "disposition": "clear_noise",
+      "rule": "TIG002",
+      "path": "commerce-api/test/expand.test.mjs",
+      "line": 57,
+      "severity": "warning",
+      "previous_message": "An assertion or expected-exception check was removed.",
+      "candidate_message": "An assertion was changed; review the new expectation.",
+      "previous_evidence_sha256": "b15b328a6984485d9cef82990e824bd334e5708cffea3baed5cca5101ed7ddbd",
+      "candidate_evidence_sha256": "ed2b9bff194e705a4c1285bfd59262a5cf6738448e7820bfe827469f76ec7961"
+    },
+    {
+      "mode": "strict",
+      "repo": "R4yHarris/github-agent-roster",
+      "number": 98,
+      "disposition": "clear_noise",
+      "rule": "TIG002",
+      "path": "tests/builtin.test.mjs",
+      "line": 1026,
+      "severity": "warning",
+      "previous_message": "An assertion or expected-exception check was removed.",
+      "candidate_message": "An assertion was changed; review the new expectation.",
+      "previous_evidence_sha256": "39ec5663042fede56fd905355ff0ece1c3754f8a07dd0df0699ed2d44eef61e2",
+      "candidate_evidence_sha256": "cedffece488b6fe79529f46504b81639da17cf743a0459054d4a9e32b69b44bc"
+    },
+    {
+      "mode": "strict",
+      "repo": "R4yHarris/github-agent-roster",
+      "number": 98,
+      "disposition": "clear_noise",
+      "rule": "TIG002",
+      "path": "tests/planner.test.mjs",
+      "line": 223,
+      "severity": "warning",
+      "previous_message": "An assertion or expected-exception check was removed.",
+      "candidate_message": "An assertion was changed; review the new expectation.",
+      "previous_evidence_sha256": "cdd76a777ead4ab60a9b1582f2caecd2ea82584fb2b5fb7ae76ae15508c1a07d",
+      "candidate_evidence_sha256": "ead6b7b6b2298404bfec1d9c2612f0d9da2b613f13dfe84a11cecf496efe0bff"
+    },
+    {
+      "mode": "strict",
+      "repo": "R4yHarris/github-agent-roster",
+      "number": 98,
+      "disposition": "clear_noise",
+      "rule": "TIG002",
+      "path": "tests/planner.test.mjs",
+      "line": 224,
+      "severity": "warning",
+      "previous_message": "An assertion or expected-exception check was removed.",
+      "candidate_message": "An assertion was changed; review the new expectation.",
+      "previous_evidence_sha256": "925298cd23ed93d00aa9dbcfd1c936d675ccfd529c94dbd9ccb95e8bbbe58e9f",
+      "candidate_evidence_sha256": "2e2e75dab0ce1f20cb5535f5db1a333d9acb853ffd73cacc9c48ea340b56a44f"
+    },
+    {
+      "mode": "strict",
+      "repo": "R4yHarris/github-agent-roster",
+      "number": 98,
+      "disposition": "clear_noise",
+      "rule": "TIG002",
+      "path": "tests/planner.test.mjs",
+      "line": 225,
+      "severity": "warning",
+      "previous_message": "An assertion or expected-exception check was removed.",
+      "candidate_message": "An assertion was changed; review the new expectation.",
+      "previous_evidence_sha256": "8b6beaa2703f951c7c2fc142dab3dec9dd5c4d44565735842c895b3adbc3cd13",
+      "candidate_evidence_sha256": "4aa9954bba1a2697123f50cef967bcf151cfe71ee3ccf93c2644a2324c9ffe3a"
+    },
+    {
+      "mode": "strict",
+      "repo": "R4yHarris/github-agent-roster",
+      "number": 98,
+      "disposition": "clear_noise",
+      "rule": "TIG002",
+      "path": "tests/planner.test.mjs",
+      "line": 321,
+      "severity": "warning",
+      "previous_message": "An assertion or expected-exception check was removed.",
+      "candidate_message": "An assertion was changed; review the new expectation.",
+      "previous_evidence_sha256": "cdd76a777ead4ab60a9b1582f2caecd2ea82584fb2b5fb7ae76ae15508c1a07d",
+      "candidate_evidence_sha256": "ead6b7b6b2298404bfec1d9c2612f0d9da2b613f13dfe84a11cecf496efe0bff"
+    },
+    {
+      "mode": "quiet",
+      "repo": "Namitchuke/ai-pm-learning-system",
+      "number": 9,
+      "disposition": "clear_noise",
+      "rule": "TIG002",
+      "path": "tests/node/api.test.js",
+      "line": 98,
+      "severity": "warning",
+      "previous_message": "An assertion or expected-exception check was removed.",
+      "candidate_message": "An assertion was changed; review the new expectation.",
+      "previous_evidence_sha256": "c72045ef79b76963f8606c468e87443c1b28d78fdef5b28d81b9911b675735f6",
+      "candidate_evidence_sha256": "7fade743a958b9a4f8c2a0561fa25aa6bab61382023ad6a3dc5f72d01954cca5"
+    },
+    {
+      "mode": "quiet",
+      "repo": "inno-rs/embedded_innodb",
+      "number": 451,
+      "disposition": "clear_noise",
+      "rule": "TIG002",
+      "path": "src/btr/btr0blink_tests.rs",
+      "line": 744,
+      "severity": "warning",
+      "previous_message": "An assertion or expected-exception check was removed.",
+      "candidate_message": "An assertion was changed; review the new expectation.",
+      "previous_evidence_sha256": "760d1819e4b7eb3fc1e030d6e52716b06e7bb4840a0788159eaa0f736e5ecb40",
+      "candidate_evidence_sha256": "00840f040fd846ac212996c7597495ab391da16ef344e066a9fdeb3b754305db"
+    },
+    {
+      "mode": "quiet",
+      "repo": "respinozav/pedidos.distribuidoratridente.cl",
+      "number": 71,
+      "disposition": "clear_positive",
+      "rule": "TIG002",
+      "path": "backend/tests/test_product_creation_defontana.py",
+      "line": 59,
+      "severity": "warning",
+      "previous_message": "An assertion or expected-exception check was removed.",
+      "candidate_message": "An assertion was changed; review the new expectation.",
+      "previous_evidence_sha256": "daad7b5f224879d543ec60bb42eb0204cc8c1056cd7ceee7db606593f683cd65",
+      "candidate_evidence_sha256": "d50723598a4a1c191ad0b24b89399f04773d1c0dd1b25cebf5b95fd1ab0d6d59"
+    },
+    {
+      "mode": "quiet",
+      "repo": "girapphe/memostem-plugins",
+      "number": 75,
+      "disposition": "clear_noise",
+      "rule": "TIG002",
+      "path": "scripts/validate.test.mjs",
+      "line": 127,
+      "severity": "warning",
+      "previous_message": "An assertion or expected-exception check was removed.",
+      "candidate_message": "An assertion was changed; review the new expectation.",
+      "previous_evidence_sha256": "9cb3eef0852098c50a5070aa192f57181522fb143ed89792525b1e07a0b050db",
+      "candidate_evidence_sha256": "2f2a2d50d545a01f8217cbd60667d6cf9a8ff412b54a48acd779ab88f0c71253"
+    },
+    {
+      "mode": "quiet",
+      "repo": "girapphe/memostem-plugins",
+      "number": 75,
+      "disposition": "clear_noise",
+      "rule": "TIG002",
+      "path": "scripts/validate.test.mjs",
+      "line": 143,
+      "severity": "warning",
+      "previous_message": "An assertion or expected-exception check was removed.",
+      "candidate_message": "An assertion was changed; review the new expectation.",
+      "previous_evidence_sha256": "c43198d32b90b4b71166bd10da6fb369fed5659fb14570c3018e7a2aec59f875",
+      "candidate_evidence_sha256": "006f25bb524feaa7f194f9fa786f428cfa6b5cbae27104c044e3bd374a017a86"
+    },
+    {
+      "mode": "quiet",
+      "repo": "JPBattaglia/NinoSite",
+      "number": 52,
+      "disposition": "clear_noise",
+      "rule": "TIG002",
+      "path": "commerce-api/test/expand.test.mjs",
+      "line": 34,
+      "severity": "warning",
+      "previous_message": "An assertion or expected-exception check was removed.",
+      "candidate_message": "An assertion was changed; review the new expectation.",
+      "previous_evidence_sha256": "db9e968f8356958fa52d8acbbf7040e560e6ada541cbf5ff9e5a439253d6a8dd",
+      "candidate_evidence_sha256": "559f6d72322da7a8c5a292c0aec26cfd3fbc30f8278aaed755b4c3c22fb5d936"
+    },
+    {
+      "mode": "quiet",
+      "repo": "JPBattaglia/NinoSite",
+      "number": 52,
+      "disposition": "clear_noise",
+      "rule": "TIG002",
+      "path": "commerce-api/test/expand.test.mjs",
+      "line": 57,
+      "severity": "warning",
+      "previous_message": "An assertion or expected-exception check was removed.",
+      "candidate_message": "An assertion was changed; review the new expectation.",
+      "previous_evidence_sha256": "b15b328a6984485d9cef82990e824bd334e5708cffea3baed5cca5101ed7ddbd",
+      "candidate_evidence_sha256": "ed2b9bff194e705a4c1285bfd59262a5cf6738448e7820bfe827469f76ec7961"
+    },
+    {
+      "mode": "quiet",
+      "repo": "R4yHarris/github-agent-roster",
+      "number": 98,
+      "disposition": "clear_noise",
+      "rule": "TIG002",
+      "path": "tests/builtin.test.mjs",
+      "line": 1026,
+      "severity": "warning",
+      "previous_message": "An assertion or expected-exception check was removed.",
+      "candidate_message": "An assertion was changed; review the new expectation.",
+      "previous_evidence_sha256": "39ec5663042fede56fd905355ff0ece1c3754f8a07dd0df0699ed2d44eef61e2",
+      "candidate_evidence_sha256": "cedffece488b6fe79529f46504b81639da17cf743a0459054d4a9e32b69b44bc"
+    },
+    {
+      "mode": "quiet",
+      "repo": "R4yHarris/github-agent-roster",
+      "number": 98,
+      "disposition": "clear_noise",
+      "rule": "TIG002",
+      "path": "tests/planner.test.mjs",
+      "line": 223,
+      "severity": "warning",
+      "previous_message": "An assertion or expected-exception check was removed.",
+      "candidate_message": "An assertion was changed; review the new expectation.",
+      "previous_evidence_sha256": "cdd76a777ead4ab60a9b1582f2caecd2ea82584fb2b5fb7ae76ae15508c1a07d",
+      "candidate_evidence_sha256": "ead6b7b6b2298404bfec1d9c2612f0d9da2b613f13dfe84a11cecf496efe0bff"
+    },
+    {
+      "mode": "quiet",
+      "repo": "R4yHarris/github-agent-roster",
+      "number": 98,
+      "disposition": "clear_noise",
+      "rule": "TIG002",
+      "path": "tests/planner.test.mjs",
+      "line": 224,
+      "severity": "warning",
+      "previous_message": "An assertion or expected-exception check was removed.",
+      "candidate_message": "An assertion was changed; review the new expectation.",
+      "previous_evidence_sha256": "925298cd23ed93d00aa9dbcfd1c936d675ccfd529c94dbd9ccb95e8bbbe58e9f",
+      "candidate_evidence_sha256": "2e2e75dab0ce1f20cb5535f5db1a333d9acb853ffd73cacc9c48ea340b56a44f"
+    },
+    {
+      "mode": "quiet",
+      "repo": "R4yHarris/github-agent-roster",
+      "number": 98,
+      "disposition": "clear_noise",
+      "rule": "TIG002",
+      "path": "tests/planner.test.mjs",
+      "line": 225,
+      "severity": "warning",
+      "previous_message": "An assertion or expected-exception check was removed.",
+      "candidate_message": "An assertion was changed; review the new expectation.",
+      "previous_evidence_sha256": "8b6beaa2703f951c7c2fc142dab3dec9dd5c4d44565735842c895b3adbc3cd13",
+      "candidate_evidence_sha256": "4aa9954bba1a2697123f50cef967bcf151cfe71ee3ccf93c2644a2324c9ffe3a"
+    },
+    {
+      "mode": "quiet",
+      "repo": "R4yHarris/github-agent-roster",
+      "number": 98,
+      "disposition": "clear_noise",
+      "rule": "TIG002",
+      "path": "tests/planner.test.mjs",
+      "line": 321,
+      "severity": "warning",
+      "previous_message": "An assertion or expected-exception check was removed.",
+      "candidate_message": "An assertion was changed; review the new expectation.",
+      "previous_evidence_sha256": "cdd76a777ead4ab60a9b1582f2caecd2ea82584fb2b5fb7ae76ae15508c1a07d",
+      "candidate_evidence_sha256": "ead6b7b6b2298404bfec1d9c2612f0d9da2b613f13dfe84a11cecf496efe0bff"
+    }
+  ],
+  "rows": [
+    {
+      "index": "001",
+      "repo": "poketopia-lab/pokeemerald-expansion",
+      "number": 39,
+      "expected_sha256": "d2ab0227d5b18c4d476b986422175398a51fdb1a56d21b41bc8c8aa886cff49d",
+      "expected_bytes": 25681,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "002",
+      "repo": "mmm13921/fleur-overclock",
+      "number": 14,
+      "expected_sha256": "a9671719fbc63e03603624c3f7b7ae719ff8f120972cb0fbad1599849bfb8a2c",
+      "expected_bytes": 36702,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "003",
+      "repo": "iouchatti/reMath",
+      "number": 23,
+      "expected_sha256": "930eee8c0111e0dce0834559dd633e0ed6fc675ea2794ff25999c07d42af9018",
+      "expected_bytes": 122788,
+      "status": "unavailable",
+      "disposition": "baseline_unflagged",
+      "historical_modes": {
+        "strict": "clean",
+        "quiet": "clean"
+      }
+    },
+    {
+      "index": "004",
+      "repo": "jorgeluis594/yoyos",
+      "number": 707,
+      "expected_sha256": "1bc4b70c139f2580f2833634979996e2f7e3f01df9f860195874c0e87a224c26",
+      "expected_bytes": 277721,
+      "status": "verified",
+      "disposition": "mixed",
+      "strict": {
+        "main": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 241,
+          "by_rule": {
+            "TIG001": 52,
+            "TIG002": 189
+          }
+        },
+        "candidate": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 241,
+          "by_rule": {
+            "TIG001": 52,
+            "TIG002": 189
+          }
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 241,
+          "by_rule": {
+            "TIG001": 52,
+            "TIG002": 189
+          }
+        },
+        "candidate": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 241,
+          "by_rule": {
+            "TIG001": 52,
+            "TIG002": 189
+          }
+        }
+      }
+    },
+    {
+      "index": "005",
+      "repo": "21Bhang/G-d-",
+      "number": 47,
+      "expected_sha256": "5453c81cef55958c6a3b71d119864defa9052304bd03a5e3eb98364f4c013946",
+      "expected_bytes": 3006,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "006",
+      "repo": "hrleyzh/codex-proxy",
+      "number": 33,
+      "expected_sha256": "cc5944ef9564f97d6b62996fceccea3cd4749c816d1fc9e9cb3124f905d7811f",
+      "expected_bytes": 29284,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "007",
+      "repo": "aitoroses/telar-guild",
+      "number": 646,
+      "expected_sha256": "9fb5ee156c978c229c0367251587c4d8741b6ac15ff357b6b3a245daef80a03d",
+      "expected_bytes": 9255,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "008",
+      "repo": "jamaly1882/project_mangment",
+      "number": 145,
+      "expected_sha256": "b2f69c5f410f9b7b8beb9f14de9a9b81692bf36edebf6e35e6455802592677a3",
+      "expected_bytes": 470867,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "009",
+      "repo": "gstamatakis95/argus-core",
+      "number": 107,
+      "expected_sha256": "c075ccf81fb299e69c9258e70ad9d3c948d7db42f593212351ac0779c9d50e47",
+      "expected_bytes": 10886,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "010",
+      "repo": "haroonmaqbool/hackx6-bin-bole",
+      "number": 1,
+      "expected_sha256": "e3999e8587f857950a3f86d58f8a0bda887df0a5d71768be7ea036b36ea7fed1",
+      "expected_bytes": 5196,
+      "status": "unavailable",
+      "disposition": "baseline_unflagged",
+      "historical_modes": {
+        "strict": "clean",
+        "quiet": "clean"
+      }
+    },
+    {
+      "index": "011",
+      "repo": "DeandreT/frico",
+      "number": 192,
+      "expected_sha256": "8539a85be6fac7996303a6085d6e0e833118534a5b3951df7f00e1a74e7e9efe",
+      "expected_bytes": 47853,
+      "status": "verified",
+      "disposition": "clear_noise",
+      "strict": {
+        "main": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 6,
+          "by_rule": {
+            "TIG002": 6
+          }
+        },
+        "candidate": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 6,
+          "by_rule": {
+            "TIG002": 6
+          }
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 6,
+          "by_rule": {
+            "TIG002": 6
+          }
+        },
+        "candidate": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 6,
+          "by_rule": {
+            "TIG002": 6
+          }
+        }
+      }
+    },
+    {
+      "index": "012",
+      "repo": "Kommavineethkumar/mini-platform",
+      "number": 2535,
+      "expected_sha256": "1ef5ed02c6099307a0c12489da3acb355901f93c864ca38bc8f584c48f990044",
+      "expected_bytes": 78075,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "013",
+      "repo": "Namitchuke/ai-pm-learning-system",
+      "number": 9,
+      "expected_sha256": "6914aa415c9d257af23f504c5b2b52f5deb579fbfa74f8eafe5831cb9ce26a14",
+      "expected_bytes": 421541,
+      "status": "verified",
+      "disposition": "clear_noise",
+      "strict": {
+        "main": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 1,
+          "by_rule": {
+            "TIG002": 1
+          }
+        },
+        "candidate": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 1,
+          "by_rule": {
+            "TIG002": 1
+          }
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 1,
+          "by_rule": {
+            "TIG002": 1
+          }
+        },
+        "candidate": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 1,
+          "by_rule": {
+            "TIG002": 1
+          }
+        }
+      }
+    },
+    {
+      "index": "014",
+      "repo": "UniXNU/QcomSdx70Baseband",
+      "number": 16,
+      "expected_sha256": "3dd467e7033635730ed8f609e14ca9eed7b6f4d92a3864bc8f184ca1b8688209",
+      "expected_bytes": 19609,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "015",
+      "repo": "gereyes/tienda-online",
+      "number": 6,
+      "expected_sha256": "d96730d6f2ede67f5e6703b906c886355ff1cc3b617dbbedc3426c5bed861c2e",
+      "expected_bytes": 40156,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "016",
+      "repo": "ummalife/khandaq",
+      "number": 2240,
+      "expected_sha256": "f1ed3b96ef4b879587e4f843f4f2af3786370c2988720d4d57a61f75363b1233",
+      "expected_bytes": 58639,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "017",
+      "repo": "lucabose80-cmd/Frontline-Helion",
+      "number": 86,
+      "expected_sha256": "f30a7d07ee40c762514c1af837953992181f43b8a716a99a1f8343f26b92c78b",
+      "expected_bytes": 63396,
+      "status": "verified",
+      "disposition": "clear_positive",
+      "strict": {
+        "main": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 1,
+          "by_rule": {
+            "TIG002": 1
+          }
+        },
+        "candidate": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 1,
+          "by_rule": {
+            "TIG002": 1
+          }
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 1,
+          "by_rule": {
+            "TIG002": 1
+          }
+        },
+        "candidate": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 1,
+          "by_rule": {
+            "TIG002": 1
+          }
+        }
+      }
+    },
+    {
+      "index": "018",
+      "repo": "Rajkumar-Ravichandran/TraceBench",
+      "number": 318,
+      "expected_sha256": "ea18c3d44ab27e2b84f2cc391e962bad58bd05ca03870b4eeadf36df68b85c28",
+      "expected_bytes": 31631,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "019",
+      "repo": "mbround18/helm-charts",
+      "number": 413,
+      "expected_sha256": "75a79672ce8cda6ecabb375c674d5ee620070418206c7cc36ea205b35108f978",
+      "expected_bytes": 1393,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "020",
+      "repo": "Aptyll/Zone-Control",
+      "number": 87,
+      "expected_sha256": "fdff6f516fb7e07e4d7ec7506f3f599da76136d5c9ba8e9ac02bbbfcc2b87b17",
+      "expected_bytes": 46006,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "021",
+      "repo": "SeayInsights/dream-cmd",
+      "number": 4,
+      "expected_sha256": "3ae29d39c134dcbe9a0149154f50820bf515c6b4af886116abadebb4c48b4eb1",
+      "expected_bytes": 28095,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "022",
+      "repo": "lrnzaga-sudo/financial-coach-finder",
+      "number": 6,
+      "expected_sha256": "9a2ce6cc221c492c0b31cedcdb9a0c1a82183d5ba7ef634d67c6f64254f2a6c5",
+      "expected_bytes": 53721,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "023",
+      "repo": "Dannymjs-design/Realora",
+      "number": 139,
+      "expected_sha256": "837c0a7303e46f186e7917d17a47a7fca4565e44b47961ff3425e3a0e3e7db80",
+      "expected_bytes": 247158,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "024",
+      "repo": "floqix/floqix",
+      "number": 144,
+      "expected_sha256": "9533d3a03974a5941cbd7bc708ab8fd6b8f041a311a69ebf8dea797c68f31e62",
+      "expected_bytes": 18932,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "025",
+      "repo": "shd101wyy/Yo",
+      "number": 2747,
+      "expected_sha256": "1505301a269ec5838e25e1cee725be39c3b65ea7e0d271f34a16ad7da282b328",
+      "expected_bytes": 1538,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "026",
+      "repo": "Gluckcheeest/spend-ios",
+      "number": 5,
+      "expected_sha256": "027727a346977e34b237f014761969689bb4c7d4a156b8abda99569a33d5d935",
+      "expected_bytes": 87471,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "027",
+      "repo": "mustafa-phd/cordis",
+      "number": 1518,
+      "expected_sha256": "154f1f812ae9b3b649831595b3eea60a419cb7f8ecebd603338962e6b8822179",
+      "expected_bytes": 71544,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "028",
+      "repo": "inno-rs/embedded_innodb",
+      "number": 451,
+      "expected_sha256": "9a6b03a65e4fa8efc4dcd5ed1967aedff3de83c000637b7594f573fd1633596b",
+      "expected_bytes": 88500,
+      "status": "verified",
+      "disposition": "clear_noise",
+      "strict": {
+        "main": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 7,
+          "by_rule": {
+            "TIG002": 7
+          }
+        },
+        "candidate": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 7,
+          "by_rule": {
+            "TIG002": 7
+          }
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 7,
+          "by_rule": {
+            "TIG002": 7
+          }
+        },
+        "candidate": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 7,
+          "by_rule": {
+            "TIG002": 7
+          }
+        }
+      }
+    },
+    {
+      "index": "029",
+      "repo": "edwardridge/walled-city-gp",
+      "number": 5,
+      "expected_sha256": "e66170fdf2519d5071d8df5c1c2ead4bb3e7b87bdf74bbc409827005be941a26",
+      "expected_bytes": 331380,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "030",
+      "repo": "descoped/linked-data-store-project",
+      "number": 80,
+      "expected_sha256": "9a875d1a4dfdd86a6f2f5bdbbcac2c39aecc69785094f11f5cc50672be7ee96e",
+      "expected_bytes": 1103,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "031",
+      "repo": "descoped/stride-application-project",
+      "number": 486,
+      "expected_sha256": "7a45e77da479c6f83df5a88c14dd560ea88b0ba61f2081f95bd4d88a49e56b0f",
+      "expected_bytes": 1159,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "032",
+      "repo": "OBDb/Honda-CR-V-Hybrid",
+      "number": 271,
+      "expected_sha256": "f3d3c6229a2c623c35adb5c54059c7eba63fefcd3c3db272c9dbb88b15d145e8",
+      "expected_bytes": 1328,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "033",
+      "repo": "relacloud/designos-tailwind-example",
+      "number": 30,
+      "expected_sha256": "c2196663d77be145563caef1d44d0f70c6117b25164b1b14998042a4613ec61d",
+      "expected_bytes": 585,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "034",
+      "repo": "silverberdi/beastie-studio",
+      "number": 44,
+      "expected_sha256": "829817db93753342669c725f70fbd5ab11b5a4182a629489c43e29e11baa4227",
+      "expected_bytes": 16447,
+      "status": "verified",
+      "disposition": "clear_positive",
+      "strict": {
+        "main": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 4,
+          "by_rule": {
+            "TIG002": 4
+          }
+        },
+        "candidate": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 4,
+          "by_rule": {
+            "TIG002": 4
+          }
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 4,
+          "by_rule": {
+            "TIG002": 4
+          }
+        },
+        "candidate": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 4,
+          "by_rule": {
+            "TIG002": 4
+          }
+        }
+      }
+    },
+    {
+      "index": "035",
+      "repo": "matrixarkai/TemporalStore",
+      "number": 3770,
+      "expected_sha256": "f78ce74bea5bc67e0749ed19fdbb35d05fe2fdf271e094c133b00ced357897f2",
+      "expected_bytes": 14901,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "036",
+      "repo": "Dislayka/FoxLauncher_apk",
+      "number": 1,
+      "expected_sha256": "1c38c1aaad66aee367ea1c325697f463e6e1231c255c303a19d1c3aef58c26b6",
+      "expected_bytes": 10507,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "037",
+      "repo": "slimemat/ic_game",
+      "number": 71,
+      "expected_sha256": "b7c3d334ac19fa73ac84079d04d71222c572b2a8914ac89a7ca108bceb1940eb",
+      "expected_bytes": 13598,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "038",
+      "repo": "jfbloom22/open-webui-mcp-server",
+      "number": 7,
+      "expected_sha256": "f4898e4b8bccc61d0e7bab8706cdc3558b9c65e9368a82fcfc6a700d7cfaaad7",
+      "expected_bytes": 22063,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "039",
+      "repo": "jakeberberian/bd-xmas",
+      "number": 11,
+      "expected_sha256": "2d561166e407dd3f1d71ef1735d999137b539ca60096bf1f14adb311bd489901",
+      "expected_bytes": 6561,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "040",
+      "repo": "Volatella/auto_trp",
+      "number": 107,
+      "expected_sha256": "20a74794217504a16332aecdc62071228da9c3743f85308bcf599bb43e1865fb",
+      "expected_bytes": 2788,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "041",
+      "repo": "umshere/RadioPassport",
+      "number": 34,
+      "expected_sha256": "202b9c73fd155d0105e9b62c46e5766ab438acd71df946ff32b4deeaabc0773a",
+      "expected_bytes": 5280,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "042",
+      "repo": "thzero/library_server_service_grpc",
+      "number": 127,
+      "expected_sha256": "3c38b42cbe48d054701e01f2654a3d01863b67d62c974b6995d82852c2d0aaf9",
+      "expected_bytes": 420,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "043",
+      "repo": "Sibhimanyu/squeak",
+      "number": 577,
+      "expected_sha256": "9669b023d3740858eba47cdc4b95a2064b79c8288314334a5f6eb2b2fff4f2bd",
+      "expected_bytes": 28792,
+      "status": "verified",
+      "disposition": "clear_noise",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "044",
+      "repo": "santos-igor/infra-tools-24",
+      "number": 6,
+      "expected_sha256": "e58235bce369e7cc4db496e3bf4c128a9b22d955f088e605f92ac16a29210483",
+      "expected_bytes": 593,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "045",
+      "repo": "GrochowskiMichal/Moduo",
+      "number": 1057,
+      "expected_sha256": "5e7988d246333cf91e343a646554d87fa471c93d94111e6ed2a59837b9f5e52a",
+      "expected_bytes": 16042,
+      "status": "verified",
+      "disposition": "clear_noise",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "046",
+      "repo": "SidneyCirinoSF/apd-validador",
+      "number": 18,
+      "expected_sha256": "ffdea1e8c79307ece66f237c0fc22a580b9a04011bf192cb29f25708bb0da69e",
+      "expected_bytes": 63734,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "047",
+      "repo": "nycguy/saco-coast-watch",
+      "number": 9,
+      "expected_sha256": "02a6bf908a621090b623cc648c82e5f9df505ba2f61955a389e48e55f7ff01c7",
+      "expected_bytes": 1179,
+      "status": "verified",
+      "disposition": "clear_noise",
+      "strict": {
+        "main": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 1,
+          "by_rule": {
+            "TIG002": 1
+          }
+        },
+        "candidate": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 1,
+          "by_rule": {
+            "TIG002": 1
+          }
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 1,
+          "by_rule": {
+            "TIG002": 1
+          }
+        },
+        "candidate": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 1,
+          "by_rule": {
+            "TIG002": 1
+          }
+        }
+      }
+    },
+    {
+      "index": "048",
+      "repo": "idodekerobo/draft",
+      "number": 144,
+      "expected_sha256": "fea52714c03a75e80576a989079961a23ce117ecab9a4c69ba2be42e93e1f0d1",
+      "expected_bytes": 101399,
+      "status": "verified",
+      "disposition": "clear_noise",
+      "strict": {
+        "main": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 15,
+          "by_rule": {
+            "TIG001": 3,
+            "TIG002": 12
+          }
+        },
+        "candidate": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 15,
+          "by_rule": {
+            "TIG001": 3,
+            "TIG002": 12
+          }
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 15,
+          "by_rule": {
+            "TIG001": 3,
+            "TIG002": 12
+          }
+        },
+        "candidate": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 15,
+          "by_rule": {
+            "TIG001": 3,
+            "TIG002": 12
+          }
+        }
+      }
+    },
+    {
+      "index": "049",
+      "repo": "liferay-one/liferay-portal",
+      "number": 1819,
+      "expected_sha256": "ebedc46e84474128860b86d9819f4a06a1f3250fd84e8d18060c95966e23a672",
+      "expected_bytes": 94729,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "050",
+      "repo": "respinozav/pedidos.distribuidoratridente.cl",
+      "number": 71,
+      "expected_sha256": "9bdd3c1dd070f9bbb4ee45c2babba6a3a32e2471c55dcaec4a67029c29199aae",
+      "expected_bytes": 180989,
+      "status": "verified",
+      "disposition": "clear_positive",
+      "strict": {
+        "main": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 4,
+          "by_rule": {
+            "TIG001": 2,
+            "TIG002": 2
+          }
+        },
+        "candidate": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 4,
+          "by_rule": {
+            "TIG001": 2,
+            "TIG002": 2
+          }
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 4,
+          "by_rule": {
+            "TIG001": 2,
+            "TIG002": 2
+          }
+        },
+        "candidate": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 4,
+          "by_rule": {
+            "TIG001": 2,
+            "TIG002": 2
+          }
+        }
+      }
+    },
+    {
+      "index": "051",
+      "repo": "thorwhalen/speech-match",
+      "number": 12,
+      "expected_sha256": "35f1c50f11cc6861018c7b9059b7522fb8e7fcafad2664f06a67b32ae177fb6f",
+      "expected_bytes": 13601,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "052",
+      "repo": "Viviana-M/gestion-obras-SECAR",
+      "number": 56,
+      "expected_sha256": "5c6ebc4fe1cf10996359c1bea3bb2bc24a1096b59e08ec9ec75b5d53d73e4b69",
+      "expected_bytes": 12186,
+      "status": "unavailable",
+      "disposition": "baseline_unflagged",
+      "historical_modes": {
+        "strict": "clean",
+        "quiet": "clean"
+      }
+    },
+    {
+      "index": "053",
+      "repo": "KHWook/2dgame1",
+      "number": 27,
+      "expected_sha256": "d5ee5ee4a0dfb847506019f6398f19251a5ebb1778226a09d1c6143c01ddb433",
+      "expected_bytes": 285813,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "054",
+      "repo": "girapphe/memostem-plugins",
+      "number": 75,
+      "expected_sha256": "42bf75fce453fb72d21587453a008e42ca85cb5a150c36d7359b7d17aebac5d4",
+      "expected_bytes": 27718,
+      "status": "verified",
+      "disposition": "clear_noise",
+      "strict": {
+        "main": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 3,
+          "by_rule": {
+            "TIG002": 3
+          }
+        },
+        "candidate": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 3,
+          "by_rule": {
+            "TIG002": 3
+          }
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 3,
+          "by_rule": {
+            "TIG002": 3
+          }
+        },
+        "candidate": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 3,
+          "by_rule": {
+            "TIG002": 3
+          }
+        }
+      }
+    },
+    {
+      "index": "055",
+      "repo": "fariqsutikno/arifwaris",
+      "number": 79,
+      "expected_sha256": "3c03fa57dc727fcb021867566fb4091da3472dce547bfacaf1c93b518f836adc",
+      "expected_bytes": 9629,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "056",
+      "repo": "legel/deepearth",
+      "number": 75,
+      "expected_sha256": "0ec384285187413d58973cce2ba96b40176a1565e53256c60ed86f04ccff133d",
+      "expected_bytes": 21035,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "057",
+      "repo": "apavlex/adhelloleadsos",
+      "number": 458,
+      "expected_sha256": "792c1fdbb2cda799254eabb63a8edef6801d5c001006054b62094752012fccc1",
+      "expected_bytes": 11879,
+      "status": "verified",
+      "disposition": "clear_noise",
+      "strict": {
+        "main": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 10,
+          "by_rule": {
+            "TIG001": 3,
+            "TIG002": 7
+          }
+        },
+        "candidate": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 10,
+          "by_rule": {
+            "TIG001": 3,
+            "TIG002": 7
+          }
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 10,
+          "by_rule": {
+            "TIG001": 3,
+            "TIG002": 7
+          }
+        },
+        "candidate": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 10,
+          "by_rule": {
+            "TIG001": 3,
+            "TIG002": 7
+          }
+        }
+      }
+    },
+    {
+      "index": "058",
+      "repo": "JPBattaglia/NinoSite",
+      "number": 52,
+      "expected_sha256": "969dd1f173b0820e20861bf1acbb2d9d6b24a657629bcd5b205424e7110accf1",
+      "expected_bytes": 32139,
+      "status": "verified",
+      "disposition": "clear_noise",
+      "strict": {
+        "main": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 3,
+          "by_rule": {
+            "TIG002": 3
+          }
+        },
+        "candidate": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 3,
+          "by_rule": {
+            "TIG002": 3
+          }
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 3,
+          "by_rule": {
+            "TIG002": 3
+          }
+        },
+        "candidate": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 3,
+          "by_rule": {
+            "TIG002": 3
+          }
+        }
+      }
+    },
+    {
+      "index": "059",
+      "repo": "br-publications/br-publications-frontend",
+      "number": 28,
+      "expected_sha256": "490c9da29d5e0c996b2fec25798f7e67d779b49a979ae72182648da93e272588",
+      "expected_bytes": 304117,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "060",
+      "repo": "garnerat/bookmark-lab",
+      "number": 14,
+      "expected_sha256": "49bba58d0378b8c6237517cb7b5c19fa5ed971c2950d992575e3315543aa9832",
+      "expected_bytes": 71286,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "061",
+      "repo": "Grovskiy/jellyfish-portfolio",
+      "number": 7,
+      "expected_sha256": "c26b81b594fe9cd3f86f24503cad73c79fdb7dec7b9ede82143ecf7445bd2c6c",
+      "expected_bytes": 2418385,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "062",
+      "repo": "libviprs/libviprs",
+      "number": 1369,
+      "expected_sha256": "a25d6720adedea7b7eed7bdc0b1ad52f6f3a4fd12d8c0085430498ccab8d73e0",
+      "expected_bytes": 3916,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 1,
+          "by_rule": {
+            "TIG003": 1
+          }
+        },
+        "candidate": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 1,
+          "by_rule": {
+            "TIG003": 1
+          }
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 1,
+          "by_rule": {
+            "TIG003": 1
+          }
+        },
+        "candidate": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 1,
+          "by_rule": {
+            "TIG003": 1
+          }
+        }
+      }
+    },
+    {
+      "index": "063",
+      "repo": "aiassistsecure/opensalon",
+      "number": 343,
+      "expected_sha256": "180421d4692b40de4dc02c83528b72f3809e4831afe99fa12c1bb15ae04dd6ef",
+      "expected_bytes": 12776,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "064",
+      "repo": "aminghuf/chapterwise",
+      "number": 3,
+      "expected_sha256": "1773e1861cd9dc4fcae402eaeb1979c26bb65bab9c77620f80226499b553b910",
+      "expected_bytes": 72758,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "065",
+      "repo": "cihanatak/BurnMeter",
+      "number": 4,
+      "expected_sha256": "08ab1919353e0dd91c8084fb62493f9e67fbb2ce61e7649868cf28ccb62d4024",
+      "expected_bytes": 104206,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "066",
+      "repo": "stevekinney/corvidae",
+      "number": 905,
+      "expected_sha256": "7023381b0cd1433c4123b7d1048d07f9b05babe9657a7e002396e7991e09b867",
+      "expected_bytes": 536,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "067",
+      "repo": "Mr-Tat/CE-Addition-simple",
+      "number": 8,
+      "expected_sha256": "e9554b19d9367b70b432791152e5c30de5730e2cad10df25d536093c004f2d1b",
+      "expected_bytes": 4707,
+      "status": "verified",
+      "disposition": "clear_noise",
+      "strict": {
+        "main": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 1,
+          "by_rule": {
+            "TIG002": 1
+          }
+        },
+        "candidate": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 1,
+          "by_rule": {
+            "TIG002": 1
+          }
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 1,
+          "by_rule": {
+            "TIG002": 1
+          }
+        },
+        "candidate": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 1,
+          "by_rule": {
+            "TIG002": 1
+          }
+        }
+      }
+    },
+    {
+      "index": "068",
+      "repo": "mindlindevelopersia/factura",
+      "number": 19,
+      "expected_sha256": "8f86a447f77dd722c06cadf140b4288c4ba2e3e96b8e09a0f02fabf889fd6c1e",
+      "expected_bytes": 9899,
+      "status": "verified",
+      "disposition": "clear_noise",
+      "strict": {
+        "main": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 2,
+          "by_rule": {
+            "TIG001": 1,
+            "TIG002": 1
+          }
+        },
+        "candidate": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 2,
+          "by_rule": {
+            "TIG001": 1,
+            "TIG002": 1
+          }
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 2,
+          "by_rule": {
+            "TIG001": 1,
+            "TIG002": 1
+          }
+        },
+        "candidate": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 2,
+          "by_rule": {
+            "TIG001": 1,
+            "TIG002": 1
+          }
+        }
+      }
+    },
+    {
+      "index": "069",
+      "repo": "amalali44/Cin-Match",
+      "number": 1,
+      "expected_sha256": "7f9f9bbfc2e6c5dfff8c8383efc32a1b5cc3bbafefa7ccd165c4b8461e43005d",
+      "expected_bytes": 36901,
+      "status": "verified",
+      "disposition": "clear_positive",
+      "strict": {
+        "main": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 1,
+          "by_rule": {
+            "TIG003": 1
+          }
+        },
+        "candidate": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 1,
+          "by_rule": {
+            "TIG003": 1
+          }
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 1,
+          "by_rule": {
+            "TIG003": 1
+          }
+        },
+        "candidate": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 1,
+          "by_rule": {
+            "TIG003": 1
+          }
+        }
+      }
+    },
+    {
+      "index": "070",
+      "repo": "mjbernalv/genai-project-sea-20262",
+      "number": 5,
+      "expected_sha256": "dd92aa009378a914dc044629cf40b6a941ec5520b23fe9b6abc576dc88264e23",
+      "expected_bytes": 9187,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "071",
+      "repo": "fzn0x/mixmusic",
+      "number": 66,
+      "expected_sha256": "32203314421962fbafa1f4fb16900e5610064ccd1b13429b1d32f6652d20c308",
+      "expected_bytes": 39189,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "072",
+      "repo": "nhannt3-gif/tu-ho-so",
+      "number": 448,
+      "expected_sha256": "db8ec22ddefe4278c2fcec722befd674a60e4da24091774bcb31c9a0d8e519a3",
+      "expected_bytes": 239707,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "073",
+      "repo": "Xrpassassin/burn-city",
+      "number": 502,
+      "expected_sha256": "73cb9a775a2c45dc8b563c57acc215a1afa821c0c059870058c1ebee7b26dac9",
+      "expected_bytes": 38326,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "074",
+      "repo": "judas-priest/mini-midi-synth",
+      "number": 26,
+      "expected_sha256": "02f248292188d1c684310c9b09f516677c6fa7c1a6234d87dfb0748954634846",
+      "expected_bytes": 86237,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "075",
+      "repo": "Horalix/table-magic-ordering-e4035476",
+      "number": 8,
+      "expected_sha256": "f1e33900e37e94329cdbbcfd0f887113b9bd1a1362184eff2acc2090e87ebe10",
+      "expected_bytes": 10926,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "076",
+      "repo": "colemak1/mythras-character-forge",
+      "number": 68,
+      "expected_sha256": "9b1ca022b79ac879fceadcbcd69bc89d9f5950806f1803425368b72fb4614b87",
+      "expected_bytes": 13298,
+      "status": "verified",
+      "disposition": "clear_positive",
+      "strict": {
+        "main": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 4,
+          "by_rule": {
+            "TIG002": 3,
+            "TIG001": 1
+          }
+        },
+        "candidate": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 4,
+          "by_rule": {
+            "TIG002": 3,
+            "TIG001": 1
+          }
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 4,
+          "by_rule": {
+            "TIG002": 3,
+            "TIG001": 1
+          }
+        },
+        "candidate": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 4,
+          "by_rule": {
+            "TIG002": 3,
+            "TIG001": 1
+          }
+        }
+      }
+    },
+    {
+      "index": "077",
+      "repo": "OBDb/Ford-F-150",
+      "number": 1994,
+      "expected_sha256": "22db22c742f5a54b65eed5c83039f05e202ad4ffd4377b2e6e4a97e26b66f0ef",
+      "expected_bytes": 486,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "078",
+      "repo": "mitkogeorgiev17/StorageLens",
+      "number": 92,
+      "expected_sha256": "ccdee360b1e692b95c17e1309da5ec82973b7b08f6233bc018d73b119d7b9616",
+      "expected_bytes": 46569,
+      "status": "verified",
+      "disposition": "clear_noise",
+      "strict": {
+        "main": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 1,
+          "by_rule": {
+            "TIG001": 1
+          }
+        },
+        "candidate": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 1,
+          "by_rule": {
+            "TIG001": 1
+          }
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 1,
+          "by_rule": {
+            "TIG001": 1
+          }
+        },
+        "candidate": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 1,
+          "by_rule": {
+            "TIG001": 1
+          }
+        }
+      }
+    },
+    {
+      "index": "079",
+      "repo": "OscarMeMe/kompisduellen",
+      "number": 98,
+      "expected_sha256": "df95328a9898e4e349be4f3819db8edb1be3ed1a76dd693ca3b0de2f70b29ecb",
+      "expected_bytes": 57272,
+      "status": "verified",
+      "disposition": "clear_positive",
+      "strict": {
+        "main": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 6,
+          "by_rule": {
+            "TIG002": 5,
+            "TIG001": 1
+          }
+        },
+        "candidate": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 6,
+          "by_rule": {
+            "TIG002": 5,
+            "TIG001": 1
+          }
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 6,
+          "by_rule": {
+            "TIG002": 5,
+            "TIG001": 1
+          }
+        },
+        "candidate": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 6,
+          "by_rule": {
+            "TIG002": 5,
+            "TIG001": 1
+          }
+        }
+      }
+    },
+    {
+      "index": "080",
+      "repo": "epnews/epnews-website",
+      "number": 188,
+      "expected_sha256": "81802dbd2bdf844a962f12b4e3b533b970c70abc0e43b8ef19b408c4ecce36d9",
+      "expected_bytes": 11019,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "081",
+      "repo": "Your-Business-Today/YourBusinessToday",
+      "number": 269,
+      "expected_sha256": "4c4f0fa397577091b018810cba4bd483e78d2ffd1e0e93cf3f6c4f75992c1514",
+      "expected_bytes": 20225,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "082",
+      "repo": "icefoxtail/AP------",
+      "number": 1109,
+      "expected_sha256": "b49174816d089379022cae5e465da29a202fc8ed12d6b97c4a9622d0e426d3f8",
+      "expected_bytes": 3193,
+      "status": "unavailable",
+      "disposition": "baseline_unflagged",
+      "historical_modes": {
+        "strict": "clean",
+        "quiet": "clean"
+      }
+    },
+    {
+      "index": "083",
+      "repo": "VictorMoni/TodoApp",
+      "number": 3,
+      "expected_sha256": "5c621ea150f37e1acf2c1727bcab7c86bb3b9962142dd2451cc2bd1117d091d0",
+      "expected_bytes": 42058,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "084",
+      "repo": "yuliia1024/easy_cook.backend",
+      "number": 19,
+      "expected_sha256": "ed6b5d9cfc2f158b77e20f58111fbf6c8733cb3539532e72bccce3153c67306a",
+      "expected_bytes": 28685,
+      "status": "verified",
+      "disposition": "clear_noise",
+      "strict": {
+        "main": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 1,
+          "by_rule": {
+            "TIG002": 1
+          }
+        },
+        "candidate": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 1,
+          "by_rule": {
+            "TIG002": 1
+          }
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 1,
+          "by_rule": {
+            "TIG002": 1
+          }
+        },
+        "candidate": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 1,
+          "by_rule": {
+            "TIG002": 1
+          }
+        }
+      }
+    },
+    {
+      "index": "085",
+      "repo": "sdmillard/Go-West-",
+      "number": 152,
+      "expected_sha256": "a04d1989f73e76ab3cf946a49a9805798f1ea1dd295f4f0b8f7fe3a420d249b8",
+      "expected_bytes": 32317,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "086",
+      "repo": "CTalkobt/mmemu",
+      "number": 145,
+      "expected_sha256": "e23bce9a53adee2aa7acef9093d0f223fdcba1ad8e4df784bbbf62adfe1c018e",
+      "expected_bytes": 15128,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "087",
+      "repo": "Voltir/grit",
+      "number": 233,
+      "expected_sha256": "753db13678459126c0cb9a68c8f79ebe86be21815e430f925b9ff6e8392daf27",
+      "expected_bytes": 21510,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "088",
+      "repo": "zaidejjo/zz",
+      "number": 167,
+      "expected_sha256": "47e000410fcaa1c9218bcf31df451c632a2446d6eb30ee7fa4e04958575a4b66",
+      "expected_bytes": 6717,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "089",
+      "repo": "chequepa/vinndex",
+      "number": 191,
+      "expected_sha256": "4d45c4c2c6190464350efa2d77709f9f4bb5c3f587ad36191e93844bdbff9eef",
+      "expected_bytes": 46630,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "090",
+      "repo": "PodioTickets/backend",
+      "number": 204,
+      "expected_sha256": "943afed9e320ba3efeceffad7472b8dc2fa69ff66a0df37e39e15ed8703edf41",
+      "expected_bytes": 10419,
+      "status": "verified",
+      "disposition": "clear_noise",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "091",
+      "repo": "JOJO165556/cryptotracker-lab",
+      "number": 16,
+      "expected_sha256": "f6f6859bb79bb0a701c5ca3284a5a9cbcf32739ba81acca0dcfe89e041cfe96f",
+      "expected_bytes": 62933,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "092",
+      "repo": "anon987654321/pub4",
+      "number": 610,
+      "expected_sha256": "fa5479e9050c9841e1a478a36aa90b4c3b88abd848fd23348c3bd8eb22019142",
+      "expected_bytes": 3358,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "093",
+      "repo": "Braand-web/coden",
+      "number": 62,
+      "expected_sha256": "ab787538162234d4d892ed4555867231b6de13ada81e5bfb95a1829602555100",
+      "expected_bytes": 90383,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "094",
+      "repo": "PodioTickets/frontend",
+      "number": 341,
+      "expected_sha256": "9b838bf4fcf8b5ca26c42f1afdee3ac8aa27034c223c44d2b4c41abd74e73a3c",
+      "expected_bytes": 9908,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "095",
+      "repo": "R4yHarris/github-agent-roster",
+      "number": 98,
+      "expected_sha256": "b4bb25f6d288dc5fa07391e39d53def75226d5c43d1f64360ba5339f416ad625",
+      "expected_bytes": 50253,
+      "status": "verified",
+      "disposition": "clear_noise",
+      "strict": {
+        "main": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 6,
+          "by_rule": {
+            "TIG002": 6
+          }
+        },
+        "candidate": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 6,
+          "by_rule": {
+            "TIG002": 6
+          }
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 6,
+          "by_rule": {
+            "TIG002": 6
+          }
+        },
+        "candidate": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 6,
+          "by_rule": {
+            "TIG002": 6
+          }
+        }
+      }
+    },
+    {
+      "index": "096",
+      "repo": "natecross123/NathansPhotography",
+      "number": 1,
+      "expected_sha256": "310b82f98c52979180018fbf3bcd9caa17dc24837ea7112eb2d7b024531a8805",
+      "expected_bytes": 18419,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "097",
+      "repo": "flaience/sisag",
+      "number": 465,
+      "expected_sha256": "a2a213e11592caaba22cd9c80758de1dea9840cf0bb2db078026f977df48670a",
+      "expected_bytes": 21838,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "098",
+      "repo": "caisergan/monocode",
+      "number": 9,
+      "expected_sha256": "b871d647cb9b61d13fb1afad02d18c93c7b01944a5979f9424b8c8df9b09a114",
+      "expected_bytes": 9830,
+      "status": "verified",
+      "disposition": "baseline_unflagged",
+      "strict": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        },
+        "candidate": {
+          "status": "clean",
+          "exit_code": 0,
+          "findings": 0,
+          "by_rule": {}
+        }
+      }
+    },
+    {
+      "index": "099",
+      "repo": "acg-box/decodex",
+      "number": 2166,
+      "expected_sha256": "16418ea37584a15e598f9a0a856a152d8dafbb826b2f86698bc3b161ab2f6357",
+      "expected_bytes": 39232,
+      "status": "verified",
+      "disposition": "clear_noise",
+      "strict": {
+        "main": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 2,
+          "by_rule": {
+            "TIG002": 2
+          }
+        },
+        "candidate": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 2,
+          "by_rule": {
+            "TIG002": 2
+          }
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 2,
+          "by_rule": {
+            "TIG002": 2
+          }
+        },
+        "candidate": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 2,
+          "by_rule": {
+            "TIG002": 2
+          }
+        }
+      }
+    },
+    {
+      "index": "100",
+      "repo": "CivicTechTO/toronto-bids",
+      "number": 232,
+      "expected_sha256": "1df7e7c9cc67827d7a9959c8542edae826d9dd8202e8c8f89a2604685c44c6d8",
+      "expected_bytes": 45572,
+      "status": "verified",
+      "disposition": "clear_noise",
+      "strict": {
+        "main": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 3,
+          "by_rule": {
+            "TIG001": 3
+          }
+        },
+        "candidate": {
+          "status": "red",
+          "exit_code": 1,
+          "findings": 3,
+          "by_rule": {
+            "TIG001": 3
+          }
+        }
+      },
+      "quiet": {
+        "main": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 3,
+          "by_rule": {
+            "TIG001": 3
+          }
+        },
+        "candidate": {
+          "status": "yellow",
+          "exit_code": 0,
+          "findings": 3,
+          "by_rule": {
+            "TIG001": 3
+          }
+        }
+      }
+    }
+  ]
+}

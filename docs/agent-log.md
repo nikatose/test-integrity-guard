@@ -369,3 +369,10 @@
 - #391 merged ced9bfc after all PR CI green (52032988811/52032988825/52032988846; macOS ARM64 job 160883658876). Main push CI 52038148858/52038148863 green; macOS job 160900380692 passed 706 tests and installed Codex/Claude simulations. Both frozen benchmarks 113/113 + 13/13; live agent sessions and owner's clipboard remain untested.
 - v0.6.0 exact tag and alpha prerelease published at `ced9bfc42993516a6280a4ef325f865b2ed9ae98`, one-time release job 52038795262 green; #392 closed unmerged, branch retained. Tag verified via connector; no PyPI publication.
 - Separate pin PR updates workflow, current installation examples and macOS owner checklist to the exact tagged SHA; clipboard check and no-Homebrew install guidance; merge only with green CI.
+
+## 2026-12-28 — restore historical external CI offline
+- Owner requested separate PR; preserve old gate/thresholds, compare #394 and main in both modes and report before merging.
+- Recovered 96 exact historical SHA-256 diffs; 4 HTTP 404 explicitly not scanned (historically unflagged and clean both modes). Three changed Git index abbreviations restored by verified original hash. Frozen manifest and labels untouched.
+- main 14bdc24 vs #394 4ba6a11: Strict 23 red/0 yellow/73 clean; Quiet 3 red/20 yellow/73 clean, both 324 findings, 0 lost rule/path/line/severity identities or blockages. Twelve message/evidence changes per mode listed in evaluation/frozen-v020-restoration-20261228.md.
+- Same legacy 6/6 threshold; offline mode additionally checks explicit Strict/Quiet retention for known positives. Extra/mismatched input fails; old online mode still rejects incomplete 100. New TIG008 gaps tracked separately in #397.
+- No code/rules or thresholds lowered; separate PR and full CI required before merging.
