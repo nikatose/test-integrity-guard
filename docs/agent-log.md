@@ -404,3 +404,12 @@
 - Consolidate #394, #395 and #396 on #394 with their commits retained; resolve the analyzer import overlap by including both imports, retain all new tests and stage logs. Old Strict test assertions/fixtures unchanged; four prior implicit-Strict calls now explicitly select Strict, and new default/legacy/action simulation tests added.
 - Exact current source and tests verified against main; combined local suite 734/734, labeled regression corpora 113/113 and 13/13. Combined replay of owner's unlabelled 100 diffs matches #396 byte-equivalent JSON and exit results, strict 26/100 and Quiet 11/100 blocking, 273/275 raw findings. Not an accuracy estimate.
 - Frozen old live 100-PR evaluation unchanged. On 2026-12-28 GitHub still returns HTTP 404 for Viviana-M/gestion-obras-SECAR#56, icefoxtail/AP------#1109 and iouchatti/reMath#23; local exclusions/manifests identify them but no verified raw copies of those inputs were recovered. No merging to main while that gate is incomplete.
+
+## New external offline sample — initial blind result
+
+- Owner approved replacing the unstable live gate only with a genuinely frozen replacement. Four historical PR inputs returned HTTP 404; historical workflow/script/results remain unchanged.
+- Candidate `20cdca1`: 100 complete public PR diffs from 100 repositories, licensed MIT/BSD, verified file/line/hunk counts, exact hash and base/head license match; 468 search candidates tried. Risk-enriched convenience sample, not random; related projects exist.
+- 100 blind AI primary labels and 27 independent second reviews; final 74 clean, 5 positive, 14 mixed, 3 uncertain, 4 out of scope. Human review pending. Manifest `1c1d57924e5b159e57b6556ef1f59736332188de1d191f8d853d73924e0b32ae`; labels `2aa4fbf68d9976430f2953c6d24ca049e1cd632f85354c00ab53cf143c4cffb5`.
+- Strict: positive red/yellow/missed 1/0/4 of 5; 15/74 clean red. Quiet: 0/1/4 of 5; 3/74 clean red. All 200 scans completed, correct-family counts identical. Four missed CI cases.
+- Draft offline gate retains detected families and forbids new clean red; minimum six independent detected positives not met (1/6). Six new local gate policy tests plus 734 existing tests pass; draft not activated. Freeze archived privately with license notices. See `evaluation/offline-v1-initial-report.md`.
+- No merge and no replacement of mandatory live gate until adequate evidence; report published first. Next: distinct blind positive-rich supplement, TIG008 improvements with regression controls; this reported sample becomes development-only if used for tuning.
