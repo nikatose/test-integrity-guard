@@ -24,7 +24,8 @@ from .python_rules import (
 from .javascript_rules import moved_javascript_test_lines, preserved_await_javascript_assertions
 from .rust_rules import preserved_rust_parameterization_lines
 from .skip_rules import (dotnet_contextual_skip_reassignments, playwright_fixme_replacement_lines, preserved_dotnet_skip_reason_lines,
-                         qunit_skip_replacement_lines, rust_conditional_ignore_lines)
+                         qunit_skip_replacement_lines, rust_conditional_ignore_lines, pytest_fixture_skip_names)
+from .assertion_changes import ASSERTION_CHANGED, changed_assertions, widened_numeric_bound
 from .models import DiffLine, Finding
 from .lexical import (
     _is_comment_line,
@@ -234,20 +235,7 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
     }
     # A newly added pytest fixture that calls pytest.skip disables tests
     # that start requesting that fixture, even though the skip is in conftest.py.
-    fixture_groups: dict[tuple[str, int | None], list[DiffLine]] = {}
-    for candidate in all_lines:
-        if candidate.kind in {"context", "add"} and candidate.path.endswith(".py"):
-            fixture_groups.setdefault((candidate.path, candidate.hunk_id), []).append(candidate)
-    skipping_fixtures: set[str] = set()
-    for group in fixture_groups.values():
-        has_fixture = any(re.match(r"^\s*@pytest\.fixture\b", x.content) for x in group)
-        has_skip = any(x.kind == "add" and re.search(r"\bpytest\.skip\s*\(", x.content) for x in group)
-        if has_fixture and has_skip:
-            skipping_fixtures.update(
-                match.group(1)
-                for x in group
-                if (match := re.match(r"^\s*def\s+([A-Za-z_]\w*)\s*\(", x.content))
-            )
+    skipping_fixtures = pytest_fixture_skip_names(all_lines, side_code)
     fixture_skip_lines = {
         item for item in added
         if (match := re.match(r"^\s*def\s+test\w*\s*\(([^)]*)\)", item.content))
@@ -275,6 +263,12 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
             if in_pytestmark_list and "]" in code:
                 in_pytestmark_list = False
 
+    replaced_assertions = changed_assertions(changed, signal_text, kept | {old for old, _, _ in weakened})
+    for old, new in list(replaced_assertions.items()):
+        if widened_numeric_bound(old, new):
+            weakened.append((old, new, "A numerical acceptance bound was loosened."))
+            weakened_old.add(old)
+            del replaced_assertions[old]
     contextual_losses = _contextual_assertion_losses(all_lines, multiline_masks)
     findings: list[Finding] = [
         Finding(
@@ -392,8 +386,9 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                     severity="warning",
                     path=source_path(item),
                     line=item.old_line,
-                    message="An assertion or expected-exception check was removed.",
-                    evidence=item.content.strip(),
+                    message=ASSERTION_CHANGED if item in replaced_assertions else "An assertion or expected-exception check was removed.",
+                    evidence=(f"{item.content.strip()} -> {replaced_assertions[item].content.strip()}"
+                              if item in replaced_assertions else item.content.strip()),
                 )
             )
         elif item.kind == "add" and (

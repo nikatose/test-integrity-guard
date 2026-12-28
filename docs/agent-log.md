@@ -370,9 +370,54 @@
 - v0.6.0 exact tag and alpha prerelease published at `ced9bfc42993516a6280a4ef325f865b2ed9ae98`, one-time release job 52038795262 green; #392 closed unmerged, branch retained. Tag verified via connector; no PyPI publication.
 - Separate pin PR updates workflow, current installation examples and macOS owner checklist to the exact tagged SHA; clipboard check and no-Homebrew install guidance; merge only with green CI.
 
+## Precision work after v0.6.0 — development step 1
+
+- Starting main `14bdc24`; historical nine-family diagnosis and prospective 250-PR protocol in `evaluation/precision-v060-plan.md`; fresh selection, comparison and AI experiment not yet run.
+- Reproduced five value-to-length replacements without TIG004 (three Python yellow, two JS/TS clear); limited fix recognizes isolated exact-length replacement of nonempty literal sequences. Current Quiet TIG004 policy unchanged.
+- Five positive regressions and 13 controls pass; local current test subset 51/51. Historical 583-test snapshot 581/583 before and after (same two obsolete version/policy assertions); no expectations edited. Historical corpora 113/113 + 13/13 before and after. Full current CI required.
+- No rule-wide promotion/suppression, no changed old tests/labels, no new languages, no external AI/API. Results are development-only.
+- TIG003 scope correction: six baseline false reds (comment, string, docstring, trailing comment, sibling helper/fixture) now clear; six real requested-fixture skip controls remain red. Local 55/55; historical benchmarks unchanged.
+- #394 initial 708 unit tests on Linux, benchmark and package passed; Tests passed after rerun of cancelled macOS. Frozen v0.2.0 external evaluation failed twice on three HTTP 404 inputs, so merge remains blocked. No changes to its checks or input manifest.
+- Candidate collection: 1,200 general search records, 957 distinct non-excluded repositories; targeted queries rate-limited. No new candidate diffs scanned or labeled yet.
+
+
+## Post-v0.6.0 precision — automatic CI gate
+
+- Fix TIG008 for an existing automatic test job newly restricted to manual dispatch; require an existing job, event evidence and test scope. No global severity, existing test or frozen CI changes.
+- 11 new unittest cases and 62 archived CI regression tests pass locally. Development replay of the published 250-PR set: 500 strict/quiet runs, only T-129 changed (clear to red in both); this is not an independent accuracy estimate.
+- Keep mandatory old external CI unchanged; no merge until its missing inputs are restored and all required checks pass. TIG003 and ambiguous matrix exclusions remain follow-up work.
+- Owner-approved later portfolio benchmark: larger real PR corpus, provenance and frozen diffs/commit IDs, independently adjudicated labels, distinct calibration and untouched evaluation sets, per-rule precision/recall and false-block counts with denominators; comparative runs use identical inputs and pinned competitors. Do not tune on the final evaluation or advertise production accuracy from the development corpus.
+
+
+## Post-v0.6.0 — noise on 100 owner-provided AI-marked PRs
+
+- Base `14bdc24`; archive `ai-pr-sample-100(1).zip`, SHA256 `67944bc3b12dab4625c4dcfd5579e5658c9d70853299f6b6a37987304e94dc87`. Verified all 100 manifest diff hashes; no labels. Development set only, never independent evaluation.
+- Baseline reproduced: strict 27/100 blocked, quiet 12/100; 271 raw findings in each. Candidate: strict 26/100, 273 findings; quiet 11/100, 275 findings; no input errors. Two clears (059 pytest coverage/report, 094 expected-exception idiom); one newly red (065 deleted e2e tests and support files).
+- 12 existing assertion findings now describe visible changes instead of removal, still warnings. Human output groups them per file, severity and rule; JSON retains individual evidence. Strict still exits nonzero on warnings. Uncertain replacements stay conservative; recognized stronger checks already clean remain clean.
+- Added 8 regression methods (multiple positive and negative cases); 49 downloaded current tests pass. Older archived suite 580 cases has identical 2 failures and 1 import error before/after (version, outdated quiet expectation, benchmark import); no existing tests changed.
+- Archived rule corpora 113/113 and 13/13 exact. Candidate strict/quiet CLI: primary 69/113 vs 50/113 blocked; 19 warnings-only PRs include test/assertion/parameterization removal. External archive 4/12 vs 3/12 valid, 1 malformed input; one test deletion warning only. Changing defaults requires owner consent; CLI/action unchanged.
+- No mandatory external CI changes. Do not merge until full required CI green and original external input data restored. This comparison measures noise/workload only, not accuracy.
+
+## Consolidation and owner-approved Quiet default
+
+- Owner approved Quiet as the ordinary diff CLI and composite-action default; Strict remains opt-in for critical code. Explicit legacy diff CLI --fail-on without --mode selects Strict; the action's existing error threshold is unchanged, and critical action use is mode: strict plus fail-on: warning. Released v0.6.0 pin remains unchanged.
+- Consolidate #394, #395 and #396 on #394 with their commits retained; resolve the analyzer import overlap by including both imports, retain all new tests and stage logs. Old Strict test assertions/fixtures unchanged; four prior implicit-Strict calls now explicitly select Strict, and new default/legacy/action simulation tests added.
+- Exact current source and tests verified against main; combined local suite 734/734, labeled regression corpora 113/113 and 13/13. Combined replay of owner's unlabelled 100 diffs matches #396 byte-equivalent JSON and exit results, strict 26/100 and Quiet 11/100 blocking, 273/275 raw findings. Not an accuracy estimate.
+- Frozen old live 100-PR evaluation unchanged. On 2026-12-28 GitHub still returns HTTP 404 for Viviana-M/gestion-obras-SECAR#56, icefoxtail/AP------#1109 and iouchatti/reMath#23; local exclusions/manifests identify them but no verified raw copies of those inputs were recovered. No merging to main while that gate is incomplete.
+
+## New external offline sample — initial blind result
+
+- Owner approved replacing the unstable live gate only with a genuinely frozen replacement. Four historical PR inputs returned HTTP 404; historical workflow/script/results remain unchanged.
+- Candidate `20cdca1`: 100 complete public PR diffs from 100 repositories, licensed MIT/BSD, verified file/line/hunk counts, exact hash and base/head license match; 468 search candidates tried. Risk-enriched convenience sample, not random; related projects exist.
+- 100 blind AI primary labels and 27 independent second reviews; final 74 clean, 5 positive, 14 mixed, 3 uncertain, 4 out of scope. Human review pending. Manifest `1c1d57924e5b159e57b6556ef1f59736332188de1d191f8d853d73924e0b32ae`; labels `2aa4fbf68d9976430f2953c6d24ca049e1cd632f85354c00ab53cf143c4cffb5`.
+- Strict: positive red/yellow/missed 1/0/4 of 5; 15/74 clean red. Quiet: 0/1/4 of 5; 3/74 clean red. All 200 scans completed, correct-family counts identical. Four missed CI cases.
+- Draft offline gate retains detected families and forbids new clean red; minimum six independent detected positives not met (1/6). Six new local gate policy tests plus 734 existing tests pass; draft not activated. Freeze archived privately with license notices. See `evaluation/offline-v1-initial-report.md`.
+- No merge and no replacement of mandatory live gate until adequate evidence; report published first. Next: distinct blind positive-rich supplement, TIG008 improvements with regression controls; this reported sample becomes development-only if used for tuning.
+
 ## 2026-12-28 — restore historical external CI offline
 - Owner requested separate PR; preserve old gate/thresholds, compare #394 and main in both modes and report before merging.
 - Recovered 96 exact historical SHA-256 diffs; 4 HTTP 404 explicitly not scanned (historically unflagged and clean both modes). Three changed Git index abbreviations restored by verified original hash. Frozen manifest and labels untouched.
 - main 14bdc24 vs #394 4ba6a11: Strict 23 red/0 yellow/73 clean; Quiet 3 red/20 yellow/73 clean, both 324 findings, 0 lost rule/path/line/severity identities or blockages. Twelve message/evidence changes per mode listed in evaluation/frozen-v020-restoration-20261228.md.
 - Same legacy 6/6 threshold; offline mode additionally checks explicit Strict/Quiet retention for known positives. Extra/mismatched input fails; old online mode still rejects incomplete 100. New TIG008 gaps tracked separately in #397.
 - No code/rules or thresholds lowered; separate PR and full CI required before merging.
+- #398 merged a881f92 after all four PR CI green: 52207369195 / 52207369230 / 52207369210 / 52207369214. Owner explicitly authorized offline migration of the same gate with four documented historical losses; earlier live-input blocker superseded only as specified, not by the new 100-PR experiment. Existing #394 synchronized without code changes.

@@ -91,7 +91,7 @@ _XFAIL = re.compile(
     r"@unittest\.expectedFailure\b|\b(?:test|it)\.failing\s*\("
 )
 _FOCUSED = re.compile(r"(?<![.\w])f(?:it|describe)\s*\(|\b(?:(?:it|specify|describe|context|suite)\.only|test\.(?:concurrent\.)?only|(?:test|it|describe)\.only\.each)\s*(?:\(|\x60)")
-_TEST_DIRS = {"test", "tests", "__tests__", "spec"}
+_TEST_DIRS = {"test", "tests", "__tests__", "spec", "e2e"}
 _TEST_SUFFIXES = {
     ".test.js", ".test.jsx", ".test.ts", ".test.tsx",
     ".spec.js", ".spec.jsx", ".spec.ts", ".spec.tsx",
@@ -115,7 +115,9 @@ def _is_test_path(path: str) -> bool:
         or (raw_filename[:4].lower() == "test" and len(raw_filename) > 4 and raw_filename[4].isupper())
     ):
         return True
-    if PurePosixPath(filename).suffix in _JS_TEST_EXTENSIONS and stem in {"test", "spec"}:
+    if PurePosixPath(filename).suffix in _JS_TEST_EXTENSIONS and (
+        stem in {"test", "spec"} or stem.endswith(".e2e-spec")
+    ):
         return True
     if filename in {"tests.rs", "test.rs"} or filename.endswith("_tests.rs"):
         return True

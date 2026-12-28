@@ -38,7 +38,7 @@ class CliTests(unittest.TestCase):
         )
         output = io.StringIO()
         with patch("sys.stdin", io.StringIO(diff)), redirect_stdout(output):
-            exit_code = main(["--format", "json"])
+            exit_code = main(["--mode", "strict", "--format", "json"])
 
         payload = json.loads(output.getvalue())
         self.assertEqual(exit_code, 1)
@@ -81,7 +81,7 @@ class CliTests(unittest.TestCase):
         )
         output = io.StringIO()
         with patch("sys.stdin", io.StringIO(diff)), redirect_stdout(output):
-            exit_code = main([])
+            exit_code = main(["--mode", "strict"])
         self.assertEqual(exit_code, 1)
         self.assertIn("WARNING TIG002 tests/test_demo.py:1", output.getvalue())
         self.assertIn("assert result == expected", output.getvalue())
@@ -96,7 +96,7 @@ class CliTests(unittest.TestCase):
         )
         output = io.StringIO()
         with patch("sys.stdin", io.StringIO(diff)), redirect_stdout(output):
-            exit_code = main([])
+            exit_code = main(["--mode", "strict"])
         self.assertEqual(exit_code, 1)
         self.assertIn("2 occurrences", output.getvalue())
         self.assertEqual(output.getvalue().count("WARNING TIG002"), 1)
@@ -111,7 +111,7 @@ class CliTests(unittest.TestCase):
         )
         output = io.StringIO()
         with patch("sys.stdin", io.StringIO(diff)), redirect_stdout(output):
-            exit_code = main(["--format", "json"])
+            exit_code = main(["--mode", "strict", "--format", "json"])
         payload = json.loads(output.getvalue())
         self.assertEqual(exit_code, 1)
         self.assertEqual(payload["summary"]["total"], 2)

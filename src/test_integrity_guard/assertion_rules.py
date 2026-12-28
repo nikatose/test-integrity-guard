@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import ast
+import json
 import math
-from decimal import Decimal, InvalidOperation
 import re
+from collections import Counter
+from decimal import Decimal, InvalidOperation
 from pathlib import PurePosixPath
 
 from .models import DiffLine
@@ -186,6 +188,65 @@ def _python_approx_weakening(old: str, new: str) -> str | None:
     before, after = _approx_tolerance(old), _approx_tolerance(new)
     if before and after and before[:2] == after[:2] and after[2] > before[2]:
         return "pytest.approx accepts a larger explicit numeric tolerance."
+    return None
+
+
+def _literal_sequence_length_weakening(old: str, new: str, path: str) -> str | None:
+    """Recognize only a nonempty literal sequence replaced by its exact length.
+
+    Deliberately do not evaluate names, calls, spread elements, or arbitrary
+    JavaScript expressions. An empty sequence has no element values to lose.
+    """
+    message = "The expected sequence values were replaced by a length-only check."
+    if max(len(old), len(new)) > 4096:
+        return None
+    if path.lower().endswith(".py"):
+        try:
+            before, after = ast.parse(old.strip()), ast.parse(new.strip())
+        except (SyntaxError, ValueError, RecursionError):
+            return None
+        if len(before.body) != 1 or len(after.body) != 1:
+            return None
+        a, b = before.body[0], after.body[0]
+        if not (
+            isinstance(a, ast.Assert) and isinstance(b, ast.Assert)
+            and a.msg is None and b.msg is None
+            and isinstance(a.test, ast.Compare) and isinstance(b.test, ast.Compare)
+            and len(a.test.ops) == len(b.test.ops) == 1
+            and isinstance(a.test.ops[0], ast.Eq) and isinstance(b.test.ops[0], ast.Eq)
+        ):
+            return None
+        actual, expected = a.test.left, a.test.comparators[0]
+        measured, count = b.test.left, b.test.comparators[0]
+        if (
+            isinstance(actual, ast.Name)
+            and isinstance(expected, (ast.List, ast.Tuple)) and expected.elts
+            and all(isinstance(element, ast.Constant) for element in expected.elts)
+            and isinstance(measured, ast.Call)
+            and isinstance(measured.func, ast.Name) and measured.func.id == "len"
+            and len(measured.args) == 1 and not measured.keywords
+            and isinstance(measured.args[0], ast.Name) and measured.args[0].id == actual.id
+            and isinstance(count, ast.Constant) and type(count.value) is int
+            and count.value == len(expected.elts)
+        ):
+            return message
+    elif PurePosixPath(path.lower()).suffix in {".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".mts", ".cts"}:
+        before = re.fullmatch(r"\s*expect\(\s*([A-Za-z_$][\w$]*)\s*\)\.(?:toEqual|toStrictEqual)\((.*)\)\s*;?\s*", old)
+        after = re.fullmatch(r"\s*expect\(\s*([A-Za-z_$][\w$]*)\s*\)\.toHaveLength\(\s*([0-9]{1,4})\s*\)\s*;?\s*", new)
+        if not before or not after or before.group(1) != after.group(1):
+            return None
+        try:
+            expected = json.loads(before.group(2))
+        except (ValueError, RecursionError):
+            return None
+        if (
+            isinstance(expected, list) and expected
+            and all(type(element) in {str, bool, int, float, type(None)}
+                    and (not isinstance(element, float) or math.isfinite(element))
+                    for element in expected)
+            and after.group(2) == str(len(expected))
+        ):
+            return message
     return None
 
 
@@ -630,6 +691,14 @@ def find_weakened_assertions(
         key = (old_line.path, old_line.hunk_id)
         deleted_by_hunk.setdefault(key, []).append((index, old_line, statement))
 
+    # Only infer this new weakness for an isolated one-line replacement.
+    # A larger edit may preserve the expected values elsewhere.
+    deleted_counts = Counter((item.path, item.hunk_id) for item in deleted)
+    added_counts = Counter((item.path, item.hunk_id) for item in added)
+    context_by_hunk: dict[tuple[str, int | None], list[DiffLine]] = {}
+    for item in context:
+        context_by_hunk.setdefault((item.path, item.hunk_id), []).append(item)
+
     findings: list[tuple[DiffLine, DiffLine, str]] = []
     used_deleted: set[int] = set()
 
@@ -641,6 +710,22 @@ def find_weakened_assertions(
             explanation = _weakening(old_statement, new_statement)
             if explanation is None and (old_line.old_path or old_line.path).lower().endswith(".py") and new_line.path.lower().endswith(".py"):
                 explanation = _python_approx_weakening(old_statement, new_statement)
+            key = (new_line.path, new_line.hunk_id)
+            if (
+                explanation is None
+                and deleted_counts[key] == added_counts[key] == 1
+                and PurePosixPath(old_line.old_path or old_line.path).suffix.lower()
+                    == PurePosixPath(new_line.path).suffix.lower()
+                and old_line.content[:len(old_line.content) - len(old_line.content.lstrip())]
+                    == new_line.content[:len(new_line.content) - len(new_line.content.lstrip())]
+                and old_line.old_line is not None and new_line.new_line is not None
+                and all(
+                    (item.old_line > old_line.old_line) == (item.new_line > new_line.new_line)
+                    for item in context_by_hunk.get(key, ())
+                    if item.old_line is not None and item.new_line is not None
+                )
+            ):
+                explanation = _literal_sequence_length_weakening(old_line.content, new_line.content, new_line.path)
             if explanation:
                 findings.append((old_line, new_line, explanation))
                 used_deleted.add(index)

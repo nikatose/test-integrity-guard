@@ -22,7 +22,7 @@ It does not execute changed code, install project dependencies, contact external
 
 ## Local check
 
-`tig check --lang ru` automatically compares the whole current Git worktree (even when launched from a subdirectory) and staged snapshot against HEAD, with the existing quiet rules and short text output. The staged snapshot is checked separately so an unstaged restoration cannot hide a staged weakening; identical findings are deduplicated. New non-ignored regular files are included on POSIX by refusing symlink traversal. No Git staging, writes, network operations or test execution are requested. Use trusted local Git configuration and environment (Git may use locally configured filters). Run with `--mode strict` if desired; the explicit legacy diff CLI retains strict as its default. The `--simple` switch applies to text only, not machine formats.
+`tig check --lang ru` automatically compares the whole current Git worktree (even when launched from a subdirectory) and staged snapshot against HEAD, with the existing quiet rules and short text output. The staged snapshot is checked separately so an unstaged restoration cannot hide a staged weakening; identical findings are deduplicated. New non-ignored regular files are included on POSIX by refusing symlink traversal. No Git staging, writes, network operations or test execution are requested. Use trusted local Git configuration and environment (Git may use locally configured filters). Run with `--mode strict` if desired; the diff CLI also defaults to Quiet in Unreleased development; the pinned v0.6.0 diff CLI retains Strict by default. The `--simple` switch applies to text only, not machine formats.
 
 Not checked: ignored files, committed history, nested Git repository contents or binary assets as text. An unborn repository, unresolved conflict, unsafe new file, invalid UTF-8 or review limits (12 MiB of combined patch data, 1,000 new files, Git command timeout) fail with exit 2 rather than claim clean; on platforms without secure POSIX file access, stage new files and retry. No guarantee that a green check means correct code. This is a local check, not a substitute for CI or human review.
 
@@ -88,20 +88,20 @@ Choose the reporting mode:
 git -c core.fsmonitor=false diff --no-ext-diff --no-textconv -M --unified=10 origin/main...HEAD -- | test-integrity-guard --mode quiet
 ```
 
-- `--mode strict` is the default and preserves existing behavior: findings retain their normal severities, and warnings fail the CLI by default.
-- `--mode quiet` keeps every finding visible, but only high-risk TIG003, TIG004, TIG005, TIG006, TIG008, TIG009, deletion of an entire test file without a meaningful replacement, and removal of the last meaningful assertion from a supported Python or JS/TS test body are red/blocking. A whole-file replacement requires one-to-one complete evidence, not a matching name or a dummy test such as `def test_dummy(): assert True`. A detected move outside recognized test paths is also blocking. Other findings are yellow warnings and do not fail the CLI. The full finding list remains available in JSON.
+- `--mode strict` is the opt-in mode for critical changes and preserves existing behavior: findings retain their normal severities, and warnings fail the CLI by default.
+- `--mode quiet` (the Unreleased default; explicitly select it on v0.6.0) keeps every finding visible, but only high-risk TIG003, TIG004, TIG005, TIG006, TIG008, TIG009, deletion of an entire test file without a meaningful replacement, and removal of the last meaningful assertion from a supported Python or JS/TS test body are red/blocking. A whole-file replacement requires one-to-one complete evidence, not a matching name or a dummy test such as `def test_dummy(): assert True`. A detected move outside recognized test paths is also blocking. Other findings are yellow warnings and do not fail the CLI. The full finding list remains available in JSON.
 
 Choose which finding severity should make the command fail in strict mode:
 
 ```bash
-git -c core.fsmonitor=false diff --no-ext-diff --no-textconv -M --unified=10 origin/main...HEAD -- | test-integrity-guard --fail-on error
+git -c core.fsmonitor=false diff --no-ext-diff --no-textconv -M --unified=10 origin/main...HEAD -- | test-integrity-guard --mode strict --fail-on error
 ```
 
-`--fail-on` accepts `none`, `warning` (the strict-mode default), or `error`. Quiet mode always fails only on errors so yellow findings do not fail CI.
+`--fail-on` accepts `none`, `warning` (the strict-mode default), or `error`. Quiet mode always fails only on errors so yellow findings do not fail CI. For compatibility, an explicit `--fail-on` without `--mode` on the diff CLI selects Strict; explicitly requesting Quiet always takes precedence.
 
 The command exits with:
 
-- `0` when no finding meets the selected `--fail-on` threshold (including when `--fail-on none` is used);
+- `0` when no finding meets the selected mode threshold (including explicit Strict with `--fail-on none`);
 - `1` when at least one finding meets the selected threshold;
 - `2` when the input cannot be read. Post-release main also rejects recognized incomplete/malformed input and opaque test/config source explicitly; see [robustness review](robustness-review.md).
 
@@ -138,14 +138,14 @@ jobs:
           python-version: "3.12"
       - uses: nikatose/test-integrity-guard@ced9bfc42993516a6280a4ef325f865b2ed9ae98
         with:
-          mode: quiet # optional; strict is the default
+          mode: quiet # explicit for pinned v0.6.0; Unreleased defaults to quiet
 ```
 
 The example pins the reviewed v0.6.0 release commit `ced9bfc`. This hardened action supports Python 3.10 or newer. Never use a mutable branch or an action supplied by the PR being checked.
 
-The CLI and composite action have different strict-mode defaults: running the CLI directly fails on warnings by default, whereas the action's `fail-on` input defaults to `error`. Set `fail-on: warning` in the action's `with:` block for the same strict exit threshold as the CLI. Quiet mode always fails only on errors, regardless of `fail-on`.
+Both the diff CLI and composite action default to Quiet in Unreleased development. The immutable v0.6.0 tag still has Strict as the diff CLI/action default, so explicitly request Quiet with that pin. For critical code, use `--mode strict` on the CLI; in the action's `with:` block use both `mode: strict` and `fail-on: warning` to block warnings as well. The action's existing `fail-on` default remains `error` for compatibility. Quiet mode always fails only on errors, regardless of `fail-on`.
 
-In strict mode, severity is `error` for added skips, expected-failure markers and focused-test modifiers; early returns; test files moved outside recognized test paths; and added configuration that excludes tests or allows a test step/job to fail. A removed CI test command is a `warning`; other findings are also `warning`. Set `with: mode: quiet` to block only the high-risk rules while keeping lower-risk findings as non-blocking annotations.
+In strict mode, severity is `error` for added skips, expected-failure markers and focused-test modifiers; early returns; test files moved outside recognized test paths; and added configuration that excludes tests or allows a test step/job to fail. A removed CI test command is a `warning`; other findings are also `warning`. Quiet keeps lower-risk findings as non-blocking annotations. For critical changes, explicitly use Strict with a warning threshold.
 
 - **TIG008**: test configuration or a CI test command was changed so tests are excluded or failures ignored.
 - **TIG009**: an added `return` can terminate a Python test before an assertion or explicit skip on at least one control-flow path.

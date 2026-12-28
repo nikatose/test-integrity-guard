@@ -60,14 +60,14 @@ def _parser(*, local: bool = False) -> argparse.ArgumentParser:
     parser.add_argument(
         "--mode",
         choices=("strict", "quiet"),
-        default="quiet" if local else "strict",
-        help="strict reports all findings as before; quiet blocks only high-risk changes.",
+        default="quiet" if local else None,
+        help="quiet (default) blocks high-risk changes; strict blocks warnings too by default.",
     )
     parser.add_argument(
         "--fail-on",
         choices=("none", "warning", "error"),
         default=None,
-        help="Strict-mode exit threshold (default: warning); quiet mode fails only on errors.",
+        help="Strict-mode exit threshold (default: warning); on the diff CLI, an explicit --fail-on without --mode selects strict for compatibility. Quiet fails only on errors.",
     )
     parser.add_argument(
         "--format",
@@ -137,6 +137,10 @@ def scan_diff(diff_text: str, mode: str) -> list[Finding]:
 def main(argv: list[str] | None = None) -> int:
     """Run the CLI. Return 1 when findings exist, 0 when clean, 2 on input errors."""
     args = _parser().parse_args(argv)
+    # Keep scripts explicitly selecting the legacy threshold working.
+    # Ordinary invocations without either option use Quiet.
+    if args.mode is None:
+        args.mode = "strict" if args.fail_on is not None else "quiet"
 
     try:
         if args.diff == "-":
