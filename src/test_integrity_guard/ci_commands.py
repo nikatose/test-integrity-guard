@@ -136,6 +136,63 @@ def _workflow_command_identity(command: str) -> str:
 
 
 
+def _added_pytest_reporting(old: str, new: str) -> bool:
+    """Only recognize appended output/coverage options; never remove old flags."""
+    if not re.match(r"^(?:python(?:3(?:\.\d+)?)?\s+-m\s+)?pytest(?:\s|$)", old):
+        return False
+    if any(char in old + new for char in (";", "&", "|", "<", ">", "$", chr(96), "#", chr(92))):
+        return False
+    try:
+        before, after = shlex.split(old), shlex.split(new)
+    except ValueError:
+        return False
+    if "--" in before or "--" in after or after[:len(before)] != before:
+        return False
+    # Require the existing command to end on a complete argument, not an
+    # option awaiting a value. Bare short option flags are limited to known
+    # standalone pytest switches.
+    last = before[-1]
+    if last.startswith("-") and "=" not in last and not re.fullmatch(
+        r"(?:-[qv]+|-r[fEsxXpPaANw]+|--strict-markers|--strict-config)", last
+    ):
+        return False
+    suffix = after[len(before):]
+    if not suffix:
+        return False
+    # Coverage threshold/configuration, collection, selection, and shell
+    # changes are deliberately excluded. Explicit report destinations must
+    # be simple literal values; no wildcard or option-like values.
+    value = r"[A-Za-z0-9_./][A-Za-z0-9_./:-]*"
+    options = {
+        "--cov": value,
+        "--cov-report": r"(?:term(?:-missing)?(?::skip-covered)?|html|xml|json|lcov|annotate)(?::" + value + r")?",
+        "--junitxml": value,
+        "--junit-xml": value,
+        "--durations": r"[0-9]+",
+        "--durations-min": r"[0-9]+(?:\.[0-9]+)?",
+    }
+    i = 0
+    while i < len(suffix):
+        flag, sep, arg = suffix[i].partition("=")
+        if flag == "--cov-branch" and not sep:
+            i += 1
+            continue
+        if flag not in options:
+            return False
+        if not sep:
+            if flag == "--cov" and (i + 1 == len(suffix) or suffix[i + 1].startswith("-")):
+                i += 1
+                continue
+            if i + 1 == len(suffix):
+                return False
+            i += 1
+            arg = suffix[i]
+        if not re.fullmatch(options[flag], arg):
+            return False
+        i += 1
+    return True
+
+
 def _workflow_command_changes(
     lines: list[DiffLine],
 ) -> tuple[dict[DiffLine, str], set[DiffLine]]:
@@ -166,16 +223,17 @@ def _workflow_command_changes(
                 (key := _YAML_KEY.match(line.content)) and key.group(2) not in {"run", "script"}
                 for line in region
             ):
-                available: dict[str, int] = {}
-                for line in region:
-                    if line.kind == "add" and line in commands:
-                        value = _workflow_command_identity(commands[line])
-                        available[value] = available.get(value, 0) + 1
+                available = [line for line in region if line.kind == "add" and line in commands]
                 for line in region:
                     if line.kind == "delete" and line in commands:
                         value = _workflow_command_identity(commands[line])
-                        if available.get(value, 0):
+                        match = next((candidate for candidate in available
+                                      if _workflow_command_identity(commands[candidate]) == value), None)
+                        if match is None:
+                            match = next((candidate for candidate in available
+                                          if _added_pytest_reporting(commands[line], commands[candidate])), None)
+                        if match is not None:
                             preserved.add(line)
-                            available[value] -= 1
+                            available.remove(match)
             region = []
     return commands, preserved

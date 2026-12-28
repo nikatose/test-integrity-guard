@@ -47,7 +47,7 @@ This does not guarantee correct code.
 
 TIG compares both the staged snapshot and current worktree with the latest local commit, including safe new, non-ignored regular files. It doesn't stage files, run tests or change commits. Ignored files, committed history and the contents of nested repositories are not checked. An incomplete scan reports an error rather than clean. [Scope and limits](docs/usage-and-limitations.md#local-check).
 
-Exit codes: 0 (no blocking finding), 1 (blocking finding), 2 (scan error). Quiet is the default; yellow doesn't block. For Russian use `tig check --lang ru`. [Connect GitHub CI and optional Claude Code hook](docs/install-integrations.md). [Manual checklist](docs/owner-checklist.md).
+Exit codes: 0 (no blocking finding), 1 (blocking finding), 2 (scan error). Quiet is the default for `tig check`; yellow doesn't block. For critical changes use `tig check --mode strict`. Unreleased development also defaults the diff CLI and composite action to Quiet; the pinned v0.6.0 still needs explicit Quiet for those two entry points. In critical CI use `mode: strict` and `fail-on: warning`. For Russian use `tig check --lang ru`. [Connect GitHub CI and optional Claude Code hook](docs/install-integrations.md). [Manual checklist](docs/owner-checklist.md).
 
 ## Send the request to an agent
 

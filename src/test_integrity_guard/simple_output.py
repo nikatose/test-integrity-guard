@@ -6,6 +6,7 @@ import json
 from typing import TextIO
 
 from .models import Finding
+from .assertion_changes import ASSERTION_CHANGED
 
 # Title, risk and one actionable request. No claim about the author's intent.
 _TEXT = {
@@ -43,13 +44,19 @@ def safe_path(path: str) -> str:
 
 
 def simple_detail(finding: Finding, lang: str) -> tuple[str, str, str]:
+    if finding.message == ASSERTION_CHANGED and finding.severity == "warning":
+        return (("проверка изменена", "Новое ожидание может проверять другое требование.",
+                 "Проверь, что изменение обосновано.")
+                if lang == "ru" else
+                ("check changed", "The new expectation may verify a different requirement.",
+                 "Review the reason for the changed expectation."))
     return _TEXT[lang].get(finding.rule_id, _FALLBACK[lang])
 
 
 def _groups(findings: list[Finding]) -> list[tuple[Finding, int]]:
-    groups: dict[tuple[str, str, str], tuple[Finding, int]] = {}
+    groups: dict[tuple[str, str, str, bool], tuple[Finding, int]] = {}
     for f in findings:
-        key = (f.severity, f.rule_id, f.path)
+        key = (f.severity, f.rule_id, f.path, f.message == ASSERTION_CHANGED)
         first, count = groups.get(key, (f, 0))
         groups[key] = first, count + 1
     return sorted(groups.values(), key=lambda pair: pair[0].severity != "error")
@@ -117,8 +124,12 @@ def render_simple(findings: list[Finding], stream: TextIO, lang: str) -> None:
     for f, count in ordered[:3]:
         title, risk, ask = simple_detail(f, lang)
         level = ("🔴 СТОП" if ru else "🔴 STOP") if f.severity == "error" else ("🟡 ВНИМАНИЕ" if ru else "🟡 WARNING")
-        print(f"{level}: {title}", file=stream)
         path = safe_path(f.path)
+        if count > 1 and f.message == ASSERTION_CHANGED and f.severity == "warning":
+            print(f"{level}: {title} — «{path}» ({count} "
+                  + ("находок)" if ru else "findings)"), file=stream)
+            continue
+        print(f"{level}: {title}", file=stream)
         location = ("Файл " if ru else "File ") + f"«{path}»"
         if f.line is not None:
             location += (", строка " if ru else ", line ") + str(f.line)

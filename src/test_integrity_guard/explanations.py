@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from .models import Finding
+from .assertion_changes import ASSERTION_CHANGED
 
 # Each entry describes an observed signal, not the author's intent or proof of
 # correctness. The finding already contains its exact location and evidence.
@@ -125,7 +126,16 @@ def explanation_for(finding: Finding, lang: str) -> dict[str, str]:
     """Return additive data, leaving the original finding and its severity unchanged."""
     if lang not in _TEXT:
         raise ValueError("unsupported explanation language")
-    what, risk, ask = _TEXT[lang].get(finding.rule_id, _FALLBACK[lang])
+    if finding.message == ASSERTION_CHANGED and finding.severity == "warning":
+        what, risk, ask = (
+            ("Проверка изменена.", "Новая проверка может проверять другое требование.",
+             "Убедись, что новое ожидаемое значение обосновано и прежнее нужное поведение по-прежнему проверяется.")
+            if lang == "ru" else
+            ("An assertion was changed.", "The new check may verify a different requirement.",
+             "Review the new expectation and confirm that required behavior is still checked.")
+        )
+    else:
+        what, risk, ask = _TEXT[lang].get(finding.rule_id, _FALLBACK[lang])
     return {"what": what, "risk": risk, "agent_prompt": ask}
 
 

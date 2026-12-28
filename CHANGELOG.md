@@ -6,6 +6,9 @@ The project is pre-1.0.0. Current development changes are tracked under **Unrele
 
 ## [Unreleased]
 
+- Owner-approved default: Quiet for the diff CLI and composite action; explicit Strict remains available for critical changes. Explicit legacy diff CLI `--fail-on` without `--mode` selects Strict for compatibility. Existing Strict thresholds and local/hook behavior remain unchanged.
+- Post-v0.6.0 precision: detect manual-only CI gates, e2e test deletion and explicit numeric/sequence weakening; reduce fixture skip, expected exception and pytest reporting noise; distinguish changed assertions from deleted checks.
+
 ## [0.6.0] - 2026-12-27 (alpha)
 
 - One bounded bilingual red-findings request with escaped file names, shared between simple output, macOS clipboard and Codex Stop feedback.

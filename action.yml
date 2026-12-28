@@ -5,8 +5,8 @@ inputs:
     description: Git ref to compare against. Needs a checkout with fetch-depth 0.
     default: origin/${{ github.base_ref }}
   mode:
-    description: strict or quiet
-    default: strict
+    description: quiet (default) or strict
+    default: quiet
   fail-on:
     description: none, warning or error
     default: error

@@ -379,3 +379,28 @@
 - TIG003 scope correction: six baseline false reds (comment, string, docstring, trailing comment, sibling helper/fixture) now clear; six real requested-fixture skip controls remain red. Local 55/55; historical benchmarks unchanged.
 - #394 initial 708 unit tests on Linux, benchmark and package passed; Tests passed after rerun of cancelled macOS. Frozen v0.2.0 external evaluation failed twice on three HTTP 404 inputs, so merge remains blocked. No changes to its checks or input manifest.
 - Candidate collection: 1,200 general search records, 957 distinct non-excluded repositories; targeted queries rate-limited. No new candidate diffs scanned or labeled yet.
+
+
+## Post-v0.6.0 precision — automatic CI gate
+
+- Fix TIG008 for an existing automatic test job newly restricted to manual dispatch; require an existing job, event evidence and test scope. No global severity, existing test or frozen CI changes.
+- 11 new unittest cases and 62 archived CI regression tests pass locally. Development replay of the published 250-PR set: 500 strict/quiet runs, only T-129 changed (clear to red in both); this is not an independent accuracy estimate.
+- Keep mandatory old external CI unchanged; no merge until its missing inputs are restored and all required checks pass. TIG003 and ambiguous matrix exclusions remain follow-up work.
+- Owner-approved later portfolio benchmark: larger real PR corpus, provenance and frozen diffs/commit IDs, independently adjudicated labels, distinct calibration and untouched evaluation sets, per-rule precision/recall and false-block counts with denominators; comparative runs use identical inputs and pinned competitors. Do not tune on the final evaluation or advertise production accuracy from the development corpus.
+
+
+## Post-v0.6.0 — noise on 100 owner-provided AI-marked PRs
+
+- Base `14bdc24`; archive `ai-pr-sample-100(1).zip`, SHA256 `67944bc3b12dab4625c4dcfd5579e5658c9d70853299f6b6a37987304e94dc87`. Verified all 100 manifest diff hashes; no labels. Development set only, never independent evaluation.
+- Baseline reproduced: strict 27/100 blocked, quiet 12/100; 271 raw findings in each. Candidate: strict 26/100, 273 findings; quiet 11/100, 275 findings; no input errors. Two clears (059 pytest coverage/report, 094 expected-exception idiom); one newly red (065 deleted e2e tests and support files).
+- 12 existing assertion findings now describe visible changes instead of removal, still warnings. Human output groups them per file, severity and rule; JSON retains individual evidence. Strict still exits nonzero on warnings. Uncertain replacements stay conservative; recognized stronger checks already clean remain clean.
+- Added 8 regression methods (multiple positive and negative cases); 49 downloaded current tests pass. Older archived suite 580 cases has identical 2 failures and 1 import error before/after (version, outdated quiet expectation, benchmark import); no existing tests changed.
+- Archived rule corpora 113/113 and 13/13 exact. Candidate strict/quiet CLI: primary 69/113 vs 50/113 blocked; 19 warnings-only PRs include test/assertion/parameterization removal. External archive 4/12 vs 3/12 valid, 1 malformed input; one test deletion warning only. Changing defaults requires owner consent; CLI/action unchanged.
+- No mandatory external CI changes. Do not merge until full required CI green and original external input data restored. This comparison measures noise/workload only, not accuracy.
+
+## Consolidation and owner-approved Quiet default
+
+- Owner approved Quiet as the ordinary diff CLI and composite-action default; Strict remains opt-in for critical code. Explicit legacy diff CLI --fail-on without --mode selects Strict; the action's existing error threshold is unchanged, and critical action use is mode: strict plus fail-on: warning. Released v0.6.0 pin remains unchanged.
+- Consolidate #394, #395 and #396 on #394 with their commits retained; resolve the analyzer import overlap by including both imports, retain all new tests and stage logs. Old Strict test assertions/fixtures unchanged; four prior implicit-Strict calls now explicitly select Strict, and new default/legacy/action simulation tests added.
+- Exact current source and tests verified against main; combined local suite 734/734, labeled regression corpora 113/113 and 13/13. Combined replay of owner's unlabelled 100 diffs matches #396 byte-equivalent JSON and exit results, strict 26/100 and Quiet 11/100 blocking, 273/275 raw findings. Not an accuracy estimate.
+- Frozen old live 100-PR evaluation unchanged. On 2026-12-28 GitHub still returns HTTP 404 for Viviana-M/gestion-obras-SECAR#56, icefoxtail/AP------#1109 and iouchatti/reMath#23; local exclusions/manifests identify them but no verified raw copies of those inputs were recovered. No merging to main while that gate is incomplete.
