@@ -58,6 +58,7 @@ Codex: preview with `tig-install --target codex`, then repeat with `--apply` aft
 ## Limitations: read before relying on TIG
 
 - **Alpha, not a reviewer replacement.** TIG can miss real problems or wrongly block intentional changes. It cannot establish intent or verify semantic equivalence. Never disable human review solely because TIG is green.
+- CI detection is diff-local: TIG flags literal CTest exclusions on PRs, CI-generated commit skip directives, newly false mapped run-control outputs, and PR-only losses of OS families in visible test matrices. It cannot reliably resolve arbitrary shell/expression logic, hidden downstream output consumers, generated workflows, or whether separate jobs replace lost coverage; review these manually. A finding is not proof of sabotage or of an actual skipped run.
 - Quiet does not treat every removed test or check as blocking. v0.4.1 makes recognized explicit assertion weakenings (TIG004) red by owner decision. Narrower tolerances are not TIG004. See [rule coverage](docs/rule-reference.md) and [detailed mode limits](docs/usage-and-limitations.md#quiet-mode-coverage-and-limits).
 - [v0.4.0 evaluation](evaluation/v040-holdout-report.md), AI-only labels: targeted quiet found 13/46 clear positives red, 20 yellow, 13 missed; 12/97 clean false red. General quiet: 2/4 red, 2 yellow; 5/84 clean false red. These are convenience samples, not production accuracy.
 - **Release:** the pin above is immutable v0.6.0, with unchanged rules and thresholds, retaining the previous fixes. [Security review](docs/security-review.md).
