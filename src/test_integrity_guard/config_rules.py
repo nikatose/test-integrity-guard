@@ -24,6 +24,7 @@ from .ci_commands import (
     _workflow_command_identity,
     _workflow_command_changes,
 )
+from .ci_coverage import find_ci_coverage_reductions
 from .ci_scope import (
     _previous_parent,
     _block_end,
@@ -99,7 +100,7 @@ def find_disabled_workflows(diff_text: str) -> list[Finding]:
 
 def find_config_tampering(lines: list[DiffLine]) -> list[Finding]:
     """Return findings for test configuration and CI changes that hide tests."""
-    findings: list[Finding] = _github_gate_narrowing(lines)
+    findings: list[Finding] = _github_gate_narrowing(lines) + find_ci_coverage_reductions(lines)
     commands, preserved_commands = _workflow_command_changes(lines)
     for item in lines:
         if item.kind == "context" or item.content.lstrip().startswith(("#", "//")):
