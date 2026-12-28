@@ -12,11 +12,13 @@
 Если uv уже установлен, выполни:
 
 ```sh
-uv tool install --reinstall -q --python 3.12 'git+https://github.com/nikatose/test-integrity-guard@ced9bfc42993516a6280a4ef325f865b2ed9ae98'
+uv tool install --reinstall -q --python 3.12 'git+https://github.com/nikatose/test-integrity-guard@7a2baadd90605f091aa28435257a61a3aa011eb4'
 tig --version
 ```
 
-Ожидается `tig 0.6.0`. Если uv нет, см. [установку](../README.ru.md#установка). Если Python ниже 3.10, uv может скачать Python 3.12; это не требует замены системного Python.
+Ожидается `tig 0.7.0`. Если uv нет, см. [установку](../README.ru.md#установка). Если Python ниже 3.10, uv может скачать Python 3.12; это не требует замены системного Python.
+
+В v0.7.0 Quiet — режим по умолчанию; для дополнительной строгой проверки используй `tig check --mode strict`.
 
 Затем вставь этот блок, он создаст только временную папку:
 
@@ -44,7 +46,7 @@ macOS 14, M1. Нужен установленный Codex CLI с поддерж�
 
 Если ставил TIG через venv, сначала активируй его: `source "$HOME/.venvs/tig/bin/activate"` (при другом пути используй свой). Не устанавливай TIG внутри учебного Git-проекта.
 
-1. После установки v0.6.0 (проверить `tig --version`) создай **новую** учебную папку:
+1. После установки v0.7.0 (проверить `tig --version`) создай **новую** учебную папку:
 
 ```sh
 DEMO=$(mktemp -d)
@@ -104,7 +106,7 @@ claude --version
 ```sh
 DEMO=$(mktemp -d)
 python3 -I -m venv "$DEMO/venv"
-"$DEMO/venv/bin/python" -I -m pip install -q --disable-pip-version-check 'git+https://github.com/nikatose/test-integrity-guard@ced9bfc42993516a6280a4ef325f865b2ed9ae98'
+"$DEMO/venv/bin/python" -I -m pip install -q --disable-pip-version-check 'git+https://github.com/nikatose/test-integrity-guard@7a2baadd90605f091aa28435257a61a3aa011eb4'
 "$DEMO/venv/bin/test-integrity-guard" --version
 mkdir "$DEMO/project" && cd "$DEMO/project"
 git init
@@ -115,7 +117,7 @@ printf '\n.claude/settings.local.json\n' >> .git/info/exclude
 "$DEMO/venv/bin/python" -I -m test_integrity_guard.install --target claude --base-ref "$(git rev-parse HEAD)" --hook-command "$DEMO/venv/bin/tig-claude-hook" --lang ru --apply
 ```
 
-Ожидается версия `0.6.0`, один локальный коммит и сообщение о создании
+Ожидается версия `0.7.0`, один локальный коммит и сообщение о создании
 `.claude/settings.local.json`. Этот Git-проект существует только во временной
 папке на Mac; ничего не отправляется на GitHub.
 
@@ -153,5 +155,5 @@ Claude получает объяснение и либо восстанавли�
 данных**. Во временной папке команда `git diff -- test_total.py` поможет
 проверить, остался ли `pass`. Если выход пустой, исходный тест восстановлен.
 
-Это проверка именно опубликованной alpha v0.6.0 по её неизменяемому SHA,
+Это проверка именно опубликованной alpha v0.7.0 по её неизменяемому SHA,
 не будущих изменений main. Хук не проверен в настоящей сессии Claude Code.

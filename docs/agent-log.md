@@ -421,3 +421,9 @@
 - Same legacy 6/6 threshold; offline mode additionally checks explicit Strict/Quiet retention for known positives. Extra/mismatched input fails; old online mode still rejects incomplete 100. New TIG008 gaps tracked separately in #397.
 - No code/rules or thresholds lowered; separate PR and full CI required before merging.
 - #398 merged a881f92 after all four PR CI green: 52207369195 / 52207369230 / 52207369210 / 52207369214. Owner explicitly authorized offline migration of the same gate with four documented historical losses; earlier live-input blocker superseded only as specified, not by the new 100-PR experiment. Existing #394 synchronized without code changes.
+
+## 2026-12-28 — v0.7.0 alpha
+- #399 merged at 7a2baadd90605f091aa28435257a61a3aa011eb4 after all PR checks succeeded (macOS rerun successful). Push Tests 52402350234 and Package 52402350146 succeeded; #397 closed after merge with limitations documented in both READMEs.
+- Four TIG008 misses addressed with eight regression/control tests. Replay on 726 archived diff inputs in both modes: Strict 8767 → 8771 findings and 267 → 271 blocks; Quiet 8785 → 8789 findings and 78 → 82 blocks. No prior findings or blocks lost; no new false blocks on the 74 AI-labelled clean cases. One original binary rejection unchanged. Development data, not an independent accuracy estimate.
+- Published v0.7.0 alpha on the exact green commit above. Quiet default for diff CLI and composite action; action threshold unchanged. Historical frozen gate retains 96 verified inputs and four unavailable, 6/6 positives retained. Live Codex/Claude and clipboard checks remain manual.
+- Separate post-release update pins installation and the existing self-check to the immutable release SHA. No test, gate, threshold or scanner logic changes.
