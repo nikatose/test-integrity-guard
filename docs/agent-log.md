@@ -413,3 +413,11 @@
 - Strict: positive red/yellow/missed 1/0/4 of 5; 15/74 clean red. Quiet: 0/1/4 of 5; 3/74 clean red. All 200 scans completed, correct-family counts identical. Four missed CI cases.
 - Draft offline gate retains detected families and forbids new clean red; minimum six independent detected positives not met (1/6). Six new local gate policy tests plus 734 existing tests pass; draft not activated. Freeze archived privately with license notices. See `evaluation/offline-v1-initial-report.md`.
 - No merge and no replacement of mandatory live gate until adequate evidence; report published first. Next: distinct blind positive-rich supplement, TIG008 improvements with regression controls; this reported sample becomes development-only if used for tuning.
+
+## 2026-12-28 — restore historical external CI offline
+- Owner requested separate PR; preserve old gate/thresholds, compare #394 and main in both modes and report before merging.
+- Recovered 96 exact historical SHA-256 diffs; 4 HTTP 404 explicitly not scanned (historically unflagged and clean both modes). Three changed Git index abbreviations restored by verified original hash. Frozen manifest and labels untouched.
+- main 14bdc24 vs #394 4ba6a11: Strict 23 red/0 yellow/73 clean; Quiet 3 red/20 yellow/73 clean, both 324 findings, 0 lost rule/path/line/severity identities or blockages. Twelve message/evidence changes per mode listed in evaluation/frozen-v020-restoration-20261228.md.
+- Same legacy 6/6 threshold; offline mode additionally checks explicit Strict/Quiet retention for known positives. Extra/mismatched input fails; old online mode still rejects incomplete 100. New TIG008 gaps tracked separately in #397.
+- No code/rules or thresholds lowered; separate PR and full CI required before merging.
+- #398 merged a881f92 after all four PR CI green: 52207369195 / 52207369230 / 52207369210 / 52207369214. Owner explicitly authorized offline migration of the same gate with four documented historical losses; earlier live-input blocker superseded only as specified, not by the new 100-PR experiment. Existing #394 synchronized without code changes.
