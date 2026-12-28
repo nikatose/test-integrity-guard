@@ -411,6 +411,110 @@ def _new_pr_label_gate(old: list[DiffLine], new: list[DiffLine], item: DiffLine)
                    "An existing CI test job gained a pull request label gate.", item.content.strip())
 
 
+def _manual_dispatch_only(value: str | None) -> bool:
+    """Only a literal event equality, not arbitrary Boolean expressions."""
+    return bool(value and re.fullmatch(
+        r"""github\.event_name\s*==\s*(['"])workflow_dispatch\1(?:\s+#.*)?""",
+        value,
+    ))
+
+
+def _has_automatic_trigger(groups: list[list[DiffLine]]) -> bool:
+    """Look for old automatic-event evidence in the same workflow file.
+
+    A new dispatch entry also provides evidence when the hunk retains an
+    existing on mapping with an automatic event, or an unambiguous partial
+    event-filter tail followed by a top-level workflow field. Never use a
+    comment or a job name as proof of the trigger.
+    """
+    for group in groups:
+        old = [line for line in group if line.kind != "add"]
+        new = [line for line in group if line.kind != "delete"]
+        for index, item in enumerate(old):
+            key = _YAML_KEY.match(item.content)
+            if key is None:
+                continue
+            if key.start(2) == 0 and key.group(2) == "on":
+                events = _literal_items(key.group(3), scalar=True)
+                if events and events & {"push", "pull_request", "pull_request_target", "schedule"}:
+                    return True
+                for child in old[index + 1:_block_end(old, index)]:
+                    event = _YAML_KEY.match(child.content)
+                    if (event and event.start(2) == 2
+                            and event.group(2) in {"push", "pull_request", "pull_request_target", "schedule"}):
+                        return True
+        # Git's ordinary three-line context may omit the on: parent and
+        # retain only a preceding event's path-filter sequence. In a valid
+        # workflow, an indented event entry followed by a top-level workflow
+        # field cannot be part of that sequence. Require a new dispatch
+        # entry and no removed dispatch elsewhere (possible relocation).
+        if any(line.kind == "delete" and re.search(r"\bworkflow_dispatch\b", line.content)
+               for g in groups for line in g):
+            continue
+        for index, item in enumerate(new):
+            if item.kind != "add" or not re.fullmatch(r"  workflow_dispatch:\s*(?:\{\})?\s*", item.content):
+                continue
+            if _previous_parent(new, index) is not None:
+                continue
+            before = [line for line in new[:index] if line.content.strip()
+                      and not line.content.lstrip().startswith("#")]
+            after = [line for line in new[index + 1:] if line.content.strip()
+                     and not line.content.lstrip().startswith("#")]
+            if (before and all(line.kind == "context" and re.fullmatch(
+                    r" {6,}-\s+\S.*", line.content) for line in before)
+                    and after and after[0].kind == "context"
+                    and re.fullmatch(r"(?:permissions|jobs|concurrency):.*", after[0].content)):
+                return True
+    return False
+
+
+def _new_manual_dispatch_gate(
+    old: list[DiffLine], new: list[DiffLine], item: DiffLine,
+    groups: list[list[DiffLine]],
+) -> Finding | None:
+    """An existing automatic test job is newly restricted to manual runs."""
+    key = _YAML_KEY.match(item.content)
+    if (key is None or key.group(2) != "if" or key.start(2) != 4
+            or item.content.lstrip().startswith("- ")):
+        return None
+    index = new.index(item)
+    start = _previous_parent(new, index)
+    if start is None:
+        return None
+    owner = new[start]
+    header = _YAML_KEY.match(owner.content)
+    if owner.kind != "context" or header is None or header.group(3).strip() or header.start(2) != 2:
+        return None
+    parent = _previous_parent(new, start)
+    if parent is not None and not re.fullmatch(r"jobs:\s*", new[parent].content):
+        return None
+    before = _job_after(old, owner)
+    after = _job_after(new, owner)
+    if _direct_attribute(after, "if", 4) != item:
+        return None
+    if any((k := _YAML_KEY.match(x.content)) and k.start(2) == 4 and k.group(2) == "if"
+           for x in before[1:]):
+        return None
+    if any(x.content.strip() and not x.content.lstrip().startswith("#") for x in new[start + 1:index]):
+        return None
+    fields = _direct_fields(before[1:], 4)
+    if not (_github_job_has_tests(before, 4)
+            or _local_test_workflow_reference(fields.get("uses", ""))
+            or _named_partial_test_job(before, 4)):
+        return None
+    if not _manual_dispatch_only(_condition_value(after, item)):
+        return None
+    # A condition moved from another hunk is not evidence of new loss.
+    if any(line.kind == "delete" and re.match(r"^    if\s*:", line.content)
+           and "workflow_dispatch" in line.content for group in groups for line in group):
+        return None
+    if not _has_automatic_trigger(groups):
+        return None
+    return Finding("TIG008", "error", item.path, item.new_line,
+                   "An existing automatic CI test job is now restricted to manual dispatch.",
+                   item.content.strip())
+
+
 def _github_gate_narrowing(lines: list[DiffLine]) -> list[Finding]:
     """Report only locally provable changes to narrow CI gate structures."""
     groups: dict[tuple[str, int | None], list[DiffLine]] = {}
@@ -418,12 +522,17 @@ def _github_gate_narrowing(lines: list[DiffLine]) -> list[Finding]:
         if _github_workflow_path(line.path):
             groups.setdefault((line.path, line.hunk_id), []).append(line)
     findings: list[Finding] = []
+    by_path: dict[str, list[list[DiffLine]]] = {}
+    for (path, _), group in groups.items():
+        by_path.setdefault(path, []).append(group)
     for group in groups.values():
         old = [line for line in group if line.kind != "add"]
         new = [line for line in group if line.kind != "delete"]
         for candidate in new:
             if candidate.kind == "add":
                 finding = _new_pr_label_gate(old, new, candidate)
+                if finding is None:
+                    finding = _new_manual_dispatch_gate(old, new, candidate, by_path[candidate.path])
                 if finding is not None:
                     findings.append(finding)
         for index, item in enumerate(old):
