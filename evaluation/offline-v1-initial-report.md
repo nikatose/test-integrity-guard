@@ -1,5 +1,7 @@
 # New offline external PR sample — initial result (2026-12-28)
 
+**Development-only from v0.7.0:** these 100 PRs informed the TIG008 changes for #397. The historical results below describe the frozen pre-fix scanner, not independent accuracy for the new scanner. The draft gate's original minimum floor was not changed or installed.
+
 Frozen scanner: `20cdca1b52ba547b5c60c1f774ef73a1ce145493` (#394).
 100 complete PR diffs from 100 public repositories, 98 MIT and 2 BSD-2-Clause. Raw patch and license hashes were verified; base/head license blob IDs matched. Fixed round-robin risk-enriched convenience queue, not random. Some repositories are related (e.g. P025/P027, P079/P081/P082); there are no identical raw hashes, but observations are not statistically independent.
 Primary blind AI review of all 100, independent secondary reviews of 27 cases; disputed positives become mixed/uncertain. Human confirmation pending; this is not production accuracy. No scanner rule changes after the freeze.

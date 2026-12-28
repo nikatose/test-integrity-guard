@@ -6,8 +6,13 @@ The project is pre-1.0.0. Current development changes are tracked under **Unrele
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-28 (alpha)
+
 - Owner-approved default: Quiet for the diff CLI and composite action; explicit Strict remains available for critical changes. Explicit legacy diff CLI `--fail-on` without `--mode` selects Strict for compatibility. Existing Strict thresholds and local/hook behavior remain unchanged.
 - Post-v0.6.0 precision: detect manual-only CI gates, e2e test deletion and explicit numeric/sequence weakening; reduce fixture skip, expected exception and pytest reporting noise; distinguish changed assertions from deleted checks.
+
+- TIG008 now detects explicit pull-request CTest exclusions, literal skip directives in CI-created commits, new false paths in mapped run-control outputs, and loss of OS families from literal PR-specific matrices. These are review signals, not proof of downstream execution or intent.
+- The 100-PR sample used to develop these fixes is development-only. The historical 96/100 verified snapshots, four explicit unavailable entries and original retention gate are unchanged.
 
 ## [0.6.0] - 2026-12-27 (alpha)
 
