@@ -14,9 +14,9 @@ The actual v0.4.0 output, verified byte-for-byte with installed v0.4.1, is saved
 
 The real Git diff [clean-test.diff](clean-test.diff) adds a comment and retains the assertion. Run the same command with this file; actual output is `No test-integrity issues detected.` and exit code **0** (verified on v0.4.0 and released v0.4.1).
 
-## v0.6.0 simple local check
+## Simple local check
 
-Run the following after installing the pinned v0.6.0 release, in a new
+Run the following after installing the pinned v0.7.0 release, in a new
 temporary folder. No external Git repository is created and no test code runs.
 
 ```sh
