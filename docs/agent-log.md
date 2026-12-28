@@ -369,3 +369,12 @@
 - #391 merged ced9bfc after all PR CI green (52032988811/52032988825/52032988846; macOS ARM64 job 160883658876). Main push CI 52038148858/52038148863 green; macOS job 160900380692 passed 706 tests and installed Codex/Claude simulations. Both frozen benchmarks 113/113 + 13/13; live agent sessions and owner's clipboard remain untested.
 - v0.6.0 exact tag and alpha prerelease published at `ced9bfc42993516a6280a4ef325f865b2ed9ae98`, one-time release job 52038795262 green; #392 closed unmerged, branch retained. Tag verified via connector; no PyPI publication.
 - Separate pin PR updates workflow, current installation examples and macOS owner checklist to the exact tagged SHA; clipboard check and no-Homebrew install guidance; merge only with green CI.
+
+## Post-v0.6.0 — noise on 100 owner-provided AI-marked PRs
+
+- Base `14bdc24`; archive `ai-pr-sample-100(1).zip`, SHA256 `67944bc3b12dab4625c4dcfd5579e5658c9d70853299f6b6a37987304e94dc87`. Verified all 100 manifest diff hashes; no labels. Development set only, never independent evaluation.
+- Baseline reproduced: strict 27/100 blocked, quiet 12/100; 271 raw findings in each. Candidate: strict 26/100, 273 findings; quiet 11/100, 275 findings; no input errors. Two clears (059 pytest coverage/report, 094 expected-exception idiom); one newly red (065 deleted e2e tests and support files).
+- 12 existing assertion findings now describe visible changes instead of removal, still warnings. Human output groups them per file, severity and rule; JSON retains individual evidence. Strict still exits nonzero on warnings. Uncertain replacements stay conservative; recognized stronger checks already clean remain clean.
+- Added 8 regression methods (multiple positive and negative cases); 49 downloaded current tests pass. Older archived suite 580 cases has identical 2 failures and 1 import error before/after (version, outdated quiet expectation, benchmark import); no existing tests changed.
+- Archived rule corpora 113/113 and 13/13 exact. Candidate strict/quiet CLI: primary 69/113 vs 50/113 blocked; 19 warnings-only PRs include test/assertion/parameterization removal. External archive 4/12 vs 3/12 valid, 1 malformed input; one test deletion warning only. Changing defaults requires owner consent; CLI/action unchanged.
+- No mandatory external CI changes. Do not merge until full required CI green and original external input data restored. This comparison measures noise/workload only, not accuracy.

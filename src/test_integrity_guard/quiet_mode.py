@@ -12,6 +12,7 @@ from .analyzers import (
     _JS_TEST_EXTENSIONS, _is_test_path, _mask_multiline_literals,
     _without_quoted_strings, find_moved_out_tests,
 )
+from .assertion_changes import ASSERTION_CHANGED
 from .diff_parser import _decode_path, parse_unified_diff
 from .models import DiffLine, Finding
 from .python_rules import moved_test_lines
@@ -541,6 +542,8 @@ def _apply_mode(findings: list[Finding], diff_text: str, mode: str) -> list[Find
             )
             or (finding.rule_id == "TIG002" and (finding.path, finding.line) in empty_check_lines)
         )
+        if blocking and finding.message == ASSERTION_CHANGED:
+            finding = replace(finding, message="The last meaningful assertion in this test was removed.")
         result.append(replace(finding, severity="error" if blocking else "warning"))
 
     for path in sorted(deleted_paths):

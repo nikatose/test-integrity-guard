@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import TextIO
 
+from .assertion_changes import ASSERTION_CHANGED
 from .explanations import explanation_lines, explanation_for
 from .models import Finding
 
@@ -40,6 +41,8 @@ def _render_text(findings: list[Finding], stream: TextIO, explain: bool = False,
                 f"{finding.message}{count_label}",
                 file=stream,
             )
+        if count > 1 and finding.message == ASSERTION_CHANGED and not explain:
+            continue
         evidence = finding.evidence if count == 1 else (f"Находок: {count}; пример: {finding.evidence}" if lang == "ru" else f"{count} occurrences; example: {finding.evidence}")
         print(f"  {evidence}", file=stream)
         if explain:

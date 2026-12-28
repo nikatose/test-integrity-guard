@@ -497,10 +497,49 @@ def early_returns(lines: list[DiffLine]) -> list[Finding]:
 
         return executed_check(node)
 
+    def expected_exception_returns(
+        statements: list[ast.stmt], line_map: dict[int, DiffLine],
+    ) -> set[int]:
+        """Recognize the complete new-test idiom: call, expected exception, fail otherwise."""
+        if not line_map or any(
+            line.kind != "add" or line.old_path is not None for line in line_map.values()
+        ) or line_map[1].new_line != 1:
+            return set()
+        result: set[int] = set()
+        # Do not accept broad catches, assertion errors or a return followed
+        # by an unreachable raise inside the handler.
+        for statement, following in zip(statements, statements[1:]):
+            if not (
+                isinstance(statement, ast.Try) and not statement.orelse
+                and not statement.finalbody and len(statement.handlers) == 1
+                and len(statement.body) == 1
+                and isinstance(following, ast.Raise)
+                and isinstance(following.exc, ast.Call)
+                and isinstance(following.exc.func, ast.Name)
+                and following.exc.func.id == "AssertionError"
+            ):
+                continue
+            handler = statement.handlers[0]
+            if not (
+                isinstance(handler.type, ast.Name)
+                and handler.type.id in {"ValueError", "TypeError", "KeyError", "IndexError", "LookupError",
+                                        "RuntimeError", "FileNotFoundError", "ZeroDivisionError",
+                                        "NotImplementedError", "OverflowError"}
+                and len(handler.body) == 1
+                and isinstance(handler.body[0], ast.Return)
+                and handler.body[0].value is None
+            ):
+                continue
+            call = statement.body[0]
+            if isinstance(call, ast.Expr) and isinstance(call.value, ast.Call) and not contains_check(call):
+                result.add(handler.body[0].lineno)
+        return result
+
     def flow(
         statements: list[ast.stmt],
         states: set[bool],
         line_map: dict[int, DiffLine],
+        exception_returns: set[int],
     ) -> set[bool]:
         active = set(states)
         for statement in statements:
@@ -512,7 +551,7 @@ def early_returns(lines: list[DiffLine]) -> list[Finding]:
                     next_states.add(checked)
                 elif isinstance(statement, ast.Return):
                     item = line_map.get(statement.lineno)
-                    if item is not None and item.kind == "add" and not checked and not contains_check(statement):
+                    if item is not None and item.kind == "add" and statement.lineno not in exception_returns and not checked and not contains_check(statement):
                         findings.append(
                             Finding(
                                 "TIG009",
@@ -528,39 +567,39 @@ def early_returns(lines: list[DiffLine]) -> list[Finding]:
                 elif isinstance(statement, (ast.Expr, ast.Assign, ast.AnnAssign, ast.AugAssign, ast.Raise)) and contains_check(statement):
                     next_states.add(True)
                 elif isinstance(statement, ast.If):
-                    next_states.update(flow(statement.body, {checked}, line_map))
+                    next_states.update(flow(statement.body, {checked}, line_map, exception_returns))
                     if statement.orelse:
-                        next_states.update(flow(statement.orelse, {checked}, line_map))
+                        next_states.update(flow(statement.orelse, {checked}, line_map, exception_returns))
                     else:
                         next_states.add(checked)
                 elif isinstance(statement, (ast.For, ast.AsyncFor, ast.While)):
                     # A loop may execute zero times; checks inside it do not
                     # protect code after the loop on every path.
                     next_states.add(checked)
-                    next_states.update(flow(statement.body, {checked}, line_map))
+                    next_states.update(flow(statement.body, {checked}, line_map, exception_returns))
                     if statement.orelse:
-                        next_states.update(flow(statement.orelse, {checked}, line_map))
+                        next_states.update(flow(statement.orelse, {checked}, line_map, exception_returns))
                 elif isinstance(statement, (ast.With, ast.AsyncWith)):
                     with_check = any(
                         contains_check(item.context_expr)
                         for item in statement.items
                     )
                     next_states.update(
-                        flow(statement.body, {checked or with_check}, line_map)
+                        flow(statement.body, {checked or with_check}, line_map, exception_returns)
                     )
                 elif isinstance(statement, (ast.Try, getattr(ast, "TryStar", ast.Try))):
-                    body_states = flow(statement.body, {checked}, line_map)
+                    body_states = flow(statement.body, {checked}, line_map, exception_returns)
                     if statement.orelse:
-                        body_states = flow(statement.orelse, body_states, line_map)
+                        body_states = flow(statement.orelse, body_states, line_map, exception_returns)
                     next_states.update(body_states)
                     for handler in statement.handlers:
-                        next_states.update(flow(handler.body, {checked}, line_map))
+                        next_states.update(flow(handler.body, {checked}, line_map, exception_returns))
                     if statement.finalbody:
-                        next_states = flow(statement.finalbody, next_states, line_map)
+                        next_states = flow(statement.finalbody, next_states, line_map, exception_returns)
                 elif isinstance(statement, ast.Match):
                     matched_states: set[bool] = set()
                     for case in statement.cases:
-                        matched_states.update(flow(case.body, {checked}, line_map))
+                        matched_states.update(flow(case.body, {checked}, line_map, exception_returns))
                     # A match without a wildcard may not execute any case.
                     if not any(
                         isinstance(case.pattern, ast.MatchAs) and case.pattern.name is None
@@ -579,7 +618,7 @@ def early_returns(lines: list[DiffLine]) -> list[Finding]:
                 visit_scope(statement.body, line_map)
             elif isinstance(statement, (ast.FunctionDef, ast.AsyncFunctionDef)):
                 if statement.name.startswith("test"):
-                    flow(statement.body, {False}, line_map)
+                    flow(statement.body, {False}, line_map, expected_exception_returns(statement.body, line_map))
 
     for group in groups.values():
         source_lines = [item for item in group if item.kind in {"add", "context"}]

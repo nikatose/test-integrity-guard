@@ -25,6 +25,7 @@ from .javascript_rules import moved_javascript_test_lines, preserved_await_javas
 from .rust_rules import preserved_rust_parameterization_lines
 from .skip_rules import (dotnet_contextual_skip_reassignments, playwright_fixme_replacement_lines, preserved_dotnet_skip_reason_lines,
                          qunit_skip_replacement_lines, rust_conditional_ignore_lines)
+from .assertion_changes import ASSERTION_CHANGED, changed_assertions, widened_numeric_bound
 from .models import DiffLine, Finding
 from .lexical import (
     _is_comment_line,
@@ -275,6 +276,12 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
             if in_pytestmark_list and "]" in code:
                 in_pytestmark_list = False
 
+    replaced_assertions = changed_assertions(changed, signal_text, kept | {old for old, _, _ in weakened})
+    for old, new in list(replaced_assertions.items()):
+        if widened_numeric_bound(old, new):
+            weakened.append((old, new, "A numerical acceptance bound was loosened."))
+            weakened_old.add(old)
+            del replaced_assertions[old]
     contextual_losses = _contextual_assertion_losses(all_lines, multiline_masks)
     findings: list[Finding] = [
         Finding(
@@ -392,8 +399,9 @@ def analyze_diff(lines: Iterable[DiffLine]) -> list[Finding]:
                     severity="warning",
                     path=source_path(item),
                     line=item.old_line,
-                    message="An assertion or expected-exception check was removed.",
-                    evidence=item.content.strip(),
+                    message=ASSERTION_CHANGED if item in replaced_assertions else "An assertion or expected-exception check was removed.",
+                    evidence=(f"{item.content.strip()} -> {replaced_assertions[item].content.strip()}"
+                              if item in replaced_assertions else item.content.strip()),
                 )
             )
         elif item.kind == "add" and (
