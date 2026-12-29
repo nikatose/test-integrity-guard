@@ -15,7 +15,7 @@ from typing import Any
 from .claude_hook import _INPUT_MAX, _claim_retry, _git_text, _handoff, _localized
 from .cli import scan_snapshots
 from .local_check import working_diff
-from .simple_output import agent_message
+from .simple_output import codex_message
 
 
 def scanner_digest() -> str:
@@ -59,7 +59,7 @@ def decide(event: dict[str, Any], root: Path, base: str, lang: str,
                                "Настройки хука TIG изменились. Проверь их самостоятельно.")
         diff, staged = working_diff(actual, baseline=base)
         findings = scan_snapshots(diff, staged, "quiet")
-        message = agent_message(findings, lang)
+        message = codex_message(findings, lang)
         if not message:
             if findings:
                 return {"systemMessage": _localized(lang, "TIG: yellow signals need review; run tig check.",

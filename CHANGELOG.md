@@ -6,6 +6,11 @@ The project is pre-1.0.0. Current development changes are tracked under **Unrele
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-30 (alpha)
+
+- Shorter bilingual Codex Stop feedback: what changed, where, and what to do. Restore unrequested weakening without asking and report in one line; ask once and wait if the user explicitly requested the change. Existing scan, thresholds, retry limit, CLI/clipboard and Claude behavior unchanged.
+- Owner reported manual scanner and live Codex Stop testing of v0.7.0 (macOS M1, 30.12.2026) on tutorial examples. Not an independent evaluation. The new wording and Claude Code have not been live-tested.
+
 ## [0.7.0] - 2026-12-28 (alpha)
 
 - Owner-approved default: Quiet for the diff CLI and composite action; explicit Strict remains available for critical changes. Explicit legacy diff CLI `--fail-on` without `--mode` selects Strict for compatibility. Existing Strict thresholds and local/hook behavior remain unchanged.

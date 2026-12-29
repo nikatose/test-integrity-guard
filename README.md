@@ -62,7 +62,7 @@ Codex: preview with `tig-install --target codex`, then repeat with `--apply` aft
 - Quiet does not treat every removed test or check as blocking. v0.4.1 makes recognized explicit assertion weakenings (TIG004) red by owner decision. Narrower tolerances are not TIG004. See [rule coverage](docs/rule-reference.md) and [detailed mode limits](docs/usage-and-limitations.md#quiet-mode-coverage-and-limits).
 - [v0.4.0 evaluation](evaluation/v040-holdout-report.md), AI-only labels: targeted quiet found 13/46 clear positives red, 20 yellow, 13 missed; 12/97 clean false red. General quiet: 2/4 red, 2 yellow; 5/84 clean false red. These are convenience samples, not production accuracy.
 - **Release:** the pin above is immutable v0.7.0, including the TIG008 CI coverage detection improvements. Existing thresholds and prior fixes are retained. [Security review](docs/security-review.md).
-- **Neither hook has been tested in a real Codex or Claude Code session.** Keep separately protected, pinned CI as the second lock. [Hook limitations](docs/claude-code-hook.md).
+- **Verified by the project owner (macOS M1, v0.7.0, 30.12.2026):** manual scanner and Stop hook in a live Codex session on tutorial examples. This is not an independent evaluation. Claude Code has not been tested. The new v0.7.1 hook wording has not been tested in a live session. Keep separately protected, pinned CI as the second lock. [Hook limitations](docs/claude-code-hook.md).
 
 ## More
 

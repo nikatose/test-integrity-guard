@@ -40,6 +40,6 @@ Permissions: job-level `contents: read` to obtain Git objects and `pull-requests
 
 References: [GitHub workflow permissions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#permissions), [PR issue-comment API](https://docs.github.com/en/rest/issues/comments), and [fork workflow behavior](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request).
 
-For Codex, see the [local Stop hook guide](codex-hook.md) and [macOS owner checklist](owner-checklist.md#проверка-codex). Neither hook has been live-tested.
+For Codex, see the [local Stop hook guide](codex-hook.md) and [macOS owner checklist](owner-checklist.md#проверка-codex). The owner live-tested Codex v0.7.0 on macOS M1 (30.12.2026) on tutorial examples; the v0.7.1 wording and Claude Code have not been live-tested.
 
 For Claude Code, see the [local hook setup and limitations](claude-code-hook.md).

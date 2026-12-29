@@ -1,6 +1,6 @@
 # Codex Stop hook (alpha)
 
-Based on the [official Codex hooks guide](https://learn.chatgpt.com/docs/hooks), reviewed 2026-12-27. Codex CLI must support project hooks and the `/hooks` trust interface. **Simulated only: not yet verified in a real Codex session.**
+Based on the [official Codex hooks guide](https://learn.chatgpt.com/docs/hooks), reviewed 2026-12-27. Codex CLI must support project hooks and the `/hooks` trust interface. **The owner tested v0.7.0 on macOS M1 in a live Codex session on tutorial examples (30.12.2026); not an independent evaluation. The updated v0.7.1 wording has not been live-tested. Claude Code has not been tested.**
 
 In a trusted local Git project with at least one commit, install TIG in an isolated Python environment outside the checkout. Save the baseline once (the commit you consider trusted):
 
@@ -13,7 +13,7 @@ tig-install --target codex --base-ref "$BASE" --lang ru --apply
 
 No existing file is replaced. If .codex/hooks.json exists, stop and review it; this installer only supports a dedicated TIG-only file, not merging arbitrary user hooks. Inline config.toml hooks stay untouched. Restart Codex, open `/hooks`, inspect the absolute isolated Python command and trust only if it matches the preview.
 
-Stop scans both the staged snapshot and current worktree against the pinned commit, including safe nonignored new files. The base is immutable even after an agent makes a commit. The retained base may produce repeat findings for accepted changes; update it deliberately only after human review, removing the old dedicated config first. In a different checkout install separately. Red returns the same request as `tig check --copy` for the same findings. Yellow shows a warning without continuation. Scan errors and integrity mismatches hand off to the owner instead of claiming clean. Two automatic continuations at most per local Git worktree and Codex session (even if continuation turn IDs change); afterwards remaining red findings are shown to the human without continuing. A new session has its own allowance.
+Stop scans both the staged snapshot and current worktree against the pinned commit, including safe nonignored new files. The base is immutable even after an agent makes a commit. The retained base may produce repeat findings for accepted changes; update it deliberately only after human review, removing the old dedicated config first. In a different checkout install separately. Red returns a shorter Codex-specific request: what changed, where, and what to do. It asks the agent to restore unrequested weakening without questions and report in one line; if explicitly requested, ask once and wait. TIG cannot infer user intent or enforce the agent's response from the Stop payload. The CLI/clipboard request is unchanged. Yellow shows a warning without continuation. Scan errors and integrity mismatches hand off to the owner instead of claiming clean. Two automatic continuations at most per local Git worktree and Codex session (even if continuation turn IDs change); afterwards remaining red findings are shown to the human without continuing. A new session has its own allowance.
 
 Verify or remove using the **original** baseline and language from installation:
 
