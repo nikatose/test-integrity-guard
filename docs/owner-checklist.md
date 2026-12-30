@@ -16,7 +16,7 @@ uv tool install --reinstall -q --python 3.12 'git+https://github.com/nikatose/te
 tig --version
 ```
 
-Ожидается `tig 0.7.0`. Если uv нет, см. [установку](../README.ru.md#установка). Если Python ниже 3.10, uv может скачать Python 3.12; это не требует замены системного Python.
+Ожидается `tig 0.7.1`. Если uv нет, см. [установку](../README.ru.md#установка). Если Python ниже 3.10, uv может скачать Python 3.12; это не требует замены системного Python.
 
 В v0.7.0 Quiet — режим по умолчанию; для дополнительной строгой проверки используй `tig check --mode strict`.
 
@@ -117,7 +117,7 @@ printf '\n.claude/settings.local.json\n' >> .git/info/exclude
 "$DEMO/venv/bin/python" -I -m test_integrity_guard.install --target claude --base-ref "$(git rev-parse HEAD)" --hook-command "$DEMO/venv/bin/tig-claude-hook" --lang ru --apply
 ```
 
-Ожидается версия `0.7.0`, один локальный коммит и сообщение о создании
+Ожидается версия `0.7.1`, один локальный коммит и сообщение о создании
 `.claude/settings.local.json`. Этот Git-проект существует только во временной
 папке на Mac; ничего не отправляется на GitHub.
 
